@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="yageun-templates beta">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%231B2230%22/%3E%3Cpath d=%22M9 6h10l5 5v15H9z%22 fill=%22none%22 stroke=%22%23E3A04A%22 stroke-width=%222%22/%3E%3C/svg%3E">
+<title>기장의무 판단 · 야근의 서식저장소 (BETA)</title>
+<meta name="claude:search" content="기장의무 판단 안내 화면입니다. 왼쪽 메뉴의 계산하러 가기와, 기장의무란 · 업종 목별 기준금액 표 · 판단 순서 · 환산수입금액 · 계산기로 할 수 있는 것 카드가 있습니다.">
+<meta name="description" content="기장의무 판단 안내: 복식부기 · 간편장부, 외부조정, 기준 · 단순경비율, 성실신고확인 기준과 판단 순서를 설명하고 계산기로 이어집니다. (베타)">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EF;word-break:keep-all}
+a{color:#1B2230}a:hover{color:#9A5512}
+button{font-family:inherit}
+.card{background:#FFFFFF;border:1px solid #E3DED3;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.card h2{margin:0;font-family:'IBM Plex Sans KR',sans-serif;font-size:22px}
+.card h3{margin:0;font-family:'IBM Plex Sans KR',sans-serif;font-size:19px}
+.card p{margin:0;font-size:15px;line-height:1.8;color:#3F4654}
+.card ul,.card ol{margin:0;padding-left:20px;font-size:15px;line-height:1.8;color:#3F4654}
+.card li+li{margin-top:4px}
+.note{padding:12px 14px;border-radius:8px;background:#FBEBD3;font-size:14px !important;line-height:1.6 !important;color:#5B3A0C !important}
+.tw{overflow-x:auto}
+.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;color:#1B2230}
+.t th,.t td{padding:10px 12px;border-bottom:1px solid #E3DED3;text-align:left;vertical-align:top;line-height:1.6}
+.t thead th{font-size:13px;font-weight:500;color:#4B5563;background:#F6F4EF}
+.t tbody th{font-weight:700;white-space:nowrap}
+.t .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
+.mok{display:inline-block;min-width:22px;padding:1px 6px;border-radius:5px;background:#EFEAE0;font-size:13px;font-weight:700;text-align:center}
+</style>
+
+</head>
+<body>
+
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div style="min-height: 100vh; background: #F6F4EF; color: #1B2230; font-family: 'Noto Sans KR', system-ui, sans-serif">
+
+<div style="background: #1B2230; color: #F6F4EF">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+    <a href="index.html#list" aria-label="야근의 서식저장소 · 서식 목록으로" style="display: flex; align-items: center; gap: 12px; color: #F6F4EF; text-decoration: none">
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="#E3A04A" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h11l5 5v19H8z"></path><path d="M19 4v5h5"></path><path d="M12 15h8M12 19h8M12 23h5"></path></svg>
+      <span style="font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 17px">야근의 서식저장소</span>
+      <span style="flex: none; padding: 2px 8px; border-radius: 999px; border: 1px solid #E3A04A; color: #E3A04A; font-size: 11px; font-weight: 700; letter-spacing: 0.06em">BETA</span>
+    </a>
+    <a href="index.html#list" style="color: #F6F4EF; font-size: 14px; text-decoration: none">서식 목록으로</a>
+  </div>
+  <div style="max-width: 1200px; margin: 0 auto; padding: 24px 32px 40px; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+      <span style="font-size: 13px; font-weight: 500; padding: 4px 10px; border-radius: 6px; background: #262F40; color: #E5E7EB">세무</span>
+      <span style="font-size: 13px; color: #AEB6C2">소득세법 시행령 제131조의2 · 제133조 · 제143조 · 제208조</span>
+    </div>
+    <h1 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 36px; line-height: 1.3">기장의무 판단</h1>
+    <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #D5D9E0">제도 안내를 보고, 왼쪽 메뉴의 '계산하러 가기'를 누르면 계산기가 열립니다.</p>
+  </div>
+</div>
+
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px 32px 56px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+  <nav aria-label="기장의무 판단 메뉴" style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 8px">
+    <button type="button" onClick="{{goTop}}" aria-pressed="true" style="min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: #1B2230; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 15px; font-weight: 700; text-align: left; text-decoration: none; cursor: pointer">기장의무 판단 안내</button>
+    <a href="bookkeeping-calc.html" style="min-height: 48px; padding: 0 14px; display: flex; align-items: center; gap: 10px; border: 1px solid #1B2230; border-radius: 10px; background: #1B2230; color: #F6F4EF; font-size: 15px; font-weight: 700; text-decoration: none"><span style="flex: none; width: 4px; height: 20px; border-radius: 2px; background: #E3A04A"></span>계산하러 가기 →</a>
+    <a href="bookkeeping-manual.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border: 1px solid #C9C2B4; border-radius: 10px; background: #FFFFFF; color: #1B2230; font-size: 14px; font-weight: 500; text-decoration: none">계산기 사용방법</a>
+  </nav>
+  <div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+
+    <section class="card" aria-labelledby="bi-1">
+      <h2 id="bi-1">기장의무란</h2>
+      <p>사업소득이 있는 개인사업자는 장부를 갖춰 두고 기록해야 합니다. 규모에 따라 <b>복식부기의무자</b>와 <b>간편장부대상자</b>로 나뉘고, 장부 없이 수입금액만으로 신고(추계)하면 국세청이 업종별로 고시한 <b>단순경비율</b> 또는 <b>기준경비율</b>로 소득금액을 계산합니다. 수입금액이 큰 사업자는 세무사 등의 <b>성실신고확인</b>을 받아야 합니다.</p>
+      <p class="note">기장의무 · 외부조정 · 단순경비율은 <b>직전연도</b> 수입금액으로, 성실신고확인과 단순경비율 배제는 <b>해당연도</b> 수입금액으로 판단합니다. 업종은 가 · 나 · 다 세 묶음(목)으로 나뉘어 기준금액이 다릅니다.</p>
+    </section>
+
+    <section class="card" aria-labelledby="bi-2">
+      <h3 id="bi-2">업종 목별 기준금액</h3>
+      <div class="tw"><table class="t" style="min-width: 720px">
+        <thead><tr><th scope="col">업종 목</th><th scope="col" class="n">간편장부 기준<br>(직전 미만이면 간편장부)</th><th scope="col" class="n">외부조정 기준<br>(직전 이상)</th><th scope="col" class="n">단순경비율 기준<br>(직전 미만)</th><th scope="col" class="n">성실신고확인 기준<br>(해당 이상)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span class="mok">가</span> 농업 · 임업 · 어업, 광업, 도소매, 부동산매매 등</th><td class="n">3억원</td><td class="n">6억원</td><td class="n">6,000만원</td><td class="n">15억원</td></tr>
+          <tr><th scope="row"><span class="mok">나</span> 제조, 음식 · 숙박, 건설, 운수, 정보통신, 금융 등</th><td class="n">1억 5,000만원</td><td class="n">3억원</td><td class="n">3,600만원</td><td class="n">7억 5,000만원</td></tr>
+          <tr><th scope="row"><span class="mok">다</span> 부동산임대, 전문 · 과학 · 기술, 교육, 보건, 개인서비스 등</th><td class="n">7,500만원</td><td class="n">1억 5,000만원</td><td class="n">2,400만원</td><td class="n">5억원</td></tr>
+        </tbody>
+      </table></div>
+      <p style="font-size: 14px">인적용역(업종코드 940***)은 장부 기준으로는 다목이지만 단순경비율 기준으로는 나목입니다(시행령 제143조 제4항 제2호 나목).</p>
+    </section>
+
+    <section class="card" aria-labelledby="bi-3">
+      <h3 id="bi-3">판단 순서</h3>
+      <ol>
+        <li><b>복식부기의무 · 간편장부</b> — 직전연도 환산수입금액이 간편장부 기준 이상이면 복식부기의무자입니다. 그해 새로 사업을 시작했으면 간편장부대상자이고, 의사 · 변호사 · 세무사 등 <b>전문직</b>은 수입금액과 관계없이 복식부기의무자입니다(시행령 제208조 제5항).</li>
+        <li><b>외부조정 · 자기조정</b> — 복식부기의무자 중 직전연도 환산수입금액이 외부조정 기준 이상이거나, 직전연도에 추계로 결정 · 경정받았거나, 직전연도에 개업했거나, 조세특례제한법 공제 · 감면을 받으면 세무사 등이 작성한 조정계산서를 붙여야 합니다(시행령 제131조의2).</li>
+        <li><b>추계율</b> — 복식부기의무자는 기준경비율의 1/2만 적용합니다. 간편장부대상자는 직전연도 수입금액이 단순경비율 기준 미만이고 해당연도 수입금액이 간편장부 기준 미만이면 단순경비율, 아니면 기준경비율입니다(시행령 제143조).</li>
+        <li><b>성실신고확인</b> — 해당연도 환산수입금액이 성실신고확인 기준 이상이면 대상입니다(시행령 제133조).</li>
+      </ol>
+    </section>
+
+    <section class="card" aria-labelledby="bi-4">
+      <h3 id="bi-4">업종 · 사업장이 여럿이면: 환산수입금액</h3>
+      <p>수입금액이 가장 큰 업종(주업종)의 기준으로 다른 업종 수입금액을 바꿔 더합니다(시행령 제208조 제7항).</p>
+      <p style="padding: 12px 14px; border-radius: 8px; background: #EEF1F5; font-size: 14px; color: #262F40">환산수입금액 = 주업종 수입금액 + 다른 업종 수입금액 × (주업종 기준금액 ÷ 그 업종 기준금액)</p>
+      <p style="font-size: 14px">예: 한식 음식점(나목) 1억 2,000만원 + 교과학원(다목) 4,000만원 → 1억 2,000만원 + 4,000만원 × (1억 5,000만원 ÷ 7,500만원) = <b>2억원</b>. 업종마다 따로 보면 둘 다 간편장부 기준 미만이지만, 합쳐 보면 나목 기준 1억 5,000만원 이상이라 복식부기의무자입니다.</p>
+    </section>
+
+    <section class="card" aria-labelledby="bi-5">
+      <h3 id="bi-5">계산기로 할 수 있는 것</h3>
+      <ul>
+        <li>업종코드를 몰라도 업종 이름으로 찾아 고르고, 업종별 기준 · 단순경비율을 함께 봅니다.</li>
+        <li>사업장 · 업종을 여러 줄 넣으면 주업종을 찾아 환산수입금액으로 기장의무, 외부 · 자기조정, 추계율, 성실신고확인 대상을 한 번에 판단합니다.</li>
+        <li>복식부기의무자는 외부세무조정 대상인지 확인하는 질문이 필요할 때만 나타납니다.</li>
+        <li>야근의 서식저장소 엑셀 배포본(기장의무 판단 ver.2.0.4)과 같은 기준으로 판단합니다.</li>
+      </ul>
+      <p style="font-size: 14px; color: #4B5563">현금영수증 미가맹 등으로 단순경비율이 배제되는 경우, 성실신고확인의 사업서비스업 특례(별표 3의3), 주택신축판매업의 신규사업자 판단 쟁점은 판단하지 않고 안내만 합니다. 결과는 참고용입니다.</p>
+    </section>
+
+  </div>
+</div>
+
+<div style="border-top: 1px solid #E3DED3">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #4B5563">
+    <span>야근의 서식저장소</span>
+    <a href="https://blog.naver.com/jeno7304">blog.naver.com/jeno7304</a>
+  </div>
+</div>
+
+</div>
+</template>
+<noscript><p style="padding:24px">이 페이지는 자바스크립트가 필요합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</p></noscript>
+<script>
+/* 야근의 서식저장소 · 독립 실행기 (Claude 없이 일반 브라우저에서 계산기 화면을 그립니다)
+   - <template id="dc-tpl"> 안의 화면 정의를 읽어 {{값}}을 채우고, <sc-for>(반복) · <sc-if>(조건)을 처리합니다.
+   - 상태가 바뀌면 화면을 다시 만들되, 기존 요소를 최대한 재사용해 입력 중인 칸의 커서가 튀지 않게 합니다. */
+(function () {
+  'use strict';
+  var HOLE = /\{\{\s*([\w.$]+)\s*\}\}/g;
+  var PURE = /^\{\{\s*([\w.$]+)\s*\}\}$/;
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var comp = null, root = null, tpl = null, pending = false;
+
+  function lookup(path, scope) {
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    var ks = path.split('.'), v = scope[ks[0]];
+    for (var i = 1; i < ks.length; i++) { if (v == null) return undefined; v = v[ks[i]]; }
+    return v;
+  }
+  function fill(str, scope) {
+    return str.replace(HOLE, function (_, p) { var v = lookup(p, scope); return v == null || typeof v === 'function' ? '' : String(v); });
+  }
+  function child(scope, name, val) { var s = Object.create(scope); s[name] = val; return s; }
+
+  function buildList(nodes, scope, svg, out) {
+    for (var i = 0; i < nodes.length; i++) build(nodes[i], scope, svg, out);
+    return out;
+  }
+  function build(node, scope, svg, out) {
+    if (node.nodeType === 3) { out.push(document.createTextNode(fill(node.data, scope))); return; }
+    if (node.nodeType !== 1) return;
+    var tag = node.localName;
+    if (tag === 'sc-for') {
+      var m = PURE.exec(node.getAttribute('list') || ''); var list = m ? lookup(m[1], scope) : null; var as = node.getAttribute('as') || 'item';
+      (list || []).forEach(function (it, idx) { var s = child(scope, as, it); s.$index = idx; buildList(node.childNodes, s, svg, out); });
+      return;
+    }
+    if (tag === 'sc-if') {
+      var mv = PURE.exec(node.getAttribute('value') || '');
+      if (mv && lookup(mv[1], scope)) buildList(node.childNodes, scope, svg, out);
+      return;
+    }
+    var isSvg = svg || tag === 'svg';
+    var el = isSvg ? document.createElementNS(SVG_NS, node.nodeName.toLowerCase() === node.localName ? node.localName : node.nodeName) : document.createElement(tag);
+    var h = {}, val, hasVal = false;
+    for (var a = 0; a < node.attributes.length; a++) {
+      var at = node.attributes[a], name = at.name, raw = at.value;
+      if (name.indexOf('hint-') === 0) continue;
+      var pm = PURE.exec(raw);
+      if (/^on(click|change|input)$/.test(name)) {
+        var fn = pm ? lookup(pm[1], scope) : null; if (typeof fn !== 'function') continue;
+        var ev = name.slice(2);
+        if (ev === 'change' && (tag === 'textarea' || (tag === 'input' && !/^(checkbox|radio|file)$/i.test(node.getAttribute('type') || '')))) ev = 'input';
+        h[ev] = fn; continue;
+      }
+      if (name === 'value' && (tag === 'input' || tag === 'select' || tag === 'textarea')) { val = pm ? lookup(pm[1], scope) : fill(raw, scope); hasVal = true; continue; }
+      if (pm && (name === 'disabled' || name === 'checked' || name === 'selected' || name === 'readonly' || name === 'hidden')) {
+        if (lookup(pm[1], scope)) el.setAttribute(name, ''); continue;
+      }
+      el.setAttribute(name, pm ? (function (v) { return v == null ? '' : String(v); })(lookup(pm[1], scope)) : fill(raw, scope));
+    }
+    el.__h = h;
+    var kids = buildList((tag === 'template' ? node.content : node).childNodes, scope, isSvg && tag !== 'foreignObject', []);
+    for (var k = 0; k < kids.length; k++) el.appendChild(kids[k]);
+    if (hasVal) { el.__v = val; setVal(el, val); }
+    out.push(el);
+  }
+  function setVal(el, v) {
+    if (el.type === 'file') return;
+    var s = v == null ? '' : String(v);
+    if (el.value !== s) el.value = s;
+  }
+
+  function same(o, n) {
+    if (o.nodeType !== n.nodeType) return false;
+    if (o.nodeType !== 1) return true;
+    return o.nodeName === n.nodeName && (o.getAttribute('type') || '') === (n.getAttribute('type') || '');
+  }
+  function patch(o, n) {
+    if (o.nodeType === 3) { if (o.data !== n.data) o.data = n.data; return; }
+    var i, at;
+    for (i = o.attributes.length - 1; i >= 0; i--) { at = o.attributes[i]; if (!n.hasAttribute(at.name)) o.removeAttribute(at.name); }
+    for (i = 0; i < n.attributes.length; i++) { at = n.attributes[i]; if (o.getAttribute(at.name) !== at.value) o.setAttribute(at.name, at.value); }
+    o.__h = n.__h;
+    morph(o, Array.prototype.slice.call(n.childNodes));
+    if ('__v' in n) { o.__v = n.__v; setVal(o, n.__v); }
+  }
+  function morph(parent, kids) {
+    for (var i = 0; i < kids.length; i++) {
+      var o = parent.childNodes[i], n = kids[i];
+      if (!o) parent.appendChild(n);
+      else if (same(o, n)) patch(o, n);
+      else parent.replaceChild(n, o);
+    }
+    while (parent.childNodes.length > kids.length) parent.removeChild(parent.lastChild);
+  }
+
+  function render() {
+    pending = false;
+    var vals = comp.renderVals();
+    morph(root, buildList(tpl.content.childNodes, vals, false, []));
+  }
+  function schedule() { if (!pending) { pending = true; Promise.resolve().then(render); } }
+
+  window.DCLogic = function DCLogic(props) { this.props = props || {}; this.state = {}; };
+  window.DCLogic.prototype.setState = function (p) {
+    var next = typeof p === 'function' ? p(this.state) : p;
+    this.state = Object.assign({}, this.state, next);
+    if (comp === this) schedule();
+  };
+
+  function dispatch(type) {
+    return function (e) {
+      for (var el = e.target; el && el !== root.parentNode; el = el.parentNode) {
+        if (el.__h && el.__h[type]) { el.__h[type].call(null, e); return; }
+      }
+    };
+  }
+
+  window.DCStart = function (Component, props) {
+    tpl = document.getElementById('dc-tpl');
+    root = document.getElementById('dc-root');
+    comp = new Component(props || {}); window.__dc = comp;
+    ['click', 'change', 'input'].forEach(function (t) { root.addEventListener(t, dispatch(t)); });
+    render();
+  };
+})();
+
+</script>
+<script>
+
+class Component extends DCLogic {
+  renderVals() {
+    return { goTop: () => { try { window.scrollTo(0, 0); } catch (e) {} } };
+  }
+}
+
+</script>
+<script>DCStart(Component, {});</script>
+</body>
+</html>
