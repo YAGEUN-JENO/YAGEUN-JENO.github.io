@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="yageun-templates beta">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%231B2230%22/%3E%3Cpath d=%22M9 6h10l5 5v15H9z%22 fill=%22none%22 stroke=%22%23E3A04A%22 stroke-width=%222%22/%3E%3C/svg%3E">
+<title>통합고용 세액공제 · 야근의 서식저장소 (BETA)</title>
+<meta name="claude:search" content="통합고용(구 고용증대) 세액공제 제도 안내 화면입니다. 제도 변천 네 단계를 탭으로 비교하고 1인당 공제액 표와 추가납부 순서를 확인하며, 계산기로 이어집니다.">
+<meta name="description" content="통합고용(구 고용증대) 세액공제 제도 안내와 계산기. (베타)">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EF;word-break:keep-all}
+a{color:#1B2230}a:hover{color:#9A5512}
+button,select,input{font-family:inherit}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t th,.t td{border-bottom:1px solid #E3DED3}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
+.t tfoot td,.t tfoot th{border-bottom:0;border-top:2px solid #1B2230}
+</style>
+
+</head>
+<body>
+
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div style="min-height: 100vh; background: #F6F4EF; color: #1B2230; font-family: 'Noto Sans KR', system-ui, sans-serif">
+
+<div style="background: #1B2230; color: #F6F4EF">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+    <a href="index.html#list" aria-label="야근의 서식저장소 · 서식 목록으로" style="display: flex; align-items: center; gap: 12px; color: #F6F4EF; text-decoration: none">
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="#E3A04A" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h11l5 5v19H8z"></path><path d="M19 4v5h5"></path><path d="M12 15h8M12 19h8M12 23h5"></path></svg>
+      <span style="font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 17px">야근의 서식저장소</span>
+      <span style="flex: none; padding: 2px 8px; border-radius: 999px; border: 1px solid #E3A04A; color: #E3A04A; font-size: 11px; font-weight: 700; letter-spacing: 0.06em">BETA</span>
+    </a>
+    <a href="index.html#list" style="color: #F6F4EF; font-size: 14px; text-decoration: none">서식 목록으로</a>
+  </div>
+  <div style="max-width: 1200px; margin: 0 auto; padding: 24px 32px 40px; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+      <span style="font-size: 13px; font-weight: 500; padding: 4px 10px; border-radius: 6px; background: #262F40; color: #E5E7EB">세무</span>
+      <span style="font-size: 13px; color: #AEB6C2">조세특례제한법 제29조의7 · 제29조의8</span>
+    </div>
+    <h1 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 36px; line-height: 1.3">통합고용 세액공제</h1>
+    <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #D5D9E0">제도 안내를 보고, 왼쪽 메뉴의 '계산하러 가기'를 누르면 계산기가 열립니다.</p>
+  </div>
+</div>
+
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px 32px 56px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+  <nav aria-label="통합고용 세액공제 메뉴" style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 8px">
+    <button type="button" onClick="{{goIntro}}" aria-pressed="{{introPressed}}" style="min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: #1B2230; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 15px; font-weight: 700; text-align: left; text-decoration: {{introDeco}}; cursor: pointer">통합고용 세액공제 안내</button>
+      <a href="headcount.html" style="min-height: 48px; padding: 0 14px; display: flex; align-items: center; gap: 10px; border: 1px solid #1B2230; border-radius: 10px; background: #1B2230; color: #F6F4EF; font-size: 15px; font-weight: 700; text-decoration: none"><span style="flex: none; width: 4px; height: 20px; border-radius: 2px; background: #E3A04A"></span>계산하러 가기 →</a>
+  </nav>
+  <div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+    <sc-if value="{{isIntro}}" hint-placeholder-val="{{true}}">
+    <div role="group" aria-label="제도 구분" style="display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 2px solid #1B2230">
+      <sc-for list="{{regs}}" as="rg" hint-placeholder-count="4">
+        <button type="button" onClick="{{rg.pick}}" aria-pressed="{{rg.pressed}}" style="min-height: 46px; padding: 0 18px; border: 1px solid #1B2230; border-bottom: 0; border-radius: 10px 10px 0 0; background: {{rg.bg}}; color: {{rg.fg}}; font-size: 14px; font-weight: 700; cursor: pointer">{{rg.label}}</button>
+      </sc-for>
+    </div>
+    <sc-if value="{{isRegNone}}" hint-placeholder-val="{{true}}">
+      <div style="background: #FFFFFF; border: 1px solid #E3DED3; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 10px; gap: 14px">
+        <h2 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 22px">통합고용 세액공제란 <span style="font-size: 16px; font-weight: 500; color: #6B7280">(구 고용증대 세액공제)</span></h2>
+        <p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3F4654">상시근로자 수가 늘어난 기업이 늘어난 인원만큼 소득세(사업소득분) 또는 법인세를 공제받는 제도입니다. 기존 고용증대 세액공제와 사회보험료 세액공제를 하나로 합쳐 2023년 귀속부터 시행되었고, 개정을 거치며 계산 방식이 바뀌어 왔습니다. 소비성서비스업 등 시행령으로 정한 업종은 제외됩니다.</p>
+        <p style="margin: 0; padding: 12px 14px; border-radius: 8px; background: #FBEBD3; font-size: 14px; line-height: 1.6; color: #5B3A0C">어느 규정이 적용되는지는 공제를 처음 받은 과세연도(1차년도)로 정해집니다. 아래 제도 변천표에서 먼저 확인하세요.</p>
+      </div>
+      <div style="background: #FFFFFF; border: 1px solid #E3DED3; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+        <h3 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 19px">제도 변천: 고용증대 → 통합고용</h3>
+        <div style="overflow-x: auto">
+        <table class="t" style="width: 100%; min-width: 720px">
+          <thead>
+            <tr>
+              <th scope="col" style="width: 27%; text-align: left; padding: 10px 12px; font-size: 13px; font-weight: 500; color: #4B5563; background: #F6F4EF">구분</th>
+              <th scope="col" style="width: 19%; text-align: left; padding: 10px 12px; font-size: 13px; font-weight: 500; color: #4B5563; background: #F6F4EF">근거</th>
+              <th scope="col" style="width: 14%; text-align: left; padding: 10px 12px; font-size: 13px; font-weight: 500; color: #4B5563; background: #F6F4EF">1차년도 적용 귀속연도</th>
+              <th scope="col" style="width: 40%; text-align: left; padding: 10px 12px; font-size: 13px; font-weight: 500; color: #4B5563; background: #F6F4EF">핵심</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 14px 12px; font-size: 14px; line-height: 1.6; vertical-align: top; font-weight: 700;"><div>고용증대 세액공제</div><div style="margin-top: 2px; font-size: 13px; font-weight: 400; color: #6B7280">계속공제형</div></th>
+              <td style="padding: 14px 12px; font-size: 14px; line-height: 1.6; vertical-align: top; color: #3F4654;">법 제29조의7</td>
+              <td style="padding: 14px 12px; font-size: 14px; line-height: 1.6; vertical-align: top; font-weight: 500; white-space: nowrap;">~2024년</td>
+              <td style="padding: 14px 12px; font-size: 14px; line-height: 1.6; vertical-align: top; color: #3F4654;">직전 과세연도 대비 증가 인원 × 1인당 공제액. 중소·중견기업은 최대 3년 계속 공제, 인원이 줄면 추징</td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 14px 12px; font-size: 14px; line-height: 1.6; vertical-align: top; font-weight: 700;"><div>통합고용 세액공제 (2023~2024 귀속)</div><div style="margin-top: 2px; font-size: 13px; font-weight: 400; color: #6B7280">계속공제형</div></th>
+              <td style="padding: 14px 12px; font-size: 14px; line-height: 1.6; vertical-align: top; color: #3F4654;">법 제29조의8<br>(2022.12.31 신설)</td>
+              <td style="padding: 14px 12px; font-size: 14px; line-height: 1.6; vertical-align: top; font-weight: 500; white-space: nowrap;">2023~2024년</td>
+              <td style="padding: 14px 12px; font-size: 14px; line-height: 1.6; vertical-align: top; color: #3F4654;">고용증대와 같은 계속공제 구조. 중소기업 청년등 1,450만원(수도권 밖 1,550만원), 청년등 외 850만원(950만원). 추가납부 시 이월액에서 먼저 차감(소멸)한 뒤 추징</td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 14px 12px; font-size: 14px; line-height: 1.6; vertical-align: top; font-weight: 700;"><div>통합고용 세액공제 (2025 귀속)</div><div style="margin-top: 2px; font-size: 13px; font-weight: 400; color: #6B7280">계속공제형 · 상시근로자 수 계산 변경</div></th>
+              <td style="padding: 14px 12px; font-size: 14px; line-height: 1.6; vertical-align: top; color: #3F4654;">법 2025.3.14 개정<br>시행령 2026.2.27 개정</td>
+              <td style="padding: 14px 12px; font-size: 14px; line-height: 1.6; vertical-align: top; font-weight: 500; white-space: nowrap;">2025년 한정</td>
+              <td style="padding: 14px 12px; font-size: 14px; line-height: 1.6; vertical-align: top; color: #3F4654;">상시근로자 수를 근로자별 근무개월 비율의 합으로 계산하고, 100분의 1 미만 절사를 근로자별로 적용. 경력단절 여성 → 경력단절 근로자</td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 14px 12px; font-size: 14px; line-height: 1.6; vertical-align: top; font-weight: 700; background: #FDF6EA;"><div>통합고용 세액공제 (2026 귀속~)<span style="margin-left: 6px; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 4px; background: #1B2230; color: #F6F4EF">현행</span></div><div style="margin-top: 2px; font-size: 13px; font-weight: 400; color: #6B7280">다년비교 합산형</div></th>
+              <td style="padding: 14px 12px; font-size: 14px; line-height: 1.6; vertical-align: top; color: #3F4654; background: #FDF6EA;">법 2025.12.23 개정<br>시행령 2025.12.31·2026.5.22 개정</td>
+              <td style="padding: 14px 12px; font-size: 14px; line-height: 1.6; vertical-align: top; font-weight: 500; white-space: nowrap; background: #FDF6EA;">2026년~</td>
+              <td style="padding: 14px 12px; font-size: 14px; line-height: 1.6; vertical-align: top; color: #3F4654; background: #FDF6EA;">직전·전전·전전전 과세연도 대비 증가분 합산(A+B+C). 계속 공제·추징 없음. 상시근로자 제외 기준이 근로계약기간 1년 미만 → 근로기간 1년 미만. 절사는 다시 합계 단계</td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 1.6; color: #4B5563">
+          <p style="margin: 0">※ 1차년도가 2023~2024년이면 고용증대 세액공제와 통합고용 세액공제 중에서 고를 수 있습니다. 통합고용은 고용증대·사회보험료 세액공제를 받지 않은 경우에만 적용됩니다 (법 제127조⑪).</p>
+          <p style="margin: 0">※ 2026·2027년 귀속 신고에도 2024·2025년 증가분의 2·3차년도 공제와 추징은 종전 규정을 따릅니다 (법 부칙 제34조).</p>
+        </div>
+      </div>
+    </sc-if>
+    <sc-if value="{{isRegG}}" hint-placeholder-val="{{false}}">
+      <div style="background: #FFFFFF; border: 1px solid #E3DED3; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+        <div>
+          <h2 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 22px">고용증대 세액공제</h2>
+          <p style="margin: 6px 0 0; font-size: 14px; color: #6B7280">계속공제형 · 조세특례제한법 제29조의7</p>
+        </div>
+        <div style="overflow-x: auto">
+        <table class="t" style="width: 100%; min-width: 560px">
+          <tbody>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-size: 14px; font-weight: 700; vertical-align: top; background: #F6F4EF">1차년도 적용 귀속연도</th>
+              <td style="padding: 12px; font-size: 14px; line-height: 1.7; color: #3F4654">~2024년 (2023~2024년은 통합고용 세액공제와 선택, 법 제127조⑪)</td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-size: 14px; font-weight: 700; vertical-align: top; background: #F6F4EF">근거</th>
+              <td style="padding: 12px; font-size: 14px; line-height: 1.7; color: #3F4654">조세특례제한법 제29조의7 (2017.12.19 신설, 2018.1.1 시행)</td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-size: 14px; font-weight: 700; vertical-align: top; background: #F6F4EF">공제 방식</th>
+              <td style="padding: 12px; font-size: 14px; line-height: 1.7; color: #3F4654">직전 과세연도 대비 상시근로자 증가 인원 × 1인당 공제액</td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-size: 14px; font-weight: 700; vertical-align: top; background: #F6F4EF">공제 기간</th>
+              <td style="padding: 12px; font-size: 14px; line-height: 1.7; color: #3F4654">해당 과세연도와 이후 1년 (중소·중견기업은 2년)</td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-size: 14px; font-weight: 700; vertical-align: top; background: #F6F4EF">사후관리</th>
+              <td style="padding: 12px; font-size: 14px; line-height: 1.7; color: #3F4654">최초 공제 과세연도 종료일부터 2년 안에 전체 상시근로자 수가 줄면 그해부터 공제를 중단하고 공제받은 세액을 납부합니다. 청년등 상시근로자 수만 줄면 청년등 공제분이 중단됩니다.</td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-size: 14px; font-weight: 700; vertical-align: top; background: #F6F4EF">특례</th>
+              <td style="padding: 12px; font-size: 14px; line-height: 1.7; color: #3F4654">2021~2022년 귀속 수도권 밖 청년등 증가분은 중소기업 1,300만원 · 중견기업 900만원 · 그 외 500만원</td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-size: 14px; font-weight: 700; vertical-align: top; background: #F6F4EF">추가납부 순서</th>
+              <td style="padding: 12px; font-size: 14px; line-height: 1.7; color: #3F4654"><b>추징 우선</b>: 이미 공제받은 세액을 먼저 추징(납부)하고, 그 후 남은 이월액에서 차감(소멸)합니다. (법 제29조의7②)</td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+      <div style="background: #FFFFFF; border: 1px solid #E3DED3; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+        <h3 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 17px">1인당 공제액 <span style="font-size: 14px; font-weight: 500; color: #6B7280">(단위: 만원)</span></h3>
+        <div style="overflow-x: auto">
+        <table class="t" style="width: 100%; min-width: 520px; font-size: 15px">
+          <thead>
+            <tr>
+              <th scope="col" style="width: 34%; text-align: left; padding: 10px 12px; font-size: 13px; font-weight: 500; color: #4B5563; background: #F6F4EF">구분</th>
+              <th scope="col" style="width: 22%; text-align: right; padding: 10px 12px; font-size: 13px; font-weight: 500; color: #4B5563; background: #F6F4EF">1차년도 (A)</th>
+              <th scope="col" style="width: 22%; text-align: right; padding: 10px 12px; font-size: 13px; font-weight: 500; color: #4B5563; background: #F6F4EF">2차년도 (B)</th>
+              <th scope="col" style="width: 22%; text-align: right; padding: 10px 12px; font-size: 13px; font-weight: 500; color: #4B5563; background: #F6F4EF">3차년도 (C)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-weight: 500">중소기업 · 청년등</th>
+              <td style="padding: 12px; text-align: right"><div>1,100</div><div style="font-size: 12px; color: #6B7280">수도권 밖 1,200</div></td>
+              <td style="padding: 12px; text-align: right"><div>1,100</div><div style="font-size: 12px; color: #6B7280">수도권 밖 1,200</div></td>
+              <td style="padding: 12px; text-align: right"><div>1,100</div><div style="font-size: 12px; color: #6B7280">수도권 밖 1,200</div></td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-weight: 500">중소기업 · 청년등 외</th>
+              <td style="padding: 12px; text-align: right"><div>700</div><div style="font-size: 12px; color: #6B7280">수도권 밖 770</div></td>
+              <td style="padding: 12px; text-align: right"><div>700</div><div style="font-size: 12px; color: #6B7280">수도권 밖 770</div></td>
+              <td style="padding: 12px; text-align: right"><div>700</div><div style="font-size: 12px; color: #6B7280">수도권 밖 770</div></td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-weight: 500">중견기업 · 청년등</th>
+              <td style="padding: 12px; text-align: right">800</td>
+              <td style="padding: 12px; text-align: right">800</td>
+              <td style="padding: 12px; text-align: right">800</td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-weight: 500">중견기업 · 청년등 외</th>
+              <td style="padding: 12px; text-align: right">450</td>
+              <td style="padding: 12px; text-align: right">450</td>
+              <td style="padding: 12px; text-align: right">450</td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-weight: 500">그 외 기업 · 청년등</th>
+              <td style="padding: 12px; text-align: right">400</td>
+              <td style="padding: 12px; text-align: right">400</td>
+              <td style="padding: 12px; text-align: right"><span style="color: #6B7280">해당 없음</span></td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-weight: 500">그 외 기업 · 청년등 외</th>
+              <td style="padding: 12px; text-align: right"><span style="color: #6B7280">공제 없음</span></td>
+              <td style="padding: 12px; text-align: right"><span style="color: #6B7280">공제 없음</span></td>
+              <td style="padding: 12px; text-align: right"><span style="color: #6B7280">공제 없음</span></td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+        <p style="margin: 0; font-size: 13px; line-height: 1.6; color: #4B5563">증가한 해(1차년도)의 공제액을 2차·3차년도에도 같은 금액으로 공제합니다. 그 외 기업은 2차년도까지만 공제합니다. 공제 기간 중 상시근로자 수가 줄면 남은 공제가 중단되고 추징됩니다. 2021~2022년 귀속 수도권 밖 청년등 증가분은 중소기업 1,300 · 중견기업 900 · 그 외 500입니다.</p>
+      </div>
+    </sc-if>
+    <sc-if value="{{isReg23}}" hint-placeholder-val="{{false}}">
+      <div style="background: #FFFFFF; border: 1px solid #E3DED3; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+        <div>
+          <h2 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 22px">통합고용 세액공제 (2023~2024 귀속)</h2>
+          <p style="margin: 6px 0 0; font-size: 14px; color: #6B7280">계속공제형 · 조세특례제한법 제29조의8 (2022.12.31 신설)</p>
+        </div>
+        <div style="overflow-x: auto">
+        <table class="t" style="width: 100%; min-width: 560px">
+          <tbody>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-size: 14px; font-weight: 700; vertical-align: top; background: #F6F4EF">1차년도 적용 귀속연도</th>
+              <td style="padding: 12px; font-size: 14px; line-height: 1.7; color: #3F4654">2023~2024년 (고용증대·사회보험료 세액공제를 받지 않은 경우에만 적용, 법 제127조⑪)</td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-size: 14px; font-weight: 700; vertical-align: top; background: #F6F4EF">근거</th>
+              <td style="padding: 12px; font-size: 14px; line-height: 1.7; color: #3F4654">조세특례제한법 제29조의8 (2022.12.31 신설)</td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-size: 14px; font-weight: 700; vertical-align: top; background: #F6F4EF">공제 방식</th>
+              <td style="padding: 12px; font-size: 14px; line-height: 1.7; color: #3F4654">직전 과세연도 대비 상시근로자 증가 인원 × 1인당 공제액</td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-size: 14px; font-weight: 700; vertical-align: top; background: #F6F4EF">공제 기간</th>
+              <td style="padding: 12px; font-size: 14px; line-height: 1.7; color: #3F4654">해당 과세연도와 이후 1년 (중소·중견기업은 2년)</td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-size: 14px; font-weight: 700; vertical-align: top; background: #F6F4EF">청년등 범위</th>
+              <td style="padding: 12px; font-size: 14px; line-height: 1.7; color: #3F4654">청년 정규직, 장애인, 60세 이상, 경력단절 여성 등</td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-size: 14px; font-weight: 700; vertical-align: top; background: #F6F4EF">상시근로자 기준</th>
+              <td style="padding: 12px; font-size: 14px; line-height: 1.7; color: #3F4654">근로계약기간 1년 미만 근로자 제외 (계약을 연속 갱신해 총 기간이 1년 이상이면 포함). 단시간근로자는 1개월 소정근로시간 60시간 이상이면 포함</td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-size: 14px; font-weight: 700; vertical-align: top; background: #F6F4EF">상시근로자 수 계산</th>
+              <td style="padding: 12px; font-size: 14px; line-height: 1.7; color: #3F4654">매월 말 상시근로자 수의 합 ÷ 과세연도 개월 수. 100분의 1 미만은 합계에서 절사</td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-size: 14px; font-weight: 700; vertical-align: top; background: #F6F4EF">사후관리</th>
+              <td style="padding: 12px; font-size: 14px; line-height: 1.7; color: #3F4654">최초 공제 과세연도 종료일부터 2년 안에 전체 상시근로자 수가 최초 공제연도보다 줄면 그해부터 공제를 중단하고 공제받은 세액을 납부합니다 (이월된 미공제액은 차감). 청년등 상시근로자 수만 줄면 청년등 공제분이 중단됩니다. 정규직 전환·육아휴직 복귀 공제는 2년 안에 근로관계가 끝나면 공제받은 세액을 납부합니다.</td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-size: 14px; font-weight: 700; vertical-align: top; background: #F6F4EF">추가납부 순서</th>
+              <td style="padding: 12px; font-size: 14px; line-height: 1.7; color: #3F4654"><b>이월액 우선</b>: 공제받지 못하고 이월된 금액에서 먼저 차감(소멸)하고, 남은 금액을 추징(납부)합니다. (법 제29조의8②)</td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-size: 14px; font-weight: 700; vertical-align: top; background: #F6F4EF">추가 공제</th>
+              <td style="padding: 12px; font-size: 14px; line-height: 1.7; color: #3F4654">정규직 전환자·육아휴직 복귀자 1인당 1,300만원 (중견기업 900만원)</td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+      <div style="background: #FFFFFF; border: 1px solid #E3DED3; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+        <h3 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 17px">1인당 공제액 <span style="font-size: 14px; font-weight: 500; color: #6B7280">(단위: 만원)</span></h3>
+        <div style="overflow-x: auto">
+        <table class="t" style="width: 100%; min-width: 520px; font-size: 15px">
+          <thead>
+            <tr>
+              <th scope="col" style="width: 34%; text-align: left; padding: 10px 12px; font-size: 13px; font-weight: 500; color: #4B5563; background: #F6F4EF">구분</th>
+              <th scope="col" style="width: 22%; text-align: right; padding: 10px 12px; font-size: 13px; font-weight: 500; color: #4B5563; background: #F6F4EF">1차년도 (A)</th>
+              <th scope="col" style="width: 22%; text-align: right; padding: 10px 12px; font-size: 13px; font-weight: 500; color: #4B5563; background: #F6F4EF">2차년도 (B)</th>
+              <th scope="col" style="width: 22%; text-align: right; padding: 10px 12px; font-size: 13px; font-weight: 500; color: #4B5563; background: #F6F4EF">3차년도 (C)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-weight: 500">중소기업 · 청년등</th>
+              <td style="padding: 12px; text-align: right"><div>1,450</div><div style="font-size: 12px; color: #6B7280">수도권 밖 1,550</div></td>
+              <td style="padding: 12px; text-align: right"><div>1,450</div><div style="font-size: 12px; color: #6B7280">수도권 밖 1,550</div></td>
+              <td style="padding: 12px; text-align: right"><div>1,450</div><div style="font-size: 12px; color: #6B7280">수도권 밖 1,550</div></td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-weight: 500">중소기업 · 청년등 외</th>
+              <td style="padding: 12px; text-align: right"><div>850</div><div style="font-size: 12px; color: #6B7280">수도권 밖 950</div></td>
+              <td style="padding: 12px; text-align: right"><div>850</div><div style="font-size: 12px; color: #6B7280">수도권 밖 950</div></td>
+              <td style="padding: 12px; text-align: right"><div>850</div><div style="font-size: 12px; color: #6B7280">수도권 밖 950</div></td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-weight: 500">중견기업 · 청년등</th>
+              <td style="padding: 12px; text-align: right">800</td>
+              <td style="padding: 12px; text-align: right">800</td>
+              <td style="padding: 12px; text-align: right">800</td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-weight: 500">중견기업 · 청년등 외</th>
+              <td style="padding: 12px; text-align: right">450</td>
+              <td style="padding: 12px; text-align: right">450</td>
+              <td style="padding: 12px; text-align: right">450</td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-weight: 500">그 외 기업 · 청년등</th>
+              <td style="padding: 12px; text-align: right">400</td>
+              <td style="padding: 12px; text-align: right">400</td>
+              <td style="padding: 12px; text-align: right"><span style="color: #6B7280">해당 없음</span></td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-weight: 500">그 외 기업 · 청년등 외</th>
+              <td style="padding: 12px; text-align: right"><span style="color: #6B7280">공제 없음</span></td>
+              <td style="padding: 12px; text-align: right"><span style="color: #6B7280">공제 없음</span></td>
+              <td style="padding: 12px; text-align: right"><span style="color: #6B7280">공제 없음</span></td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+        <p style="margin: 0; font-size: 13px; line-height: 1.6; color: #4B5563">증가한 해(1차년도)의 공제액을 2차·3차년도에도 같은 금액으로 공제합니다. 그 외 기업은 2차년도까지만 공제합니다. 공제 기간 중 상시근로자 수가 줄면 남은 공제가 중단되고 추징됩니다.</p>
+      </div>
+    </sc-if>
+    <sc-if value="{{isReg25}}" hint-placeholder-val="{{false}}">
+      <div style="background: #FFFFFF; border: 1px solid #E3DED3; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+        <div>
+          <h2 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 22px">통합고용 세액공제 (2025 귀속)</h2>
+          <p style="margin: 6px 0 0; font-size: 14px; color: #6B7280">계속공제형 · 상시근로자 수 계산 변경</p>
+        </div>
+        <div style="overflow-x: auto">
+        <table class="t" style="width: 100%; min-width: 560px">
+          <tbody>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-size: 14px; font-weight: 700; vertical-align: top; background: #F6F4EF">1차년도 적용 귀속연도</th>
+              <td style="padding: 12px; font-size: 14px; line-height: 1.7; color: #3F4654">2025년 한정</td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-size: 14px; font-weight: 700; vertical-align: top; background: #F6F4EF">근거</th>
+              <td style="padding: 12px; font-size: 14px; line-height: 1.7; color: #3F4654">법 2025.3.14 개정 · 시행령 2026.2.27 개정 (시행령 부칙 제11조)</td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-size: 14px; font-weight: 700; vertical-align: top; background: #F6F4EF">공제 방식 · 기간 · 공제액</th>
+              <td style="padding: 12px; font-size: 14px; line-height: 1.7; color: #3F4654">2023~2024 귀속과 같음</td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-size: 14px; font-weight: 700; vertical-align: top; background: #F6F4EF">청년등 범위</th>
+              <td style="padding: 12px; font-size: 14px; line-height: 1.7; color: #3F4654">경력단절 여성 → <b>경력단절 근로자</b>. 같은 기업에서 1년 이상 근무 후 결혼·임신·출산·육아·자녀교육·가족돌봄 사유로 퇴직하고, 퇴직 후 2년 이상 15년 미만이 지났으며, 최대주주 등과 특수관계가 아닐 것</td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-size: 14px; font-weight: 700; vertical-align: top; background: #F6F4EF">청년 연령 간주</th>
+              <td style="padding: 12px; font-size: 14px; line-height: 1.7; color: #3F4654">2025년 중 근로계약을 맺을 때 34세 이하였으면 34세를 넘어도 계약일부터 3년간 (중소·중견기업이 아니면 2년간) 청년등으로 봄</td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-size: 14px; font-weight: 700; vertical-align: top; background: #F6F4EF">상시근로자 수 계산</th>
+              <td style="padding: 12px; font-size: 14px; line-height: 1.7; color: #3F4654"><b>근로자별 (근무개월 수 ÷ 과세연도 개월 수)의 합</b>. 100분의 1 미만은 <b>근로자별로</b> 절사한 뒤 합산. 매월 말 현재 근무하면 그 달을 근무개월에 넣음</td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-size: 14px; font-weight: 700; vertical-align: top; background: #F6F4EF">상시근로자 기준</th>
+              <td style="padding: 12px; font-size: 14px; line-height: 1.7; color: #3F4654">근로계약기간 1년 미만 근로자 제외 (종전 기준)</td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-size: 14px; font-weight: 700; vertical-align: top; background: #F6F4EF">사후관리</th>
+              <td style="padding: 12px; font-size: 14px; line-height: 1.7; color: #3F4654">2023~2024 귀속과 같음. 2026년 이후에도 종전 규정 적용 (법 부칙 제34조)</td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-size: 14px; font-weight: 700; vertical-align: top; background: #F6F4EF">추가납부 순서</th>
+              <td style="padding: 12px; font-size: 14px; line-height: 1.7; color: #3F4654"><b>이월액 우선</b>: 공제받지 못하고 이월된 금액에서 먼저 차감(소멸)하고, 남은 금액을 추징(납부)합니다. (법 제29조의8②)</td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+      <div style="background: #FFFFFF; border: 1px solid #E3DED3; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+        <h3 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 17px">1인당 공제액 <span style="font-size: 14px; font-weight: 500; color: #6B7280">(단위: 만원)</span></h3>
+        <div style="overflow-x: auto">
+        <table class="t" style="width: 100%; min-width: 520px; font-size: 15px">
+          <thead>
+            <tr>
+              <th scope="col" style="width: 34%; text-align: left; padding: 10px 12px; font-size: 13px; font-weight: 500; color: #4B5563; background: #F6F4EF">구분</th>
+              <th scope="col" style="width: 22%; text-align: right; padding: 10px 12px; font-size: 13px; font-weight: 500; color: #4B5563; background: #F6F4EF">1차년도 (A)</th>
+              <th scope="col" style="width: 22%; text-align: right; padding: 10px 12px; font-size: 13px; font-weight: 500; color: #4B5563; background: #F6F4EF">2차년도 (B)</th>
+              <th scope="col" style="width: 22%; text-align: right; padding: 10px 12px; font-size: 13px; font-weight: 500; color: #4B5563; background: #F6F4EF">3차년도 (C)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-weight: 500">중소기업 · 청년등</th>
+              <td style="padding: 12px; text-align: right"><div>1,450</div><div style="font-size: 12px; color: #6B7280">수도권 밖 1,550</div></td>
+              <td style="padding: 12px; text-align: right"><div>1,450</div><div style="font-size: 12px; color: #6B7280">수도권 밖 1,550</div></td>
+              <td style="padding: 12px; text-align: right"><div>1,450</div><div style="font-size: 12px; color: #6B7280">수도권 밖 1,550</div></td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-weight: 500">중소기업 · 청년등 외</th>
+              <td style="padding: 12px; text-align: right"><div>850</div><div style="font-size: 12px; color: #6B7280">수도권 밖 950</div></td>
+              <td style="padding: 12px; text-align: right"><div>850</div><div style="font-size: 12px; color: #6B7280">수도권 밖 950</div></td>
+              <td style="padding: 12px; text-align: right"><div>850</div><div style="font-size: 12px; color: #6B7280">수도권 밖 950</div></td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-weight: 500">중견기업 · 청년등</th>
+              <td style="padding: 12px; text-align: right">800</td>
+              <td style="padding: 12px; text-align: right">800</td>
+              <td style="padding: 12px; text-align: right">800</td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-weight: 500">중견기업 · 청년등 외</th>
+              <td style="padding: 12px; text-align: right">450</td>
+              <td style="padding: 12px; text-align: right">450</td>
+              <td style="padding: 12px; text-align: right">450</td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-weight: 500">그 외 기업 · 청년등</th>
+              <td style="padding: 12px; text-align: right">400</td>
+              <td style="padding: 12px; text-align: right">400</td>
+              <td style="padding: 12px; text-align: right"><span style="color: #6B7280">해당 없음</span></td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-weight: 500">그 외 기업 · 청년등 외</th>
+              <td style="padding: 12px; text-align: right"><span style="color: #6B7280">공제 없음</span></td>
+              <td style="padding: 12px; text-align: right"><span style="color: #6B7280">공제 없음</span></td>
+              <td style="padding: 12px; text-align: right"><span style="color: #6B7280">공제 없음</span></td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+        <p style="margin: 0; font-size: 13px; line-height: 1.6; color: #4B5563">증가한 해(1차년도)의 공제액을 2차·3차년도에도 같은 금액으로 공제합니다. 그 외 기업은 2차년도까지만 공제합니다. 공제 기간 중 상시근로자 수가 줄면 남은 공제가 중단되고 추징됩니다.</p>
+      </div>
+    </sc-if>
+    <sc-if value="{{isReg26}}" hint-placeholder-val="{{false}}">
+      <div style="background: #FFFFFF; border: 1px solid #E3DED3; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+        <div>
+          <h2 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 22px">통합고용 세액공제 (2026 귀속~)</h2>
+          <p style="margin: 6px 0 0; font-size: 14px; color: #6B7280">다년비교 합산형 · 현행</p>
+        </div>
+        <div style="overflow-x: auto">
+        <table class="t" style="width: 100%; min-width: 560px">
+          <tbody>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-size: 14px; font-weight: 700; vertical-align: top; background: #F6F4EF">1차년도 적용 귀속연도</th>
+              <td style="padding: 12px; font-size: 14px; line-height: 1.7; color: #3F4654">2026년~ (현행)</td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-size: 14px; font-weight: 700; vertical-align: top; background: #F6F4EF">근거</th>
+              <td style="padding: 12px; font-size: 14px; line-height: 1.7; color: #3F4654">법 2025.12.23 개정 · 시행령 2025.12.31, 2026.2.27, 2026.5.22 개정</td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-size: 14px; font-weight: 700; vertical-align: top; background: #F6F4EF">공제 요건</th>
+              <td style="padding: 12px; font-size: 14px; line-height: 1.7; color: #3F4654">당해 상시근로자 수가 직전 3개 과세연도 중 1개 이상보다 늘어야 함 (2024년 이전 개시 과세연도는 비교 제외). 중소기업이 아니면 최소고용증가인원수(중견기업 5명, 그 외 10명)를 넘게 늘어야 하고, 그 인원분 금액을 뺌</td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-size: 14px; font-weight: 700; vertical-align: top; background: #F6F4EF">공제 방식</th>
+              <td style="padding: 12px; font-size: 14px; line-height: 1.7; color: #3F4654">청년등과 청년등 외로 나눠 직전(A) · 전전(B) · 전전전(C) 과세연도 대비 증가 인원에 각각 1인당 공제액을 곱해 합산. 증가 인원은 전체 상시근로자 증가 인원이 한도</td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-size: 14px; font-weight: 700; vertical-align: top; background: #F6F4EF">공제 기간</th>
+              <td style="padding: 12px; font-size: 14px; line-height: 1.7; color: #3F4654">해당 과세연도만. 계속 공제와 추징 조항 없음</td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-size: 14px; font-weight: 700; vertical-align: top; background: #F6F4EF">상시근로자 기준</th>
+              <td style="padding: 12px; font-size: 14px; line-height: 1.7; color: #3F4654"><b>근로기간 1년 미만</b> 근로자 제외. 단시간근로자는 과세연도 월평균 근로시간(총 근로시간 ÷ 근무개월 수) 60시간 이상이면 포함</td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-size: 14px; font-weight: 700; vertical-align: top; background: #F6F4EF">상시근로자 수 계산</th>
+              <td style="padding: 12px; font-size: 14px; line-height: 1.7; color: #3F4654">근로자별 (근무개월 수 ÷ 과세연도 개월 수)의 합. 100분의 1 미만은 <b>합계에서</b> 절사</td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-size: 14px; font-weight: 700; vertical-align: top; background: #F6F4EF">청년 연령 간주</th>
+              <td style="padding: 12px; font-size: 14px; line-height: 1.7; color: #3F4654">근로계약 체결 당시 34세 이하면 계약일부터 4년간 (중소·중견기업이 아니면 3년간) 청년등으로 봄</td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-size: 14px; font-weight: 700; vertical-align: top; background: #F6F4EF">추가 공제</th>
+              <td style="padding: 12px; font-size: 14px; line-height: 1.7; color: #3F4654">육아휴직 복귀자를 2026년 12월 31일까지 복직시키면 1인당 1,300만원 (중견기업 900만원)</td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+      <div style="background: #FFFFFF; border: 1px solid #E3DED3; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+        <h3 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 17px">1인당 공제액 <span style="font-size: 14px; font-weight: 500; color: #6B7280">(단위: 만원)</span></h3>
+        <div style="overflow-x: auto">
+        <table class="t" style="width: 100%; min-width: 520px; font-size: 15px">
+          <thead>
+            <tr>
+              <th scope="col" style="width: 34%; text-align: left; padding: 10px 12px; font-size: 13px; font-weight: 500; color: #4B5563; background: #F6F4EF">구분</th>
+              <th scope="col" style="width: 22%; text-align: right; padding: 10px 12px; font-size: 13px; font-weight: 500; color: #4B5563; background: #F6F4EF">1차년도 (A)</th>
+              <th scope="col" style="width: 22%; text-align: right; padding: 10px 12px; font-size: 13px; font-weight: 500; color: #4B5563; background: #F6F4EF">2차년도 (B)</th>
+              <th scope="col" style="width: 22%; text-align: right; padding: 10px 12px; font-size: 13px; font-weight: 500; color: #4B5563; background: #F6F4EF">3차년도 (C)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-weight: 500">중소기업 · 청년등</th>
+              <td style="padding: 12px; text-align: right"><div>700</div><div style="font-size: 12px; color: #6B7280">수도권 밖 1,000</div></td>
+              <td style="padding: 12px; text-align: right"><div>1,600</div><div style="font-size: 12px; color: #6B7280">수도권 밖 1,900</div></td>
+              <td style="padding: 12px; text-align: right"><div>1,700</div><div style="font-size: 12px; color: #6B7280">수도권 밖 2,000</div></td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-weight: 500">중소기업 · 청년등 외</th>
+              <td style="padding: 12px; text-align: right"><div>400</div><div style="font-size: 12px; color: #6B7280">수도권 밖 700</div></td>
+              <td style="padding: 12px; text-align: right"><div>900</div><div style="font-size: 12px; color: #6B7280">수도권 밖 1,200</div></td>
+              <td style="padding: 12px; text-align: right"><div>1,000</div><div style="font-size: 12px; color: #6B7280">수도권 밖 1,300</div></td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-weight: 500">중견기업 · 청년등</th>
+              <td style="padding: 12px; text-align: right">500</td>
+              <td style="padding: 12px; text-align: right">900</td>
+              <td style="padding: 12px; text-align: right">900</td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-weight: 500">중견기업 · 청년등 외</th>
+              <td style="padding: 12px; text-align: right">300</td>
+              <td style="padding: 12px; text-align: right">500</td>
+              <td style="padding: 12px; text-align: right">500</td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-weight: 500">그 외 기업 · 청년등</th>
+              <td style="padding: 12px; text-align: right">300</td>
+              <td style="padding: 12px; text-align: right">500</td>
+              <td style="padding: 12px; text-align: right"><span style="color: #6B7280">해당 없음</span></td>
+            </tr>
+            <tr>
+              <th scope="row" style="text-align: left; padding: 12px; font-weight: 500">그 외 기업 · 청년등 외</th>
+              <td style="padding: 12px; text-align: right"><span style="color: #6B7280">공제 없음</span></td>
+              <td style="padding: 12px; text-align: right"><span style="color: #6B7280">공제 없음</span></td>
+              <td style="padding: 12px; text-align: right"><span style="color: #6B7280">공제 없음</span></td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+        <p style="margin: 0; font-size: 13px; line-height: 1.6; color: #4B5563">1차년도(A)는 직전, 2차년도(B)는 전전, 3차년도(C)는 전전전 과세연도 대비 증가분에 적용합니다. 중견기업과 그 외 기업은 위 금액에서 최소고용증가인원수에 대한 금액을 뺍니다.</p>
+      </div>
+    </sc-if>
+    <div style="background: #FFFFFF; border: 1px solid #E3DED3; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 20px">계산기로 할 수 있는 것</h2>
+      <ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.8; color: #3F4654">
+        <li>근로자 정보를 한 번 입력하면 고용증대·통합고용(2023~2024·2025·2026~) 기준 상시근로자 수를 6개 연도에 걸쳐 계산합니다. 연도별 인원을 이미 알면 직접 넣어도 됩니다.</li>
+        <li>최초연도·귀속연도별 공제·추징을 요약하고, 정규직 전환·육아휴직 복귀자를 사람별로 관리합니다.</li>
+        <li>야근의 서식저장소 배포본의 '공제.추징 계산' 시트를 최초연도별로 그대로 보여 주고, 엑셀로 받을 수 있습니다.</li>
+      </ul>
+    </div>
+    </sc-if>
+  </div>
+</div>
+
+</div>
+</template>
+<noscript><p style="padding:24px">이 페이지는 자바스크립트가 필요합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</p></noscript>
+<script>
+/* 야근의 서식저장소 · 독립 실행기 (Claude 없이 일반 브라우저에서 계산기 화면을 그립니다)
+   - <template id="dc-tpl"> 안의 화면 정의를 읽어 {{값}}을 채우고, <sc-for>(반복) · <sc-if>(조건)을 처리합니다.
+   - 상태가 바뀌면 화면을 다시 만들되, 기존 요소를 최대한 재사용해 입력 중인 칸의 커서가 튀지 않게 합니다. */
+(function () {
+  'use strict';
+  var HOLE = /\{\{\s*([\w.$]+)\s*\}\}/g;
+  var PURE = /^\{\{\s*([\w.$]+)\s*\}\}$/;
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var comp = null, root = null, tpl = null, pending = false;
+
+  function lookup(path, scope) {
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    var ks = path.split('.'), v = scope[ks[0]];
+    for (var i = 1; i < ks.length; i++) { if (v == null) return undefined; v = v[ks[i]]; }
+    return v;
+  }
+  function fill(str, scope) {
+    return str.replace(HOLE, function (_, p) { var v = lookup(p, scope); return v == null || typeof v === 'function' ? '' : String(v); });
+  }
+  function child(scope, name, val) { var s = Object.create(scope); s[name] = val; return s; }
+
+  function buildList(nodes, scope, svg, out) {
+    for (var i = 0; i < nodes.length; i++) build(nodes[i], scope, svg, out);
+    return out;
+  }
+  function build(node, scope, svg, out) {
+    if (node.nodeType === 3) { out.push(document.createTextNode(fill(node.data, scope))); return; }
+    if (node.nodeType !== 1) return;
+    var tag = node.localName;
+    if (tag === 'sc-for') {
+      var m = PURE.exec(node.getAttribute('list') || ''); var list = m ? lookup(m[1], scope) : null; var as = node.getAttribute('as') || 'item';
+      (list || []).forEach(function (it, idx) { var s = child(scope, as, it); s.$index = idx; buildList(node.childNodes, s, svg, out); });
+      return;
+    }
+    if (tag === 'sc-if') {
+      var mv = PURE.exec(node.getAttribute('value') || '');
+      if (mv && lookup(mv[1], scope)) buildList(node.childNodes, scope, svg, out);
+      return;
+    }
+    var isSvg = svg || tag === 'svg';
+    var el = isSvg ? document.createElementNS(SVG_NS, node.nodeName.toLowerCase() === node.localName ? node.localName : node.nodeName) : document.createElement(tag);
+    var h = {}, val, hasVal = false;
+    for (var a = 0; a < node.attributes.length; a++) {
+      var at = node.attributes[a], name = at.name, raw = at.value;
+      if (name.indexOf('hint-') === 0) continue;
+      var pm = PURE.exec(raw);
+      if (/^on(click|change|input)$/.test(name)) {
+        var fn = pm ? lookup(pm[1], scope) : null; if (typeof fn !== 'function') continue;
+        var ev = name.slice(2);
+        if (ev === 'change' && (tag === 'textarea' || (tag === 'input' && !/^(checkbox|radio|file)$/i.test(node.getAttribute('type') || '')))) ev = 'input';
+        h[ev] = fn; continue;
+      }
+      if (name === 'value' && (tag === 'input' || tag === 'select' || tag === 'textarea')) { val = pm ? lookup(pm[1], scope) : fill(raw, scope); hasVal = true; continue; }
+      if (pm && (name === 'disabled' || name === 'checked' || name === 'selected' || name === 'readonly' || name === 'hidden')) {
+        if (lookup(pm[1], scope)) el.setAttribute(name, ''); continue;
+      }
+      el.setAttribute(name, pm ? (function (v) { return v == null ? '' : String(v); })(lookup(pm[1], scope)) : fill(raw, scope));
+    }
+    el.__h = h;
+    var kids = buildList((tag === 'template' ? node.content : node).childNodes, scope, isSvg && tag !== 'foreignObject', []);
+    for (var k = 0; k < kids.length; k++) el.appendChild(kids[k]);
+    if (hasVal) { el.__v = val; setVal(el, val); }
+    out.push(el);
+  }
+  function setVal(el, v) {
+    if (el.type === 'file') return;
+    var s = v == null ? '' : String(v);
+    if (el.value !== s) el.value = s;
+  }
+
+  function same(o, n) {
+    if (o.nodeType !== n.nodeType) return false;
+    if (o.nodeType !== 1) return true;
+    return o.nodeName === n.nodeName && (o.getAttribute('type') || '') === (n.getAttribute('type') || '');
+  }
+  function patch(o, n) {
+    if (o.nodeType === 3) { if (o.data !== n.data) o.data = n.data; return; }
+    var i, at;
+    for (i = o.attributes.length - 1; i >= 0; i--) { at = o.attributes[i]; if (!n.hasAttribute(at.name)) o.removeAttribute(at.name); }
+    for (i = 0; i < n.attributes.length; i++) { at = n.attributes[i]; if (o.getAttribute(at.name) !== at.value) o.setAttribute(at.name, at.value); }
+    o.__h = n.__h;
+    morph(o, Array.prototype.slice.call(n.childNodes));
+    if ('__v' in n) { o.__v = n.__v; setVal(o, n.__v); }
+  }
+  function morph(parent, kids) {
+    for (var i = 0; i < kids.length; i++) {
+      var o = parent.childNodes[i], n = kids[i];
+      if (!o) parent.appendChild(n);
+      else if (same(o, n)) patch(o, n);
+      else parent.replaceChild(n, o);
+    }
+    while (parent.childNodes.length > kids.length) parent.removeChild(parent.lastChild);
+  }
+
+  function render() {
+    pending = false;
+    var vals = comp.renderVals();
+    morph(root, buildList(tpl.content.childNodes, vals, false, []));
+  }
+  function schedule() { if (!pending) { pending = true; Promise.resolve().then(render); } }
+
+  window.DCLogic = function DCLogic(props) { this.props = props || {}; this.state = {}; };
+  window.DCLogic.prototype.setState = function (p) {
+    var next = typeof p === 'function' ? p(this.state) : p;
+    this.state = Object.assign({}, this.state, next);
+    if (comp === this) schedule();
+  };
+
+  function dispatch(type) {
+    return function (e) {
+      for (var el = e.target; el && el !== root.parentNode; el = el.parentNode) {
+        if (el.__h && el.__h[type]) { el.__h[type].call(null, e); return; }
+      }
+    };
+  }
+
+  window.DCStart = function (Component, props) {
+    tpl = document.getElementById('dc-tpl');
+    root = document.getElementById('dc-root');
+    comp = new Component(props || {}); window.__dc = comp;
+    ['click', 'change', 'input'].forEach(function (t) { root.addEventListener(t, dispatch(t)); });
+    render();
+  };
+})();
+
+</script>
+<script>
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { view: 'intro', reg: '', year: 2028, region: 'metro', c: [{ y: '', o: '' }, { y: '', o: '' }, { y: '', o: '' }, { y: '', o: '' }] };
+  }
+  setC(k, f, v) {
+    const c = this.state.c.map((r) => ({ ...r }));
+    c[k][f] = v;
+    this.setState({ c });
+  }
+  renderVals() {
+    const S = this.state;
+    const year = S.year;
+    const non = S.region === 'non';
+    const n = (v) => { const x = parseFloat(v); return isFinite(x) && x > 0 ? x : 0; };
+    const won = (x) => Math.round(x).toLocaleString('ko-KR') + '원';
+    const ppl = (x) => (Math.round(x * 100) / 100).toLocaleString('ko-KR') + '명';
+    const valid = [true, true, year - 2 >= 2025, year - 3 >= 2025];
+    const Y = [0, 1, 2, 3].map((k) => (valid[k] ? n(S.c[k].y) : 0));
+    const O = [0, 1, 2, 3].map((k) => (valid[k] ? n(S.c[k].o) : 0));
+    const T = Y.map((v, i) => v + O[i]);
+    const inc = (a, k) => (k === 1 ? a[0] - a[1] : k === 2 ? Math.min(a[0], a[1]) - a[2] : Math.min(a[0], a[1], a[2]) - a[3]);
+    const eligible = T[0] > T[1] || (valid[2] && T[0] > T[2]) || (valid[3] && T[0] > T[3]);
+    const rY = non ? [1000, 1900, 2000] : [700, 1600, 1700];
+    const rO = non ? [700, 1200, 1300] : [400, 900, 1000];
+    let yTot = 0, oTot = 0;
+    const part = (k) => {
+      if (!valid[k]) return { yAmt: '-', oAmt: '-', yInc: '비교 제외', oInc: '비교 제외', sum: '-' };
+      const cap = Math.max(inc(T, k), 0);
+      const yi = Math.min(Math.max(inc(Y, k), 0), cap);
+      const oi = Math.min(Math.max(inc(O, k), 0), cap);
+      const ya = eligible ? yi * rY[k - 1] * 10000 : 0;
+      const oa = eligible ? oi * rO[k - 1] * 10000 : 0;
+      yTot += ya; oTot += oa;
+      return { yAmt: won(ya), oAmt: won(oa), yInc: '증가 ' + ppl(yi), oInc: '증가 ' + ppl(oi), sum: won(ya + oa) };
+    };
+    const pA = part(1), pB = part(2), pC = part(3);
+    const anyInput = S.c.some((r) => r.y !== '' || r.o !== '');
+    const row = (k) => {
+      const v = valid[k];
+      return { yearText: (year - k) + '년', youth: v ? S.c[k].y : '', other: v ? S.c[k].o : '', total: v ? ppl(n(S.c[k].y) + n(S.c[k].o)) : '비교 제외', disabled: !v, ph: v ? '0' : '해당 없음', bg: v ? '#FFFFCC' : '#F1EEE8' };
+    };
+    const h = (k, f) => (e) => this.setC(k, f, e.target.value);
+    const fmtRate = (a) => a.map((x) => x.toLocaleString('ko-KR') + '만원').join(' · ');
+    return {
+      isIntro: S.view === 'intro',
+      introPressed: S.view === 'intro' ? 'true' : 'false', introDeco: S.view === 'intro' ? 'none' : 'underline',
+      goIntro: () => { this.setState({ view: 'intro', reg: '' }); try { window.scrollTo(0, 0); } catch (e) {} },
+      regs: [['g', '고용증대'], ['t23', '통합고용 (2023~2024)'], ['t25', '통합고용 (2025)'], ['t26', '통합고용 (2026~ · 현행)']].map(([k, label]) => { const on = S.reg === k; return { label, pick: () => this.setState({ reg: on ? '' : k }), pressed: on ? 'true' : 'false', bg: on ? '#1B2230' : '#FFFFFF', fg: on ? '#F6F4EF' : '#1B2230' }; }),
+      isRegNone: !S.reg, isRegG: S.reg === 'g', isReg23: S.reg === 't23', isReg25: S.reg === 't25', isReg26: S.reg === 't26',
+      yearStr: String(year),
+      onYear: (e) => this.setState({ year: parseInt(e.target.value, 10) }),
+      setMetro: () => this.setState({ region: 'metro' }),
+      setNon: () => this.setState({ region: 'non' }),
+      metroPressed: non ? 'false' : 'true', nonPressed: non ? 'true' : 'false',
+      metroBg: non ? 'transparent' : '#1B2230', metroFg: non ? '#1B2230' : '#F6F4EF',
+      nonBg: non ? '#1B2230' : 'transparent', nonFg: non ? '#F6F4EF' : '#1B2230',
+      r0: row(0), r1: row(1), r2: row(2), r3: row(3),
+      onY0: h(0, 'y'), onO0: h(0, 'o'), onY1: h(1, 'y'), onO1: h(1, 'o'),
+      onY2: h(2, 'y'), onO2: h(2, 'o'), onY3: h(3, 'y'), onO3: h(3, 'o'),
+      reset: () => this.setState({ c: [{ y: '', o: '' }, { y: '', o: '' }, { y: '', o: '' }, { y: '', o: '' }] }),
+      pA, pB, pC,
+      yTotal: won(yTot), oTotal: won(oTot), totalText: won(yTot + oTot),
+      badgeBg: !anyInput ? '#AEB6C2' : eligible ? '#E3A04A' : '#F3B4A8',
+      badgeText: !anyInput ? '입력 대기' : eligible ? '공제 요건 충족' : '공제 요건 미충족',
+      eligText: !anyInput ? '상시근로자 수를 입력하면 결과가 표시됩니다.' : eligible ? '당해 전체 상시근로자 수가 비교 가능한 과세연도 중 1개 이상보다 많습니다.' : '당해 전체 상시근로자 수가 비교 가능한 어느 과세연도보다도 많지 않습니다.',
+      regionText: non ? '수도권 밖' : '수도권',
+      rateY: fmtRate(rY), rateO: fmtRate(rO)
+    };
+  }
+}
+
+</script>
+<script>DCStart(Component, {});</script>
+</body>
+</html>
