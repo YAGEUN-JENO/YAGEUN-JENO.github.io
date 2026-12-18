@@ -8,6 +8,57 @@
 <title>야근의 서식저장소 (BETA)</title>
 <meta name="claude:search" content="세무·회계 실무 서식 허브의 베타판입니다. 상황별 칩과 검색으로 서식을 고르고, 사용법을 본 뒤 사용하기로 계산기를 엽니다. 남색 머리글과 미색 바탕의 카드 목록 화면입니다.">
 <meta name="description" content="야근의 서식저장소 — 세무·회계 실무 서식과 사용법을 한 곳에서. (베타)">
+<script>
+/* 방문자 수(TODAY · TOTAL) — 공개 주소(yageun-jeno.github.io)에서만 셉니다.
+   - GitHub Pages는 숫자를 저장할 곳이 없어 무료 카운터 Abacus(abacus.jasoncameron.dev)를 씁니다.
+   - 같은 브라우저는 한국 시간 하루 한 번만 셉니다(그 날 처음 연 페이지에서 +1, 그다음은 읽기만).
+   - TOTAL = 하루 방문자 수의 누적, TODAY = 오늘(한국 시간 0시부터) 방문자 수. 키는 total, d20261218 처럼 날짜별.
+   - 주소 뒤 ?nocount 로 한 번 열면 그 브라우저는 이후 세지 않습니다(관리자 본인용). ?count 로 되돌립니다.
+   - 계산 입력값은 보내지 않습니다. 실패하면 null(허브는 칸을 숨김).
+   결과: window.YG_VISITS = Promise<{ today, total } | null> */
+(function () {
+  var HOST = 'yageun-jeno.github.io';
+  var API = 'https://abacus.jasoncameron.dev';
+  var NS = 'yageunjenohub';
+  function done(v) { window.YG_VISITS = Promise.resolve(v); }
+  try {
+    if (location.hostname !== HOST || typeof fetch !== 'function' || typeof Promise !== 'function') return done(null);
+  } catch (e) { return done(null); }
+
+  var day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, '');
+  function getMark(k) {
+    try { return window.localStorage.getItem(k); } catch (e) {}
+    var m = document.cookie.match(new RegExp('(?:^|; )' + k + '=([^;]*)'));
+    return m ? m[1] : null;
+  }
+  function setMark(k, v) {
+    try { if (v === null) window.localStorage.removeItem(k); else window.localStorage.setItem(k, v); return; } catch (e) {}
+    try { document.cookie = k + '=' + (v === null ? '' : v) + '; path=/; max-age=' + (v === null ? 0 : 400 * 86400) + '; SameSite=Lax'; } catch (e) {}
+  }
+  try {
+    var q = location.search || '';
+    if (/[?&]nocount(?:[=&]|$)/.test(q)) setMark('yg-nocount', '1');
+    else if (/[?&]count(?:[=&]|$)/.test(q)) setMark('yg-nocount', null);
+  } catch (e) {}
+
+  var hit = getMark('yg-nocount') !== '1' && getMark('yg-visit-day') !== day;
+  if (hit) setMark('yg-visit-day', day);   // 보내기 전에 표시: 다시 열어도 두 번 세지 않음
+  function call(key) {
+    var ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, 6000) : 0;
+    return fetch(API + '/' + (hit ? 'hit' : 'get') + '/' + NS + '/' + key, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', signal: ctl ? ctl.signal : undefined })
+      .then(function (r) {
+        clearTimeout(timer);
+        if (r.status === 404) return 0;               // 아직 아무도 안 센 날
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json().then(function (j) { var n = Number(j && j.value); if (!isFinite(n) || n < 0) throw new Error('bad'); return n; });
+      });
+  }
+  window.YG_VISITS = Promise.all([call('d' + day), call('total')])
+    .then(function (v) { return { today: v[0], total: v[1] }; })
+    .catch(function () { return null; });
+})();
+</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
@@ -28,11 +79,16 @@ button{font-family:inherit}
 
 <div style="background: #1B2230; color: #F6F4EF">
   <div style="max-width: 1200px; margin: 0 auto; padding: 20px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+    <div style="display: flex; flex-direction: column; gap: 4px">
     <a href="#list" onClick="{{goList}}" aria-label="야근의 서식저장소 · 서식 목록으로" style="display: flex; align-items: center; gap: 12px; color: #F6F4EF; text-decoration: none">
       <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="{{accent}}" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h11l5 5v19H8z"></path><path d="M19 4v5h5"></path><path d="M12 15h8M12 19h8M12 23h5"></path></svg>
       <span style="font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 20px">야근의 서식저장소</span>
       <span style="flex: none; padding: 2px 8px; border-radius: 999px; border: 1px solid #E3A04A; color: #E3A04A; font-size: 11px; font-weight: 700; letter-spacing: 0.06em">BETA</span>
     </a>
+      <sc-if value="{{hasVisits}}" hint-placeholder-val="{{false}}">
+      <p id="visits" title="같은 브라우저는 한국 시간 기준 하루 한 번만 셉니다" style="margin: 0; padding-left: 44px; font-size: 12px; letter-spacing: 0.06em; color: #AEB6C2">TODAY <b style="font-weight: 700; color: #F6F4EF">{{visToday}}</b><span aria-hidden="true" style="margin: 0 8px; color: #5B6577">·</span>TOTAL <b style="font-weight: 700; color: #F6F4EF">{{visTotal}}</b><span style="margin-left: 8px; font-size: 11px; letter-spacing: 0.02em; color: #8A93A3">since {{visSince}}</span></p>
+      </sc-if>
+    </div>
     <nav style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px">
       <a href="#list" style="color: #F6F4EF; text-decoration: none">전체 서식</a>
       <a href="#situation" style="color: #F6F4EF; text-decoration: none">상황별 찾기</a>
@@ -174,6 +230,10 @@ button{font-family:inherit}
     <div style="flex: 1 1 300px">
       <h2 style="margin: 0 0 8px; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 17px">판단 제외 범위</h2>
       <p style="margin: 0; font-size: 14px; line-height: 1.7; color: #3F4654">드문 사례나 개별 판단이 필요한 쟁점은 서식에 넣지 않고, 사용법에 쟁점이 있다는 것만 안내합니다.</p>
+    </div>
+    <div style="flex: 1 1 300px">
+      <h2 style="margin: 0 0 8px; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 17px">방문 수 집계</h2>
+      <p style="margin: 0; font-size: 14px; line-height: 1.7; color: #3F4654">위쪽 TODAY · TOTAL은 같은 브라우저를 한국 시간 기준 하루 한 번만 셉니다. 집계를 위해 방문했다는 신호만 외부 카운터 서비스(Abacus)로 보내고, 입력한 내용은 보내지 않습니다.</p>
     </div>
   </div>
 </div>
@@ -322,6 +382,8 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     this.state = { cat: '전체', sit: '', q: '', view: '' };
+    // 방문자 수: 공개 주소의 독립 HTML에서만 window.YG_VISITS가 있습니다(그 밖에서는 칸을 숨김).
+    try { if (window.YG_VISITS && window.YG_VISITS.then) window.YG_VISITS.then((v) => { if (v) this.setState({ visits: v }); }); } catch (e) {}
     // 주소에 #list 등이 붙어 들어오면 화면을 그린 뒤 해당 위치로 이동합니다(다른 화면의 로고 클릭).
     setTimeout(() => { try { const h = (window.location.hash || '').slice(1); const el = h && document.getElementById(h); if (el) el.scrollIntoView(); } catch (e) {} }, 300);
   }
@@ -398,9 +460,15 @@ class Component extends DCLogic {
       return { label: s, pick: () => this.setState({ sit: on ? '' : s }), pressed: on ? 'true' : 'false', bg: on ? '#1B2230' : '#FFFFFF', fg: on ? '#F6F4EF' : '#1B2230', border: on ? '#1B2230' : '#C9C2B4' };
     });
     const filteredNow = cat !== '전체' || sit || qq;
+    const vis = this.state.visits;
+    const fmt = (n) => Number(n).toLocaleString('ko-KR');
     return {
       accent,
       updated,
+      hasVisits: !!vis,
+      visToday: vis ? fmt(vis.today) : '',
+      visTotal: vis ? fmt(vis.total) : '',
+      visSince: '2026.12.17',   // 공개 주소 첫 배포일(GitHub Pages 첫 커밋). 방문 수 집계는 2026.12.18부터
       q,
       cur,
       guide,
