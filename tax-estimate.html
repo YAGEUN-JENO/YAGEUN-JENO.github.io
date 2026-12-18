@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="yageun-templates beta">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%231B2230%22/%3E%3Cpath d=%22M9 6h10l5 5v15H9z%22 fill=%22none%22 stroke=%22%23E3A04A%22 stroke-width=%222%22/%3E%3C/svg%3E">
+<title>법인세 · 소득세 간이계산기 안내 · 야근의 서식저장소 (BETA)</title>
+<meta name="claude:search" content="법인세 · 소득세 간이계산기 안내 화면입니다. 왼쪽 메뉴의 계산하러 가기와, 무엇을 계산하나요 · 세금이 나오는 순서(세율 표) · 공제 · 감면 기준표 · 계산기로 할 수 있는 것 카드가 있습니다.">
+<meta name="description" content="법인세 · 소득세 간이계산기 안내: 세금 간이 계산과 가결산, 세금이 나오는 순서와 세율, 공제 · 감면 기준표를 설명하고 계산기로 이어집니다. (베타)">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EF;word-break:keep-all}
+a{color:#1B2230}a:hover{color:#9A5512}
+button{font-family:inherit}
+.card{background:#FFFFFF;border:1px solid #E3DED3;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.card h2{margin:0;font-family:'IBM Plex Sans KR',sans-serif;font-size:22px}
+.card h3{margin:0;font-family:'IBM Plex Sans KR',sans-serif;font-size:19px}
+.card h4{margin:4px 0 0;font-family:'IBM Plex Sans KR',sans-serif;font-size:16px}
+.card p{margin:0;font-size:15px;line-height:1.8;color:#3F4654}
+.card ul,.card ol{margin:0;padding-left:20px;font-size:15px;line-height:1.8;color:#3F4654}
+.card li+li{margin-top:4px}
+.note{padding:12px 14px;border-radius:8px;background:#FBEBD3;font-size:14px !important;line-height:1.6 !important;color:#5B3A0C !important}
+.tw{overflow-x:auto}
+.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;color:#1B2230}
+.t th,.t td{padding:10px 12px;border-bottom:1px solid #E3DED3;text-align:left;vertical-align:top;line-height:1.6}
+.t thead th{font-size:13px;font-weight:500;color:#4B5563;background:#F6F4EF}
+.t tbody th{font-weight:700;white-space:nowrap}
+.t .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
+.two{display:flex;flex-wrap:wrap;gap:16px}
+.two>div{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:8px;padding:16px;border:1px solid #E3DED3;border-radius:10px;background:#FAF8F3}
+.tag{display:inline-block;padding:1px 8px;border-radius:5px;background:#EFEAE0;font-size:13px;font-weight:700}
+</style>
+
+</head>
+<body>
+
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div style="min-height: 100vh; background: #F6F4EF; color: #1B2230; font-family: 'Noto Sans KR', system-ui, sans-serif">
+
+<div style="background: #1B2230; color: #F6F4EF">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+    <a href="index.html#list" aria-label="야근의 서식저장소 · 서식 목록으로" style="display: flex; align-items: center; gap: 12px; color: #F6F4EF; text-decoration: none">
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="#E3A04A" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h11l5 5v19H8z"></path><path d="M19 4v5h5"></path><path d="M12 15h8M12 19h8M12 23h5"></path></svg>
+      <span style="font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 17px">야근의 서식저장소</span>
+      <span style="flex: none; padding: 2px 8px; border-radius: 999px; border: 1px solid #E3A04A; color: #E3A04A; font-size: 11px; font-weight: 700; letter-spacing: 0.06em">BETA</span>
+    </a>
+    <a href="index.html#list" style="color: #F6F4EF; font-size: 14px; text-decoration: none">서식 목록으로</a>
+  </div>
+  <div style="max-width: 1200px; margin: 0 auto; padding: 24px 32px 40px; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+      <span style="font-size: 13px; font-weight: 500; padding: 4px 10px; border-radius: 6px; background: #262F40; color: #E5E7EB">세무</span>
+      <span style="font-size: 13px; color: #AEB6C2">법인세법 제55조 · 소득세법 제55조 · 조세특례제한법 제132조 · 농어촌특별세법 제5조</span>
+    </div>
+    <h1 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 36px; line-height: 1.3">법인세 · 소득세 간이계산기</h1>
+    <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #D5D9E0">안내를 보고, 왼쪽 메뉴의 '계산하러 가기'를 누르면 계산기가 열립니다.</p>
+  </div>
+</div>
+
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px 32px 56px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+  <nav aria-label="법인세 · 소득세 간이계산기 메뉴" style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 8px">
+    <button type="button" onClick="{{goTop}}" aria-pressed="true" style="min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: #1B2230; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 15px; font-weight: 700; text-align: left; text-decoration: none; cursor: pointer">간이계산기 안내</button>
+    <a href="tax-estimate-calc.html" style="min-height: 48px; padding: 0 14px; display: flex; align-items: center; gap: 10px; border: 1px solid #1B2230; border-radius: 10px; background: #1B2230; color: #F6F4EF; font-size: 15px; font-weight: 700; text-decoration: none"><span style="flex: none; width: 4px; height: 20px; border-radius: 2px; background: #E3A04A"></span>계산하러 가기 →</a>
+    <a href="tax-estimate-manual.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border: 1px solid #C9C2B4; border-radius: 10px; background: #FFFFFF; color: #1B2230; font-size: 14px; font-weight: 500; text-decoration: none">계산기 사용방법</a>
+  </nav>
+  <div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+
+    <section class="card" aria-labelledby="ti-1">
+      <h2 id="ti-1">무엇을 계산하나요</h2>
+      <div class="two">
+        <div>
+          <h3>세금 간이 계산</h3>
+          <p>입력한 1년 치 손익을 토대로 소득세 · 법인세를 계산합니다. 세액공제 · 감면을 넣으면 최저한세 적용 여부와 농특세 과세 여부를 법령 기준표대로 나누고(필요하면 바꿀 수 있습니다), 최저한세 한도 안에서 실제로 적용되는 공제 · 감면과 이월세액, 농특세 · 지방소득세를 계산해 기납부세액을 뺀 앞으로 낼 세액까지 보여 줍니다.</p>
+        </div>
+        <div>
+          <h3>가결산</h3>
+          <p>실적 마감월까지의 실적을 넣고, 그다음 달부터 과세연도 말까지의 예상 매출 · 매입을 넣습니다. 예상 금액을 비워 두면 월할로 1년 치를 채웁니다. 이렇게 환산한 1년 치로 세금 간이 계산과 같은 방법으로 세금을 계산하고, 간단한 가결산 보고서를 만들어 줍니다.</p>
+        </div>
+      </div>
+      <p class="note">실적 마감월을 12월로 두면 세금 간이 계산, 그 전 달로 두면 가결산이 됩니다. 손익은 직접 넣거나 손익계산서 · 원가명세서 엑셀(위하고 · 세무사랑의 .xlsx · .xls)을 올려 채웁니다.</p>
+    </section>
+
+    <section class="card" aria-labelledby="ti-2">
+      <h3 id="ti-2">세금이 나오는 순서</h3>
+      <ol>
+        <li><b>소득금액</b> — <span class="tag">법인세</span> 법인세차감전이익에 세무조정(익금산입 · 손금불산입, 손금산입 · 익금불산입)을 더하고 빼 각 사업연도 소득금액을 구합니다. <span class="tag">소득세</span> 당기순이익에 세무조정을 더하고 빼 사업소득금액을 구하고, 다른 종합소득금액을 더합니다.</li>
+        <li><b>과세표준</b> — 이월결손금 등을 빼고, 개인은 종합소득공제도 뺍니다.</li>
+        <li><b>산출세액</b> — 과세표준에 누진세율을 곱합니다(법인세법 제55조 · 소득세법 제55조, 아래 표).</li>
+        <li><b>감면 · 세액공제와 최저한세</b> — 최저한세 대상인 감면 · 공제는 세금을 최저한세(조세특례제한법 제132조) 아래로 줄이지 못합니다. 이번에 공제받지 못한 세액공제는 이월세액으로 표시합니다.</li>
+        <li><b>농어촌특별세</b> — 조세특례제한법 공제 · 감면세액 가운데 비과세로 정해지지 않은 것의 20%입니다(농어촌특별세법 제5조 제1항 제1호).</li>
+        <li><b>지방소득세</b> — 계산기는 10%로 어림합니다(법인은 산출세액, 개인은 결정세액 기준).</li>
+        <li><b>앞으로 낼 세액</b> — 결정세액 · 농특세 · 지방소득세 합계에서 중간예납 · 원천징수 등 기납부세액을 뺍니다. 음수면 환급입니다.</li>
+      </ol>
+      <div class="two">
+        <div>
+          <h4>법인세율</h4>
+          <div class="tw"><table class="t">
+            <thead><tr><th scope="col">과세표준</th><th scope="col" class="n">2026년 귀속</th><th scope="col" class="n">2025년 귀속</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">2억원 이하</th><td class="n">10%</td><td class="n">9%</td></tr>
+              <tr><th scope="row">200억원 이하</th><td class="n">20%</td><td class="n">19%</td></tr>
+              <tr><th scope="row">3,000억원 이하</th><td class="n">22%</td><td class="n">21%</td></tr>
+              <tr><th scope="row">3,000억원 초과</th><td class="n">25%</td><td class="n">24%</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div>
+          <h4>종합소득세율</h4>
+          <div class="tw"><table class="t">
+            <thead><tr><th scope="col">과세표준</th><th scope="col" class="n">세율</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">1,400만원 이하</th><td class="n">6%</td></tr>
+              <tr><th scope="row">5,000만원 이하</th><td class="n">15%</td></tr>
+              <tr><th scope="row">8,800만원 이하</th><td class="n">24%</td></tr>
+              <tr><th scope="row">1억 5,000만원 이하</th><td class="n">35%</td></tr>
+              <tr><th scope="row">3억원 이하</th><td class="n">38%</td></tr>
+              <tr><th scope="row">5억원 이하</th><td class="n">40%</td></tr>
+              <tr><th scope="row">10억원 이하</th><td class="n">42%</td></tr>
+              <tr><th scope="row">10억원 초과</th><td class="n">45%</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </div>
+      <p style="font-size: 14px">최저한세율: 법인은 중소기업 7%, 중소기업을 졸업한 뒤 3년 이내 8% · 그다음 2년 이내 9%, 일반기업 10% · 12% · 17%(과세표준 구간별)입니다. 개인은 사업소득분 산출세액의 35%(3,000만원 초과분 45%)입니다(조세특례제한법 제132조).</p>
+    </section>
+
+    <section class="card" aria-labelledby="ti-3">
+      <h3 id="ti-3">공제 · 감면 기준표</h3>
+      <p>최저한세 적용 여부는 조세특례제한법 제132조(① 법인 · ② 개인, 3호 세액공제 · 4호 세액감면)에 열거됐는지로, 농특세 과세 여부는 농어촌특별세법 제5조 제1항 제1호를 원칙으로 같은 법 제4조와 시행령 제4조 제7항 제1호의 비과세 열거로 정했습니다. 계산기는 이 표를 그대로 씁니다.</p>
+      <ul>
+        <li>자주 쓰는 공제 · 감면만 실었습니다. 목록에 없으면 '직접 입력'으로 이름과 최저한세 · 농특세 구분을 고릅니다.</li>
+        <li>기준표 구분이 사정과 다르면 줄마다 구분 버튼으로 바꿀 수 있고, 바꾼 줄에는 '기준표와 다름'이 붙습니다.</li>
+        <li>연구 · 인력개발비 세액공제는 중소기업이면 최저한세를 적용하지 않고, 중소기업이 아니면 적용합니다.</li>
+        <li>고향사랑 기부금 · 혼인 · 전자신고 세액공제처럼 금액이 작은 공제는 안내만 하고 계산에 넣지 않습니다. 필요하면 직접 입력으로 넣으세요.</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="ti-4">
+      <h3 id="ti-4">계산기로 할 수 있는 것</h3>
+      <ul>
+        <li>첫 화면에서 상호 · 사업자등록번호 · 개인/법인 · 귀속연도를 고르면 법인세 또는 종합소득세 화면으로 바뀝니다. 사업자등록번호를 넣으면 가운데 두 자리로 개인 · 법인을 추정해 골라 둡니다.</li>
+        <li>위하고 · 세무사랑에서 내려받은 손익계산서 · 원가명세서를 올리면 계정을 손익 항목에 자동으로 연결하고 표 합계와 맞춰 봅니다.</li>
+        <li>남은 기간 예상 매출 · 매입을 항목마다 넣거나, 비워 두고 월할로 채웁니다.</li>
+        <li>목표 소득률을 넣으면 그 소득률에 맞추려면 경비가 얼마나 부족한지(많은지)와 그때의 세액을 보여 줍니다.</li>
+        <li>전년과 비교한 가결산 보고서(수익성 지표 · 평가 문장)를 만들어 인쇄하거나 PDF로 저장합니다.</li>
+        <li>야근의 서식저장소 엑셀 배포본(소득세 · 법인세 간이계산기 ver.5.0.4)과 같은 계산식을 씁니다. 다른 점은 사용방법 7장에 정리했습니다.</li>
+      </ul>
+      <p style="font-size: 14px; color: #4B5563">세무조정은 연간 예상액 한 줄로만 받고, 지방소득세는 10%로 어림합니다. 토지등 양도소득에 대한 법인세, 소규모 성실신고확인대상 법인의 세율, 외국납부세액 한도, 금융소득 종합과세 비교과세는 계산하지 않습니다. 결과는 참고용입니다.</p>
+    </section>
+
+  </div>
+</div>
+
+<div style="border-top: 1px solid #E3DED3">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #4B5563">
+    <span>야근의 서식저장소</span>
+    <a href="https://blog.naver.com/jeno7304">blog.naver.com/jeno7304</a>
+  </div>
+</div>
+
+</div>
+</template>
+<noscript><p style="padding:24px">이 페이지는 자바스크립트가 필요합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</p></noscript>
+<script>
+/* 야근의 서식저장소 · 독립 실행기 (Claude 없이 일반 브라우저에서 계산기 화면을 그립니다)
+   - <template id="dc-tpl"> 안의 화면 정의를 읽어 {{값}}을 채우고, <sc-for>(반복) · <sc-if>(조건)을 처리합니다.
+   - 상태가 바뀌면 화면을 다시 만들되, 기존 요소를 최대한 재사용해 입력 중인 칸의 커서가 튀지 않게 합니다. */
+(function () {
+  'use strict';
+  var HOLE = /\{\{\s*([\w.$]+)\s*\}\}/g;
+  var PURE = /^\{\{\s*([\w.$]+)\s*\}\}$/;
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var comp = null, root = null, tpl = null, pending = false;
+
+  function lookup(path, scope) {
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    var ks = path.split('.'), v = scope[ks[0]];
+    for (var i = 1; i < ks.length; i++) { if (v == null) return undefined; v = v[ks[i]]; }
+    return v;
+  }
+  function fill(str, scope) {
+    return str.replace(HOLE, function (_, p) { var v = lookup(p, scope); return v == null || typeof v === 'function' ? '' : String(v); });
+  }
+  function child(scope, name, val) { var s = Object.create(scope); s[name] = val; return s; }
+
+  function buildList(nodes, scope, svg, out) {
+    for (var i = 0; i < nodes.length; i++) build(nodes[i], scope, svg, out);
+    return out;
+  }
+  function build(node, scope, svg, out) {
+    if (node.nodeType === 3) { out.push(document.createTextNode(fill(node.data, scope))); return; }
+    if (node.nodeType !== 1) return;
+    var tag = node.localName;
+    if (tag === 'sc-for') {
+      var m = PURE.exec(node.getAttribute('list') || ''); var list = m ? lookup(m[1], scope) : null; var as = node.getAttribute('as') || 'item';
+      (list || []).forEach(function (it, idx) { var s = child(scope, as, it); s.$index = idx; buildList(node.childNodes, s, svg, out); });
+      return;
+    }
+    if (tag === 'sc-if') {
+      var mv = PURE.exec(node.getAttribute('value') || '');
+      if (mv && lookup(mv[1], scope)) buildList(node.childNodes, scope, svg, out);
+      return;
+    }
+    var isSvg = svg || tag === 'svg';
+    var el = isSvg ? document.createElementNS(SVG_NS, node.nodeName.toLowerCase() === node.localName ? node.localName : node.nodeName) : document.createElement(tag);
+    var h = {}, val, hasVal = false;
+    for (var a = 0; a < node.attributes.length; a++) {
+      var at = node.attributes[a], name = at.name, raw = at.value;
+      if (name.indexOf('hint-') === 0) continue;
+      var pm = PURE.exec(raw);
+      if (/^on(click|change|input)$/.test(name)) {
+        var fn = pm ? lookup(pm[1], scope) : null; if (typeof fn !== 'function') continue;
+        var ev = name.slice(2);
+        if (ev === 'change' && (tag === 'textarea' || (tag === 'input' && !/^(checkbox|radio|file)$/i.test(node.getAttribute('type') || '')))) ev = 'input';
+        h[ev] = fn; continue;
+      }
+      if (name === 'value' && (tag === 'input' || tag === 'select' || tag === 'textarea')) { val = pm ? lookup(pm[1], scope) : fill(raw, scope); hasVal = true; continue; }
+      if (pm && (name === 'disabled' || name === 'checked' || name === 'selected' || name === 'readonly' || name === 'hidden')) {
+        if (lookup(pm[1], scope)) el.setAttribute(name, ''); continue;
+      }
+      el.setAttribute(name, pm ? (function (v) { return v == null ? '' : String(v); })(lookup(pm[1], scope)) : fill(raw, scope));
+    }
+    el.__h = h;
+    var kids = buildList((tag === 'template' ? node.content : node).childNodes, scope, isSvg && tag !== 'foreignObject', []);
+    for (var k = 0; k < kids.length; k++) el.appendChild(kids[k]);
+    if (hasVal) { el.__v = val; setVal(el, val); }
+    out.push(el);
+  }
+  function setVal(el, v) {
+    if (el.type === 'file') return;
+    var s = v == null ? '' : String(v);
+    if (el.value !== s) el.value = s;
+  }
+
+  function same(o, n) {
+    if (o.nodeType !== n.nodeType) return false;
+    if (o.nodeType !== 1) return true;
+    return o.nodeName === n.nodeName && (o.getAttribute('type') || '') === (n.getAttribute('type') || '');
+  }
+  function patch(o, n) {
+    if (o.nodeType === 3) { if (o.data !== n.data) o.data = n.data; return; }
+    var i, at;
+    for (i = o.attributes.length - 1; i >= 0; i--) { at = o.attributes[i]; if (!n.hasAttribute(at.name)) o.removeAttribute(at.name); }
+    for (i = 0; i < n.attributes.length; i++) { at = n.attributes[i]; if (o.getAttribute(at.name) !== at.value) o.setAttribute(at.name, at.value); }
+    o.__h = n.__h;
+    morph(o, Array.prototype.slice.call(n.childNodes));
+    if ('__v' in n) { o.__v = n.__v; setVal(o, n.__v); }
+  }
+  function morph(parent, kids) {
+    for (var i = 0; i < kids.length; i++) {
+      var o = parent.childNodes[i], n = kids[i];
+      if (!o) parent.appendChild(n);
+      else if (same(o, n)) patch(o, n);
+      else parent.replaceChild(n, o);
+    }
+    while (parent.childNodes.length > kids.length) parent.removeChild(parent.lastChild);
+  }
+
+  function render() {
+    pending = false;
+    var vals = comp.renderVals();
+    morph(root, buildList(tpl.content.childNodes, vals, false, []));
+  }
+  function schedule() { if (!pending) { pending = true; Promise.resolve().then(render); } }
+
+  window.DCLogic = function DCLogic(props) { this.props = props || {}; this.state = {}; };
+  window.DCLogic.prototype.setState = function (p) {
+    var next = typeof p === 'function' ? p(this.state) : p;
+    this.state = Object.assign({}, this.state, next);
+    if (comp === this) schedule();
+  };
+
+  function dispatch(type) {
+    return function (e) {
+      for (var el = e.target; el && el !== root.parentNode; el = el.parentNode) {
+        if (el.__h && el.__h[type]) { el.__h[type].call(null, e); return; }
+      }
+    };
+  }
+
+  window.DCStart = function (Component, props) {
+    tpl = document.getElementById('dc-tpl');
+    root = document.getElementById('dc-root');
+    comp = new Component(props || {}); window.__dc = comp;
+    ['click', 'change', 'input'].forEach(function (t) { root.addEventListener(t, dispatch(t)); });
+    render();
+  };
+})();
+
+</script>
+<script>
+
+class Component extends DCLogic {
+  renderVals() {
+    return { goTop: () => { try { window.scrollTo(0, 0); } catch (e) {} } };
+  }
+}
+
+</script>
+<script>DCStart(Component, {});</script>
+</body>
+</html>

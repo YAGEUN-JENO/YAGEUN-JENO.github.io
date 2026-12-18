@@ -328,7 +328,7 @@ class Component extends DCLogic {
   renderVals() {
     const accent = this.props.accent ?? '#E3A04A';
     // 베타 공개 서식: 여기에 id를 추가하면 목록·상황별 찾기에 나타납니다.
-    const BETA = ['employment-credit', 'bookkeeping'];
+    const BETA = ['employment-credit', 'bookkeeping', 'tax-estimate'];
     const all = [
       { id: 'income-corp-tax', name: '소득세·법인세 간이계산기', cat: '세무', sits: ['신고기간', '가결산기간'], desc: '과세표준을 넣으면 예상 세액을 빠르게 확인합니다.' },
       { id: 'employment-credit', name: '통합고용 세액공제 계산기', cat: '세무', sits: ['신고기간', '가결산기간', '공제감면 검토'], desc: '상시근로자 수 변동을 기준으로 공제 가능 여부와 금액을 검토합니다.',
@@ -351,6 +351,16 @@ class Component extends DCLogic {
           ['주의사항 · 판단 제외 범위', '직전연도 수입금액이 없으면 신규사업자 기준으로 판단합니다. 현금영수증 미가맹 등으로 단순경비율이 배제되는 경우, 성실신고 기준의 사업서비스업 특례(별표 3의3), 주택신축판매업의 신규사업자 판단 쟁점은 판단하지 않고 안내만 합니다. 업종코드가 실제 사업과 맞는지는 따로 확인하세요.'],
           ['자주 하는 실수', '업종이 둘 이상인데 수입금액을 한 줄에 합쳐 입력, 직전연도에 폐업한 사업장 수입금액 누락, 사업용 유형자산 양도 수입금액 포함, 업종코드 앞의 0 생략(앞의 0은 없어도 됩니다), 전문직인데 전문직 여부를 아니오로 둠.']
         ] },
+      { id: 'tax-estimate', name: '법인세 · 소득세 간이계산기', cat: '세무', sits: ['가결산기간', '신고기간'], desc: '결산 전 손익을 월할로 연환산하거나 남은 기간 매출 · 매입을 직접 넣어 올해 법인세 · 종합소득세를 미리 계산하고 가결산 보고서를 만듭니다.',
+        ver: '배포본 2 · 2-1 ver.5.0.4 기반', asOf: '2026.12.18', manual: 'tax-estimate-manual.html',
+        guide: [
+          ['이런 경우에 사용', '가결산 기간에 올해 법인세 또는 종합소득세가 얼마나 나올지 미리 보고, 목표 소득률에 맞추려면 경비가 얼마나 더 필요한지(또는 많은지) 확인할 때 씁니다. 전년과 비교한 가결산 보고서도 함께 만듭니다.'],
+          ['준비자료', '당기(1월~마감월) 손익계산서 · 제조원가명세서 엑셀(위하고 · 세무사랑에서 내려받은 .xlsx · .xls) 또는 금액, 전년 1년 결산 금액, 예상 세무조정액, 세액공제 · 감면 대상 세액, 중간예납 등 기납부세액.'],
+          ['입력 순서', '1) 첫 화면에서 상호 · 사업자번호 · 개인/법인 선택 → 2) 결산 자료 기간 확인 → 3) 손익계산서 · 원가명세서 올리기(또는 직접 입력) → 4) 남은 기간 예상 매출 · 매입이 있으면 직접 입력 → 5) 세금 계산 탭에서 세무조정 · 감면 · 세액공제 · 기납부 입력 → 6) 가결산 보고서 확인.'],
+          ['결과 확인', '위쪽 카드에 과세표준 · 결정세액 · 총 세부담 · 앞으로 낼 세액이 나옵니다. 세금 계산 탭에서 산출세액부터 지방소득세까지 순서대로, 가결산 보고서 탭에서 연환산 손익 · 수익성 지표 · 평가 문장을 봅니다.'],
+          ['주의사항 · 판단 제외 범위', '연환산은 월할 추정치입니다. 세무조정은 연간 예상액 합계로만 받고, 지방소득세는 10%로 어림합니다. 세액공제 · 감면의 최저한세 · 농특세 구분은 법령(조특법 제132조, 농특세법 제4조 · 시행령 제4조)으로 정리한 공제 · 감면 기준표를 따르고, 목록에 없는 것은 직접 입력합니다.'],
+          ['자주 하는 실수', '자료 기간(마감월)을 맞추지 않음, 전기 누계 금액을 전년 1년 금액으로 넣음, 원가명세서 없이 손익계산서만 올려 노무비가 기타 원가경비로 합쳐짐, 세액공제에 공제 대상 세액 대신 비용 금액을 넣음.']
+        ] },
       { id: 'incorporation', name: '법인전환 세금 비교 시뮬레이션', cat: '세무', sits: ['법인전환·급여설계'], desc: '개인사업자를 유지할 때와 법인으로 전환할 때의 세 부담을 비교합니다.' },
       { id: 'salary-dividend', name: '주주 급여·배당 분산 세금 시뮬레이션', cat: '세무', sits: ['법인전환·급여설계', '가결산기간'], desc: '급여와 배당 비율에 따라 달라지는 총 세 부담을 비교합니다.' },
       { id: 'income-tax-report', name: '종소세 신고 결과서', cat: '세무', sits: ['신고기간'], desc: '종합소득세 신고 결과를 안내용 문서로 정리합니다.' },
@@ -369,7 +379,7 @@ class Component extends DCLogic {
       (!sit || d.sits.indexOf(sit) >= 0) &&
       (!qq || d.name.indexOf(qq) >= 0 || d.desc.indexOf(qq) >= 0)
     );
-    const PAGE_OF = { 'employment-credit': 'employment-credit.html', 'bookkeeping': 'bookkeeping.html' };
+    const PAGE_OF = { 'employment-credit': 'employment-credit.html', 'bookkeeping': 'bookkeeping.html', 'tax-estimate': 'tax-estimate.html' };
     const hrefOf = (id) => PAGE_OF[id] || './tools/' + id + '.html';
     const open = (id) => { this.setState({ view: id }); try { window.scrollTo(0, 0); } catch (e) {} };
     const verOf = (d) => (d.ver ? d.ver + (d.asOf ? ' · ' + d.asOf + ' 기준' : '') : '준비 중');

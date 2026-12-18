@@ -1,0 +1,1639 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="yageun-templates beta">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%231B2230%22/%3E%3Cpath d=%22M9 6h10l5 5v15H9z%22 fill=%22none%22 stroke=%22%23E3A04A%22 stroke-width=%222%22/%3E%3C/svg%3E">
+<title>법인세 · 소득세 간이계산기 · 야근의 서식저장소 (BETA)</title>
+<meta name="claude:search" content="법인세 · 소득세 간이계산기 화면입니다. 첫 화면에서 상호 · 사업자번호 · 개인/법인을 고르고, 손익 자료 · 세금 계산 · 가결산 보고서 · 공제 · 감면 기준표 네 탭으로 이어집니다.">
+<meta name="description" content="법인세 · 소득세 간이계산기: 손익계산서 · 원가명세서 올리기(위하고 · 세무사랑 .xlsx · .xls), 월할 연환산과 남은 기간 직접 입력, 세액공제 · 감면 · 최저한세 · 농특세, 가결산 보고서. 입력 정보는 서버로 전송되지 않습니다. (베타)">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EF;word-break:keep-all}
+a{color:#1B2230}a:hover{color:#9A5512}
+button,select,input{font-family:inherit}
+.inp{box-sizing:border-box;width:100%;height:38px;padding:0 8px;border:1px solid #C9C2B4;border-radius:6px;background:#FFFFCC;color:#1B2230;font-size:14px}
+.inp:disabled{background:#F1EEE7;color:#8A8F99}
+.inp::placeholder{color:#8A8F99}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.card{min-width:0;background:#FFFFFF;border:1px solid #E3DED3;border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.card h2{margin:0;font-family:'IBM Plex Sans KR',sans-serif;font-size:19px}
+.card h3{margin:0;font-size:15px}
+.card p{margin:0;font-size:14px;line-height:1.7;color:#3F4654}
+.tw{position:relative;overflow-x:auto;min-width:0;max-width:100%}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.g{display:grid;align-items:center;column-gap:6px;padding:5px 6px;border-bottom:1px solid #E3DED3;font-size:13px;color:#1B2230}
+.gh{background:#1B2230;color:#F6F4EF;font-size:12px;font-weight:500;line-height:1.35;border-radius:8px 8px 0 0;border-bottom:0;padding:8px 6px}
+.gs{background:#F1EEE7;font-weight:700}
+.gt{border-top:2px solid #1B2230;font-weight:700;background:#FAF8F3}
+.g-pl{grid-template-columns:minmax(200px,1.5fr) repeat(4,minmax(128px,1fr)) 104px;min-width:960px}
+.g-map{grid-template-columns:96px minmax(170px,1.4fr) 130px 130px minmax(170px,1fr) 52px;min-width:820px}
+.g-cr{grid-template-columns:minmax(250px,2fr) 140px 130px 120px 110px minmax(150px,1fr) 36px;min-width:1080px}
+.g-rep{grid-template-columns:minmax(170px,1.3fr) repeat(3,minmax(124px,1fr)) 120px;min-width:760px}
+.g-ind{grid-template-columns:minmax(120px,1fr) 96px 96px 96px minmax(220px,2fr);min-width:700px}
+.g-rd{grid-template-columns:minmax(250px,2fr) 140px 130px 130px minmax(190px,1fr) 36px;min-width:980px}
+.g-db{grid-template-columns:58px 136px minmax(168px,1.3fr) 70px 90px 90px 74px 82px 64px minmax(220px,2fr);min-width:1110px}
+.tg{min-height:28px;padding:0 8px;border:1px solid #1B2230;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer}
+.mlabel{display:none}
+.lv1{padding-left:18px !important;color:#3F4654}
+@media (max-width:760px){
+.g-pl,.g-map,.g-cr,.g-rep,.g-ind,.g-rd,.g-db{min-width:0;grid-template-columns:1fr 1fr;row-gap:6px;padding:10px 8px}
+.g-pl.gh,.g-map.gh,.g-cr.gh,.g-rep.gh,.g-ind.gh,.g-rd.gh,.g-db.gh{display:none}
+.m2{grid-column:1/-1}.mh{display:none}.mlabel{display:inline}
+[data-l]::before{content:attr(data-l);display:block;margin-bottom:2px;font-size:11px;font-weight:500;color:#6B7280}
+.lv1{padding-left:0 !important}
+}
+.seg{display:inline-flex;align-self:flex-start;border:1px solid #1B2230;border-radius:8px;overflow:hidden;flex-wrap:wrap}
+.seg button{min-height:40px;min-width:64px;padding:0 14px;border:0;font-size:14px;font-weight:700;cursor:pointer}
+.fld{display:flex;flex-direction:column;gap:5px;min-width:0}
+.fld>label,.fld>span.l{font-size:13px;font-weight:700}
+.fld small{font-size:12px;line-height:1.5;color:#4B5563}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px 18px}
+.kv{display:grid;grid-template-columns:minmax(170px,max-content) 1fr;gap:4px 16px;font-size:14px;line-height:1.6}
+.kv dt{color:#4B5563}.kv dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;color:#1B2230}
+.kv .b{font-weight:700;color:#1B2230}
+.tag{display:inline-block;padding:1px 7px;border-radius:5px;background:#EFEAE0;font-size:11px;font-weight:700;color:#3F4654}
+.tag.o{background:#FBEBD3;color:#5B3A0C}
+.btn{min-height:40px;padding:0 14px;border:1px solid #C9C2B4;border-radius:8px;background:#FFFFFF;color:#1B2230;font-size:14px;cursor:pointer}
+.btn.dk{border-color:#1B2230;background:#1B2230;color:#FFFFFF;font-weight:700}
+.btn:disabled{opacity:.45;cursor:default}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:2px solid #1B2230}
+.tabs button{min-height:44px;padding:0 18px;border:1px solid #1B2230;border-bottom:0;border-radius:10px 10px 0 0;font-size:15px;font-weight:700;cursor:pointer}
+.bar{height:8px;border-radius:4px}
+@media print{.noprint{display:none !important}body{background:#FFFFFF}.card{border:0;padding:0}}
+</style>
+
+</head>
+<body>
+
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div style="min-height: 100vh; background: #F6F4EF; color: #1B2230; font-family: 'Noto Sans KR', system-ui, sans-serif">
+
+<div style="background: #1B2230; color: #F6F4EF">
+  <div class="noprint" style="max-width: 1240px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+    <a href="index.html#list" aria-label="야근의 서식저장소 · 서식 목록으로" style="display: flex; align-items: center; gap: 10px; color: #F6F4EF; text-decoration: none">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#1B2230"/><path d="M9 6h10l5 5v15H9z" fill="none" stroke="#E3A04A" stroke-width="2"/><path d="M12 16h9M12 20h9M12 12h5" stroke="#E3A04A" stroke-width="1.6"/></svg>
+      <span style="font-family: 'IBM Plex Sans KR', sans-serif; font-size: 17px; font-weight: 700">야근의 서식저장소</span>
+      <span style="padding: 1px 8px; border: 1px solid #E3A04A; border-radius: 999px; color: #E3A04A; font-size: 11px; font-weight: 700; letter-spacing: .04em">BETA</span>
+    </a>
+    <span style="display: flex; flex-wrap: wrap; gap: 18px"><a href="tax-estimate-manual.html" style="color: #F6F4EF; font-size: 14px; text-decoration: none">사용방법</a><a href="tax-estimate.html" style="color: #F6F4EF; font-size: 14px; text-decoration: none">간이계산기 안내로</a></span>
+  </div>
+  <div style="max-width: 1240px; margin: 0 auto; padding: 10px 32px 26px; display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 13px; color: #AEB6C2">법인세법 제55조 · 소득세법 제55조 · 조세특례제한법 제132조</span>
+    <h1 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 30px; line-height: 1.3">법인세 · 소득세 간이계산기</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #D5D9E0">결산 전 손익을 월할로 연환산하거나 남은 기간 매출 · 매입을 직접 넣어, 올해 낼 법인세 또는 종합소득세를 미리 계산합니다.</p>
+    <sc-if value="{{inMain}}" hint-placeholder-val="{{true}}">
+    <div class="noprint" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 4px">
+      <span id="tx-who" style="padding: 6px 12px; border-radius: 8px; background: #2C3546; font-size: 14px; font-weight: 500">{{whoLine}}</span>
+      <button type="button" onClick="{{goStart}}" style="min-height: 36px; padding: 0 12px; border: 1px solid #AEB6C2; border-radius: 8px; background: transparent; color: #F6F4EF; font-size: 13px; cursor: pointer">첫 화면에서 바꾸기</button>
+    </div>
+    </sc-if>
+  </div>
+</div>
+
+<sc-if value="{{inStart}}" hint-placeholder-val="{{false}}">
+<div style="max-width: 760px; margin: 0 auto; padding: 32px 24px 64px">
+  <section id="tx-start" class="card" aria-labelledby="tx-start-h" style="padding: 26px 28px; gap: 18px">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <h2 id="tx-start-h">사업자 정보</h2>
+      <p>먼저 사업자를 알려 주세요. 개인사업자는 종합소득세, 법인은 법인세로 계산 화면이 바뀝니다.</p>
+    </div>
+    <div class="fld"><label for="tx-name">상호</label><input id="tx-name" class="inp" style="height: 44px; font-size: 16px" value="{{name}}" onChange="{{onName}}" placeholder="예: ㈜야근컴퍼니"></div>
+    <div class="fld"><label for="tx-biz">사업자등록번호</label><input id="tx-biz" class="inp" style="height: 44px; font-size: 16px" value="{{biz}}" onChange="{{onBiz}}" inputmode="numeric" placeholder="000-00-00000" maxlength="12">
+      <small id="tx-biz-note" style="color: {{bizNoteFg}}">{{bizNote}}</small></div>
+    <div class="fld"><span class="l" id="tx-type-l">개인 · 법인</span>
+      <div class="seg" role="group" aria-labelledby="tx-type-l">
+        <button type="button" id="tx-type-ind" onClick="{{pickInd}}" aria-pressed="{{indP}}" style="background: {{indBg}}; color: {{indFg}}; min-width: 140px">개인사업자</button>
+        <button type="button" id="tx-type-corp" onClick="{{pickCorp}}" aria-pressed="{{corpP}}" style="background: {{corpBg}}; color: {{corpFg}}; min-width: 140px">법인</button>
+      </div>
+      <small>{{typeNote}}</small></div>
+    <div class="fld" style="max-width: 260px"><label for="tx-year">귀속연도(사업연도)</label>
+      <select id="tx-year" class="inp" style="height: 44px; font-size: 15px" value="{{yearStr}}" onChange="{{onYear}}"><sc-for list="{{yearOpts}}" as="yo" hint-placeholder-count="2"><option value="{{yo.v}}">{{yo.label}}</option></sc-for></select></div>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding-top: 4px">
+      <button type="button" id="tx-next" class="btn dk" onClick="{{goMain}}" disabled="{{cantGo}}" style="min-height: 48px; padding: 0 24px; font-size: 16px">다음 →</button>
+      <span style="font-size: 13px; color: #4B5563">{{goNote}}</span>
+    </div>
+  </section>
+</div>
+</sc-if>
+
+<sc-if value="{{inMain}}" hint-placeholder-val="{{true}}">
+<div style="max-width: 1240px; margin: 0 auto; padding: 20px 32px 56px; display: flex; flex-direction: column; gap: 18px">
+
+  <div class="noprint" style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between">
+    <p style="margin: 0; padding: 8px 16px; border: 1px solid #C9C2B4; border-radius: 10px; background: #FFFFCC; font-size: 14px; font-weight: 700">노란 칸에 입력하세요</p>
+    <p style="margin: 0; padding: 8px 16px; border-radius: 10px; background: #FBEBD3; color: #5B3A0C; font-size: 14px; font-weight: 700">참고용 · 입력 정보는 저장되지 않고 이 브라우저 안에서만 계산합니다</p>
+  </div>
+
+  <section id="tx-sum" aria-label="예상 세액" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+    <sc-for list="{{sumCards}}" as="c" hint-placeholder-count="4">
+    <div style="background: {{c.bg}}; color: {{c.fg}}; border-radius: 14px; padding: 14px 18px; display: flex; flex-direction: column; gap: 4px">
+      <span style="font-size: 13px; font-weight: 700; opacity: .8">{{c.k}}</span>
+      <output aria-live="polite" style="font-family: 'IBM Plex Sans KR', sans-serif; font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums">{{c.v}}</output>
+      <span style="font-size: 12px; opacity: .8">{{c.sub}}</span>
+    </div>
+    </sc-for>
+  </section>
+
+  <div class="tabs noprint" role="tablist" aria-label="계산 단계">
+    <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button type="button" role="tab" id="{{t.id}}" aria-selected="{{t.sel}}" onClick="{{t.go}}" style="background: {{t.bg}}; color: {{t.fg}}">{{t.label}}</button></sc-for>
+  </div>
+
+  <!-- ===== 1. 손익 자료 ===== -->
+  <sc-if value="{{tabPl}}" hint-placeholder-val="{{true}}">
+  <section class="card" aria-labelledby="tx-h-period">
+    <h2 id="tx-h-period">결산 자료 기간</h2>
+    <div class="fgrid">
+      <div class="fld"><label for="tx-from">자료 시작월</label><select id="tx-from" class="inp" value="{{fromStr}}" onChange="{{onFrom}}"><sc-for list="{{monthOpts}}" as="mo" hint-placeholder-count="12"><option value="{{mo.v}}">{{mo.label}}</option></sc-for></select></div>
+      <div class="fld"><label for="tx-to">자료 종료월(실적 마감월)</label><select id="tx-to" class="inp" value="{{toStr}}" onChange="{{onTo}}"><sc-for list="{{toOpts}}" as="mo" hint-placeholder-count="12"><option value="{{mo.v}}">{{mo.label}}</option></sc-for></select></div>
+      <div class="fld"><label for="tx-bstart">사업개시일 <span style="font-weight: 400">(올해 개업했을 때)</span></label><input id="tx-bstart" type="date" class="inp" value="{{start}}" onChange="{{onStart}}"></div>
+      <div class="fld"><label for="tx-bend">사업종료일 <span style="font-weight: 400">(폐업 · 해산할 때)</span></label><input id="tx-bend" type="date" class="inp" value="{{end}}" onChange="{{onEnd}}"></div>
+    </div>
+    <p id="tx-period-note" style="padding: 8px 12px; border-radius: 8px; background: #EEF1F5; font-size: 13px">{{periodNote}}</p>
+  </section>
+
+  <section class="card noprint" aria-labelledby="tx-h-in">
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between">
+      <h2 id="tx-h-in">손익 자료 넣기</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <button type="button" class="btn" onClick="{{loadSample}}">예시 불러오기</button>
+        <button type="button" class="btn" onClick="{{clearPl}}">손익 지우기</button>
+      </div>
+    </div>
+    <div class="seg" role="group" aria-label="자료 넣는 방법">
+      <button type="button" id="tx-in-file" onClick="{{modeFile}}" aria-pressed="{{fileP}}" style="background: {{fileBg}}; color: {{fileFg}}">손익계산서 · 원가명세서 올리기</button>
+      <button type="button" id="tx-in-direct" onClick="{{modeDirect}}" aria-pressed="{{directP}}" style="background: {{directBg}}; color: {{directFg}}">직접 입력</button>
+    </div>
+    <sc-if value="{{modeIsDirect}}" hint-placeholder-val="{{true}}"><p>아래 손익 표의 노란 칸에 <b>전년(1년)</b>과 <b>당기 실적</b>을 넣으세요. 남은 기간은 비워 두면 월할로 채워지고, 예상 매출 · 매입이 있으면 직접 넣으면 됩니다.</p></sc-if>
+    <sc-if value="{{modeIsFile}}" hint-placeholder-val="{{false}}">
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <p>위하고 · 세무사랑 등에서 내려받은 <b>손익계산서</b>와 <b>제조원가명세서(공사원가명세서)</b> 엑셀(.xlsx · .xls)을 올리면 계정을 읽어 아래 손익 표 항목에 자동으로 연결합니다. 과목별 내보내기와 인쇄 화면에서 내려받은 파일 모두 됩니다. 한 파일에 두 표가 시트로 함께 있어도 됩니다. 연결이 틀린 줄은 고쳐서 반영하세요.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center">
+        <div class="seg" role="group" aria-label="올릴 자료의 기간">
+          <button type="button" onClick="{{roleCur}}" aria-pressed="{{roleCurP}}" style="background: {{roleCurBg}}; color: {{roleCurFg}}">당기 실적({{periodShort}})</button>
+          <button type="button" onClick="{{rolePrev}}" aria-pressed="{{rolePrevP}}" style="background: {{rolePrevBg}}; color: {{rolePrevFg}}">전년 1년 결산</button>
+        </div>
+        <label style="position: relative; min-height: 44px; padding: 0 16px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; border: 1px dashed #1B2230; background: #FFFFCC; color: #1B2230">엑셀 파일 고르기<input id="tx-file" type="file" accept=".xlsx,.xls,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" onChange="{{onFile}}" aria-label="손익계산서 · 원가명세서 엑셀 파일 올리기" style="position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden"></label>
+      </div>
+      <sc-if value="{{hasImpMsg}}" hint-placeholder-val="{{false}}"><p id="tx-imp-msg" role="status" style="padding: 8px 12px; border-radius: 8px; background: {{impMsgBg}}; font-size: 13px; font-weight: 500">{{impMsg}}</p></sc-if>
+      <sc-if value="{{hasImports}}" hint-placeholder-val="{{false}}">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <sc-for list="{{impList}}" as="im" hint-placeholder-count="2">
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 12px; border: 1px solid #E3DED3; border-radius: 8px; font-size: 13px">
+          <span class="tag o">{{im.role}}</span><b>{{im.title}}</b><span style="color: #4B5563">{{im.info}}</span>
+          <button type="button" onClick="{{im.del}}" aria-label="{{im.title}} 빼기" style="margin-left: auto; min-height: 30px; padding: 0 10px; border: 1px solid #C9C2B4; border-radius: 6px; background: #FFFFFF; font-size: 12px; cursor: pointer">빼기</button>
+        </div>
+        </sc-for>
+      </div>
+      <sc-if value="{{askUsePrev}}" hint-placeholder-val="{{false}}">
+      <div style="display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center">
+        <span style="font-size: 13px; font-weight: 700">파일의 전기 금액을 전년 칸에도 넣을까요?</span>
+        <div class="seg" role="group" aria-label="전기 금액을 전년 칸에 넣기">
+          <button type="button" onClick="{{usePrevYes}}" aria-pressed="{{upYesP}}" style="background: {{upYesBg}}; color: {{upYesFg}}">넣기</button>
+          <button type="button" onClick="{{usePrevNo}}" aria-pressed="{{upNoP}}" style="background: {{upNoBg}}; color: {{upNoFg}}">넣지 않기</button>
+        </div>
+        <span style="font-size: 12px; color: #4B5563">{{usePrevNote}}</span>
+      </div>
+      </sc-if>
+      <div class="tw" role="table" aria-label="읽은 계정과 연결 항목">
+        <div class="g g-map gh" role="row"><span role="columnheader">표</span><span role="columnheader">계정</span><span role="columnheader" class="num">당기 금액</span><span role="columnheader" class="num">전기 금액</span><span role="columnheader">연결 항목</span><span role="columnheader">빼기</span></div>
+        <sc-for list="{{mapRows}}" as="m" hint-placeholder-count="6">
+        <div class="g g-map" role="row" style="background: {{m.bg}}">
+          <span role="cell" style="font-size: 12px; color: #6B7280">{{m.src}}</span>
+          <span role="cell" class="m2" style="font-weight: {{m.fw}}; padding-left: {{m.ind}}">{{m.name}}</span>
+          <span role="cell" class="num" data-l="당기">{{m.cur}}</span>
+          <span role="cell" class="num" data-l="전기">{{m.prev}}</span>
+          <span role="cell" data-l="연결 항목"><select class="inp" style="height: 32px; font-size: 13px; background: {{m.selBg}}" aria-label="{{m.name}} 연결 항목" value="{{m.t}}" onChange="{{m.onT}}"><sc-for list="{{targetOpts}}" as="o" hint-placeholder-count="19"><option value="{{o.k}}">{{o.label}}</option></sc-for></select></span>
+          <span role="cell" data-l="빼기"><button type="button" onClick="{{m.flip}}" aria-label="{{m.name}} 더하기 · 빼기 바꾸기" aria-pressed="{{m.negP}}" style="width: 40px; height: 30px; border: 1px solid #C9C2B4; border-radius: 6px; background: {{m.negBg}}; font-size: 14px; font-weight: 700; cursor: pointer">{{m.sign}}</button></span>
+        </div>
+        </sc-for>
+      </div>
+      <div id="tx-verify" style="display: flex; flex-direction: column; gap: 4px">
+        <b style="font-size: 14px">표 합계와 맞춰 보기</b>
+        <sc-for list="{{verify}}" as="v" hint-placeholder-count="3"><span style="font-size: 13px; color: {{v.fg}}; font-weight: {{v.fw}}">{{v.text}}</span></sc-for>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+        <button type="button" id="tx-apply" class="btn dk" onClick="{{applyImp}}">손익 표에 반영</button>
+        <span style="font-size: 12px; color: #4B5563">반영하면 손익 표의 {{applyWhat}} 칸을 파일 금액으로 바꿉니다.</span>
+      </div>
+      </sc-if>
+    </div>
+    </sc-if>
+  </section>
+
+  <section class="card" aria-labelledby="tx-h-pl">
+    <h2 id="tx-h-pl">손익 표 · 연환산</h2>
+    <p>{{plNote}}</p>
+    <div class="tw" role="table" aria-label="손익 표">
+      <div class="g g-pl gh" role="row"><span role="columnheader">항목</span><span role="columnheader">전년({{prevYear}}년 1년)</span><span role="columnheader">당기 실적<br>({{periodShort}})</span><span role="columnheader">남은 기간 예상<br>({{remainShort}})</span><span role="columnheader">연간 추정</span><span role="columnheader">전년 대비</span></div>
+      <sc-for list="{{plRows}}" as="p" hint-placeholder-count="20">
+      <div class="g g-pl {{p.cls}}" role="row">
+        <span role="rowheader" class="m2 {{p.lv}}"><sc-if value="{{p.nameEdit}}" hint-placeholder-val="{{false}}"><input class="inp" style="height: 32px" aria-label="{{p.nmAria}}" value="{{p.nm}}" onChange="{{p.onNm}}" placeholder="{{p.label}}"></sc-if><sc-if value="{{p.nameFix}}" hint-placeholder-val="{{true}}">{{p.label}}</sc-if><sc-if value="{{p.hasHint}}" hint-placeholder-val="{{false}}"><span style="display: block; margin-top: 2px; font-size: 11px; font-weight: 500; line-height: 1.4; color: #9A5512">{{p.hint}}</span></sc-if></span>
+        <span role="cell" data-l="전년"><sc-if value="{{p.inp}}" hint-placeholder-val="{{true}}"><input class="inp num" style="height: 32px" aria-label="{{p.label}} 전년" value="{{p.prev}}" onChange="{{p.onPrev}}" inputmode="numeric" placeholder="0"></sc-if><sc-if value="{{p.out}}" hint-placeholder-val="{{false}}"><span class="num" style="display: block">{{p.prevS}}</span></sc-if></span>
+        <span role="cell" data-l="당기 실적"><sc-if value="{{p.inp}}" hint-placeholder-val="{{true}}"><input class="inp num" style="height: 32px" aria-label="{{p.label}} 당기 실적" value="{{p.act}}" onChange="{{p.onAct}}" inputmode="numeric" placeholder="{{p.actPh}}"></sc-if><sc-if value="{{p.out}}" hint-placeholder-val="{{false}}"><span class="num" style="display: block">{{p.actS}}</span></sc-if></span>
+        <span role="cell" data-l="{{p.futL}}"><sc-if value="{{p.futOn}}" hint-placeholder-val="{{true}}"><input class="inp num" style="height: 32px; background: {{p.futBg}}" aria-label="{{p.label}} {{p.futL}}" value="{{p.fut}}" onChange="{{p.onFut}}" inputmode="numeric" placeholder="{{p.futPh}}" title="비워 두면 {{p.futPh}}"></sc-if><sc-if value="{{p.futOff}}" hint-placeholder-val="{{false}}"><span class="num" style="display: block; color: #6B7280">{{p.futS}}</span></sc-if></span>
+        <span role="cell" class="num" data-l="연간 추정" style="font-weight: 700">{{p.annS}}<sc-if value="{{p.futUsed}}" hint-placeholder-val="{{false}}"> <span class="tag o" title="남은 기간 직접 입력">입력</span></sc-if></span>
+        <span role="cell" class="num" data-l="전년 대비" style="font-size: 12px">{{p.chg}}</span>
+      </div>
+      </sc-for>
+    </div>
+  </section>
+  </sc-if>
+
+  <!-- ===== 2. 세금 계산 ===== -->
+  <sc-if value="{{tabTax}}" hint-placeholder-val="{{false}}">
+  <section class="card" aria-labelledby="tx-h-adj">
+    <h2 id="tx-h-adj">{{adjTitle}}</h2>
+    <div class="fgrid">
+      <sc-for list="{{adjFields}}" as="f" hint-placeholder-count="6">
+      <div class="fld"><label for="{{f.id}}">{{f.label}}</label><input id="{{f.id}}" class="inp {{f.cls}}" value="{{f.v}}" onChange="{{f.on}}" inputmode="decimal" placeholder="{{f.ph}}"><small>{{f.note}}</small></div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="tx-h-red">
+    <h2 id="tx-h-red">감면 · 최저한세</h2>
+    <div class="fgrid">
+      <div class="fld"><span class="l" id="tx-red-l">감면 종류</span>
+        <div class="seg" role="group" aria-labelledby="tx-red-l">
+          <button type="button" onClick="{{redSme}}" aria-pressed="{{redSmeP}}" style="background: {{redSmeBg}}; color: {{redSmeFg}}">중특감 · 제7조</button>
+          <button type="button" onClick="{{redNew}}" aria-pressed="{{redNewP}}" style="background: {{redNewBg}}; color: {{redNewFg}}">창중감 · 제6조</button>
+        </div>
+        <small>{{redNote}}</small></div>
+      <div class="fld"><label for="tx-red-rate">감면율</label><span style="position: relative; display: block"><input id="tx-red-rate" class="inp num" style="padding-right: 34px" value="{{reduceRate}}" onChange="{{onRedRate}}" inputmode="decimal" aria-label="감면율(%)" placeholder="예: 10 · 20 · 30 · 50 · 100"><span aria-hidden="true" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 15px; font-weight: 500; color: #1B2230; pointer-events: none">%</span></span><small>감면을 받지 않으면 비워 두세요. 100%이면 최저한세를 적용하지 않습니다.</small></div>
+      <div class="fld"><label for="tx-excl">감면배제 소득</label><input id="tx-excl" class="inp num" value="{{excl}}" onChange="{{onExcl}}" inputmode="numeric" placeholder="{{exclPh}}"><small>{{exclNote}}</small></div>
+      <sc-if value="{{isCorp}}" hint-placeholder-val="{{true}}">
+      <div class="fld"><label for="tx-minrate">최저한세 구분</label><select id="tx-minrate" class="inp" value="{{minRate}}" onChange="{{onMinRate}}"><sc-for list="{{minOpts}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.label}}</option></sc-for></select><small>조세특례제한법 제132조① · 과세표준에 곱합니다.</small></div>
+      </sc-if>
+      <sc-if value="{{isInd}}" hint-placeholder-val="{{false}}">
+      <div class="fld"><span class="l" id="tx-sme-l">중소기업인가요?</span>
+        <div class="seg" role="group" aria-labelledby="tx-sme-l">
+          <button type="button" onClick="{{smeYes}}" aria-pressed="{{smeYesP}}" style="background: {{smeYesBg}}; color: {{smeYesFg}}">예</button>
+          <button type="button" onClick="{{smeNo}}" aria-pressed="{{smeNoP}}" style="background: {{smeNoBg}}; color: {{smeNoFg}}">아니오</button>
+        </div>
+        <small>최저한세는 사업소득 산출세액의 35%(3천만원 초과분 45%, 조특법 제132조②). 중소기업이 아니면 연구 · 인력개발비 세액공제도 최저한세를 적용합니다.</small></div>
+      </sc-if>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding-top: 6px; border-top: 1px solid #E3DED3">
+      <h3>그 밖의 감면</h3>
+      <button type="button" class="btn" onClick="{{addReduce}}">감면 추가</button>
+    </div>
+    <p style="font-size: 13px">중소기업특별세액감면 · 창업중소기업세액감면 말고 받는 감면이 있으면 감면세액을 넣으세요. 목록에 없으면 '직접 입력'으로 이름과 최저한세 · 농특세 구분을 고릅니다(판단 기준은 4번 탭).</p>
+    <sc-if value="{{hasReduces}}" hint-placeholder-val="{{false}}">
+    <div class="tw" role="table" aria-label="그 밖의 감면">
+      <div class="g g-rd gh" role="row"><span role="columnheader">감면 종류</span><span role="columnheader" class="num">감면 대상 세액</span><span role="columnheader" class="num">감면 적용액</span><span role="columnheader" class="num">최저한세 · 한도로<br>빠진 금액</span><span role="columnheader">구분</span><span role="columnheader"><span class="sr">삭제</span></span></div>
+      <sc-for list="{{rdRows}}" as="c" hint-placeholder-count="1">
+      <div class="g g-rd" role="row">
+        <span role="cell" class="m2" style="display: flex; flex-direction: column; gap: 4px"><select class="inp" style="height: 34px; font-size: 13px" aria-label="{{c.no}}번 감면 종류" value="{{c.id}}" onChange="{{c.onId}}"><sc-for list="{{rdOpts}}" as="o" hint-placeholder-count="2"><option value="{{o.id}}">{{o.label}}</option></sc-for></select><sc-if value="{{c.custom}}" hint-placeholder-val="{{false}}"><input class="inp" style="height: 32px" aria-label="{{c.no}}번 감면 이름" value="{{c.name}}" onChange="{{c.onName}}" placeholder="감면 이름(예: 농공단지 입주기업 감면)"></sc-if></span>
+        <span role="cell" data-l="감면 대상 세액"><input class="inp num" style="height: 34px" aria-label="{{c.no}}번 감면 대상 세액" value="{{c.amt}}" onChange="{{c.onAmt}}" inputmode="numeric" placeholder="0"></span>
+        <span role="cell" class="num" data-l="감면 적용액" style="font-weight: 700">{{c.used}}</span>
+        <span role="cell" class="num" data-l="빠진 금액">{{c.cut}}</span>
+        <span role="cell" class="m2" style="display: flex; flex-wrap: wrap; gap: 4px; align-items: center"><button type="button" class="tg" onClick="{{c.flipMin}}" aria-pressed="{{c.minP}}" aria-label="{{c.no}}번 감면 최저한세 적용 바꾸기" style="background: {{c.minBg}}">{{c.minT}}</button><button type="button" class="tg" onClick="{{c.flipNong}}" aria-pressed="{{c.nongP}}" aria-label="{{c.no}}번 감면 농특세 바꾸기" style="background: {{c.nongBg}}">{{c.nongT}}</button><sc-if value="{{c.changed}}" hint-placeholder-val="{{false}}"><span class="tag" style="background: #FDECEC; color: #9A1B1B">기준표와 다름</span><button type="button" class="tg" onClick="{{c.reset}}" aria-label="{{c.no}}번 감면 기준표대로 되돌리기" style="background: #FFFFFF; border-style: dashed">기준표대로</button></sc-if></span>
+        <span role="cell" class="m2"><button type="button" onClick="{{c.del}}" aria-label="{{c.no}}번 감면 삭제" style="width: 32px; height: 32px; border: 1px solid #C9C2B4; border-radius: 6px; background: #FFFFFF; cursor: pointer">×</button></span>
+      </div>
+      </sc-for>
+    </div>
+    </sc-if>
+  </section>
+
+  <section class="card" aria-labelledby="tx-h-cr">
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between">
+      <h2 id="tx-h-cr">세액공제</h2>
+      <button type="button" class="btn dk" onClick="{{addCredit}}">공제 추가</button>
+    </div>
+    <p>공제 종류마다 <b>공제 대상 세액(이월분 포함)</b>을 넣으세요. 최저한세 적용 · 농특세 과세 여부는 법령으로 정리한 4번 탭 '공제 · 감면 기준표'를 따르고{{crCorpNote}}, 목록에 없는 공제는 '직접 입력'으로 이름과 구분을 고릅니다. 기준표 구분이 사정과 다르면 구분 버튼을 눌러 바꾸면 되고, 바꾼 줄에는 '기준표와 다름'이 붙습니다. 공제세액은 최저한세 적용 공제 → 미적용 공제 순서로 자동 배분하며, 신고서대로 나누려면 '공제세액 직접'에 넣으세요.</p>
+    <div class="tw" role="table" aria-label="세액공제">
+      <div class="g g-cr gh" role="row"><span role="columnheader">공제 종류</span><span role="columnheader" class="num">공제 대상 세액</span><span role="columnheader" class="num">공제세액 직접<br>(선택)</span><span role="columnheader" class="num">공제세액</span><span role="columnheader" class="num">이월 예상</span><span role="columnheader">구분</span><span role="columnheader"><span class="sr">삭제</span></span></div>
+      <sc-for list="{{crRows}}" as="c" hint-placeholder-count="2">
+      <div class="g g-cr" role="row">
+        <span role="cell" class="m2" style="display: flex; flex-direction: column; gap: 4px"><select class="inp" style="height: 34px; font-size: 13px" aria-label="{{c.no}}번 공제 종류" value="{{c.id}}" onChange="{{c.onId}}"><sc-for list="{{crOpts}}" as="o" hint-placeholder-count="13"><option value="{{o.id}}">{{o.label}}</option></sc-for></select><sc-if value="{{c.custom}}" hint-placeholder-val="{{false}}"><input class="inp" style="height: 32px" aria-label="{{c.no}}번 공제 이름" value="{{c.name}}" onChange="{{c.onName}}" placeholder="공제 이름(예: 제3자물류비용 세액공제)"></sc-if></span>
+        <span role="cell" data-l="공제 대상 세액"><input class="inp num" style="height: 34px" aria-label="{{c.no}}번 공제 대상 세액" value="{{c.amt}}" onChange="{{c.onAmt}}" inputmode="numeric" placeholder="0"></span>
+        <span role="cell" data-l="공제세액 직접(선택)"><input class="inp num" style="height: 34px" aria-label="{{c.no}}번 공제세액 직접" value="{{c.man}}" onChange="{{c.onMan}}" inputmode="numeric" placeholder="자동"></span>
+        <span role="cell" class="num" data-l="공제세액" style="font-weight: 700">{{c.used}}</span>
+        <span role="cell" class="num" data-l="이월 예상">{{c.carry}}</span>
+        <span role="cell" class="m2" style="display: flex; flex-wrap: wrap; gap: 4px; align-items: center"><button type="button" class="tg" onClick="{{c.flipMin}}" aria-pressed="{{c.minP}}" aria-label="{{c.no}}번 공제 최저한세 적용 바꾸기" style="background: {{c.minBg}}">{{c.minT}}</button><button type="button" class="tg" onClick="{{c.flipNong}}" aria-pressed="{{c.nongP}}" aria-label="{{c.no}}번 공제 농특세 바꾸기" style="background: {{c.nongBg}}">{{c.nongT}}</button><sc-if value="{{c.bizOn}}" hint-placeholder-val="{{false}}"><button type="button" class="tg" onClick="{{c.flipBiz}}" aria-pressed="{{c.bizP}}" aria-label="{{c.no}}번 공제 사업소득분 바꾸기" style="background: {{c.bizBg}}">{{c.bizT}}</button></sc-if><sc-if value="{{c.changed}}" hint-placeholder-val="{{false}}"><span class="tag" style="background: #FDECEC; color: #9A1B1B">기준표와 다름</span><button type="button" class="tg" onClick="{{c.reset}}" aria-label="{{c.no}}번 공제 기준표대로 되돌리기" style="background: #FFFFFF; border-style: dashed">기준표대로</button></sc-if></span>
+        <span role="cell" class="m2"><button type="button" onClick="{{c.del}}" aria-label="{{c.no}}번 공제 삭제" style="width: 32px; height: 32px; border: 1px solid #C9C2B4; border-radius: 6px; background: #FFFFFF; cursor: pointer">×</button></span>
+      </div>
+      </sc-for>
+      <div class="g g-cr gt" role="row"><span role="cell" class="m2">합계</span><span role="cell" class="num" data-l="공제 대상 세액">{{crAmtSum}}</span><span role="cell" class="mh"></span><span role="cell" class="num" data-l="공제세액" id="tx-cr-used">{{crUsedSum}}</span><span role="cell" class="num" data-l="이월 예상">{{crCarrySum}}</span><span role="cell" class="m2" style="font-size: 12px; font-weight: 500">{{crCutNote}}</span><span role="cell" class="mh"></span></div>
+    </div>
+    <sc-if value="{{crMismatch}}" hint-placeholder-val="{{false}}"><p role="alert" style="padding: 8px 12px; border-radius: 8px; background: #FDECEC; color: #9A1B1B; font-size: 13px; font-weight: 500">{{crMismatchText}}</p></sc-if>
+  </section>
+
+  <section class="card" aria-labelledby="tx-h-paid">
+    <h2 id="tx-h-paid">기납부세액</h2>
+    <div class="fgrid">
+      <sc-for list="{{paidFields}}" as="f" hint-placeholder-count="2">
+      <div class="fld"><label for="{{f.id}}">{{f.label}}</label><input id="{{f.id}}" class="inp num" value="{{f.v}}" onChange="{{f.on}}" inputmode="numeric" placeholder="0"><small>{{f.note}}</small></div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="tx-h-res">
+    <h2 id="tx-h-res">{{resTitle}}</h2>
+    <dl id="tx-res" class="kv" style="max-width: 640px"><sc-for list="{{resRows}}" as="r" hint-placeholder-count="14"><dt class="{{r.cls}}">{{r.k}}</dt><dd class="{{r.cls}}">{{r.v}}</dd></sc-for></dl>
+    <sc-for list="{{taxWarns}}" as="w" hint-placeholder-count="1"><p role="note" style="padding: 8px 12px; border-radius: 8px; background: #FBEBD3; color: #5B3A0C; font-size: 13px">{{w}}</p></sc-for>
+  </section>
+  </sc-if>
+
+  <!-- ===== 3. 가결산 보고서 ===== -->
+  <sc-if value="{{tabRep}}" hint-placeholder-val="{{false}}">
+  <section class="card" aria-labelledby="tx-h-rep">
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; justify-content: space-between">
+      <div style="display: flex; flex-direction: column; gap: 4px"><h2 id="tx-h-rep">{{repTitle}}</h2><span style="font-size: 13px; color: #4B5563">{{repSub}}</span></div>
+      <button type="button" class="btn noprint" onClick="{{print}}">인쇄 · PDF 저장</button>
+    </div>
+    <div class="tw" role="table" aria-label="가결산 손익">
+      <div class="g g-rep gh" role="row"><span role="columnheader">항목</span><span role="columnheader" class="num">{{year}}년 {{periodShort}}</span><span role="columnheader" class="num">연환산</span><span role="columnheader" class="num">{{prevYear}}년</span><span role="columnheader" class="num">증감율</span></div>
+      <sc-for list="{{repRows}}" as="r" hint-placeholder-count="20">
+      <div class="g g-rep {{r.cls}}" role="row"><span role="rowheader" class="m2 {{r.lv}}">{{r.k}}</span><span role="cell" class="num" data-l="당기">{{r.d}}</span><span role="cell" class="num" data-l="연환산">{{r.e}}</span><span role="cell" class="num" data-l="전년">{{r.f}}</span><span role="cell" class="num" data-l="증감율" style="font-size: 12px">{{r.g}}</span></div>
+      </sc-for>
+    </div>
+    <p style="font-size: 12px">※ 연환산은 월할하여 사업 개월 수를 곱한 금액이며, 남은 기간을 직접 넣은 항목은 실적에 그 금액을 더했습니다. 퇴직급여는 퇴직연금을 포함합니다.</p>
+  </section>
+  <section class="card" aria-labelledby="tx-h-ind">
+    <h2 id="tx-h-ind">주요 수익성 지표 · 전년 대비</h2>
+    <div class="tw" role="table" aria-label="주요 수익성 지표">
+      <div class="g g-ind gh" role="row"><span role="columnheader">지표</span><span role="columnheader" class="num">{{prevYear}}년</span><span role="columnheader" class="num">{{year}}년 연환산</span><span role="columnheader" class="num">차이(%p)</span><span role="columnheader">비교</span></div>
+      <sc-for list="{{indRows}}" as="r" hint-placeholder-count="5">
+      <div class="g g-ind" role="row"><span role="rowheader" class="m2" style="font-weight: 700">{{r.k}}</span><span role="cell" class="num" data-l="전년">{{r.f}}</span><span role="cell" class="num" data-l="연환산">{{r.e}}</span><span role="cell" class="num" data-l="차이(%p)" style="color: {{r.dfg}}; font-weight: 700">{{r.d}}</span>
+        <span role="cell" class="m2" style="display: flex; flex-direction: column; gap: 3px"><span style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: #6B7280"><span style="width: 34px">전년</span><span class="bar" style="width: {{r.fw}}; background: #AEB6C2"></span></span><span style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: #6B7280"><span style="width: 34px">올해</span><span class="bar" style="width: {{r.ew}}; background: #E3A04A"></span></span></span></div>
+      </sc-for>
+    </div>
+    <p style="font-size: 12px">산식: 각 금액 ÷ 매출액. 매출총이익 = 매출액 − 매출원가. 원가율 · 판관비율은 낮을수록, 이익률은 높을수록 개선입니다.</p>
+  </section>
+  <section class="card" aria-labelledby="tx-h-rev">
+    <h2 id="tx-h-rev">손익 및 수익성 분석 · 평가</h2>
+    <sc-for list="{{reviews}}" as="r" hint-placeholder-count="3">
+    <div style="display: flex; flex-direction: column; gap: 4px; padding: 10px 0; border-top: 1px solid #E3DED3"><b style="font-size: 14px">{{r.t}}</b><p class="tx-review">{{r.s}}</p></div>
+    </sc-for>
+  </section>
+  </sc-if>
+
+  <!-- ===== 4. 공제 · 감면 기준표 ===== -->
+  <sc-if value="{{tabDb}}" hint-placeholder-val="{{false}}">
+  <section class="card" aria-labelledby="tx-h-db">
+    <h2 id="tx-h-db">공제 · 감면 기준표</h2>
+    <p>최저한세 적용 여부는 조세특례제한법 제132조(①법인 · ②개인, 3호 세액공제 · 4호 세액감면)에 열거됐는지로, 농특세는 농어촌특별세법 제5조①1호(조특법 감면세액 × 20%)를 원칙으로 같은 법 제4조와 시행령 제4조⑦1호에 열거된 비과세인지로 정했습니다. 계산기는 이 표를 그대로 씁니다. 자주 쓰는 공제 · 감면만 실었고, 나머지는 세금 계산 탭에서 '직접 입력'으로 넣습니다.</p>
+    <p id="tx-db-asof" style="padding: 8px 12px; border-radius: 8px; background: #EEF1F5; font-size: 13px">법령 기준: {{dbAsof}}</p>
+    <div class="tw" role="table" aria-label="공제 · 감면 기준표">
+      <div class="g g-db gh" role="row"><span role="columnheader">구분</span><span role="columnheader">법령 · 조항</span><span role="columnheader">이름</span><span role="columnheader">대상</span><span role="columnheader">최저한세<br>(개인)</span><span role="columnheader">최저한세<br>(법인)</span><span role="columnheader">농특세</span><span role="columnheader">사업소득분만<br>(개인)</span><span role="columnheader">계산</span><span role="columnheader">근거 · 비고</span></div>
+      <sc-for list="{{dbRows}}" as="d" hint-placeholder-count="25">
+      <div class="g g-db" role="row" style="background: {{d.bg}}">
+        <span role="cell" data-l="구분" style="font-weight: 700">{{d.kind}}</span>
+        <span role="cell" data-l="법령 · 조항">{{d.law}}</span>
+        <span role="rowheader" class="m2" style="font-weight: 700">{{d.name}}</span>
+        <span role="cell" data-l="대상">{{d.who}}</span>
+        <span role="cell" data-l="최저한세(개인)">{{d.minI}}</span>
+        <span role="cell" data-l="최저한세(법인)">{{d.minC}}</span>
+        <span role="cell" data-l="농특세">{{d.nong}}</span>
+        <span role="cell" data-l="사업소득분만(개인)">{{d.biz}}</span>
+        <span role="cell" data-l="계산"><span class="tag {{d.useCls}}">{{d.use}}</span></span>
+        <span role="cell" class="m2" style="font-size: 12px; line-height: 1.5; color: #3F4654">{{d.basis}}</span>
+      </div>
+      </sc-for>
+    </div>
+  </section>
+  <section class="card" aria-labelledby="tx-h-dbg">
+    <h2 id="tx-h-dbg">직접 입력할 때 판단 기준</h2>
+    <p>목록에 없는 공제 · 감면은 아래 조문 열거를 보고 최저한세 적용 · 농특세 과세 여부를 고르세요.</p>
+    <dl style="margin: 0; display: flex; flex-direction: column; gap: 10px"><sc-for list="{{dbGuide}}" as="gd" hint-placeholder-count="5"><div><dt style="font-size: 14px; font-weight: 700">{{gd.k}}</dt><dd style="margin: 2px 0 0; font-size: 13px; line-height: 1.7; color: #3F4654">{{gd.v}}</dd></div></sc-for></dl>
+  </section>
+  </sc-if>
+
+  <section class="card noprint" aria-labelledby="tx-h-note">
+    <h2 id="tx-h-note">확인할 점 · 계산하지 않는 것</h2>
+    <ul style="margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.8; color: #3F4654">
+      <sc-for list="{{notes}}" as="n" hint-placeholder-count="4"><li>{{n}}</li></sc-for>
+    </ul>
+  </section>
+</div>
+</sc-if>
+
+<div style="border-top: 1px solid #E3DED3">
+  <div style="max-width: 1240px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #4B5563">
+    <span>야근의 서식저장소 · 법인세 · 소득세 간이계산기 (배포본 2 · 2-1 ver.5.0.4 기반)</span>
+    <a href="https://blog.naver.com/jeno7304">blog.naver.com/jeno7304</a>
+  </div>
+</div>
+
+</div>
+</template>
+<noscript><p style="padding:24px">이 페이지는 자바스크립트가 필요합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</p></noscript>
+<script>
+/* 야근의 서식저장소 · 독립 실행기 (Claude 없이 일반 브라우저에서 계산기 화면을 그립니다)
+   - <template id="dc-tpl"> 안의 화면 정의를 읽어 {{값}}을 채우고, <sc-for>(반복) · <sc-if>(조건)을 처리합니다.
+   - 상태가 바뀌면 화면을 다시 만들되, 기존 요소를 최대한 재사용해 입력 중인 칸의 커서가 튀지 않게 합니다. */
+(function () {
+  'use strict';
+  var HOLE = /\{\{\s*([\w.$]+)\s*\}\}/g;
+  var PURE = /^\{\{\s*([\w.$]+)\s*\}\}$/;
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var comp = null, root = null, tpl = null, pending = false;
+
+  function lookup(path, scope) {
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    var ks = path.split('.'), v = scope[ks[0]];
+    for (var i = 1; i < ks.length; i++) { if (v == null) return undefined; v = v[ks[i]]; }
+    return v;
+  }
+  function fill(str, scope) {
+    return str.replace(HOLE, function (_, p) { var v = lookup(p, scope); return v == null || typeof v === 'function' ? '' : String(v); });
+  }
+  function child(scope, name, val) { var s = Object.create(scope); s[name] = val; return s; }
+
+  function buildList(nodes, scope, svg, out) {
+    for (var i = 0; i < nodes.length; i++) build(nodes[i], scope, svg, out);
+    return out;
+  }
+  function build(node, scope, svg, out) {
+    if (node.nodeType === 3) { out.push(document.createTextNode(fill(node.data, scope))); return; }
+    if (node.nodeType !== 1) return;
+    var tag = node.localName;
+    if (tag === 'sc-for') {
+      var m = PURE.exec(node.getAttribute('list') || ''); var list = m ? lookup(m[1], scope) : null; var as = node.getAttribute('as') || 'item';
+      (list || []).forEach(function (it, idx) { var s = child(scope, as, it); s.$index = idx; buildList(node.childNodes, s, svg, out); });
+      return;
+    }
+    if (tag === 'sc-if') {
+      var mv = PURE.exec(node.getAttribute('value') || '');
+      if (mv && lookup(mv[1], scope)) buildList(node.childNodes, scope, svg, out);
+      return;
+    }
+    var isSvg = svg || tag === 'svg';
+    var el = isSvg ? document.createElementNS(SVG_NS, node.nodeName.toLowerCase() === node.localName ? node.localName : node.nodeName) : document.createElement(tag);
+    var h = {}, val, hasVal = false;
+    for (var a = 0; a < node.attributes.length; a++) {
+      var at = node.attributes[a], name = at.name, raw = at.value;
+      if (name.indexOf('hint-') === 0) continue;
+      var pm = PURE.exec(raw);
+      if (/^on(click|change|input)$/.test(name)) {
+        var fn = pm ? lookup(pm[1], scope) : null; if (typeof fn !== 'function') continue;
+        var ev = name.slice(2);
+        if (ev === 'change' && (tag === 'textarea' || (tag === 'input' && !/^(checkbox|radio|file)$/i.test(node.getAttribute('type') || '')))) ev = 'input';
+        h[ev] = fn; continue;
+      }
+      if (name === 'value' && (tag === 'input' || tag === 'select' || tag === 'textarea')) { val = pm ? lookup(pm[1], scope) : fill(raw, scope); hasVal = true; continue; }
+      if (pm && (name === 'disabled' || name === 'checked' || name === 'selected' || name === 'readonly' || name === 'hidden')) {
+        if (lookup(pm[1], scope)) el.setAttribute(name, ''); continue;
+      }
+      el.setAttribute(name, pm ? (function (v) { return v == null ? '' : String(v); })(lookup(pm[1], scope)) : fill(raw, scope));
+    }
+    el.__h = h;
+    var kids = buildList((tag === 'template' ? node.content : node).childNodes, scope, isSvg && tag !== 'foreignObject', []);
+    for (var k = 0; k < kids.length; k++) el.appendChild(kids[k]);
+    if (hasVal) { el.__v = val; setVal(el, val); }
+    out.push(el);
+  }
+  function setVal(el, v) {
+    if (el.type === 'file') return;
+    var s = v == null ? '' : String(v);
+    if (el.value !== s) el.value = s;
+  }
+
+  function same(o, n) {
+    if (o.nodeType !== n.nodeType) return false;
+    if (o.nodeType !== 1) return true;
+    return o.nodeName === n.nodeName && (o.getAttribute('type') || '') === (n.getAttribute('type') || '');
+  }
+  function patch(o, n) {
+    if (o.nodeType === 3) { if (o.data !== n.data) o.data = n.data; return; }
+    var i, at;
+    for (i = o.attributes.length - 1; i >= 0; i--) { at = o.attributes[i]; if (!n.hasAttribute(at.name)) o.removeAttribute(at.name); }
+    for (i = 0; i < n.attributes.length; i++) { at = n.attributes[i]; if (o.getAttribute(at.name) !== at.value) o.setAttribute(at.name, at.value); }
+    o.__h = n.__h;
+    morph(o, Array.prototype.slice.call(n.childNodes));
+    if ('__v' in n) { o.__v = n.__v; setVal(o, n.__v); }
+  }
+  function morph(parent, kids) {
+    for (var i = 0; i < kids.length; i++) {
+      var o = parent.childNodes[i], n = kids[i];
+      if (!o) parent.appendChild(n);
+      else if (same(o, n)) patch(o, n);
+      else parent.replaceChild(n, o);
+    }
+    while (parent.childNodes.length > kids.length) parent.removeChild(parent.lastChild);
+  }
+
+  function render() {
+    pending = false;
+    var vals = comp.renderVals();
+    morph(root, buildList(tpl.content.childNodes, vals, false, []));
+  }
+  function schedule() { if (!pending) { pending = true; Promise.resolve().then(render); } }
+
+  window.DCLogic = function DCLogic(props) { this.props = props || {}; this.state = {}; };
+  window.DCLogic.prototype.setState = function (p) {
+    var next = typeof p === 'function' ? p(this.state) : p;
+    this.state = Object.assign({}, this.state, next);
+    if (comp === this) schedule();
+  };
+
+  function dispatch(type) {
+    return function (e) {
+      for (var el = e.target; el && el !== root.parentNode; el = el.parentNode) {
+        if (el.__h && el.__h[type]) { el.__h[type].call(null, e); return; }
+      }
+    };
+  }
+
+  window.DCStart = function (Component, props) {
+    tpl = document.getElementById('dc-tpl');
+    root = document.getElementById('dc-root');
+    comp = new Component(props || {}); window.__dc = comp;
+    ['click', 'change', 'input'].forEach(function (t) { root.addEventListener(t, dispatch(t)); });
+    render();
+  };
+})();
+
+</script>
+<script>
+
+// ===== 엑셀 읽기: 근로자 정보 시트의 노란 칸 =====
+async function unzipMap(u8) {
+  const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength); let e = -1;
+  for (let i = u8.length - 22; i >= Math.max(0, u8.length - 70000); i--) if (dv.getUint32(i, true) === 0x06054b50) { e = i; break; }
+  if (e < 0) throw new Error('zip');
+  const cnt = dv.getUint16(e + 10, true); let p = dv.getUint32(e + 16, true); const dec = new TextDecoder(); const out = {};
+  for (let k = 0; k < cnt; k++) {
+    const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true), nlen = dv.getUint16(p + 28, true), xlen = dv.getUint16(p + 30, true), clen = dv.getUint16(p + 32, true), lo = dv.getUint32(p + 42, true);
+    const name = dec.decode(u8.subarray(p + 46, p + 46 + nlen)); p += 46 + nlen + xlen + clen;
+    if (!/\.(xml|rels)$/i.test(name)) continue;
+    const ds = lo + 30 + dv.getUint16(lo + 26, true) + dv.getUint16(lo + 28, true); const raw = u8.subarray(ds, ds + csize);
+    if (method === 0) out[name.replace(/^\//, '')] = dec.decode(raw);
+    else if (method === 8) { const st = new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw')); out[name.replace(/^\//, '')] = await new Response(st).text(); }
+  }
+  return out;
+}
+const xmlDoc = (t) => new DOMParser().parseFromString(t, 'application/xml');
+const byTag = (node, tag) => Array.prototype.filter.call(node.getElementsByTagName('*'), (n) => n.localName === tag);
+// 시트 이름으로 셀 값 지도 {A6: '값'} 를 돌려줍니다.
+function readSheet(files, sheetName) {
+  const wb = xmlDoc(files['xl/workbook.xml'] || '');
+  const sh = byTag(wb, 'sheet').find((s) => s.getAttribute('name') === sheetName); if (!sh) return null;
+  const rid = sh.getAttribute('r:id') || sh.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id');
+  const rels = xmlDoc(files['xl/_rels/workbook.xml.rels'] || '');
+  const rel = byTag(rels, 'Relationship').find((r) => r.getAttribute('Id') === rid); if (!rel) return null;
+  let target = rel.getAttribute('Target').replace(/^\//, ''); if (!target.startsWith('xl/')) target = 'xl/' + target;
+  const sst = files['xl/sharedStrings.xml'] ? byTag(xmlDoc(files['xl/sharedStrings.xml']), 'si').map((si) => byTag(si, 't').filter((t) => !byTag(si, 'rPh').some((ph) => ph.contains(t))).map((t) => t.textContent).join('')) : [];
+  const doc = xmlDoc(files[target] || ''); const cells = {};
+  byTag(doc, 'c').forEach((c) => {
+    const r = c.getAttribute('r'), t = c.getAttribute('t'); const v = byTag(c, 'v')[0];
+    let val = '';
+    if (t === 's') val = v ? (sst[+v.textContent] || '') : '';
+    else if (t === 'inlineStr') val = byTag(c, 't').map((x) => x.textContent).join('');
+    else if (t === 'b') val = v ? (v.textContent === '1' ? 'TRUE' : 'FALSE') : '';
+    else val = v ? v.textContent : '';
+    cells[r] = { v: val, num: !t || t === 'n' };
+  });
+  return cells;
+}
+// 날짜 칸: 20250331 · 2025-03-31 · 2025.3.31 · 엑셀 날짜 숫자 모두 YYYYMMDD 로
+function normDate(cell) {
+  if (!cell) return '';
+  let s = String(cell.v || '').trim(); if (!s) return '';
+  if (cell.num && /^\d+(\.\d+)?$/.test(s) && Number(s) > 0 && Number(s) < 100000) { const d = new Date(Date.UTC(1899, 11, 30) + Math.floor(Number(s)) * 86400000); return d.toISOString().slice(0, 10).replace(/-/g, ''); }
+  const m = s.match(/^(\d{4})\D+(\d{1,2})\D+(\d{1,2})/); if (m) return m[1] + m[2].padStart(2, '0') + m[3].padStart(2, '0');
+  const t = s.replace(/[^0-9]/g, ''); return t.length >= 8 ? t.slice(0, 8) : s;
+}
+const cellText = (cell) => (cell ? String(cell.v == null ? '' : cell.v).trim() : '');
+
+
+// ===== 엑셀 97-2003(.xls) 읽기: 복합 문서(CFB) → Workbook 스트림 → BIFF8/BIFF5 셀 값 =====
+// 세무사랑 · 위하고 등이 내려 주는 .xls 의 셀 값만 읽습니다(서식 · 수식은 읽지 않고 저장된 결과값을 씁니다).
+// 돌려주는 모양은 xlsx-reader 의 readSheet 와 같습니다: [{ name, cells: { A1: { v, num } } }]
+function cfbStreams(u8) {
+  const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+  const sig = [0xD0, 0xCF, 0x11, 0xE0, 0xA1, 0xB1, 0x1A, 0xE1];
+  if (u8.length < 512 || sig.some((b, i) => u8[i] !== b)) throw new Error('cfb');
+  const ssz = 1 << dv.getUint16(0x1E, true), msz = 1 << dv.getUint16(0x20, true);
+  const nFat = dv.getUint32(0x2C, true), dir0 = dv.getUint32(0x30, true), cutoff = dv.getUint32(0x38, true);
+  const mfat0 = dv.getUint32(0x3C, true), nMfat = dv.getUint32(0x40, true);
+  let difat = dv.getUint32(0x44, true); const nDifat = dv.getUint32(0x48, true);
+  const off = (id) => (id + 1) * ssz;
+  const END = 0xFFFFFFFE, FREE = 0xFFFFFFFF;
+  const fatIds = [];
+  for (let i = 0; i < 109 && fatIds.length < nFat; i++) { const id = dv.getUint32(0x4C + i * 4, true); if (id !== FREE) fatIds.push(id); }
+  for (let k = 0; k < nDifat && difat !== END && difat !== FREE && fatIds.length < nFat; k++) {
+    const per = ssz / 4 - 1; for (let i = 0; i < per && fatIds.length < nFat; i++) { const id = dv.getUint32(off(difat) + i * 4, true); if (id !== FREE) fatIds.push(id); }
+    difat = dv.getUint32(off(difat) + per * 4, true);
+  }
+  const fat = [];
+  fatIds.forEach((id) => { for (let i = 0; i < ssz / 4; i++) { const p = off(id) + i * 4; fat.push(p + 4 <= u8.length ? dv.getUint32(p, true) : END); } });
+  const chain = (start, tbl) => { const out = []; let s = start; const seen = new Set(); while (s !== END && s !== FREE && s < tbl.length && !seen.has(s)) { seen.add(s); out.push(s); s = tbl[s]; } return out; };
+  const readBig = (start, size) => { const ids = chain(start, fat); const out = new Uint8Array(ids.length * ssz); ids.forEach((id, i) => out.set(u8.subarray(off(id), Math.min(off(id) + ssz, u8.length)), i * ssz)); return size == null ? out : out.subarray(0, size); };
+  const dirB = readBig(dir0);
+  const ddv = new DataView(dirB.buffer, dirB.byteOffset, dirB.byteLength);
+  const ents = [];
+  for (let p = 0; p + 128 <= dirB.length; p += 128) {
+    const nl = ddv.getUint16(p + 0x40, true); let name = '';
+    for (let i = 0; i + 1 < Math.min(nl, 64) - 1; i += 2) name += String.fromCharCode(ddv.getUint16(p + i, true));
+    ents.push({ name, type: dirB[p + 0x42], start: ddv.getUint32(p + 0x74, true), size: ddv.getUint32(p + 0x78, true) });
+  }
+  const root = ents[0] || { start: END, size: 0 };
+  const mini = root.start !== END ? readBig(root.start, root.size) : new Uint8Array(0);
+  const mfatB = nMfat ? readBig(mfat0) : new Uint8Array(0); const mdv = new DataView(mfatB.buffer, mfatB.byteOffset, mfatB.byteLength);
+  const mfat = []; for (let i = 0; i + 4 <= mfatB.length; i += 4) mfat.push(mdv.getUint32(i, true));
+  const readMini = (start, size) => { const ids = chain(start, mfat); const out = new Uint8Array(ids.length * msz); ids.forEach((id, i) => out.set(mini.subarray(id * msz, id * msz + msz), i * msz)); return out.subarray(0, size); };
+  const streams = {};
+  ents.forEach((e) => { if (e.type !== 2) return; streams[e.name] = e.size < cutoff ? readMini(e.start, e.size) : readBig(e.start, e.size); });
+  return streams;
+}
+function xlsColName(c) { let s = ''; c += 1; while (c > 0) { const m = (c - 1) % 26; s = String.fromCharCode(65 + m) + s; c = Math.floor((c - 1) / 26); } return s; }
+function xlsRk(rk) {
+  let n;
+  if (rk & 2) n = rk >> 2;
+  else { const b = new DataView(new ArrayBuffer(8)); b.setUint32(4, rk & 0xFFFFFFFC, true); b.setUint32(0, 0, true); n = b.getFloat64(0, true); }
+  return rk & 1 ? n / 100 : n;
+}
+function xlsNum(n) { if (!isFinite(n)) return ''; const r = Math.round(n * 1e6) / 1e6; return String(Math.abs(r - Math.round(r)) < 1e-9 ? Math.round(r) : r); }
+// 셀 값 지도를 시트별로 돌려줍니다.
+function xlsSheets(u8) {
+  const st = cfbStreams(u8); const wb = st.Workbook || st.Book; if (!wb) throw new Error('Workbook 스트림 없음');
+  const dv = new DataView(wb.buffer, wb.byteOffset, wb.byteLength);
+  let biff = 8, cp = 1252; const sheets = [], sst = [];
+  const dec8 = (bytes) => { try { return new TextDecoder(cp === 949 ? 'euc-kr' : cp === 1200 ? 'utf-16le' : cp === 65001 ? 'utf-8' : 'windows-' + cp).decode(bytes); } catch (e) { return Array.from(bytes, (b) => String.fromCharCode(b)).join(''); } };
+  const latin = (bytes) => { let s = ''; for (let i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]); return s; };
+  const u16le = (bytes) => { let s = ''; for (let i = 0; i + 1 < bytes.length; i += 2) s += String.fromCharCode(bytes[i] | (bytes[i + 1] << 8)); return s; };
+  // 레코드 목록
+  const recs = [];
+  for (let p = 0; p + 4 <= wb.length;) { const t = dv.getUint16(p, true), l = dv.getUint16(p + 2, true); recs.push({ t, p: p + 4, l }); p += 4 + l; }
+  // 여러 레코드(CONTINUE)에 걸친 문자열 읽기
+  const reader = (segs) => {
+    let si = 0, pos = 0;
+    const left = () => (si < segs.length ? segs[si].length - pos : 0);
+    const next = () => { si++; pos = 0; };
+    const bytes = (n) => { const out = new Uint8Array(n); let k = 0; while (k < n) { if (left() <= 0) { if (si >= segs.length - 1) break; next(); continue; } const m = Math.min(n - k, left()); out.set(segs[si].subarray(pos, pos + m), k); pos += m; k += m; } return out; };
+    const u8r = () => bytes(1)[0]; const u16 = () => { const b = bytes(2); return b[0] | (b[1] << 8); }; const u32 = () => { const b = bytes(4); return (b[0] | (b[1] << 8) | (b[2] << 16)) + b[3] * 16777216; };
+    const chars = (cch, high) => { let s = ''; let rem = cch; let hi = high;
+      while (rem > 0) { if (left() <= 0) { if (si >= segs.length - 1) break; next(); hi = u8r() & 1; continue; }
+        const can = hi ? Math.floor(left() / 2) : left(); const m = Math.min(rem, can); if (m <= 0) { next(); hi = u8r() & 1; continue; }
+        const b = bytes(hi ? m * 2 : m); s += hi ? u16le(b) : latin(b); rem -= m; }
+      return s; };
+    const str8 = () => { const cch = u16(), fl = u8r(); const rich = fl & 8 ? u16() : 0, ext = fl & 4 ? u32() : 0; const s = chars(cch, fl & 1); if (rich) bytes(rich * 4); if (ext) bytes(ext); return s; };
+    return { u8r, u16, u32, bytes, chars, str8, done: () => si >= segs.length || (si === segs.length - 1 && left() <= 0) };
+  };
+  const seg = (r) => wb.subarray(r.p, r.p + r.l);
+  const withCont = (i) => { const segs = [seg(recs[i])]; for (let j = i + 1; j < recs.length && recs[j].t === 0x003C; j++) segs.push(seg(recs[j])); return segs; };
+  const bounds = [];
+  for (let i = 0; i < recs.length; i++) {
+    const r = recs[i];
+    if (r.t === 0x0809 && i === 0) { const v = dv.getUint16(r.p, true); biff = v === 0x0500 ? 5 : 8; }
+    else if (r.t === 0x002F) throw new Error('암호가 걸린 파일');
+    else if (r.t === 0x0042) cp = dv.getUint16(r.p, true);
+    else if (r.t === 0x0085) {
+      const pos = dv.getUint32(r.p, true), typ = wb[r.p + 5]; let name;
+      if (biff === 8) { const cch = wb[r.p + 6], fl = wb[r.p + 7]; const b = wb.subarray(r.p + 8, r.p + 8 + (fl & 1 ? cch * 2 : cch)); name = fl & 1 ? u16le(b) : latin(b); }
+      else { const cch = wb[r.p + 6]; name = dec8(wb.subarray(r.p + 7, r.p + 7 + cch)); }
+      if (typ === 0) bounds.push({ pos, name });
+    } else if (r.t === 0x00FC) { const rd = reader(withCont(i)); rd.u32(); const n = rd.u32(); for (let k = 0; k < n && !rd.done(); k++) sst.push(rd.str8()); }
+    else if (r.t === 0x000A) break;   // 통합 문서 머리 끝
+  }
+  const at = {}; recs.forEach((r, i) => { at[r.p - 4] = i; });
+  bounds.forEach((b) => {
+    const cells = {}; let i = at[b.pos]; if (i == null) return; i++;
+    const put = (row, col, v, num) => { cells[xlsColName(col) + (row + 1)] = { v, num }; };
+    let pendStr = null;
+    for (; i < recs.length; i++) {
+      const r = recs[i], p = r.p; if (r.t === 0x000A) break;
+      const row = r.l >= 4 ? dv.getUint16(p, true) : 0, col = r.l >= 4 ? dv.getUint16(p + 2, true) : 0;
+      if (r.t === 0x00FD) put(row, col, sst[dv.getUint32(p + 6, true)] || '', false);
+      else if (r.t === 0x0203) put(row, col, xlsNum(dv.getFloat64(p + 6, true)), true);
+      else if (r.t === 0x027E) put(row, col, xlsNum(xlsRk(dv.getUint32(p + 6, true))), true);
+      else if (r.t === 0x00BD) { const last = dv.getUint16(p + r.l - 2, true); for (let c = col, q = p + 4; c <= last && q + 6 <= p + r.l - 2; c++, q += 6) put(row, c, xlsNum(xlsRk(dv.getUint32(q + 2, true))), true); }
+      else if (r.t === 0x0204 || r.t === 0x00D6) {
+        if (biff === 8) { const rd = reader([wb.subarray(p + 6, p + r.l)]); const cch = rd.u16(), fl = rd.u8r(); put(row, col, rd.chars(cch, fl & 1), false); }
+        else { const cch = dv.getUint16(p + 6, true); put(row, col, dec8(wb.subarray(p + 8, p + 8 + cch)), false); }
+      } else if (r.t === 0x0006) {
+        if (wb[p + 12] === 0xFF && wb[p + 13] === 0xFF) { const k = wb[p + 6]; if (k === 0) pendStr = { row, col }; else if (k === 1) put(row, col, wb[p + 8] ? 'TRUE' : 'FALSE', false); else if (k === 3) put(row, col, '', false); }
+        else put(row, col, xlsNum(dv.getFloat64(p + 6, true)), true);
+      } else if (r.t === 0x0207 && pendStr) {
+        let s; if (biff === 8) s = reader(withCont(i)).str8(); else { const cch = dv.getUint16(p, true); s = dec8(wb.subarray(p + 2, p + 2 + cch)); }
+        put(pendStr.row, pendStr.col, s, false); pendStr = null;
+      } else if (r.t === 0x0205) { if (!wb[p + 7]) put(row, col, wb[p + 6] ? 'TRUE' : 'FALSE', false); }
+    }
+    sheets.push({ name: b.name, cells });
+  });
+  return sheets;
+}
+// .xls 라고 저장된 HTML 표(일부 프로그램의 내보내기)를 같은 모양으로 읽습니다.
+function htmlSheets(text) {
+  const doc = new DOMParser().parseFromString(text, 'text/html'); const out = [];
+  Array.prototype.forEach.call(doc.querySelectorAll('table'), (tb, ti) => {
+    const cells = {}; const taken = {};
+    Array.prototype.forEach.call(tb.rows, (tr, r) => { let c = 0;
+      Array.prototype.forEach.call(tr.cells, (td) => { while (taken[r + ':' + c]) c++;
+        const rs = Math.max(1, +td.rowSpan || 1), cs = Math.max(1, +td.colSpan || 1);
+        const v = (td.textContent || '').replace(/\u00A0/g, ' ').trim(); if (v) cells[xlsColName(c) + (r + 1)] = { v, num: false };
+        for (let a = 0; a < rs; a++) for (let b = 0; b < cs; b++) taken[(r + a) + ':' + (c + b)] = true; c += cs; }); });
+    out.push({ name: 'Sheet' + (ti + 1), cells });
+  });
+  return out;
+}
+// ===== 공제 · 감면 기준표(데이터베이스) — 법령 원문을 읽어 정리 =====
+// 최저한세: 조세특례제한법 제132조 ①(법인) · ②(개인) — 3호(세액공제) · 4호(세액감면)에 열거된 조문만 대상
+// 농특세  : 농어촌특별세법 제5조①1호(조특법 감면세액 × 20%). 같은 법 제4조 · 같은 법 시행령 제4조⑦1호에 열거된 것은 비과세
+// 소득세법 · 법인세법의 세액공제는 조특법 감면이 아니어서 최저한세 · 농특세 대상이 아닙니다.
+const TX_DB_ASOF = '조세특례제한법 2026.9.18 시행본(법률 제21467호) · 농어촌특별세법 2026.5.12 시행본 · 같은 법 시행령 2026.1.2 시행본';
+// kind: credit(세액공제) · reduce(세액감면) / who: both · ind · corp / min: true · false · 'sme'(중소기업이 아닌 자만 적용)
+// nong: true 과세 · false 비과세 / biz: (개인) 사업소득(부동산임대업 외)에 대한 세액에서만 공제
+// use: apply(계산) · guide(안내만, 계산에 넣지 않음) · rate(감면율로 계산하는 제7조 · 제6조) · custom(직접 입력)
+const M132C = '조특법 제132조①3호 · ②3호', M132R = '조특법 제132조①4호 · ②4호', NG_TAX = '농특세법 제5조①1호(비과세 열거 없음)', NG_ENF = '농특세법 시행령 제4조⑦1호', NO_JTL = '조특법 감면 아님';
+const TX_DB = [
+  { id: 'emp', kind: 'credit', law: '조특법', art: '제29조의8', name: '통합고용세액공제', who: 'both', min: true, nong: true, biz: true, use: 'apply', minB: M132C, nongB: NG_TAX },
+  { id: 'invest', kind: 'credit', law: '조특법', art: '제24조', name: '통합투자세액공제', who: 'both', min: true, nong: true, biz: true, use: 'apply', minB: M132C, nongB: NG_TAX },
+  { id: 'rnd', kind: 'credit', law: '조특법', art: '제10조', name: '연구 · 인력개발비 세액공제', who: 'both', min: 'sme', nong: false, biz: true, use: 'apply', minB: '조특법 제132조①3호(중소기업이 아닌 자만 해당) · ②3호', nongB: NG_ENF, note: '중소기업이면 최저한세 미적용, 중소기업이 아니면 적용' },
+  { id: 'wage', kind: 'credit', law: '조특법', art: '제29조의4', name: '근로소득을 증대시킨 기업 세액공제', who: 'both', min: true, nong: true, biz: true, use: 'apply', minB: M132C, nongB: NG_TAX },
+  { id: 'hire', kind: 'credit', law: '조특법', art: '제29조의7', name: '고용증대 세액공제(이월분)', who: 'both', min: true, nong: true, biz: true, use: 'apply', minB: M132C, nongB: NG_TAX, note: '2023년부터 통합고용세액공제로 바뀌어 이월분 · 추가공제분만 남음' },
+  { id: 'share', kind: 'credit', law: '조특법', art: '제19조①', name: '성과공유 중소기업 경영성과급 세액공제', who: 'both', min: true, nong: true, biz: true, use: 'apply', minB: M132C, nongB: NG_TAX + ' · ②항만 비과세(시행령 제4조⑦1호)' },
+  { id: 'insure', kind: 'credit', law: '조특법', art: '제30조의4', name: '중소기업 사회보험료 세액공제', who: 'both', min: true, nong: false, biz: true, use: 'apply', minB: M132C, nongB: '농특세법 제4조 11의3호' },
+  { id: 'keep', kind: 'credit', law: '조특법', art: '제30조의3', name: '고용유지중소기업 세액공제', who: 'both', min: true, nong: false, biz: true, use: 'apply', minB: M132C, nongB: NG_ENF },
+  { id: 'rent-cut', kind: 'credit', law: '조특법', art: '제96조의3', name: '상가임대료를 인하한 임대사업자 세액공제', who: 'both', min: false, nong: true, biz: false, use: 'apply', minB: '제132조 열거 없음', nongB: NG_TAX, note: '부동산임대업 소득에서 공제' },
+  { id: 'sincere', kind: 'credit', law: '조특법', art: '제122조의3', name: '성실사업자 의료비 · 교육비 · 월세액 세액공제', who: 'ind', min: true, nong: true, biz: true, use: 'apply', minB: '조특법 제132조②3호', nongB: NG_TAX },
+  { id: 'faith', kind: 'credit', law: '조특법', art: '제126조의6', name: '성실신고 확인비용 세액공제', who: 'both', min: false, nong: false, biz: false, use: 'apply', minB: '제132조 열거 없음', nongB: NG_ENF, note: '한도 개인 120만원 · 법인 150만원' },
+  { id: 'book', kind: 'credit', law: '소득세법', art: '제56조의2', name: '기장세액공제', who: 'ind', min: false, nong: false, biz: false, use: 'apply', minB: NO_JTL, nongB: NO_JTL },
+  { id: 'div', kind: 'credit', law: '소득세법', art: '제56조', name: '배당세액공제', who: 'ind', min: false, nong: false, biz: false, use: 'apply', minB: NO_JTL, nongB: NO_JTL },
+  { id: 'foreign', kind: 'credit', law: '소득세법 · 법인세법', art: '제57조', name: '외국납부세액공제', who: 'both', min: false, nong: false, biz: false, use: 'apply', minB: NO_JTL, nongB: NO_JTL },
+  { id: 'disaster', kind: 'credit', law: '소득세법 · 법인세법', art: '제58조', name: '재해손실세액공제', who: 'both', min: false, nong: false, biz: false, use: 'apply', minB: NO_JTL, nongB: NO_JTL },
+  { id: 'labor', kind: 'credit', law: '소득세법', art: '제59조', name: '근로소득세액공제', who: 'ind', min: false, nong: false, biz: false, use: 'apply', minB: NO_JTL, nongB: NO_JTL },
+  { id: 'child', kind: 'credit', law: '소득세법', art: '제59조의2', name: '자녀세액공제', who: 'ind', min: false, nong: false, biz: false, use: 'apply', minB: NO_JTL, nongB: NO_JTL },
+  { id: 'pension', kind: 'credit', law: '소득세법', art: '제59조의3', name: '연금계좌세액공제', who: 'ind', min: false, nong: false, biz: false, use: 'apply', minB: NO_JTL, nongB: NO_JTL },
+  { id: 'special', kind: 'credit', law: '소득세법', art: '제59조의4', name: '특별세액공제(표준세액공제 포함)', who: 'ind', min: false, nong: false, biz: false, use: 'apply', minB: NO_JTL, nongB: NO_JTL },
+  // 안내만(금액이 작아 계산에 넣지 않음)
+  { id: 'hometown', kind: 'credit', law: '조특법', art: '제58조', name: '고향사랑 기부금 세액공제', who: 'ind', min: false, nong: true, nongT: '조문상 과세(확인 필요)', biz: false, use: 'guide', minB: '제132조 열거 없음', nongB: '비과세 열거(법 제4조 · 시행령 제4조⑦1호)에 제58조 없음', note: '기부금 10만원까지 공제 등 금액이 작아 계산하지 않음. 농특세는 조문상 비과세 열거가 없어 신고 시 확인' },
+  { id: 'marry', kind: 'credit', law: '조특법', art: '제92조', name: '혼인에 대한 세액공제', who: 'ind', min: false, nong: false, biz: false, use: 'guide', minB: '제132조 열거 없음', nongB: NG_ENF, note: '한 번 50만원으로 금액이 작아 계산하지 않음' },
+  { id: 'efile', kind: 'credit', law: '조특법', art: '제104조의8', name: '전자신고 세액공제', who: 'both', min: true, nong: false, biz: false, use: 'guide', minB: M132C, nongB: NG_ENF + '(①항 · ③항)', note: '납세자 직접 신고 2만원으로 금액이 작아 계산하지 않음' },
+  // 세액감면
+  { id: 'r7', kind: 'reduce', law: '조특법', art: '제7조', name: '중소기업에 대한 특별세액감면', who: 'both', min: true, nong: false, biz: true, use: 'rate', minB: M132R, nongB: '농특세법 제4조 3호', note: '감면 한도 1억원(배포본 기준). 감면율 · 감면배제 소득으로 계산' },
+  { id: 'r6', kind: 'reduce', law: '조특법', art: '제6조', name: '창업중소기업 등에 대한 세액감면', who: 'both', min: true, nong: false, biz: true, use: 'rate', minB: M132R + ' · 100% 감면 과세연도는 제외(①4호 가목 단서)', nongB: '농특세법 제4조 3호', note: '2025년 귀속부터 감면 한도 5억원(배포본 기준)' },
+  { id: 'r96', kind: 'reduce', law: '조특법', art: '제96조', name: '소형주택 임대사업자 세액감면', who: 'both', min: true, nong: true, biz: false, use: 'apply', minB: M132R, nongB: NG_TAX, note: '임대사업 소득세 · 법인세의 30%(2호 이상 20%), 장기일반민간임대주택등 75%(50%)' }
+];
+// 직접 입력할 때 판단 기준(조문 열거)
+const TX_DB_GUIDE = [
+  { k: '최저한세 적용 세액공제(법인)', v: '조특법 제132조①3호: 제7조의2, 제7조의4, 제8조의3, 제10조(중소기업이 아닌 자만), 제12조②, 제12조의3, 제12조의4, 제13조의2, 제13조의3, 제19조①, 제24조, 제25조의6~제25조의8, 제26조, 제29조의2~제29조의5, 제29조의7, 제29조의8, 제30조의3, 제30조의4, 제31조⑥, 제32조④, 제99조의12, 제104조의8, 제104조의14, 제104조의15, 제104조의22, 제104조의25, 제104조의30, 제104조의35, 제122조의4①, 제126조의7⑧' },
+  { k: '최저한세 적용 세액공제(개인)', v: '조특법 제132조②3호: 제7조의2, 제7조의4, 제8조의3③, 제10조(중소기업이 아닌 자만), 제12조②, 제19조①, 제24조, 제25조의6, 제25조의8, 제26조, 제29조의2~제29조의5, 제29조의7, 제29조의8, 제30조의3, 제30조의4, 제31조⑥, 제32조④, 제99조의12, 제104조의8, 제104조의14, 제104조의15, 제104조의25, 제104조의30, 제122조의3, 제122조의4①, 제126조의3②, 제126조의7⑧' },
+  { k: '최저한세 적용 세액감면', v: '조특법 제132조①4호(법인) · ②4호(개인): 제6조, 제7조, 제12조① · ③, 제12조의2, 제21조, 제31조④ · ⑤, 제32조④, 제62조④(법인), 제63조, 제64조, 제68조(법인), 제96조, 제96조의2, 제99조의9, 제102조, 제121조의8, 제121조의9, 제121조의17, 제121조의20~제121조의22, 제121조의33. 다만 제6조①⑥ 등으로 100% 감면받는 과세연도는 제외' },
+  { k: '농특세 비과세(조특법 공제 · 감면)', v: '농특세법 제4조: 제6조 · 제7조(3호), 제16조(3의3호), 제20조 · 제100조 · 제140조 · 제141조(11의2호), 제30조의2 · 제30조의4(11의3호), 제121조의24(11의4호) / 시행령 제4조⑦1호: 제10조, 제10조의2, 제12조, 제12조의2, 제13조, 제14조, 제16조의2, 제18조~제18조의3, 제19조②, 제29조의6, 제30조, 제30조의3, 제33조, 제63조, 제63조의2, 제64조, 제76조①, 제92조, 제95조의2, 제98조의3, 제98조의5, 제99조의9, 제99조의11, 제104조의8① · ③, 제104조의21, 제104조의24, 제104조의28, 제104조의31, 제118조의2, 제121조의2~제121조의4, 제121조의13, 제126조의2, 제126조의6, 제126조의7⑨' },
+  { k: '그 밖의 조특법 공제 · 감면', v: '위 비과세 목록에 없으면 감면세액의 20%를 농특세로 냅니다(농특세법 제5조①1호). 소득세법 · 법인세법의 공제는 최저한세 · 농특세와 관계없습니다.' }
+];
+const txDbFind = (id) => TX_DB.find((d) => d.id === id) || null;
+// 화면 목록: 계산에 쓰는 공제(자주 쓰는 순서) + 직접 입력
+const txCreditList = (type) => TX_DB.filter((d) => d.kind === 'credit' && d.use === 'apply' && (d.who === 'both' || d.who === type)).concat([{ id: 'custom', name: '직접 입력(목록에 없는 공제)', art: '', law: '' }]);
+const txReduceList = (type) => TX_DB.filter((d) => d.kind === 'reduce' && d.use === 'apply' && (d.who === 'both' || d.who === type)).concat([{ id: 'custom', name: '직접 입력(목록에 없는 감면)', art: '', law: '' }]);
+// 입력 줄 → 계산용 항목(직접 입력은 사용자가 고른 구분, R&D는 중소기업 여부로 최저한세 결정)
+function txResolve(c, type, sme, kind) {
+  if (!c) return null;
+  if (c.id === 'custom') return { id: 'custom', name: String(c.name || '').trim() || (kind === 'reduce' ? '직접 입력 감면' : '직접 입력 공제'), min: !!c.min, nong: !!c.nong, biz: !!c.biz };
+  const d = txDbFind(c.id);
+  if (!d || d.kind !== kind || d.use !== 'apply' || !(d.who === 'both' || d.who === type)) return null;
+  const r = { ...d, min: d.min === 'sme' ? !sme : !!d.min, nong: !!d.nong, biz: !!d.biz };
+  const ov = c.ov || {}; let changed = false;   // 사용자가 바꾼 구분(기준표와 다르면 표시)
+  ['min', 'nong', 'biz'].forEach((k) => { if (ov[k] != null && !!ov[k] !== r[k]) { r[k] = !!ov[k]; changed = true; } });
+  r.changed = changed;
+  return r;
+}
+// ===== 법인세 · 소득세 간이계산 엔진 (배포본 2. 소득세 · 2-1. 법인세 간이계산기 ver.5.0.3 수식 이식) =====
+// 엑셀 셀 이름을 주석으로 남겨 두었습니다. INT 는 내림(Math.floor), ROUNDDOWN 은 0 쪽 버림, ROUNDUP 은 0 반대쪽 올림입니다.
+const TX_EPS = 1e-7;
+const txInt = (x) => Math.floor(x + TX_EPS);                       // 엑셀 INT (부동소수 오차 보정)
+const txDown = (x) => (x < 0 ? -Math.floor(-x + TX_EPS) : Math.floor(x + TX_EPS));   // ROUNDDOWN(x,0)
+const txUp = (x) => (x < 0 ? -Math.ceil(-x - TX_EPS) : Math.ceil(x - TX_EPS));      // ROUNDUP(x,0)
+const txNum = (v) => { if (v === '' || v == null) return 0; const n = Number(String(v).replace(/[^0-9.\-]/g, '')); return isFinite(n) ? n : 0; };
+const txHas = (v) => v !== '' && v != null && String(v).replace(/[,\s]/g, '') !== '' && String(v).replace(/[,\s]/g, '') !== '-';
+
+// 세율표: [과세표준 상한(이하), 세율, 누진공제]
+const TX_CORP_RATES = {
+  2026: [[2e8, 0.10, 0], [2e10, 0.20, 2e7], [3e11, 0.22, 4.2e8], [Infinity, 0.25, 9.42e9]],   // 법인세법 §55①1 (2025.12.23 개정)
+  2025: [[2e8, 0.09, 0], [2e10, 0.19, 2e7], [3e11, 0.21, 4.2e8], [Infinity, 0.24, 9.42e9]]
+};
+const TX_IND_RATES = [[14e6, 0.06, 0], [5e7, 0.15, 1.26e6], [8.8e7, 0.24, 5.76e6], [1.5e8, 0.35, 15.44e6],
+  [3e8, 0.38, 19.94e6], [5e8, 0.40, 25.94e6], [1e9, 0.42, 35.94e6], [Infinity, 0.45, 65.94e6]];   // 소득세법 §55①
+const TX_YEARS = [2026, 2025];
+function txBracket(table, base) { if (base <= 0) return null; for (const b of table) if (base <= b[0]) return b; return table[table.length - 1]; }
+function txTax(table, base) { const b = txBracket(table, base); return b ? { rate: b[1], tax: base * b[1] - b[2] } : { rate: 0, tax: 0 }; }
+
+// 최저한세 구분(법인): 조특법 §132①
+const TX_MIN_CORP = [
+  { v: '0.07', label: '중소기업 7%' },
+  { v: '0.08', label: '중소기업 졸업 3년 이내 8%' },
+  { v: '0.09', label: '중소기업 졸업 3년 초과 5년 이내 9%' },
+  { v: '0.1', label: '일반기업 10% · 12% · 17%' }
+];
+
+// 공제 · 감면 구분은 credit-db.js(법령 기준표)를 씁니다.
+
+// 사업 개월 수(배포본 M10): 사업개시일 · 종료일(YYYY-MM-DD 또는 '')
+function txBizMonths(year, start, end) {
+  const yy = (s) => (s ? Number(String(s).slice(0, 4)) : 1900), mm = (s) => (s ? Number(String(s).slice(5, 7)) : 1);
+  if ((!start && !end) || (yy(start) < year && yy(end) > year)) return 12;
+  if (yy(start) > year || (end ? yy(end) : 10000) < year) return 0;
+  return (end && yy(end) === year ? mm(end) : 12) + (start && yy(start) === year ? 1 - mm(start) : 0);
+}
+
+// ----- 가결산(연환산) -----
+// 손익 항목: kind flow(월할) · beg(기초재고) · end(기말재고)
+const TX_PL_ROWS = [
+  { k: 'rev1', grp: 'rev', kind: 'flow', label: '매출 1', edit: true }, { k: 'rev2', grp: 'rev', kind: 'flow', label: '매출 2', edit: true }, { k: 'rev3', grp: 'rev', kind: 'flow', label: '매출 3', edit: true },
+  { k: 'beg', grp: 'cogs', kind: 'beg', label: '기초재고액' }, { k: 'buy', grp: 'cogs', kind: 'flow', label: '당기매입액' }, { k: 'end', grp: 'cogs', kind: 'end', label: '기말재고액' },
+  { k: 'labor', grp: 'cogs', kind: 'flow', label: '노무비' }, { k: 'depC', grp: 'cogs', kind: 'flow', label: '감가상각비(원가)' }, { k: 'etcC', grp: 'cogs', kind: 'flow', label: '기타 원가경비' },
+  { k: 'sal', grp: 'sga', kind: 'flow', label: '급여' }, { k: 'ret', grp: 'sga', kind: 'flow', label: '퇴직급여(퇴직연금 포함)' }, { k: 'depS', grp: 'sga', kind: 'flow', label: '감가상각비(판관비)' },
+  { k: 'bad', grp: 'sga', kind: 'flow', label: '대손상각비' }, { k: 'etcS', grp: 'sga', kind: 'flow', label: '기타 판관비' },
+  { k: 'nonInc', grp: 'non', kind: 'flow', label: '영업외수익' }, { k: 'nonExp', grp: 'non', kind: 'flow', label: '영업외비용' }
+];
+// input: { year, from, to, start, end, rows: {k: {act, fut, prev}}, taxPrev(법인 전년 법인세비용) }
+function txPL(input) {
+  const m = Math.max(1, (Number(input.to) || 12) - (Number(input.from) || 1) + 1);   // SUM(K2-J2,1)
+  const B = txBizMonths(Number(input.year), input.start, input.end);
+  const remain = Math.max(0, B - m);
+  const rows = {}; const R = input.rows || {};
+  TX_PL_ROWS.forEach((d) => {
+    const r = R[d.k] || {}; const prev = txNum(r.prev);
+    let act = txNum(r.act), auto = 0, ann = 0, futUsed = false, actAuto = false;
+    if (d.kind === 'beg') {   // D15 = F17(전년 기말재고), E15 = D15
+      const pe = txNum((R.end || {}).prev); if (!txHas(r.act)) { act = pe; actAuto = true; }
+      auto = act; ann = act;
+    } else if (d.kind === 'end') {   // E17 = D17 (연말 예상 재고를 넣으면 그 금액)
+      auto = act; futUsed = txHas(r.fut); ann = futUsed ? txNum(r.fut) : act;
+    } else {   // E = INT(D / 개월 수 × 사업개월수)
+      auto = txInt(act / m * B); futUsed = txHas(r.fut) && remain > 0; ann = futUsed ? act + txNum(r.fut) : auto;
+    }
+    rows[d.k] = { act, prev, auto, ann, futUsed, actAuto, autoFut: d.kind === 'flow' ? auto - act : auto };
+  });
+  const col = (c) => {
+    const g = (k) => rows[k][c];
+    const rev = g('rev1') + g('rev2') + g('rev3');
+    const input_ = g('beg') + g('buy') - g('end');
+    const cogs = input_ + g('labor') + g('depC') + g('etcC');
+    const sga = g('sal') + g('ret') + g('depS') + g('bad') + g('etcS');
+    const op = rev - cogs - sga;
+    const pre = op + g('nonInc') - g('nonExp');
+    return { rev, input: input_, cogs, gross: rev - cogs, sga, op, pre };
+  };
+  return { months: m, bizMonths: B, remain, rows, act: col('act'), ann: col('ann'), prev: col('prev'), taxPrev: txNum(input.taxPrev) };
+}
+
+// 세액공제 배분(배포본은 공제세액을 직접 입력): 직접 넣은 칸은 그대로 두고, 나머지는
+// ① 최저한세 적용 공제를 최저한세 여유분(감면 뒤 남은 몫)까지 → ② 최저한세 미적용 공제를 목록 순서대로 → ③ 남으면 다시 ① 순서로 채웁니다.
+function txAllocate(items, total, minRoom) {
+  const out = items.map((it) => ({ ...it, manual: txHas(it.man), used: txHas(it.man) ? Math.max(0, txNum(it.man)) : 0 }));
+  let left = Math.max(0, total) - out.reduce((s, it) => s + (it.manual ? it.used : 0), 0);
+  let room = Math.max(0, minRoom) - out.reduce((s, it) => s + (it.manual && it.min ? it.used : 0), 0);
+  const fill = (pick, lim) => out.forEach((it) => { if (it.manual || !pick(it) || left <= 0) return; const u = Math.max(0, Math.min(left, it.amt - it.used, lim ? Math.max(0, room) : Infinity)); it.used += u; left -= u; if (lim) room -= u; });
+  fill((it) => it.min, true); fill((it) => !it.min, false); fill((it) => it.min, false);
+  out.forEach((it) => { it.carry = Math.max(0, it.amt - it.used); });
+  return { list: out, sum: out.reduce((s, it) => s + it.used, 0) };
+}
+const txReduceCap = (kind, year) => (kind === '중특감' ? 1e8 : kind === '창중감' && year > 2024 ? 5e8 : Infinity);
+function txCreditItems(list, type, sme) {
+  return (list || []).map((c) => { const r = txResolve(c, type, sme, 'credit'); return r ? { ...r, amt: Math.max(0, txNum(c.amt)), man: c.man } : null; }).filter((x) => x && x.amt > 0);
+}
+// 그 밖의 감면(금액 입력): 최저한세 적용 감면은 최저한세 여유분까지, 미적용 감면은 남은 세액까지
+function txOtherReduce(list, type, sme, minRoom, taxLeft) {
+  const items = (list || []).map((c) => { const r = txResolve(c, type, sme, 'reduce'); return r ? { ...r, amt: Math.max(0, txNum(c.amt)), used: 0 } : null; }).filter((x) => x && x.amt > 0);
+  let room = Math.max(0, minRoom), left = Math.max(0, taxLeft);
+  items.forEach((it) => { if (!it.min) return; const u = Math.min(it.amt, room, left); it.used = u; room -= u; left -= u; });
+  items.forEach((it) => { if (it.min) return; const u = Math.min(it.amt, left); it.used = u; left -= u; });
+  items.forEach((it) => { it.cut = it.amt - it.used; });
+  const sum = (f) => items.filter(f).reduce((s, it) => s + it.used, 0);
+  return { list: items, minUsed: sum((it) => it.min), used: sum(() => true), nongUsed: sum((it) => it.nong) };
+}
+// ----- 법인세(배포본 2-1 세금계산 시트) -----
+// t: { year, rev(G6), pre(G7), add(G8), sub(G9), target(G11 비율 또는 ''), loss(G21), months(M10), excl(M6), reduceKind(B26), reduceRate(E26), minRate(M24), credits[], reduces[](그 밖의 감면), sme(중소기업), paid(G28) }
+function txCorp(t) {
+  const Y = Number(t.year) || 2026, M10 = t.months;
+  const G6 = t.rev, G10 = t.pre + t.add - t.sub;
+  const hasT = t.target !== '' && t.target != null;
+  const G12 = hasT ? txInt(G6 - G6 * t.target) : G6 - G10, G13 = hasT ? txInt(G6 * t.target) : G10, G14 = G12 - (G6 - G10);
+  const G20 = G10 - G14;
+  const out = { G10, G12, G13, G14, G20, months: M10 };
+  if (!M10) return { ...out, ok: false, G22: 0, G23: 0, G24: 0, R10: 0, G25: 0, G26: 0, RO: 0, G27: 0, G28: t.paid, G29: -t.paid, G30: 0, G31: 0, G32: -t.paid, credits: [], reduces: [], usedSum: 0, cut: 0 };
+  const sme = t.sme == null ? Number(t.minRate || 0.07) < 0.08 : !!t.sme;
+  const G22 = M10 === 12 ? G20 - t.loss : txInt((G20 - t.loss) / M10 * 12);
+  const tx = txTax(TX_CORP_RATES[Y] || TX_CORP_RATES[2026], G22);
+  const G23 = G22 <= 0 ? 0 : tx.rate;
+  const G24 = G22 <= 0 ? 0 : txInt(txInt(tx.tax) * (M10 / 12));
+  // 최저한세
+  const R6 = txInt(G22 / 12 * M10), Q7 = Number(t.minRate) || 0.07;
+  const R7 = txInt(Math.max(0, Q7 < 0.1 ? R6 : Math.min(R6, 1e10)) * Q7);
+  const R8 = txInt(Q7 < 0.1 ? 0 : Math.min(Math.max(0, R6 - 1e10), 1e11 - 1e10) * 0.12);
+  const R9 = txInt(Q7 < 0.1 ? 0 : Math.max(0, R6 - 1e11) * 0.17);
+  const R10 = R7 + R8 + R9;
+  // 중소기업특별세액감면 · 창업중소기업세액감면
+  const E26 = Number(t.reduceRate) || 0, cap = txReduceCap(t.reduceKind, Y), base = G22 / 12 * M10;
+  let G26 = 0;
+  if (G22 > 0 && E26 > 0) {
+    const x = txInt(G24 * Math.max(base - t.excl, 0) / base) * E26;
+    G26 = txInt(Math.max(E26 < 1 ? Math.min(Math.min(x, cap), G24 - R10) : Math.min(x, cap), 0));
+  }
+  // 그 밖의 감면(최저한세 적용분 먼저: 조특법 제132조③)
+  const g26min = E26 === 1 ? 0 : G26;
+  const ro = txOtherReduce(t.reduces, 'corp', sme, G24 - R10 - g26min, G24 - G26);
+  const Rmin = g26min + ro.minUsed, T = G26 + ro.used;
+  // 세액공제(그 밖의 감면이 없으면 배포본 수식과 같음)
+  const items = txCreditItems(t.credits, 'corp', sme);
+  const N24 = items.filter((c) => c.min).reduce((s, c) => s + c.amt, 0), N25 = items.filter((c) => !c.min).reduce((s, c) => s + c.amt, 0);
+  const G25 = Math.max(Math.min(Math.min(N25 + (G24 - R10) - Rmin, G24 - T), N24 + N25), 0);
+  const al = txAllocate(items, G25, G24 - R10 - Rmin);
+  const G27 = G24 - G25 - T, G28 = t.paid, G29 = G27 - G28;
+  const G30 = txInt((al.list.filter((c) => c.nong).reduce((s, c) => s + c.used, 0) + ro.nongUsed) * 0.2);   // 배포본은 세액공제 전액 × 20%, 여기서는 기준표상 농특세 과세분만
+  const G31 = txInt(G24 * 0.1);
+  return { ...out, ok: true, sme, G22, G23, G24, R6, R10, N24, N25, G25, G26, RO: ro.used, reduces: ro.list, G27, G28, G29, G30, G31, G32: G29 + G30 + G31, credits: al.list, usedSum: al.sum, cut: Math.max(0, N24 + N25 - G25) };
+}
+
+// ----- 소득세(배포본 2 세금계산 시트) -----
+// t: { rev(G6), net(G7), add(G8), sub(G9), target, share(G18 비율, ''=100%), other(M7), excl(M8), yellow(M10), biz40(M15 ''=전체), deduct(G24), loss(G25), reduceKind(B30), reduceRate(E30), credits[], reduces[], sme(중소기업, 기본 예), paid{mid, wh, labor, etc}, localPaid(S36) }
+function txInd(t) {
+  const G6 = t.rev, G10 = t.net + t.add - t.sub;
+  const hasT = t.target !== '' && t.target != null;
+  const G12 = hasT ? txInt(G6 - G6 * t.target) : G6 - G10, G13 = hasT ? txInt(G6 * t.target) : G10, G14 = G12 - (G6 - G10);
+  const sh = !t.share ? 1 : t.share;
+  const G21 = G10 * sh + t.other, G22 = G14 * sh, G23 = txDown(G21 - G22);
+  const G26 = txDown(G23 - t.deduct - t.loss);
+  const tx = txTax(TX_IND_RATES, G26); const G27 = G26 <= 0 ? 0 : tx.rate, G28 = G26 <= 0 ? 0 : txInt(tx.tax);
+  const ratio = G23 > 0 ? (t.biz40 === '' || t.biz40 == null ? G23 : t.biz40) / G23 : 0;
+  // 최저한세(조특법 §132②): 노란우산공제 등 조특법 소득공제를 빼기 전 과세표준으로 계산
+  const R27 = G23 - (t.deduct - t.yellow) - t.loss; const tr = txTax(TX_IND_RATES, R27);
+  const R29 = txUp((R27 <= 0 ? 0 : txInt(tr.tax)) * ratio);
+  const T27 = txUp(Math.max(0, Math.min(3e7, R29) * 0.35)) + txUp(Math.max(0, R29 - 3e7) * 0.45);
+  // 감면
+  const E30 = Number(t.reduceRate) || 0, cap = txReduceCap(t.reduceKind, Number(t.year) || 2026);
+  let G30 = 0;
+  if (G23 > 0 && E30 > 0) {
+    const x = txDown(G28 * Math.max(G23 - t.excl, 0) / G23 * E30);
+    G30 = txInt(Math.max(E30 < 1 ? Math.min(Math.min(x, cap), R29 - T27) : Math.min(x, cap), 0));
+  }
+  // 그 밖의 감면(최저한세 적용분 먼저)
+  const sme = t.sme == null ? true : !!t.sme;
+  const full = Math.round(E30 * 100) === 100, bizTax = G23 > 0 ? G28 * ratio : 0, g30min = full ? 0 : G30;
+  const ro = txOtherReduce(t.reduces, 'ind', sme, G23 > 0 ? txInt(bizTax - T27) - g30min : 0, G28 - G30);
+  const Rmin = g30min + ro.minUsed, T = G30 + ro.used;
+  // 세액공제(그 밖의 감면이 없으면 배포본 수식과 같음)
+  const items = txCreditItems(t.credits, 'ind', sme);
+  const M13 = items.filter((c) => c.min).reduce((s, c) => s + c.amt, 0), M14 = items.filter((c) => !c.min).reduce((s, c) => s + c.amt, 0);
+  const L18 = items.filter((c) => !c.biz).reduce((s, c) => s + c.amt, 0);
+  let G29 = 0;
+  if (G23 > 0) {
+    const a = M14 + (bizTax - T27) - Rmin, b = bizTax + L18 - T, c = M13 + M14, d = bizTax + L18;
+    G29 = txInt(Math.max(Math.min(a, b, c, d), 0));
+  }
+  const al = txAllocate(items, G29, txInt(bizTax - T27) - Rmin);
+  const G31 = G28 - G29 - T;
+  const P = t.paid || {}; const G32 = (P.mid || 0) + (P.wh || 0) + (P.labor || 0) + (P.etc || 0);
+  const G33 = G31 - G32;
+  const G34 = txInt((al.list.filter((c) => c.nong).reduce((s, c) => s + c.used, 0) + ro.nongUsed) * 0.2);
+  const G35 = txInt(G31 * 0.1) - (t.localPaid || 0);
+  return { ok: true, sme, G10, G12, G13, G14, G21, G22, G23, G26, G27, G28, R27, R29, T27, M13, M14, L18, ratio, G29, G30, RO: ro.used, reduces: ro.list, G31, G32, G33, G34, G35, G36: G33 + G34 + G35,
+    credits: al.list, usedSum: al.sum, cut: Math.max(0, M13 + M14 - G29) };
+}
+
+// ----- 가결산 보고서: 증감 · 지표 · 평가 문장 -----
+const txPctS = (x) => (Math.round(x * 10000) / 100).toFixed(2) + '%';
+function txChange(cur, prev) { if (prev <= 0) return '-'; return txPctS(Math.abs(cur - prev) / Math.max(prev, 1)) + ' ' + (cur > prev ? '(▲)' : cur === prev ? '(－)' : '(▽)'); }
+const txEok = (n) => (n / 1e8).toFixed(2) + '억원';
+// E: 연환산, F: 전년. net: 당기순이익(법인은 법인세비용 차감 후)
+function txIndicators(E, F, netE, netF) {
+  const r = (a, b) => (b ? a / b : null);
+  const rows = [
+    { k: '원가율', f: r(F.cogs, F.rev), e: r(E.cogs, E.rev), better: 'low' },
+    { k: '매출총이익률', f: r(F.rev - F.cogs, F.rev), e: r(E.rev - E.cogs, E.rev), better: 'high' },
+    { k: '판관비율', f: r(F.sga, F.rev), e: r(E.sga, E.rev), better: 'low' },
+    { k: '영업이익률', f: r(F.op, F.rev), e: r(E.op, E.rev), better: 'high' },
+    { k: '당기순이익률', f: netF == null ? null : r(netF, F.rev), e: r(netE, E.rev), better: 'high' }
+  ];
+  rows.forEach((x) => { x.diff = x.f != null && x.e != null ? (x.e - x.f) * 100 : null; });
+  return rows;
+}
+function txReview(E, F, laborE, laborF) {
+  const bad = !(E.rev > 0 && F.rev > 0);
+  const miss = '당기 · 전년 매출액이 누락되었거나 0 이하입니다. 매출 대비 비율 평가는 보류하고 원본 자료를 확인하세요.';
+  if (bad) return [miss, miss, miss];
+  const chg = (a, b) => (b > 0 ? txPctS(Math.abs(a / b - 1)) + (a > b ? ' 증가' : a < b ? ' 감소' : ' (변동 없음)') : '전년 기준이 0 이하로 증감률 해석 제한');
+  const d4 = (a) => Math.round(a * 10000);
+  const opE = E.op / E.rev, opF = F.op / F.rev;
+  let s1 = '연환산 매출액은 ' + txEok(E.rev) + '으로 전년 대비 ' + chg(E.rev, F.rev) + '했습니다. 영업손익은 ' + txEok(E.op) + '입니다. ';
+  if (F.op <= 0 && E.op > 0) s1 += '영업손익은 흑자로 전환되었습니다.';
+  else if (F.op >= 0 && E.op < 0) s1 += '영업손익은 적자로 전환되었습니다.';
+  else if (F.op < 0 && E.op < 0) s1 += E.op > F.op ? '영업적자 규모가 축소되었습니다.' : E.op < F.op ? '영업적자 규모가 확대되었습니다.' : '영업적자 규모는 동일합니다.';
+  else if (E.op === 0) s1 += '영업손익은 손익분기 수준입니다.';
+  else s1 += '영업이익은 전년 대비 ' + chg(E.op, F.op) + '했습니다.';
+  const dOp = d4(opE - opF);
+  s1 += ' 영업이익률은 ' + txPctS(opF) + ' → ' + txPctS(opE) + '로 ' + (dOp > 0 ? '개선' : dOp < 0 ? '악화' : '유지') + '되었습니다. ' +
+    (dOp > 0 ? '매출 대비 영업수익성이 높아졌습니다.' : dOp < 0 ? '원가 · 판관비 부담과 매출 구성을 점검할 필요가 있습니다.' : '매출 대비 영업수익성은 표시 정밀도 기준 유사합니다.');
+  const cE = E.cogs / E.rev, cF = F.cogs / F.rev, dC = d4(cE - cF);
+  const s2 = '원가율은 ' + txPctS(cF) + ' → ' + txPctS(cE) + '로 ' + (Math.abs(cE - cF) * 100).toFixed(2) + '%p ' + (dC > 0 ? '상승' : dC < 0 ? '하락' : '동일') + '했습니다. 매출총이익은 ' + txEok(F.rev - F.cogs) + ' → ' + txEok(E.rev - E.cogs) + '입니다. ' +
+    (dC > 0 ? '원가 부담이 높아져 매출총이익률이 하락했습니다. 매입 · 노무비 · 기타 원가 및 매출 구성을 점검하세요.' : dC < 0 ? '원가 부담이 낮아져 매출총이익률이 개선되었습니다. 절감 효과의 지속성과 재고 · 비용 인식 시점을 확인하세요.' : '원가 부담은 유사한 수준입니다. 원가 구성과 재고 · 비용 인식의 일관성을 점검하세요.');
+  const sE = E.sga / E.rev, sF = F.sga / F.rev, dS = d4(sE - sF), lE = laborE / E.rev, lF = laborF / F.rev, dL = d4(lE - lF);
+  const s3 = '판관비율은 ' + txPctS(sF) + ' → ' + txPctS(sE) + '로 ' + (dS > 0 ? '상승' : dS < 0 ? '하락' : '유지') + '했습니다. 노무비율은 ' + txPctS(lF) + ' → ' + txPctS(lE) + '로 ' + (dL > 0 ? '상승' : dL < 0 ? '하락' : '유지') + '했습니다. ' +
+    (dS > 0 ? '판관비 부담이 늘어 항목별 집행을 점검하세요. ' : '판관비 부담의 유지 · 절감 효과를 지속 관리하세요. ') +
+    (dL > 0 ? '노무비 부담이 증가해 인력 배치 · 작업시간 · 생산성 점검이 필요합니다.' : '노무비 부담은 확대되지 않았습니다. 생산성과 작업 품질을 함께 관리하세요.');
+  return [s1, s2, s3];
+}
+
+// 사업자등록번호 가운데 두 자리로 개인 · 법인 추정(참고용)
+function txGuessType(biz) {
+  const d = String(biz || '').replace(/\D/g, ''); if (d.length < 5) return '';
+  const k = Number(d.slice(3, 5));
+  if ([81, 82, 83, 84, 85, 86, 87, 88].indexOf(k) >= 0) return 'corp';
+  if ((k >= 1 && k <= 80) || k === 89 || (k >= 90 && k <= 99)) return 'ind';
+  return '';
+}
+function txBizOk(biz) {   // 사업자등록번호 검증 숫자
+  const d = String(biz || '').replace(/\D/g, ''); if (d.length !== 10) return false;
+  const w = [1, 3, 7, 1, 3, 7, 1, 3, 5]; let s = 0; for (let i = 0; i < 9; i++) s += Number(d[i]) * w[i];
+  s += Math.floor(Number(d[8]) * 5 / 10); return (10 - (s % 10)) % 10 === Number(d[9]);
+}
+// ===== 손익계산서 · 원가명세서 불러오기: 엑셀 표 → 계정 줄 → 손익 항목 자동 연결 =====
+// 위하고 · 세무사랑 등에서 내려받은 표처럼 [과목 | 당기 금액 | 전기 금액] 모양을 읽습니다(.xlsx · .xls). 자동 연결은 화면에서 줄마다 고칠 수 있습니다.
+const TXI_TARGETS = [
+  { k: 'rev1', label: '매출 1' }, { k: 'rev2', label: '매출 2' }, { k: 'rev3', label: '매출 3' },
+  { k: 'beg', label: '기초재고액' }, { k: 'buy', label: '당기매입액' }, { k: 'end', label: '기말재고액' },
+  { k: 'labor', label: '노무비' }, { k: 'depC', label: '감가상각비(원가)' }, { k: 'etcC', label: '기타 원가경비' },
+  { k: 'sal', label: '급여' }, { k: 'ret', label: '퇴직급여' }, { k: 'depS', label: '감가상각비(판관비)' }, { k: 'bad', label: '대손상각비' }, { k: 'etcS', label: '기타 판관비' },
+  { k: 'nonInc', label: '영업외수익' }, { k: 'nonExp', label: '영업외비용' }, { k: 'tax', label: '법인세비용(전년 칸)' },
+  { k: 'chk', label: '합계 · 검증용' }, { k: 'skip', label: '반영 안 함' }
+];
+const TXI_SEC = [
+  ['rev', /^(매출액|수입금액|영업수익)$/], ['cogs', /^(매출원가|영업원가)$/], ['gross', /^매출총(이익|손실|손익)/],
+  ['sga', /^(판매비와관리비|판매비및관리비|판매관리비|판매비와일반관리비)$/], ['op', /^영업(이익|손실|손익)/],
+  ['nonInc', /^(영업외수익|기타수익|금융수익)$/], ['nonExp', /^(영업외비용|기타비용|금융비용|금융원가)$/],
+  ['pre', /(법인세|소득세)(비용)?차감전/], ['tax', /^(법인세|소득세)(비용|등)$/], ['net', /^당기순(이익|손실|손익)/],
+  ['mat', /^원?재료비$/], ['lab', /^노무비$/], ['exp', /^(경비|제조경비|공사경비|외주비|외주가공비)$/],
+  ['tot', /^당기총(제조|공사)(비용|원가)$/], ['wipB', /^기초(재공품|미완성공사)/], ['sum', /^합계$/], ['wipE', /^기말(재공품|미완성공사)/],
+  ['xfer', /^타계정으로(의)?대체/], ['xin', /^타계정에서(의)?대체/], ['mfgc', /^당기(제품)?제조원가$|^당기공사원가$|^당기완성공사원가$/]
+];
+const TXI_NO = /^(?:[ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩⅪⅫ]+[.)]?|[IVX]+[.)]|\d{1,2}[.)]?|[가-하][.)]|\(\d{1,2}\)|\([가-하]\))$/;   // 번호만 든 칸
+const TXI_CHECK = { rev: '매출액', cogs: '매출원가', gross: '매출총이익', sga: '판매비와관리비', op: '영업이익', pre: '차감전이익', net: '당기순이익', tot: '당기총제조비용', mfgc: '당기제품제조원가' };
+function txiName(s) {
+  let t = String(s == null ? '' : s).replace(/[\s\u00A0\u3000]+/g, '');
+  t = t.replace(/^[ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩⅪⅫ]+[.)]?/, '').replace(/^(?:[IVX]+|\d{1,2}|[가-하])[.)]/, '').replace(/^\(\d{1,2}\)|^[①-⑳]|^\([가-하]\)/, '').replace(/^[-·•※*]+/, '');
+  return t.replace(/\(주석?\d*\)$/, '');
+}
+function txiAmt(c) {
+  if (c == null) return null; const v = typeof c === 'object' ? c.v : c; if (v === '' || v == null) return null;
+  if (typeof c === 'object' && c.num) { const n = Number(v); return isFinite(n) ? n : null; }
+  let s = String(v).trim().replace(/[,\s원]/g, ''); if (!s || s === '-' || s === '―') return null;
+  let neg = false; if (/^\(.*\)$/.test(s)) { neg = true; s = s.slice(1, -1); } if (/^[△▲-]/.test(s)) { neg = s[0] !== '▲'; s = s.slice(1); }
+  if (!/^\d+(\.\d+)?$/.test(s)) return null; const n = Number(s); return neg ? -n : n;
+}
+const txiText = (c) => (c == null ? '' : String(typeof c === 'object' ? (c.v == null ? '' : c.v) : c).trim());
+function txiDates(s) { const out = []; const re = /(\d{4})\s*[년.\-\/]\s*(\d{1,2})\s*[월.\-\/]\s*(\d{1,2})/g; let m; while ((m = re.exec(String(s)))) out.push({ y: +m[1], m: +m[2], d: +m[3] }); return out; }
+// 시트 칸 지도 {A1:{v,num}} → 줄 배열
+function txiRows(cells) {
+  const rows = []; Object.keys(cells || {}).forEach((ref) => { const m = ref.match(/^([A-Z]+)(\d+)$/); if (!m) return;
+    let c = 0; for (const ch of m[1]) c = c * 26 + ch.charCodeAt(0) - 64; const r = +m[2] - 1; (rows[r] = rows[r] || [])[c - 1] = cells[ref]; });
+  for (let i = 0; i < rows.length; i++) rows[i] = rows[i] || [];
+  return rows;
+}
+// 표 모양 읽기: 제목 · 기간 · 과목 열 · 당기/전기 열
+function txiParse(rows, sheetName) {
+  const flat = (r) => (r || []).map(txiText).join(' ');
+  let title = '';
+  for (let i = 0; i < Math.min(rows.length, 12); i++) { const t = flat(rows[i]).replace(/\s+/g, ''); const m = t.match(/(포괄)?손익계산서|제조원가명세서|공사원가명세서|용역원가명세서|원가명세서/); if (m) { title = m[0]; break; } }
+  let h = -1, c1 = -1, c2 = -1, curHead = '', prevHead = '';
+  // 머리 줄: 왼쪽에 과목 칸을 두고 오른쪽에 '당기'(와 '전기')가 있는 줄. 제목 아래 '제 6(당)기 2026년…' 한 칸짜리 줄은 건너뜁니다.
+  // 당기 · 전기가 한 줄에 함께 있는 줄을 먼저 고르고(위하고 인쇄본처럼 제목 아래 기간 줄에도 '(당)기'가 있음), 없으면 당기만 있는 첫 줄을 씁니다.
+  const cands = [];
+  for (let i = 0; i < Math.min(rows.length, 25); i++) {
+    let a = -1, b = -1, ah = '', bh = '';
+    (rows[i] || []).forEach((c, j) => { const t = txiText(c).replace(/\s+/g, '');
+      if (a < 0 && /당기|\(당\)|당\)기|당해/.test(t)) { a = j; ah = txiText(c); }
+      else if (a >= 0 && b < 0 && /전기|\(전\)|전\)기|전년/.test(t)) { b = j; bh = txiText(c); } });
+    if (a > 0) cands.push({ i, a, b, ah, bh });
+  }
+  const hc = cands.find((c) => c.b > c.a) || cands[0];
+  if (hc) { h = hc.i; c1 = hc.a; c2 = hc.b; curHead = hc.ah; prevHead = hc.bh; }
+  if (c2 >= 0 && c2 < c1) c2 = -1;
+  // 과목 열: 머리 줄에서 '과목 · 계정' 칸, 없으면 줄마다 첫 글자 칸
+  let nameCol = -1;
+  if (h >= 0) for (let i = h; i <= Math.min(h + 1, rows.length - 1); i++) (rows[i] || []).forEach((c, j) => { if (nameCol < 0 && /과\s*목|계\s*정|항\s*목/.test(txiText(c))) nameCol = j; });
+  const start = h >= 0 ? h + 1 : 0;
+  let numCols = [];
+  if (c1 < 0) { // 머리 줄이 없으면 숫자 열을 반으로 나눕니다
+    const seen = {}; rows.slice(start).forEach((r) => (r || []).forEach((c, j) => { if (txiAmt(c) != null) seen[j] = (seen[j] || 0) + 1; }));
+    numCols = Object.keys(seen).map(Number).filter((j) => seen[j] >= 2).sort((a, b) => a - b);
+    if (numCols.length) { c1 = numCols[0]; c2 = numCols.length >= 2 ? numCols[Math.ceil(numCols.length / 2)] : -1; }
+  }
+  const lines = [];
+  rows.slice(start).forEach((r, ri) => {
+    if (!r) return; let raw = '', pre = '';
+    const lim = c1 >= 0 ? c1 : r.length;
+    const tryFrom = (j0) => { for (let j = j0; j < lim; j++) { const t = txiText(r[j]); if (!t) continue; const n = txiAmt(r[j]);
+      if (n != null) { if (!pre && Number.isInteger(n) && n >= 1 && n <= 99) pre = n + '.'; continue; }   // 과목 앞 번호 칸(숫자)
+      if (!pre && TXI_NO.test(t.replace(/\s+/g, ''))) { pre = t.replace(/\s+/g, ''); continue; }          // 과목 앞 번호 칸(Ⅰ. · 1. · (1))
+      raw = (pre ? pre + ' ' : '') + t; return true; } return false; };
+    if (!(nameCol >= 0 && tryFrom(nameCol))) { pre = ''; tryFrom(0); }
+    const name = txiName(raw); if (!name || /^(과목|계정과목|금액)$/.test(name) || /^(회사명|상호|\(?단위)/.test(name)) return;   // 인쇄본 2쪽 머리(회사명 · 단위)
+    // 합계 칸과 세부 칸이 나뉜 표(세무사랑 · 위하고)는 한쪽이 0이라 0이 아닌 값을 먼저 씁니다.
+    const pick = (a, b) => { let z = null; for (let j = a; j < b; j++) { const n = txiAmt(r[j]); if (n != null) { if (n !== 0) return n; z = 0; } } return z; };
+    let cur = c1 >= 0 ? pick(c1, c2 >= 0 ? c2 : r.length) : null, prev = c2 >= 0 ? pick(c2, r.length) : null;
+    if (c2 >= 0) { if (cur == null && prev != null) cur = 0; else if (prev == null && cur != null) prev = 0; }   // 인쇄본은 0을 빈칸으로 둡니다
+    lines.push({ row: start + ri + 1, raw, name, cur, prev });
+  });
+  // 구역 나누기
+  let sec = '';
+  const single = ['wipB', 'wipE', 'xfer', 'xin', 'sum', 'mfgc'];   // 한 줄짜리 머리(뒤 줄의 구역은 그대로)
+  const roman = (raw) => /^\s*(?:[ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩⅪⅫ]|[IVX]+\.|\d{1,2}\s*[.)])/.test(raw);   // 로마 숫자 · '3.' 번호가 붙은 줄(세무사랑 원가명세서의 '3.외주비')
+  const vague = /^(외주비|외주가공비|합계|기타수익|기타비용|금융수익|금융비용|금융원가)$/;   // 세부 계정 이름으로도 쓰여 로마 숫자 머리일 때만 구역으로 봅니다
+  lines.forEach((ln) => { const s = TXI_SEC.find((x) => x[1].test(ln.name));
+    // 같은 구역 이름이 번호 없이 바로 다시 나오면 세부 줄입니다(위하고: 'Ⅷ. 법인세등' 아래 '법인세등').
+    const repeat = s && s[0] === sec && !roman(ln.raw) && lines.some((o) => o !== ln && o.head && o.sec === s[0] && roman(o.raw));
+    if (s && !repeat && (!vague.test(ln.name) || roman(ln.raw))) { ln.head = true; ln.sec = s[0]; if (single.indexOf(s[0]) < 0) sec = s[0]; } else { ln.head = false; ln.sec = sec; } });
+  const has = (s) => lines.some((ln) => ln.sec === s);
+  const kind = /손익/.test(title) || (has('rev') && (has('op') || has('sga'))) ? 'pl' : /원가명세서/.test(title) || has('mat') || has('mfgc') || has('tot') ? 'mfg' : 'unknown';
+  // 기간: 당기 머리 칸(또는 위쪽 줄)의 날짜
+  let period = null; const dc = txiDates(curHead), dp = txiDates(prevHead);
+  const topD = txiDates(rows.slice(0, Math.max(h, 0) + 1).map(flat).join(' '));
+  const d2 = dc.length >= 2 ? dc : topD.slice(0, 2), p2 = dp.length >= 2 ? dp : topD.slice(2, 4);
+  if (d2.length >= 2 && d2[0].y === d2[1].y && d2[0].m <= d2[1].m) period = { year: d2[1].y, from: d2[0].m, to: d2[1].m };
+  const prevMonths = p2.length >= 2 ? (p2[1].y - p2[0].y) * 12 + p2[1].m - p2[0].m + 1 : 0;
+  return { sheet: sheetName || '', title, kind, period, prevMonths, hasPrev: c2 >= 0 && lines.some((l) => l.prev != null), lines };
+}
+// 자동 연결: {t: 대상, sign: ±1}. ctx.hasMfg: 원가명세서를 함께 올림
+function txiAuto(st, ctx) {
+  const L = st.lines; const out = [];
+  // 머리 줄 아래 같은 구역에 금액 있는 줄이 있으면 그 머리는 합계(검증용)입니다. 같은 급의 번호 머리(세무사랑 '3.외주비' 다음 '4.경비')가 나오면 형제라 멈춥니다.
+  const lv = (raw) => (/^\s*(?:[ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩⅪⅫ]|[IVX]+\.)/.test(raw) ? 'R' : /^\s*\d{1,2}\s*[.)]/.test(raw) ? 'D' : 'N');
+  const details = (i) => { const s = L[i].sec, me = lv(L[i].raw); for (let j = i + 1; j < L.length && L[j].sec === s; j++) { if (L[j].head && lv(L[j].raw) === me) return false; if (L[j].cur != null || L[j].prev != null) return true; } return false; };
+  const secHas = (sec, re) => L.some((l) => !l.head && l.sec === sec && re.test(l.name));
+  const stock = /(기초|기말).*(재고|재공품)|매입/;
+  let revN = 0;
+  const salRe = /^(급여|급료|임원급여|직원급여|급료와임금|임금|상여금|제수당|잡급|일용직급여|일용노무비)/;
+  L.forEach((l, i) => {
+    let t = 'skip', sign = 1, via = false; const n = l.name;
+    if (/공사손실충당(금)?전입/.test(n)) t = 'etcC';
+    else if (/공사손실충당(금)?환입/.test(n)) { t = 'etcC'; sign = -1; }
+    else if (l.head) {
+      const d = details(i);
+      if (l.sec === 'rev') t = d ? 'chk' : 'rev1';
+      else if (l.sec === 'cogs') t = d ? 'chk' : 'etcC';
+      else if (l.sec === 'sga') t = d ? 'chk' : 'etcS';
+      else if (l.sec === 'nonInc' || l.sec === 'nonExp') t = d ? 'chk' : l.sec;
+      else if (l.sec === 'tax') t = d ? 'chk' : 'tax';
+      else if (l.sec === 'mat') t = d ? 'chk' : 'buy';
+      else if (l.sec === 'lab') t = d ? 'chk' : 'labor';
+      else if (l.sec === 'exp') t = d ? 'chk' : 'etcC';
+      else if (l.sec === 'wipB') t = 'beg';
+      else if (l.sec === 'wipE') t = 'end';
+      else if (l.sec === 'xfer') { t = 'etcC'; sign = -1; }
+      else if (l.sec === 'xin') t = 'etcC';
+      else if (l.sec === 'mfgc' && st.kind === 'pl') { t = ctx && ctx.hasMfg ? 'chk' : 'etcC'; via = true; }   // 손익계산서 속 당기제품제조원가: 원가명세서가 있으면 검증용
+      else t = 'chk';
+    } else if (l.sec === 'rev') {
+      if (/환입|에누리|할인/.test(n)) { t = 'rev1'; sign = -1; } else { t = ['rev1', 'rev2', 'rev3'][Math.min(revN, 2)]; revN++; }
+    } else if (l.sec === 'cogs' || l.sec === 'mat') {
+      if (/환급/.test(n)) { t = 'etcC'; sign = -1; }   // 관세환급금 등 원가 차감
+      else if (/기초/.test(n) && /재고|재공품/.test(n)) t = 'beg';
+      else if (/기말/.test(n) && /재고|재공품/.test(n)) t = 'end';
+      else if (/매입/.test(n)) { t = 'buy'; if (/환출|에누리|할인/.test(n)) sign = -1; }
+      else if (/타계정으로/.test(n)) { t = 'etcC'; sign = -1; }
+      else if (/타계정에서/.test(n)) t = 'etcC';
+      else if (/제조원가|공사원가|(공사|용역|제조)매출원가$/.test(n) && l.sec === 'cogs' && st.kind === 'pl') { t = ctx && ctx.hasMfg ? 'chk' : 'etcC'; via = true; }   // 원가명세서에서 넘어오는 줄(세무사랑 '도급공사매출원가' 포함)
+      else if (/(매출원가|재료비|원가)$/.test(n) && secHas(l.sec, stock)) t = 'chk';
+      else t = l.sec === 'mat' ? 'buy' : 'etcC';
+    } else if (l.sec === 'lab') t = 'labor';
+    else if (l.sec === 'exp') t = /감가상각/.test(n) ? 'depC' : 'etcC';
+    else if (l.sec === 'sga') t = salRe.test(n) ? 'sal' : /퇴직/.test(n) ? 'ret' : /감가상각/.test(n) ? 'depS' : /대손/.test(n) ? 'bad' : 'etcS';
+    else if (l.sec === 'nonInc' || l.sec === 'nonExp') t = l.sec;
+    else if (l.sec === 'tax') t = 'tax';
+    else if (l.sec === 'wipB' || l.sec === 'wipE' || l.sec === 'tot' || l.sec === 'mfgc' || l.sec === 'sum') t = 'skip';
+    out.push({ t, sign, via });
+  });
+  return out;
+}
+// 연결된 줄을 손익 항목 금액으로 모읍니다. col: 'cur' | 'prev'
+function txiSum(items, col) {
+  const sum = {}, names = {}, checks = {};
+  items.forEach(({ line, t, sign }) => {
+    const v = line[col]; if (v == null) return;
+    if (t === 'chk') { const key = line.sec; if (TXI_CHECK[key] && checks[key] == null) checks[key] = v; return; }
+    if (t === 'skip') return;
+    sum[t] = (sum[t] || 0) + sign * v;
+    if (/^rev/.test(t) && sign > 0 && !names[t]) names[t] = line.name;
+  });
+  return { sum, names, checks };
+}
+// 검증: 모은 금액으로 계산한 합계와 표의 합계 비교
+function txiVerify(sum, checks) {
+  const g = (k) => sum[k] || 0;
+  const rev = g('rev1') + g('rev2') + g('rev3'), cogs = g('beg') + g('buy') - g('end') + g('labor') + g('depC') + g('etcC');
+  const sga = g('sal') + g('ret') + g('depS') + g('bad') + g('etcS'), op = rev - cogs - sga, pre = op + g('nonInc') - g('nonExp');
+  const mine = { rev, cogs, sga, op, pre };
+  return ['rev', 'cogs', 'sga', 'op', 'pre'].filter((k) => checks[k] != null).map((k) => ({ k, label: TXI_CHECK[k], file: checks[k], mine: mine[k], ok: Math.round(checks[k]) === Math.round(mine[k]) }));
+}
+// 원가명세서 검증: 원재료비 · 노무비 · 경비 합계 = 당기총제조비용, 여기에 재공품 · 대체액을 더하고 뺀 값 = 당기제품제조원가
+function txiVerifyMfg(items, col) {
+  const val = (x) => { const v = x.line[col]; return v == null || x.t === 'chk' || x.t === 'skip' ? 0 : (x.t === 'end' ? -1 : 1) * x.sign * v; };
+  const chk = {}; items.forEach((x) => { if (x.t === 'chk' && x.line[col] != null && (x.line.sec === 'tot' || x.line.sec === 'mfgc') && chk[x.line.sec] == null) chk[x.line.sec] = x.line[col]; });
+  const tot = items.filter((x) => ['mat', 'lab', 'exp'].indexOf(x.line.sec) >= 0).reduce((a, x) => a + val(x), 0);
+  const all = items.reduce((a, x) => a + val(x), 0);
+  const out = [];
+  if (chk.tot != null) out.push({ k: 'tot', label: '당기총제조(공사)비용', file: chk.tot, mine: tot, ok: Math.round(chk.tot) === Math.round(tot) });
+  if (chk.mfgc != null) out.push({ k: 'mfgc', label: '당기제품제조(공사)원가', file: chk.mfgc, mine: all, ok: Math.round(chk.mfgc) === Math.round(all) });
+  return out;
+}
+// 엑셀 파일(압축 풀린 xml 지도) → 시트별 표
+function txiWorkbook(files) {
+  const wb = xmlDoc(files['xl/workbook.xml'] || '');
+  return byTag(wb, 'sheet').map((s) => s.getAttribute('name')).map((nm) => { const cells = readSheet(files, nm); return cells ? txiParse(txiRows(cells), nm) : null; }).filter((x) => x && x.lines.length >= 2);
+}
+// 셀 지도 목록([{name, cells}]: .xls · HTML 표) → 시트별 표
+function txiSheetsFrom(list) { return list.map((s) => txiParse(txiRows(s.cells), s.name)).filter((x) => x && x.lines.length >= 2); }
+// 파일 바이트 → 시트별 표. 종류: xlsx(압축) · xls(복합 문서) · .xls 로 저장된 HTML 표
+async function txiReadFile(u8) {
+  if (u8[0] === 0x50 && u8[1] === 0x4B) return { kind: 'xlsx', sheets: txiWorkbook(await unzipMap(u8)) };
+  if (u8[0] === 0xD0 && u8[1] === 0xCF && u8[2] === 0x11 && u8[3] === 0xE0) return { kind: 'xls', sheets: txiSheetsFrom(xlsSheets(u8)) };
+  const head = new TextDecoder().decode(u8.subarray(0, 2048)).replace(/^\uFEFF/, '').trim().toLowerCase();
+  if (/^<(!doctype|html|table|\?xml|meta|head|body)/.test(head) || /<table/.test(head)) {
+    let text = new TextDecoder().decode(u8); const cs = (text.slice(0, 4000).match(/charset\s*=\s*["']?([\w-]+)/i) || [])[1];
+    if (cs && !/utf-?8/i.test(cs)) { try { text = new TextDecoder(cs.toLowerCase() === 'ks_c_5601-1987' ? 'euc-kr' : cs).decode(u8); } catch (e) { /* 그대로 */ } }
+    return { kind: 'html', sheets: txiSheetsFrom(htmlSheets(text)) };
+  }
+  throw new Error('엑셀 파일 형식이 아닙니다');
+}
+const TX_EMPTY_ROWS = () => { const o = {}; TX_PL_ROWS.forEach((d) => { o[d.k] = { act: '', fut: '', prev: '' }; }); return o; };
+const txW = (n) => (n == null || !isFinite(n) ? '—' : Math.round(n).toLocaleString('ko-KR'));
+const txWU = (n) => txW(n) + '원';
+const txIn = (s) => { let t = String(s == null ? '' : s).replace(/[^\d-]/g, ''); const neg = t.charAt(0) === '-'; t = t.replace(/-/g, '').replace(/^0+(?=\d)/, ''); if (!t) return neg ? '-' : ''; return (neg ? '-' : '') + Number(t).toLocaleString('ko-KR'); };
+const txPctIn = (s) => String(s == null ? '' : s).replace(/[^\d.]/g, '').replace(/^(\d*\.?\d{0,3}).*$/, '$1').slice(0, 7);
+const txRateOf = (s) => (txHas(s) ? Number(s) / 100 : '');
+const txP = (x) => (x == null || !isFinite(x) ? '—' : (Math.round(x * 10000) / 100).toFixed(2) + '%');
+const txSeg = (on) => ({ bg: on ? '#1B2230' : '#FFFFFF', fg: on ? '#FFFFFF' : '#1B2230', p: on ? 'true' : 'false' });
+const TX_SAMPLE = {
+  corp: { name: '㈜야근컴퍼니', from: 1, to: 10, rows: { rev1: [8368127368, 5530510987], labor: [4964617583, 3226516078], depC: [14408564, 14026371], etcC: [1248238140, 737662446], sal: [826723199, 627057768],
+    ret: [503469710, 348393208], depS: [3249455, 1337963], bad: [9516965, -3706871], etcS: [232049174, 244962428], nonInc: [137721566, 85435844], nonExp: [22539837, 10548900], end: [0, 0] }, revNames: { rev1: '제품매출' },
+    taxPrev: 60666344, tax: { add: 33164090, reduceRate: '30', paid: 21944973 } },
+  ind: { name: '야근', from: 1, to: 10, rows: { rev1: [360000000, 455978448], beg: [16863636, ''], buy: [120667695, 44982904], end: [0, 0], labor: [156605000, 265013000], etcC: [20176516, 37130624],
+    etcS: [16520449, 13807572], nonExp: [11774, ''] }, revNames: { rev1: '공사수입금' },
+    tax: { other: 169158594, excl: 169158594, deduct: 3500000, biz40: 50590761, reduceRate: '30', mid: 5989184, localPaid: 598918 },
+    credits: [{ id: 'rnd', amt: 21292815 }, { id: 'sincere', amt: 919032 }, { id: 'emp', amt: 1160000 }, { id: 'faith', amt: 1200000 }, { id: 'special', amt: 70000 }] }
+};
+let TX_UID = 1;
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const mNow = new Date().getMonth();   // 0~11: 지난달까지 실적이라고 보고 시작
+    this.state = { step: 'start', name: '', biz: '', type: '', typeAuto: false, year: 2026,
+      from: 1, to: mNow === 0 ? 12 : mNow, start: '', end: '', rows: TX_EMPTY_ROWS(), revNames: { rev1: '', rev2: '', rev3: '' }, taxPrev: '',
+      inMode: 'direct', imports: [], over: {}, impRole: 'cur', impPrev: null, impMsg: '', impErr: false,
+      add: '', sub: '', target: '', loss: '', excl: '', reduceKind: '중특감', reduceRate: '', minRate: '0.07',
+      credits: [{ id: 'emp', amt: '', man: '' }], reduces: [], sme: true, paid: '', share: '', other: '', yellow: '', deduct: '', biz40: '',
+      pMid: '', pWh: '', pLabor: '', pEtc: '', localPaid: '', tab: 'pl' };
+  }
+  setRow(k, f, v) { const rows = { ...this.state.rows }; rows[k] = { ...rows[k], [f]: v }; this.setState({ rows }); }
+  loadSample() {
+    const T = this.state.type || 'corp', s = TX_SAMPLE[T]; const rows = TX_EMPTY_ROWS();
+    Object.keys(s.rows).forEach((k) => { const [p, a] = s.rows[k]; rows[k] = { act: a === '' ? '' : txW(a), fut: '', prev: p === '' ? '' : txW(p) }; });
+    const t = s.tax || {}; const f = (v) => (v == null ? '' : txW(v));
+    this.setState({ name: this.state.name || s.name, from: s.from, to: s.to, start: '', end: '', rows, revNames: { rev1: '', rev2: '', rev3: '', ...s.revNames }, taxPrev: s.taxPrev ? txW(s.taxPrev) : '',
+      add: f(t.add), sub: '', target: '', loss: '', excl: t.excl ? txW(t.excl) : '', reduceKind: '중특감', reduceRate: t.reduceRate || '', minRate: '0.07',
+      credits: (s.credits || []).map((c) => ({ id: c.id, amt: txW(c.amt), man: '' })).concat(s.credits ? [] : [{ id: 'emp', amt: '', man: '' }]),
+      reduces: [], paid: f(t.paid), other: f(t.other), deduct: f(t.deduct), biz40: f(t.biz40), yellow: '', share: '', pMid: f(t.mid), pWh: '', pLabor: '', pEtc: '', localPaid: f(t.localPaid) });
+  }
+  async onFile(e) {
+    const f = e && e.target && e.target.files && e.target.files[0]; if (e && e.target) { try { e.target.value = ''; } catch (_) {} }
+    if (!f) return;
+    const say = (t, err) => this.setState({ impMsg: t, impErr: !!err });
+    try {
+      const u8 = new Uint8Array(await f.arrayBuffer());
+      let sheets;
+      try { sheets = (await txiReadFile(u8)).sheets; }
+      catch (err) { say(f.name + ': ' + (/암호/.test(String(err && err.message)) ? '암호가 걸린 파일은 읽지 못합니다. 암호를 풀어 저장한 뒤 올려 주세요.' : '엑셀 파일(.xlsx · .xls)이 아니거나 읽을 수 없는 형식입니다. 엑셀에서 열어 .xlsx로 다시 저장해 올려 보세요.'), true); return; }
+      let got = sheets.filter((s) => s.kind !== 'unknown'); if (!got.length) got = sheets.filter((s) => s.lines.length >= 3).slice(0, 1);
+      if (!got.length) { say(f.name + ': 계정과 금액이 있는 표를 찾지 못했습니다. [과목 | 당기 | 전기] 모양의 손익계산서 · 원가명세서인지 확인하세요.', true); return; }
+      const role = this.state.impRole;
+      const add = got.map((s) => ({ ...s, id: 'i' + (TX_UID++), file: f.name, role }));
+      const next = { imports: this.state.imports.concat(add) };
+      const per = role === 'cur' ? (add.find((s) => s.period) || {}).period : null;
+      let msg = f.name + ': ' + add.map((s) => (s.title || s.sheet) + '(' + s.lines.length + '줄)').join(' · ') + '를 읽었습니다.';
+      if (per && per.year === this.state.year) { next.from = per.from; next.to = per.to; msg += ' 파일 기간에 맞춰 자료 기간을 ' + per.from + '~' + per.to + '월로 바꿨습니다.'; }
+      else if (per) msg += ' 파일 기간(' + per.year + '년 ' + per.from + '~' + per.to + '월)이 귀속연도와 다릅니다. 확인하세요.';
+      msg += ' 연결 항목을 확인하고 [손익 표에 반영]을 누르세요.';
+      next.impMsg = msg; next.impErr = false; this.setState(next);
+    } catch (err) { say(f.name + ': 파일을 읽지 못했습니다(' + (err && err.message ? err.message : err) + ').', true); }
+  }
+  impItems(role) {
+    const S = this.state; const list = S.imports.filter((im) => im.role === role);
+    const hasMfg = list.some((im) => im.kind === 'mfg'); const out = [];
+    list.forEach((im) => { const auto = txiAuto(im, { hasMfg });
+      im.lines.forEach((line, i) => { const key = im.id + ':' + i, o = S.over[key] || {}; out.push({ im, i, key, line, t: o.t || auto[i].t, sign: o.sign || auto[i].sign, auto: auto[i] }); }); });
+    return out;
+  }
+  usePrevOn() { const S = this.state; if (S.impPrev != null) return S.impPrev; return S.imports.some((im) => im.role === 'cur' && im.hasPrev && im.prevMonths === 12); }
+  applyImp() {
+    const S = this.state, rows = { ...S.rows }; const next = {}; const done = [];
+    const put = (sum, field) => TX_PL_ROWS.forEach((d) => { const v = sum[d.k]; rows[d.k] = { ...rows[d.k], [field]: v == null ? '' : txW(v) }; });
+    const cur = this.impItems('cur'), prevF = this.impItems('prev');
+    if (cur.length) { const s = txiSum(cur, 'cur'); put(s.sum, 'act'); next.revNames = { rev1: s.names.rev1 || '', rev2: s.names.rev2 || '', rev3: s.names.rev3 || '' }; done.push('당기 실적'); }
+    let prevSum = null;
+    if (prevF.length) prevSum = txiSum(prevF, 'cur'); else if (cur.length && this.usePrevOn()) prevSum = txiSum(cur, 'prev');
+    if (prevSum) { put(prevSum.sum, 'prev'); next.taxPrev = prevSum.sum.tax != null ? txW(prevSum.sum.tax) : ''; if (!next.revNames) next.revNames = { rev1: prevSum.names.rev1 || '', rev2: prevSum.names.rev2 || '', rev3: prevSum.names.rev3 || '' }; done.push('전년'); }
+    next.rows = rows; next.impMsg = done.length ? done.join(' · ') + ' 칸에 반영했습니다. 아래 손익 표에서 확인하세요.' : '반영할 자료가 없습니다.'; next.impErr = !done.length;
+    this.setState(next);
+  }
+  renderVals() {
+    const S = this.state, T = S.type || 'corp', isCorp = T === 'corp', Y = S.year;
+    const seg = txSeg;
+    // ----- 첫 화면 -----
+    const guess = txGuessType(S.biz), digits = String(S.biz).replace(/\D/g, '');
+    const bizNote = !digits ? '선택 · 보고서 머리에 표시합니다.' : digits.length < 10 ? '10자리 숫자로 넣어 주세요.' : !txBizOk(S.biz) ? '검증 숫자가 맞지 않습니다. 번호를 다시 확인하세요.' : '확인된 형식입니다.' + (guess ? ' 가운데 두 자리로 보면 ' + (guess === 'corp' ? '법인' : '개인사업자') + '입니다.' : '');
+    const iS = seg(S.type === 'ind'), cS = seg(S.type === 'corp');
+    const base = {
+      inStart: S.step === 'start', inMain: S.step !== 'start',
+      name: S.name, onName: (e) => this.setState({ name: e.target.value }),
+      biz: S.biz, onBiz: (e) => { const d = e.target.value.replace(/\D/g, '').slice(0, 10); const v = d.length > 5 ? d.slice(0, 3) + '-' + d.slice(3, 5) + '-' + d.slice(5) : d.length > 3 ? d.slice(0, 3) + '-' + d.slice(3) : d;
+        const g = txGuessType(v); const nx = { biz: v }; if ((!this.state.type || this.state.typeAuto) && g) { nx.type = g; nx.typeAuto = true; } this.setState(nx); },
+      bizNote, bizNoteFg: digits.length === 10 && !txBizOk(S.biz) ? '#9A1B1B' : '#4B5563',
+      pickInd: () => this.pickType('ind'), pickCorp: () => this.pickType('corp'),
+      indP: iS.p, indBg: iS.bg, indFg: iS.fg, corpP: cS.p, corpBg: cS.bg, corpFg: cS.fg,
+      typeNote: !S.type ? '사업자번호를 넣으면 가운데 두 자리로 추정해 골라 둡니다. 직접 고를 수 있습니다.' : S.type === 'corp' ? '법인세 · 각 사업연도 소득으로 계산합니다.' + (S.typeAuto ? ' (사업자번호로 추정)' : '') : '종합소득세 · 사업소득으로 계산합니다.' + (S.typeAuto ? ' (사업자번호로 추정)' : ''),
+      yearStr: String(Y), yearOpts: TX_YEARS.map((y) => ({ v: String(y), label: y + '년 귀속' })), onYear: (e) => this.setState({ year: Number(e.target.value) || 2026 }),
+      cantGo: !S.type, goNote: S.type ? '' : '개인 · 법인을 고르면 다음으로 넘어갑니다.',
+      goMain: () => { if (this.state.type) this.setState({ step: 'main' }); }, goStart: () => this.setState({ step: 'start' }),
+      whoLine: [S.name || '상호 미입력', S.biz, isCorp ? '법인 · 법인세' : '개인사업자 · 종합소득세', Y + '년 귀속'].filter(Boolean).join(' · ')
+    };
+    if (S.step === 'start') return { ...base, ...this.blankMain() };
+    // ----- 손익 -----
+    const pl = txPL({ year: Y, from: S.from, to: S.to, start: S.start, end: S.end, rows: S.rows, taxPrev: S.taxPrev });
+    const months = pl.bizMonths;
+    const num = (v) => txNum(v);
+    let r, taxCost = 0;
+    const crIn = S.credits.map((c) => ({ id: c.id, amt: num(c.amt), man: c.man, name: c.name, min: c.min, nong: c.nong, biz: c.biz, ov: c.ov }));
+    const rdIn = S.reduces.map((c) => ({ id: c.id, amt: num(c.amt), name: c.name, min: c.min, nong: c.nong, ov: c.ov }));
+    if (isCorp) {
+      r = txCorp({ year: Y, rev: pl.ann.rev, pre: pl.ann.pre, add: num(S.add), sub: num(S.sub), target: txRateOf(S.target), loss: num(S.loss), months,
+        excl: txHas(S.excl) ? num(S.excl) : pl.rows.nonInc.ann, reduceKind: S.reduceKind, reduceRate: txRateOf(S.reduceRate) || 0, minRate: Number(S.minRate),
+        credits: crIn, reduces: rdIn, sme: Number(S.minRate) < 0.08, paid: num(S.paid) });
+      taxCost = r.ok ? r.G27 + r.G30 + r.G31 : 0;
+    } else {
+      r = txInd({ year: Y, rev: pl.ann.rev, net: pl.ann.pre, add: num(S.add), sub: num(S.sub), target: txRateOf(S.target), share: txHas(S.share) ? Number(S.share) / 100 : '',
+        other: num(S.other), excl: txHas(S.excl) ? num(S.excl) : num(S.other), yellow: num(S.yellow), biz40: txHas(S.biz40) ? num(S.biz40) : '', deduct: num(S.deduct), loss: num(S.loss),
+        reduceKind: S.reduceKind, reduceRate: txRateOf(S.reduceRate) || 0, credits: crIn, reduces: rdIn, sme: S.sme,
+        paid: { mid: num(S.pMid), wh: num(S.pWh), labor: num(S.pLabor), etc: num(S.pEtc) }, localPaid: num(S.localPaid) });
+    }
+    const netE = isCorp ? pl.ann.pre - taxCost : pl.ann.pre, netD = pl.act.pre, netF = isCorp ? pl.prev.pre - pl.taxPrev : pl.prev.pre;
+    const periodShort = S.from === S.to ? S.to + '월' : S.from + '~' + S.to + '월';
+    const remainShort = pl.remain > 0 ? (S.to + 1 === Math.min(12, S.to + pl.remain) ? (S.to + 1) + '월' : (S.to + 1) + '~' + Math.min(12, S.to + pl.remain) + '월') : '없음';
+    const tab = S.tab;
+    const tabs = [['pl', '1. 손익 자료 · 연환산'], ['tax', '2. ' + (isCorp ? '법인세' : '종합소득세') + ' 계산'], ['rep', '3. 가결산 보고서'], ['db', '4. 공제 · 감면 기준표']].map(([k, label]) => { const s = seg(tab === k);
+      return { id: 'tx-tab-' + k, label, sel: s.p, bg: s.bg, fg: s.fg, go: () => this.setState({ tab: k }) }; });
+    // 요약 카드
+    const tot = isCorp ? r.G27 + r.G30 + r.G31 : r.G31 + r.G34 + Math.max(0, txInt(r.G31 * 0.1));
+    const pay = isCorp ? r.G32 : r.G36;
+    const sumCards = [
+      { k: '과세표준', v: txWU(isCorp ? r.G22 : r.G26), sub: (isCorp ? (months && months < 12 ? '연환산 · ' : '') + '세율 ' : '세율 ') + Math.round((isCorp ? r.G23 : r.G27) * 100) + '%', bg: '#FFFFFF', fg: '#1B2230' },
+      { k: '결정세액', v: txWU(isCorp ? r.G27 : r.G31), sub: '산출 ' + txW(isCorp ? r.G24 : r.G28) + ' − 공제 ' + txW(isCorp ? r.G25 : r.G29) + ' − 감면 ' + txW((isCorp ? r.G26 : r.G30) + (r.RO || 0)), bg: '#FFFFFF', fg: '#1B2230' },
+      { k: '총 세부담 예상', v: txWU(tot), sub: '결정세액 + 농특세 + 지방소득세', bg: '#1B2230', fg: '#F6F4EF' },
+      { k: '앞으로 낼 세액', v: txWU(pay), sub: '기납부세액을 뺀 합계(음수면 환급)', bg: '#E3A04A', fg: '#1B2230' }
+    ];
+    // 기간
+    const monthOpts = Array.from({ length: 12 }, (_, i) => ({ v: String(i + 1), label: (i + 1) + '월' }));
+    const toOpts = monthOpts.filter((o) => Number(o.v) >= S.from);
+    const periodNote = !months ? '사업개시 · 종료일로 보면 ' + Y + '년에 사업 기간이 없습니다. 날짜를 확인하세요.'
+      : '실적 ' + pl.months + '개월(' + periodShort + ') · 사업 ' + months + '개월 → ' + (pl.remain > 0 ? '남은 ' + pl.remain + '개월은 월평균(실적 ÷ ' + pl.months + ' × ' + pl.remain + ')으로 채우고, 예상 매출 · 매입을 아는 항목은 직접 넣을 수 있습니다.' : '남은 기간이 없어 실적이 곧 연간 금액입니다.') +
+        (months < 12 ? (isCorp ? ' 사업연도가 1년 미만이라 법인세는 과세표준을 연환산해 계산한 뒤 월수 비율만큼 냅니다(법인세법 제55조②).' : '') : '') + (pl.months > months && months ? ' 자료 개월 수가 사업 개월 수보다 깁니다.' : '');
+    // 손익 표 줄
+    const plRows = []; const G = pl.rows;
+    const inRow = (d) => { const g = G[d.k], v = S.rows[d.k];
+      const futOn = d.kind === 'end' || (d.kind === 'flow' && pl.remain > 0);
+      return { cls: '', lv: 'lv1', label: d.k.startsWith('rev') ? (S.revNames[d.k] || d.label) : d.label, nameEdit: d.k.startsWith('rev'), nameFix: !d.k.startsWith('rev'), nm: S.revNames[d.k] || '', nmAria: d.label + ' 이름',
+        onNm: (e) => this.setState({ revNames: { ...this.state.revNames, [d.k]: e.target.value } }),
+        inp: true, out: false, prev: v.prev, act: v.act, actPh: d.kind === 'beg' ? '전년 기말 ' + txW(G.end.prev) : '0',
+        onPrev: (e) => this.setRow(d.k, 'prev', txIn(e.target.value)), onAct: (e) => this.setRow(d.k, 'act', txIn(e.target.value)),
+        futOn, futOff: !futOn, fut: v.fut, futL: d.kind === 'end' ? '연말 예상 재고' : '남은 기간 예상', futPh: d.kind === 'end' ? '실적 ' + txW(g.act) : '월할 ' + txW(g.autoFut), futBg: txHas(v.fut) ? '#FFE9B0' : '#FFFFCC',
+        futS: d.kind === 'beg' ? '—' : '없음', onFut: (e) => this.setRow(d.k, 'fut', txIn(e.target.value)),
+        annS: txW(g.ann), futUsed: g.futUsed, chg: txChange(g.ann, g.prev),
+        hasHint: d.kind === 'end', hint: d.kind === 'end' ? '결산 전 자료면 원재료 · 재공품 실사(추정) 금액으로 고치세요' : '' }; };
+    const sumRow = (label, a, e, f, cls) => ({ cls: cls === undefined ? 'gs' : cls, lv: '', label, nameEdit: false, nameFix: true, inp: false, out: true, prevS: f, actS: a, futOn: false, futOff: true, futS: '', annS: e, futUsed: false, chg: '' });
+    const money = (k) => [txW(pl.act[k]), txW(pl.ann[k]), txW(pl.prev[k])];
+    const ratio = (num_, den) => (den ? txP(num_ / den) : '—');
+    const rowOf = (k) => TX_PL_ROWS.find((d) => d.k === k);
+    ['rev1', 'rev2', 'rev3'].forEach((k) => plRows.push(inRow(rowOf(k))));
+    { const [a, e, f] = money('rev'); const x = sumRow('매출액', a, e, f); x.chg = txChange(pl.ann.rev, pl.prev.rev); plRows.push(x); }
+    ['beg', 'buy', 'end', 'labor', 'depC', 'etcC'].forEach((k) => plRows.push(inRow(rowOf(k))));
+    { const [a, e, f] = money('cogs'); const x = sumRow('매출원가', a, e, f); x.chg = txChange(pl.ann.cogs, pl.prev.cogs); plRows.push(x); }
+    plRows.push(sumRow('원가율', ratio(pl.act.cogs, pl.act.rev), ratio(pl.ann.cogs, pl.ann.rev), ratio(pl.prev.cogs, pl.prev.rev), ''));
+    ['sal', 'ret', 'depS', 'bad', 'etcS'].forEach((k) => plRows.push(inRow(rowOf(k))));
+    { const [a, e, f] = money('sga'); const x = sumRow('판매비와관리비', a, e, f); x.chg = txChange(pl.ann.sga, pl.prev.sga); plRows.push(x); }
+    { const [a, e, f] = money('op'); const x = sumRow('영업이익', a, e, f); x.chg = txChange(pl.ann.op, pl.prev.op); plRows.push(x); }
+    ['nonInc', 'nonExp'].forEach((k) => plRows.push(inRow(rowOf(k))));
+    { const [a, e, f] = money('pre'); const x = sumRow(isCorp ? '법인세차감전이익' : '당기순이익', a, e, f, 'gt'); x.chg = txChange(pl.ann.pre, pl.prev.pre); plRows.push(x); }
+    if (isCorp) {
+      plRows.push({ cls: '', lv: 'lv1', label: '법인세비용', nameEdit: false, nameFix: true, inp: false, out: true, prevS: txW(pl.taxPrev), actS: '—', futOn: false, futOff: true, futS: '계산 결과', annS: txW(taxCost), futUsed: false, chg: txChange(taxCost, pl.taxPrev) });
+      plRows.push({ ...sumRow('당기순이익', txW(netD), txW(netE), txW(netF), 'gt'), chg: txChange(netE, netF) });
+    }
+    const plNote = '연간 추정 = 당기 실적 + 남은 기간 예상. 남은 기간 칸을 비워 두면 월할(실적 ÷ ' + pl.months + '개월 × 사업 ' + months + '개월)로 채웁니다. 기초재고는 비우면 전년 기말재고를, 기말재고는 연말 예상 재고를 넣지 않으면 현재 재고를 씁니다. 결산 전 자료는 기말 원재료가 기초 + 매입 그대로인 경우가 많으니 현재 재고를 실사 · 추정 금액으로 고치세요(파일을 다시 반영하면 파일 금액으로 돌아갑니다).' + (isCorp ? ' 법인세비용(연간)은 2단계 계산 결과(결정세액 + 농특세 + 지방소득세)이고, 전년 법인세비용은 2단계의 전년 법인세비용 칸에 넣습니다.' : '');
+    // ----- 세금 계산 입력 -----
+    const fld = (id, label, key, ph, note, kind) => ({ id, label, v: S[key], ph: ph || '0', note: note || '', cls: kind === 'pct' ? 'num' : 'num',
+      on: (e) => this.setState({ [key]: kind === 'pct' ? txPctIn(e.target.value) : txIn(e.target.value) }) });
+    const adjFields = isCorp ? [
+      fld('tx-add', '익금산입 · 손금불산입', 'add', '0', '접대비 한도초과 · 업무무관경비 · 감가상각 한도초과 등 연간 예상액'),
+      fld('tx-sub', '손금산입 · 익금불산입', 'sub', '0', '연간 예상액'),
+      fld('tx-loss', '이월결손금 등 공제금액', 'loss', '0', ''),
+      fld('tx-target', '목표 소득률(%) · 선택', 'target', '예: 8', '매출 대비 목표 이익률. 넣으면 그 이익률에 맞춘 경비 부족액 · 과다액과 세액을 보여 줍니다.', 'pct'),
+      fld('tx-taxprev', '전년 법인세비용(보고서 전년 칸)', 'taxPrev', '0', '전년 손익계산서의 법인세비용. 가결산 보고서 당기순이익 비교에 씁니다.')
+    ] : [
+      fld('tx-add', '필요경비불산입 · 수입금액산입', 'add', '0', '연간 예상액'),
+      fld('tx-sub', '필요경비산입 · 수입금액불산입', 'sub', '0', '연간 예상액'),
+      fld('tx-share', '공동사업자 지분율(%) · 선택', 'share', '100', '비우면 100%(단독 사업자).', 'pct'),
+      fld('tx-target', '목표 소득률(%) · 선택', 'target', '예: 12', '수입금액 대비 목표 소득률. 넣으면 경비 부족액 · 과다액과 세액을 보여 줍니다.', 'pct'),
+      fld('tx-other', '다른 종합소득금액', 'other', '0', '근로 · 이자 · 배당 · 연금 · 기타 · 부동산임대 사업소득금액 등 합계'),
+      fld('tx-biz40', '사업소득금액(부동산임대 외) · 선택', 'biz40', '비우면 종합소득금액 전체', '최저한세와 사업소득에만 공제되는 세액공제 한도에 쓰는 비율의 분자입니다.'),
+      fld('tx-deduct', '종합소득공제 합계', 'deduct', '0', '인적공제 · 연금보험료 · 노란우산공제 등 모두 더한 금액'),
+      fld('tx-yellow', '그중 노란우산공제', 'yellow', '0', '최저한세 계산 때는 빼지 않습니다(조특법 제132조②2호).'),
+      fld('tx-loss', '이월결손금 등 공제금액', 'loss', '0', '')
+    ];
+    const rS = seg(S.reduceKind === '중특감'), nS = seg(S.reduceKind === '창중감');
+    const exclDefault = isCorp ? pl.rows.nonInc.ann : num(S.other);
+    // 세액공제
+    const sme = isCorp ? Number(S.minRate) < 0.08 : !!S.sme;
+    const crOpts = txCreditList(T).map((c) => ({ id: c.id, label: c.name + (c.art ? ' · ' + c.law + ' ' + c.art : '') }));
+    const used = (r.credits || []); let k2 = 0;
+    const tgl = (on, yes, no) => ({ t: on ? yes : no, p: on ? 'true' : 'false', bg: on ? '#FBEBD3' : '#FFFFFF' });
+    const setList = (key, i, patch) => { const cs = this.state[key].slice(); cs[i] = { ...cs[i], ...patch }; this.setState({ [key]: cs }); };
+    const crRows = S.credits.map((c, i) => { const amt = num(c.amt), custom = c.id === 'custom';
+      const info = custom ? { min: !!c.min, nong: !!c.nong, biz: !!c.biz } : (txResolve(c, T, sme, 'credit') || {});
+      const ok = custom || !!info.id; const u = amt > 0 && ok ? used[k2++] : null;
+      const d = custom ? null : txDbFind(c.id), sm = d && d.min === 'sme';
+      const m = tgl(!!info.min, '최저한세 적용', '최저한세 미적용'), ng = tgl(!!info.nong, '농특세 과세', '농특세 없음'), bz = tgl(!!info.biz, '사업소득분만 공제', '종합소득에서 공제');
+      const flip = (k) => (custom ? setList('credits', i, { [k]: !c[k] }) : setList('credits', i, { ov: { ...(c.ov || {}), [k]: !info[k] } }));
+      return { no: String(i + 1), id: c.id, amt: c.amt, man: c.man, name: c.name || '', custom, fixed: !custom, changed: !!info.changed, reset: () => setList('credits', i, { ov: {} }),
+        used: u ? txW(u.used) : '—', carry: u ? txW(u.carry) : '—',
+        minT: sm && !info.changed ? (info.min ? '최저한세 적용(중소기업 아님)' : '최저한세 미적용(중소기업)') : m.t, minCls: info.min ? 'o' : '', minP: m.p, minBg: m.bg, nongT: ng.t, nongP: ng.p, nongBg: ng.bg,
+        bizOn: !isCorp, bizT: bz.t, bizP: bz.p, bizBg: bz.bg,
+        onId: (e) => setList('credits', i, e.target.value === 'custom' && c.min == null ? { id: 'custom', min: true, nong: true, biz: true, ov: {} } : { id: e.target.value, ov: {} }), onName: (e) => setList('credits', i, { name: e.target.value }),
+        onAmt: (e) => setList('credits', i, { amt: txIn(e.target.value) }), onMan: (e) => setList('credits', i, { man: txIn(e.target.value) }),
+        flipMin: () => flip('min'), flipNong: () => flip('nong'), flipBiz: () => flip('biz'),
+        del: () => { const cs = this.state.credits.filter((_, j) => j !== i); this.setState({ credits: cs.length ? cs : [{ id: 'emp', amt: '', man: '' }] }); } }; });
+    // 그 밖의 감면
+    const rdOpts = txReduceList(T).map((c) => ({ id: c.id, label: c.name + (c.art ? ' · ' + c.law + ' ' + c.art : '') }));
+    const rdUsed = (r.reduces || []); let k3 = 0;
+    const rdRows = S.reduces.map((c, i) => { const amt = num(c.amt), custom = c.id === 'custom';
+      const info = custom ? { min: !!c.min, nong: !!c.nong } : (txResolve(c, T, sme, 'reduce') || {});
+      const ok = custom || !!info.id; const u = amt > 0 && ok ? rdUsed[k3++] : null;
+      const m = tgl(!!info.min, '최저한세 적용', '최저한세 미적용'), ng = tgl(!!info.nong, '농특세 과세', '농특세 없음');
+      const flip = (k) => (custom ? setList('reduces', i, { [k]: !c[k] }) : setList('reduces', i, { ov: { ...(c.ov || {}), [k]: !info[k] } }));
+      return { no: String(i + 1), id: c.id, amt: c.amt, name: c.name || '', custom, fixed: !custom, changed: !!info.changed, reset: () => setList('reduces', i, { ov: {} }),
+        used: u ? txW(u.used) : '—', cut: u ? txW(u.cut) : '—',
+        minT: m.t, minCls: info.min ? 'o' : '', minP: m.p, minBg: m.bg, nongT: ng.t, nongP: ng.p, nongBg: ng.bg,
+        onId: (e) => setList('reduces', i, e.target.value === 'custom' && c.min == null ? { id: 'custom', min: true, nong: true, ov: {} } : { id: e.target.value, ov: {} }), onName: (e) => setList('reduces', i, { name: e.target.value }), onAmt: (e) => setList('reduces', i, { amt: txIn(e.target.value) }),
+        flipMin: () => flip('min'), flipNong: () => flip('nong'),
+        del: () => this.setState({ reduces: this.state.reduces.filter((_, j) => j !== i) }) }; });
+    // 기준표
+    const who = (w) => (w === 'both' ? '개인 · 법인' : w === 'ind' ? '개인' : '법인');
+    const minOf = (d, side) => (!(d.who === 'both' || d.who === side) ? '—' : d.min === 'sme' ? '중소기업 X · 그 외 O' : d.min ? (d.id === 'r6' ? 'O(100% 감면 X)' : 'O') : 'X');
+    const dbRows = TX_DB.map((d) => ({ kind: d.kind === 'credit' ? '세액공제' : '세액감면', law: d.law + ' ' + d.art, name: d.name, who: who(d.who),
+      minI: minOf(d, 'ind'), minC: minOf(d, 'corp'), nong: d.nongT || (d.law !== '조특법' ? '대상 아님' : d.nong ? '과세' : '비과세'), biz: d.who === 'corp' ? '—' : d.biz ? 'O' : 'X',
+      use: d.use === 'guide' ? '안내만' : d.use === 'rate' ? '감면율' : '계산', useCls: d.use === 'guide' ? 'o' : '', bg: d.use === 'guide' ? '#FAF8F3' : '#FFFFFF',
+      basis: '최저한세: ' + d.minB + ' / 농특세: ' + d.nongB + (d.note ? ' · ' + d.note : '') }));
+    const crAmt = used.reduce((s, c) => s + c.amt, 0), crUsed = r.usedSum || 0, crTotal = isCorp ? r.G25 : r.G29;
+    const anyMan = used.some((c) => c.manual);
+    // 기납부
+    const pfld = (id, label, key, note) => ({ id, label, v: S[key], note: note || '', on: (e) => this.setState({ [key]: txIn(e.target.value) }) });
+    const paidFields = isCorp ? [pfld('tx-paid', '기납부세액(중간예납 · 원천납부 등)', 'paid', '이자수익 원천징수 법인세 포함')]
+      : [pfld('tx-pmid', '중간예납세액', 'pMid'), pfld('tx-pwh', '사업소득 원천징수세액', 'pWh'), pfld('tx-plabor', '근로소득 결정세액', 'pLabor', '다른 종합소득에 근로소득이 있을 때'), pfld('tx-petc', '그 밖의 기납부세액', 'pEtc'), pfld('tx-local', '지방소득세 기납부세액', 'localPaid')];
+    // 결과
+    const R = (k, v, b) => ({ k, v: typeof v === 'number' ? txWU(v) : v, cls: b ? 'b' : '' });
+    const tgt = txHas(S.target);
+    const resRows = isCorp ? [
+      R('매출액(연간 추정)', pl.ann.rev), R('법인세차감전이익', pl.ann.pre), R('＋ 익금산입 · 손금불산입', num(S.add)), R('− 손금산입 · 익금불산입', num(S.sub)), R('각 사업연도 소득금액', r.G10, true),
+      ...(tgt ? [R('목표 소득률 ' + S.target + '% 반영 소득금액', r.G13), R(r.G14 >= 0 ? '경비 부족액(이만큼 경비가 더 있어야 목표)' : '경비 과다액(이만큼 경비를 줄여야 목표)', Math.abs(r.G14))] : []),
+      R('− 이월결손금 등', num(S.loss)), R('과세표준' + (months && months < 12 ? '(연환산)' : ''), r.G22, true), R('세율', Math.round(r.G23 * 100) + '%'),
+      R('산출세액' + (months && months < 12 ? '(× ' + months + '/12)' : ''), r.G24, true), R('최저한세(' + (TX_MIN_CORP.find((o) => o.v === S.minRate) || {}).label + ')', r.R10 || 0),
+      R('− 세액공제', r.G25), R('− ' + (S.reduceKind === '창중감' ? '창업중소기업세액감면' : '중소기업특별세액감면'), r.G26), ...(r.RO ? [R('− 그 밖의 감면', r.RO)] : []), R('결정세액', r.G27, true), R('− 기납부세액', r.G28),
+      R('납부할 법인세', r.G29, true), R('농어촌특별세', r.G30), R('지방소득세(산출세액 × 10%)', r.G31), R('합계', r.G32, true)
+    ] : [
+      R('총수입금액(연간 추정)', pl.ann.rev), R('당기순이익', pl.ann.pre), R('＋ 필요경비불산입 − 필요경비산입', num(S.add) - num(S.sub)), R('사업소득금액(조정 후)', r.G10, true),
+      ...(tgt ? [R('목표 소득률 ' + S.target + '% 반영 소득금액', r.G13), R(r.G14 >= 0 ? '경비 부족액' : '경비 과다액', Math.abs(r.G14))] : []),
+      ...(txHas(S.share) ? [R('공동사업자 지분율', S.share + '%')] : []), R('＋ 다른 종합소득금액', num(S.other)), R('종합소득금액', r.G23, true), R('− 종합소득공제', num(S.deduct)), R('− 이월결손금 등', num(S.loss)),
+      R('과세표준', r.G26, true), R('세율', Math.round(r.G27 * 100) + '%'), R('산출세액', r.G28, true), R('최저한세(사업소득분)', r.T27),
+      R('− 세액공제', r.G29), R('− ' + (S.reduceKind === '창중감' ? '창업중소기업세액감면' : '중소기업특별세액감면'), r.G30), ...(r.RO ? [R('− 그 밖의 감면', r.RO)] : []), R('결정세액', r.G31, true), R('− 기납부세액', r.G32),
+      R('납부할 소득세', r.G33, true), R('농어촌특별세', r.G34), R('지방소득세(결정세액 × 10% − 기납부)', r.G35), R('합계', r.G36, true)
+    ];
+    const taxWarns = [];
+    { const nCh = S.credits.filter((c) => c.id !== 'custom' && (txResolve(c, T, isCorp ? Number(S.minRate) < 0.08 : !!S.sme, 'credit') || {}).changed).length + S.reduces.filter((c) => c.id !== 'custom' && (txResolve(c, T, true, 'reduce') || {}).changed).length;
+      if (nCh) taxWarns.push('기준표와 다르게 구분을 바꾼 공제 · 감면이 ' + nCh + '건 있습니다. 바꾼 구분으로 계산했습니다.'); }
+    if (r.cut > 0) taxWarns.push('공제 대상 세액 중 ' + txWU(r.cut) + '은 이번에 공제받지 못합니다(최저한세 · 산출세액 한도). 이월공제 기간 안에서 다음 연도로 넘어갑니다.');
+    if (isCorp && !r.ok) taxWarns.push('사업 개월 수가 0이라 세액을 계산하지 않았습니다. 사업개시 · 종료일을 확인하세요.');
+    if (num(S.reduceRate) > 0 && S.reduceKind === '창중감' && Y > 2024) taxWarns.push('창업중소기업세액감면은 2025년 귀속부터 감면 한도 5억원을 배포본과 같이 적용했습니다.');
+    // ----- 보고서 -----
+    const repRows = []; const rr = (k, key, lv, cls) => { const g = G[key]; repRows.push({ k, lv: lv ? 'lv1' : '', cls: cls || '', d: txW(g.act), e: txW(g.ann), f: txW(g.prev), g: txChange(g.ann, g.prev) }); };
+    const rs = (k, d, e, f, cls, pct) => repRows.push({ k, lv: '', cls: cls === undefined ? 'gs' : cls, d: pct ? txP(d) : txW(d), e: pct ? txP(e) : txW(e), f: pct ? txP(f) : txW(f), g: pct ? '' : txChange(e, f) });
+    rs('매출액', pl.act.rev, pl.ann.rev, pl.prev.rev); ['rev1', 'rev2', 'rev3'].forEach((k) => { if (G[k].act || G[k].ann || G[k].prev) rr(S.revNames[k] || rowOf(k).label, k, true); });
+    rs('매출원가', pl.act.cogs, pl.ann.cogs, pl.prev.cogs); ['beg', 'buy', 'end', 'labor', 'depC', 'etcC'].forEach((k) => rr(rowOf(k).label, k, true));
+    rs('원가율', pl.act.cogs / (pl.act.rev || NaN), pl.ann.cogs / (pl.ann.rev || NaN), pl.prev.cogs / (pl.prev.rev || NaN), '', true);
+    rs('판매비와관리비', pl.act.sga, pl.ann.sga, pl.prev.sga); ['sal', 'ret', 'depS', 'bad', 'etcS'].forEach((k) => rr(rowOf(k).label, k, true));
+    rs('영업이익', pl.act.op, pl.ann.op, pl.prev.op); rs('영업이익률', pl.act.op / (pl.act.rev || NaN), pl.ann.op / (pl.ann.rev || NaN), pl.prev.op / (pl.prev.rev || NaN), '', true);
+    rr('영업외수익', 'nonInc'); rr('영업외비용', 'nonExp');
+    rs(isCorp ? '법인세차감전이익' : '당기순이익', pl.act.pre, pl.ann.pre, pl.prev.pre, 'gt');
+    if (isCorp) { repRows.push({ k: '법인세비용', lv: 'lv1', cls: '', d: '—', e: txW(taxCost), f: txW(pl.taxPrev), g: txChange(taxCost, pl.taxPrev) }); rs('당기순이익', netD, netE, netF, 'gt'); }
+    rs('당기순이익률', netD / (pl.act.rev || NaN), netE / (pl.ann.rev || NaN), netF / (pl.prev.rev || NaN), '', true);
+    const inds = txIndicators(pl.ann, pl.prev, netE, netF);
+    const maxAbs = Math.max(0.0001, ...inds.map((x) => Math.max(Math.abs(x.f || 0), Math.abs(x.e || 0))));
+    const indRows = inds.map((x) => { const good = x.diff == null ? null : x.better === 'low' ? x.diff < 0 : x.diff > 0;
+      return { k: x.k, f: txP(x.f), e: txP(x.e), d: x.diff == null ? '—' : (x.diff > 0 ? '+' : '') + x.diff.toFixed(2), dfg: good == null || Math.abs(x.diff) < 0.005 ? '#1B2230' : good ? '#1F6B3A' : '#9A1B1B',
+        fw: Math.round(Math.abs(x.f || 0) / maxAbs * 100) + '%', ew: Math.round(Math.abs(x.e || 0) / maxAbs * 100) + '%' }; });
+    const rv = txReview(pl.ann, pl.prev, G.labor.ann, G.labor.prev);
+    const reviews = [['01 종합 평가 — 매출 및 영업수익성', rv[0]], ['02 원가 구조 — 원가율 및 매출총이익', rv[1]], ['03 비용 관리 — 판관비율 및 노무비율', rv[2]]].map(([t, s]) => ({ t, s }));
+    const notes = [
+      '연환산은 실적을 월할한 추정치입니다. 계절성이 큰 업종은 남은 기간 매출 · 매입을 직접 넣어야 결과가 현실에 가깝습니다.',
+      isCorp ? '법인세 지방소득세는 산출세액의 10%로 어림합니다. 실제로는 과세표준에 지방소득세율을 적용하고 국세 공제 · 감면은 빼지 않습니다.' : '지방소득세는 결정세액의 10%로 어림합니다.',
+      '세무조정은 연간 예상액 한 줄로만 받습니다. 접대비 · 감가상각 · 업무용승용차 한도 등은 따로 계산해 넣으세요.',
+      isCorp ? '토지등 양도소득에 대한 법인세, 소규모 성실신고확인대상 법인(법인세법 제60조의2①1호)의 세율, 외국납부세액 한도는 계산하지 않습니다.' : '종합소득공제는 합계로 받습니다. 금융소득 종합과세 비교과세, 분리과세 선택은 계산하지 않습니다.',
+      '세액공제 · 감면의 최저한세 적용 여부와 농특세 과세 여부는 4번 탭 공제 · 감면 기준표(법령 기준)를 따릅니다. 실제 신고 시 공제 순서와 이월공제 기간을 확인하세요.',
+      '고향사랑 기부금 · 혼인 · 전자신고 세액공제처럼 금액이 작은 공제는 기준표에 안내만 하고 계산에는 넣지 않습니다. 신고할 때 따로 반영하세요.',
+      '결과는 참고용입니다. 신고 전에 사실관계와 최신 법령을 확인하고 필요하면 세무전문가의 검토를 받으세요.'
+    ];
+    // ----- 불러오기 -----
+    const fS = seg(S.inMode === 'file'), dS = seg(S.inMode === 'direct');
+    const rc = seg(S.impRole === 'cur'), rp = seg(S.impRole === 'prev');
+    const curItems = this.impItems('cur'), prevItems = this.impItems('prev');
+    const mapRows = curItems.concat(prevItems).filter((x) => x.line.cur != null || x.line.prev != null || x.line.head).map((x) => {
+      const neg = x.sign < 0, isTot = x.t === 'chk' || x.t === 'skip';
+      return { src: (x.im.role === 'prev' ? '전년 · ' : '') + (x.im.title || x.im.sheet).replace(/\s/g, ''), name: x.line.name, fw: x.line.head ? '700' : '400', ind: x.line.head ? '0' : '12px',
+        cur: x.line.cur == null ? '' : txW(x.line.cur), prev: x.line.prev == null ? '' : txW(x.line.prev), t: x.t, selBg: isTot ? '#F1EEE7' : (S.over[x.key] && S.over[x.key].t ? '#FFE9B0' : '#FFFFCC'),
+        bg: x.line.head ? '#FAF8F3' : '#FFFFFF', sign: neg ? '−' : '＋', negP: neg ? 'true' : 'false', negBg: neg ? '#FDECEC' : '#FFFFFF',
+        onT: (e) => this.setState({ over: { ...this.state.over, [x.key]: { ...(this.state.over[x.key] || {}), t: e.target.value } } }),
+        flip: () => this.setState({ over: { ...this.state.over, [x.key]: { ...(this.state.over[x.key] || {}), sign: neg ? 1 : -1 } } }) }; });
+    const verify = [];
+    const vline = (items, col, label) => { if (!items.length) return; const s = txiSum(items, col); const v = txiVerify(s.sum, s.checks);
+      if (!v.length) { verify.push({ text: label + ': 표에 합계 줄이 없어 맞춰 보지 못했습니다.', fg: '#4B5563' }); return; }
+      v.forEach((c) => verify.push({ text: label + ' ' + c.label + ': ' + (c.ok ? '일치 ' + txWU(c.file) : '차이 ' + txWU(c.mine - c.file) + ' (표 ' + txW(c.file) + ' · 연결 합계 ' + txW(c.mine) + ')'), fg: c.ok ? '#1F6B3A' : '#9A1B1B' })); };
+    // 원가명세서 자체 합계와, 손익계산서로 넘어간 제조(공사)원가가 원가명세서와 같은지
+    const vmfg = (items, col, label) => { const m = items.filter((x) => x.im.kind === 'mfg'); if (!m.length) return;
+      txiVerifyMfg(m, col).forEach((c) => verify.push({ text: label + ' 원가명세서 ' + c.label + ': ' + (c.ok ? '일치 ' + txWU(c.file) : '차이 ' + txWU(c.mine - c.file) + ' (표 ' + txW(c.file) + ' · 연결 합계 ' + txW(c.mine) + ')'), fg: c.ok ? '#1F6B3A' : '#9A1B1B' }));
+      const pl = items.filter((x) => x.im.kind === 'pl' && x.auto.via && x.line[col] != null), mc = m.find((x) => x.line.head && x.line.sec === 'mfgc' && x.line[col] != null);
+      if (pl.length && mc) { const a = pl.reduce((t, x) => t + x.line[col], 0), b = mc.line[col];
+        if (Math.round(a) !== Math.round(b)) verify.push({ text: label + ': 손익계산서의 제조(공사)원가 ' + txW(a) + '원과 원가명세서의 ' + mc.line.name + ' ' + txW(b) + '원이 다릅니다. 결산 전이라 재고 · 대체 분개가 덜 된 자료일 수 있습니다. 매출원가는 원가명세서 금액으로 만듭니다.', fg: '#9A5512' }); } };
+    // 결산 전 자료: 원재료 · 상품은 기말 = 기초 + 매입(쓴 금액 0), 재공품 · 제품은 기말 = 기초이면 재고 대체가 안 된 자료로 봅니다
+    const stockWarn = (items) => {
+      const kindOf = (n) => (/재공품|미완성/.test(n) ? '재공품' : /원재료|재료/.test(n) ? '원재료' : /상품/.test(n) ? '상품' : /제품/.test(n) ? '제품' : '');
+      const g = {}; items.forEach((x) => { if (['beg', 'buy', 'end'].indexOf(x.t) < 0 || x.line.cur == null) return; const k = kindOf(x.line.name); if (!k) return;
+        const o = g[k] = g[k] || { beg: 0, buy: 0, end: 0 }; o[x.t] += x.sign * x.line.cur; });
+      const bad = [];
+      ['원재료', '상품', '재공품', '제품'].forEach((k) => { const o = g[k]; if (!o || !(o.end > 0)) return;
+        if (o.buy > 0 && Math.round(o.end) === Math.round(o.beg + o.buy)) bad.push(k + '(기말 = 기초 + 매입)');
+        else if (!o.buy && (k === '재공품' || k === '제품') && Math.round(o.end) === Math.round(o.beg)) bad.push(k + '(기말 = 기초)'); });
+      if (!bad.length) return;
+      const ends = items.filter((x) => x.t === 'end' && x.line.cur).map((x) => x.line.name + ' ' + txW(x.sign * x.line.cur));
+      verify.push({ text: '당기: 결산 전 자료로 보입니다 — ' + bad.join(' · ') + '. 쓰거나 판 재고가 원가로 넘어가지 않아 이익과 세금이 크게 나올 수 있습니다. [손익 표에 반영] 뒤 아래 손익 표의 기말재고액(당기 실적)을 실사 · 추정 금액으로 고치세요. 지금 파일의 기말재고 = ' + ends.join(' + ') + '.', fg: '#9A5512', warn: true });
+    };
+    vline(curItems, 'cur', '당기'); vmfg(curItems, 'cur', '당기'); stockWarn(curItems);
+    if (prevItems.length) { vline(prevItems, 'cur', '전년'); vmfg(prevItems, 'cur', '전년'); } else if (curItems.length && this.usePrevOn()) { vline(curItems, 'prev', '전기'); vmfg(curItems, 'prev', '전기'); }
+    const askUsePrev = curItems.length > 0 && !prevItems.length && S.imports.some((im) => im.role === 'cur' && im.hasPrev);
+    const up = this.usePrevOn(), uy = seg(up), un = seg(!up);
+    const pm = (S.imports.find((im) => im.role === 'cur' && im.hasPrev) || {}).prevMonths || 0;
+    const impList = S.imports.map((im) => ({ role: im.role === 'cur' ? '당기' : '전년', title: (im.title || im.sheet), info: im.file + ' · ' + im.sheet + ' 시트 · ' + im.lines.length + '줄' + (im.period ? ' · ' + im.period.year + '년 ' + im.period.from + '~' + im.period.to + '월' : '') + (im.kind === 'unknown' ? ' · 표 종류를 알아보지 못함' : ''),
+      del: () => this.setState({ imports: this.state.imports.filter((x) => x.id !== im.id) }) }));
+    return {
+      ...base, tabs, tabPl: tab === 'pl', tabTax: tab === 'tax', tabRep: tab === 'rep', sumCards,
+      isCorp, isInd: !isCorp, year: String(Y), prevYear: String(Y - 1), periodShort, remainShort,
+      fromStr: String(S.from), toStr: String(S.to), monthOpts, toOpts,
+      onFrom: (e) => { const v = Number(e.target.value) || 1; this.setState({ from: v, to: Math.max(v, this.state.to) }); }, onTo: (e) => this.setState({ to: Number(e.target.value) || 12 }),
+      start: S.start, end: S.end, onStart: (e) => this.setState({ start: e.target.value }), onEnd: (e) => this.setState({ end: e.target.value }), periodNote,
+      loadSample: () => this.loadSample(), clearPl: () => this.setState({ rows: TX_EMPTY_ROWS(), revNames: { rev1: '', rev2: '', rev3: '' }, taxPrev: '' }),
+      modeFile: () => this.setState({ inMode: 'file' }), modeDirect: () => this.setState({ inMode: 'direct' }), modeIsFile: S.inMode === 'file', modeIsDirect: S.inMode === 'direct',
+      fileP: fS.p, fileBg: fS.bg, fileFg: fS.fg, directP: dS.p, directBg: dS.bg, directFg: dS.fg,
+      roleCur: () => this.setState({ impRole: 'cur' }), rolePrev: () => this.setState({ impRole: 'prev' }), roleCurP: rc.p, roleCurBg: rc.bg, roleCurFg: rc.fg, rolePrevP: rp.p, rolePrevBg: rp.bg, rolePrevFg: rp.fg,
+      onFile: (e) => this.onFile(e), hasImpMsg: !!S.impMsg, impMsg: S.impMsg, impMsgBg: S.impErr ? '#FDECEC' : '#EEF1F5',
+      hasImports: S.imports.length > 0, impList, mapRows, targetOpts: TXI_TARGETS, verify: verify.map((v) => ({ fw: v.warn ? '700' : '400', ...v })),
+      askUsePrev, usePrevYes: () => this.setState({ impPrev: true }), usePrevNo: () => this.setState({ impPrev: false }), upYesP: uy.p, upYesBg: uy.bg, upYesFg: uy.fg, upNoP: un.p, upNoBg: un.bg, upNoFg: un.fg,
+      usePrevNote: pm === 12 ? '파일의 전기 기간이 12개월이라 넣도록 골라 두었습니다.' : '전년 칸은 전년 1년 결산 금액이어야 합니다. 전기가 전년 같은 기간(누계)이면 넣지 마세요.',
+      applyImp: () => this.applyImp(), applyWhat: [curItems.length ? '당기 실적' : '', prevItems.length || (curItems.length && up) ? '전년' : ''].filter(Boolean).join(' · ') || '해당',
+      plRows: plRows.map((p) => ({ cls: '', lv: '', nameEdit: false, nameFix: true, nm: '', nmAria: '', hasHint: false, hint: '', inp: false, out: false, prev: '', act: '', actPh: '', futOn: false, futOff: true, fut: '', futL: '', futPh: '', futBg: '#FFFFCC', futUsed: false, futS: '', prevS: '', actS: '', annS: '', chg: '', ...p })),
+      plNote,
+      adjTitle: isCorp ? '세무조정 · 결손금' : '소득 · 공제 · 결손금', adjFields,
+      redSme: () => this.setState({ reduceKind: '중특감' }), redNew: () => this.setState({ reduceKind: '창중감' }),
+      redSmeP: rS.p, redSmeBg: rS.bg, redSmeFg: rS.fg, redNewP: nS.p, redNewBg: nS.bg, redNewFg: nS.fg,
+      redNote: S.reduceKind === '중특감' ? '중소기업특별세액감면 · 감면 한도 1억원(배포본 기준) · 최저한세 적용' : '창업중소기업세액감면 · ' + (Y > 2024 ? '감면 한도 5억원(배포본 기준) · ' : '') + '100% 감면이면 최저한세 미적용',
+      reduceRate: S.reduceRate, onRedRate: (e) => this.setState({ reduceRate: txPctIn(e.target.value) }),
+      excl: S.excl, onExcl: (e) => this.setState({ excl: txIn(e.target.value) }), exclPh: '비우면 ' + txW(exclDefault),
+      exclNote: isCorp ? '감면 대상이 아닌 소득. 비우면 영업외수익 연간 추정액을 씁니다(배포본과 같음).' : '감면 대상이 아닌 소득. 비우면 다른 종합소득금액을 씁니다.',
+      minRate: S.minRate, minOpts: TX_MIN_CORP, onMinRate: (e) => this.setState({ minRate: e.target.value }),
+      crOpts, crRows, crCorpNote: isCorp ? '(개인 전용 공제는 법인 목록에서 뺐습니다)' : '',
+      rdOpts, rdRows, hasReduces: S.reduces.length > 0, addReduce: () => this.setState({ reduces: this.state.reduces.concat([{ id: (txReduceList(T)[0] || {}).id || 'custom', amt: '', name: '', min: true, nong: true }]) }),
+      smeYes: () => this.setState({ sme: true }), smeNo: () => this.setState({ sme: false }), smeYesP: seg(S.sme).p, smeYesBg: seg(S.sme).bg, smeYesFg: seg(S.sme).fg, smeNoP: seg(!S.sme).p, smeNoBg: seg(!S.sme).bg, smeNoFg: seg(!S.sme).fg,
+      tabDb: tab === 'db', dbRows, dbGuide: TX_DB_GUIDE, dbAsof: TX_DB_ASOF,
+      addCredit: () => this.setState({ credits: this.state.credits.concat([{ id: (txCreditList(T)[0] || {}).id || 'emp', amt: '', man: '', name: '', min: true, nong: true, biz: true }]) }),
+      crAmtSum: txW(crAmt), crUsedSum: txW(crUsed), crCarrySum: txW(used.reduce((s, c) => s + c.carry, 0)),
+      crCutNote: r.cut > 0 ? '한도로 ' + txW(r.cut) + '원 미공제' : '',
+      crMismatch: anyMan && crUsed !== crTotal, crMismatchText: '직접 넣은 공제세액을 더한 ' + txWU(crUsed) + '이 계산한 세액공제 ' + txWU(crTotal) + '과 다릅니다. 세액 계산은 ' + txWU(crTotal) + '으로 하고, 농특세만 넣은 금액으로 계산합니다.',
+      paidFields, resTitle: (isCorp ? '법인세' : '종합소득세') + ' 계산 결과', resRows, taxWarns,
+      repTitle: Y + '년 ' + S.from + '월 ~ ' + S.to + '월 (가)결산 보고서', repSub: '상호: ' + (S.name || '—') + (S.biz ? ' · ' + S.biz : '') + ' · 작성일: ' + new Date().toISOString().slice(0, 10),
+      print: () => { try { window.print(); } catch (e) {} }, repRows, indRows, reviews, notes
+    };
+  }
+  pickType(t) { const ok = txCreditList(t).map((c) => c.id), okR = txReduceList(t).map((c) => c.id); const cs = this.state.credits.filter((c) => ok.indexOf(c.id) >= 0);
+    this.setState({ type: t, typeAuto: false, credits: cs.length ? cs : [{ id: 'emp', amt: '', man: '' }], reduces: this.state.reduces.filter((c) => okR.indexOf(c.id) >= 0) }); }
+  blankMain() { return { tabs: [], sumCards: [], tabPl: false, tabTax: false, tabRep: false, notes: [] }; }
+}
+
+</script>
+<script>DCStart(Component, {});</script>
+</body>
+</html>
