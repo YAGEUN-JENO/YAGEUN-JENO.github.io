@@ -163,6 +163,8 @@ button,select,input{font-family:inherit}
         <button type="button" id="tx-type-corp" onClick="{{pickCorp}}" aria-pressed="{{corpP}}" style="background: {{corpBg}}; color: {{corpFg}}; min-width: 140px">법인</button>
       </div>
       <small>{{typeNote}}</small></div>
+    <div class="fld" style="max-width: 260px"><label for="tx-founded">{{foundLabel}} <span style="font-weight: 400">(선택)</span></label><input id="tx-founded" type="date" class="inp" style="height: 44px; font-size: 15px" value="{{founded}}" onChange="{{onFounded}}">
+      <small>창업중소기업세액감면을 받을 때만 넣으세요. 2025.1.1 이후 창업이면 감면 한도 5억원과 통합고용세액공제 동시 적용 여부를 이 날짜로 판단합니다.</small></div>
     <div class="fld" style="max-width: 260px"><label for="tx-year">귀속연도(사업연도)</label>
       <select id="tx-year" class="inp" style="height: 44px; font-size: 15px" value="{{yearStr}}" onChange="{{onYear}}"><sc-for list="{{yearOpts}}" as="yo" hint-placeholder-count="2"><option value="{{yo.v}}">{{yo.label}}</option></sc-for></select></div>
     <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding-top: 4px">
@@ -316,7 +318,13 @@ button,select,input{font-family:inherit}
           <button type="button" onClick="{{redNew}}" aria-pressed="{{redNewP}}" style="background: {{redNewBg}}; color: {{redNewFg}}">창중감 · 제6조</button>
         </div>
         <small>{{redNote}}</small></div>
-      <div class="fld"><label for="tx-red-rate">감면율</label><span style="position: relative; display: block"><input id="tx-red-rate" class="inp num" style="padding-right: 34px" value="{{reduceRate}}" onChange="{{onRedRate}}" inputmode="decimal" aria-label="감면율(%)" placeholder="예: 10 · 20 · 30 · 50 · 100"><span aria-hidden="true" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 15px; font-weight: 500; color: #1B2230; pointer-events: none">%</span></span><small>감면을 받지 않으면 비워 두세요. 100%이면 최저한세를 적용하지 않습니다.</small></div>
+      <div class="fld"><label for="tx-red-rate">감면율</label><span style="position: relative; display: block"><input id="tx-red-rate" class="inp num" style="padding-right: 34px" value="{{reduceRate}}" onChange="{{onRedRate}}" inputmode="decimal" aria-label="감면율(%)" placeholder="예: 10 · 20 · 25 · 30 · 50 · 75 · 100"><span aria-hidden="true" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 15px; font-weight: 500; color: #1B2230; pointer-events: none">%</span></span><small>{{rateNote}}</small></div>
+      <sc-if value="{{isSmeRed}}" hint-placeholder-val="{{true}}">
+      <div class="fld"><label for="tx-headdiff">상시근로자 증감 인원 <span style="font-weight: 400">(감면용 · 선택)</span></label><input id="tx-headdiff" class="inp num" value="{{headDiff}}" onChange="{{onHeadDiff}}" inputmode="decimal" placeholder="예: -1.5 (감소는 −)"><small>상시근로자가 직전 과세연도보다 줄면 1명당 500만원씩 감면 한도(1억원)가 줄어듭니다. 인원은 감면용 기준(시행령 제23조)이라 통합고용 인원과 다를 수 있습니다. 비우면 감소 없음으로 봅니다.</small></div>
+      </sc-if>
+      <sc-if value="{{isNewRed}}" hint-placeholder-val="{{false}}">
+      <div class="fld"><span class="l">고용증가 추가감면</span><label style="display: flex; gap: 8px; align-items: center; min-height: 44px; font-size: 15px; cursor: pointer"><input id="tx-addemp" type="checkbox" checked="{{addEmp}}" onChange="{{onAddEmp}}" style="width: 20px; height: 20px"> 추가감면 포함(제6조⑦)</label><small>추가감면을 받으면 추가 감면율을 감면율에 더해서 넣으세요(한도 50%, 75% 감면 해는 25%, 100% 감면 해는 적용 안 됨). 체크는 중복 적용 경고에만 씁니다.</small></div>
+      </sc-if>
       <div class="fld"><label for="tx-excl">감면배제 소득</label><input id="tx-excl" class="inp num" value="{{excl}}" onChange="{{onExcl}}" inputmode="numeric" placeholder="{{exclPh}}"><small>{{exclNote}}</small></div>
       <sc-if value="{{isCorp}}" hint-placeholder-val="{{true}}">
       <div class="fld"><label for="tx-minrate">최저한세 구분</label><select id="tx-minrate" class="inp" value="{{minRate}}" onChange="{{onMinRate}}"><sc-for list="{{minOpts}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.label}}</option></sc-for></select><small>조세특례제한법 제132조① · 과세표준에 곱합니다.</small></div>
@@ -940,7 +948,14 @@ function txAllocate(items, total, minRoom) {
   out.forEach((it) => { it.carry = Math.max(0, it.amt - it.used); });
   return { list: out, sum: out.reduce((s, it) => s + it.used, 0) };
 }
-const txReduceCap = (kind, year) => (kind === '중특감' ? 1e8 : kind === '창중감' && year > 2024 ? 5e8 : Infinity);
+// 감면 한도
+// 중특감(조특법 제7조①3호): 1억원. 상시근로자가 직전 과세연도보다 줄면 감소 1명당 500만원씩 뺀 금액(음수면 0). headDiff = 증감 인원(감소는 음수, 비우면 감소 없음)
+// 창중감(제6조⑬): 2025.1.1 이후 창업분 5억원(부칙 법률 제20617호 제2조). founded(창업일 YYYY-MM-DD)가 비면 배포본처럼 2025년 귀속부터 적용
+const txReduceCap = (kind, year, headDiff, founded) => {
+  if (kind === '중특감') { const d = Number(headDiff); return d < 0 ? Math.max(1e8 - Math.round(-d * 100) * 5e4, 0) : 1e8; }
+  if (kind === '창중감') return (founded ? String(founded) >= '2025-01-01' : year > 2024) ? 5e8 : Infinity;
+  return Infinity;
+};
 function txCreditItems(list, type, sme) {
   return (list || []).map((c) => { const r = txResolve(c, type, sme, 'credit'); return r ? { ...r, amt: Math.max(0, txNum(c.amt)), man: c.man } : null; }).filter((x) => x && x.amt > 0);
 }
@@ -955,7 +970,7 @@ function txOtherReduce(list, type, sme, minRoom, taxLeft) {
   return { list: items, minUsed: sum((it) => it.min), used: sum(() => true), nongUsed: sum((it) => it.nong) };
 }
 // ----- 법인세(배포본 2-1 세금계산 시트) -----
-// t: { year, rev(G6), pre(G7), add(G8), sub(G9), target(G11 비율 또는 ''), loss(G21), months(M10), excl(M6), reduceKind(B26), reduceRate(E26), minRate(M24), credits[], reduces[](그 밖의 감면), sme(중소기업), paid(G28) }
+// t: { year, rev(G6), pre(G7), add(G8), sub(G9), target(G11 비율 또는 ''), loss(G21), months(M10), excl(M6), reduceKind(B26), reduceRate(E26), headDiff(중특감 상시근로자 증감 · 선택), founded(창업일 · 선택), minRate(M24), credits[], reduces[](그 밖의 감면), sme(중소기업), paid(G28) }
 function txCorp(t) {
   const Y = Number(t.year) || 2026, M10 = t.months;
   const G6 = t.rev, G10 = t.pre + t.add - t.sub;
@@ -976,7 +991,7 @@ function txCorp(t) {
   const R9 = txInt(Q7 < 0.1 ? 0 : Math.max(0, R6 - 1e11) * 0.17);
   const R10 = R7 + R8 + R9;
   // 중소기업특별세액감면 · 창업중소기업세액감면
-  const E26 = Number(t.reduceRate) || 0, cap = txReduceCap(t.reduceKind, Y), base = G22 / 12 * M10;
+  const E26 = Number(t.reduceRate) || 0, cap = txReduceCap(t.reduceKind, Y, t.headDiff, t.founded), base = G22 / 12 * M10;
   let G26 = 0;
   if (G22 > 0 && E26 > 0) {
     const x = txInt(G24 * Math.max(base - t.excl, 0) / base) * E26;
@@ -998,7 +1013,7 @@ function txCorp(t) {
 }
 
 // ----- 소득세(배포본 2 세금계산 시트) -----
-// t: { rev(G6), net(G7), add(G8), sub(G9), target, share(G18 비율, ''=100%), other(M7), excl(M8), yellow(M10), biz40(M15 ''=전체), deduct(G24), loss(G25), reduceKind(B30), reduceRate(E30), credits[], reduces[], sme(중소기업, 기본 예), paid{mid, wh, labor, etc}, localPaid(S36) }
+// t: { rev(G6), net(G7), add(G8), sub(G9), target, share(G18 비율, ''=100%), other(M7), excl(M8), yellow(M10), biz40(M15 ''=전체), deduct(G24), loss(G25), reduceKind(B30), reduceRate(E30), headDiff, founded, credits[], reduces[], sme(중소기업, 기본 예), paid{mid, wh, labor, etc}, localPaid(S36) }
 function txInd(t) {
   const G6 = t.rev, G10 = t.net + t.add - t.sub;
   const hasT = t.target !== '' && t.target != null;
@@ -1013,7 +1028,7 @@ function txInd(t) {
   const R29 = txUp((R27 <= 0 ? 0 : txInt(tr.tax)) * ratio);
   const T27 = txUp(Math.max(0, Math.min(3e7, R29) * 0.35)) + txUp(Math.max(0, R29 - 3e7) * 0.45);
   // 감면
-  const E30 = Number(t.reduceRate) || 0, cap = txReduceCap(t.reduceKind, Number(t.year) || 2026);
+  const E30 = Number(t.reduceRate) || 0, cap = txReduceCap(t.reduceKind, Number(t.year) || 2026, t.headDiff, t.founded);
   let G30 = 0;
   if (G23 > 0 && E30 > 0) {
     const x = txDown(G28 * Math.max(G23 - t.excl, 0) / G23 * E30);
@@ -1311,6 +1326,7 @@ const TX_EMPTY_ROWS = () => { const o = {}; TX_PL_ROWS.forEach((d) => { o[d.k] =
 const txW = (n) => (n == null || !isFinite(n) ? '—' : Math.round(n).toLocaleString('ko-KR'));
 const txWU = (n) => txW(n) + '원';
 const txIn = (s) => { let t = String(s == null ? '' : s).replace(/[^\d-]/g, ''); const neg = t.charAt(0) === '-'; t = t.replace(/-/g, '').replace(/^0+(?=\d)/, ''); if (!t) return neg ? '-' : ''; return (neg ? '-' : '') + Number(t).toLocaleString('ko-KR'); };
+const txDecIn = (s) => { const t = String(s == null ? '' : s).replace(/[−–]/g, '-').replace(/[^\d.-]/g, ''); const neg = t.charAt(0) === '-'; const b = t.replace(/-/g, '').replace(/^(\d*\.?\d{0,2}).*$/, '$1'); return (neg ? '-' : '') + b; };
 const txPctIn = (s) => String(s == null ? '' : s).replace(/[^\d.]/g, '').replace(/^(\d*\.?\d{0,3}).*$/, '$1').slice(0, 7);
 const txRateOf = (s) => (txHas(s) ? Number(s) / 100 : '');
 const txP = (x) => (x == null || !isFinite(x) ? '—' : (Math.round(x * 10000) / 100).toFixed(2) + '%');
@@ -1332,7 +1348,7 @@ class Component extends DCLogic {
     this.state = { step: 'start', name: '', biz: '', type: '', typeAuto: false, year: 2026,
       from: 1, to: mNow === 0 ? 12 : mNow, start: '', end: '', rows: TX_EMPTY_ROWS(), revNames: { rev1: '', rev2: '', rev3: '' }, taxPrev: '',
       inMode: 'direct', imports: [], over: {}, impRole: 'cur', impPrev: null, impMsg: '', impErr: false,
-      add: '', sub: '', target: '', loss: '', excl: '', reduceKind: '중특감', reduceRate: '', minRate: '0.07',
+      add: '', sub: '', target: '', loss: '', excl: '', reduceKind: '중특감', reduceRate: '', minRate: '0.07', founded: '', headDiff: '', addEmp: false,
       credits: [{ id: 'emp', amt: '', man: '' }], reduces: [], sme: true, paid: '', share: '', other: '', yellow: '', deduct: '', biz40: '',
       pMid: '', pWh: '', pLabor: '', pEtc: '', localPaid: '', tab: 'pl' };
   }
@@ -1404,6 +1420,7 @@ class Component extends DCLogic {
       indP: iS.p, indBg: iS.bg, indFg: iS.fg, corpP: cS.p, corpBg: cS.bg, corpFg: cS.fg,
       typeNote: !S.type ? '사업자번호를 넣으면 가운데 두 자리로 추정해 골라 둡니다. 직접 고를 수 있습니다.' : S.type === 'corp' ? '법인세 · 각 사업연도 소득으로 계산합니다.' + (S.typeAuto ? ' (사업자번호로 추정)' : '') : '종합소득세 · 사업소득으로 계산합니다.' + (S.typeAuto ? ' (사업자번호로 추정)' : ''),
       yearStr: String(Y), yearOpts: TX_YEARS.map((y) => ({ v: String(y), label: y + '년 귀속' })), onYear: (e) => this.setState({ year: Number(e.target.value) || 2026 }),
+      foundLabel: S.type === 'corp' ? '설립일' : S.type === 'ind' ? '개업연월일' : '개업연월일(개인) · 설립일(법인)', founded: S.founded, onFounded: (e) => this.setState({ founded: e.target.value }),
       cantGo: !S.type, goNote: S.type ? '' : '개인 · 법인을 고르면 다음으로 넘어갑니다.',
       goMain: () => { if (this.state.type) this.setState({ step: 'main' }); }, goStart: () => this.setState({ step: 'start' }),
       whoLine: [S.name || '상호 미입력', S.biz, isCorp ? '법인 · 법인세' : '개인사업자 · 종합소득세', Y + '년 귀속'].filter(Boolean).join(' · ')
@@ -1415,16 +1432,18 @@ class Component extends DCLogic {
     const num = (v) => txNum(v);
     let r, taxCost = 0;
     const crIn = S.credits.map((c) => ({ id: c.id, amt: num(c.amt), man: c.man, name: c.name, min: c.min, nong: c.nong, biz: c.biz, ov: c.ov }));
+    const redHead = S.reduceKind === '중특감' && /\d/.test(S.headDiff) ? Number(S.headDiff) : '';
+    const redCap = txReduceCap(S.reduceKind, Y, redHead, S.founded);
     const rdIn = S.reduces.map((c) => ({ id: c.id, amt: num(c.amt), name: c.name, min: c.min, nong: c.nong, ov: c.ov }));
     if (isCorp) {
       r = txCorp({ year: Y, rev: pl.ann.rev, pre: pl.ann.pre, add: num(S.add), sub: num(S.sub), target: txRateOf(S.target), loss: num(S.loss), months,
-        excl: txHas(S.excl) ? num(S.excl) : pl.rows.nonInc.ann, reduceKind: S.reduceKind, reduceRate: txRateOf(S.reduceRate) || 0, minRate: Number(S.minRate),
+        excl: txHas(S.excl) ? num(S.excl) : pl.rows.nonInc.ann, reduceKind: S.reduceKind, reduceRate: txRateOf(S.reduceRate) || 0, headDiff: redHead, founded: S.founded, minRate: Number(S.minRate),
         credits: crIn, reduces: rdIn, sme: Number(S.minRate) < 0.08, paid: num(S.paid) });
       taxCost = r.ok ? r.G27 + r.G30 + r.G31 : 0;
     } else {
       r = txInd({ year: Y, rev: pl.ann.rev, net: pl.ann.pre, add: num(S.add), sub: num(S.sub), target: txRateOf(S.target), share: txHas(S.share) ? Number(S.share) / 100 : '',
         other: num(S.other), excl: txHas(S.excl) ? num(S.excl) : num(S.other), yellow: num(S.yellow), biz40: txHas(S.biz40) ? num(S.biz40) : '', deduct: num(S.deduct), loss: num(S.loss),
-        reduceKind: S.reduceKind, reduceRate: txRateOf(S.reduceRate) || 0, credits: crIn, reduces: rdIn, sme: S.sme,
+        reduceKind: S.reduceKind, reduceRate: txRateOf(S.reduceRate) || 0, headDiff: redHead, founded: S.founded, credits: crIn, reduces: rdIn, sme: S.sme,
         paid: { mid: num(S.pMid), wh: num(S.pWh), labor: num(S.pLabor), etc: num(S.pEtc) }, localPaid: num(S.localPaid) });
     }
     const netE = isCorp ? pl.ann.pre - taxCost : pl.ann.pre, netD = pl.act.pre, netF = isCorp ? pl.prev.pre - pl.taxPrev : pl.prev.pre;
@@ -1571,7 +1590,20 @@ class Component extends DCLogic {
       if (nCh) taxWarns.push('기준표와 다르게 구분을 바꾼 공제 · 감면이 ' + nCh + '건 있습니다. 바꾼 구분으로 계산했습니다.'); }
     if (r.cut > 0) taxWarns.push('공제 대상 세액 중 ' + txWU(r.cut) + '은 이번에 공제받지 못합니다(최저한세 · 산출세액 한도). 이월공제 기간 안에서 다음 연도로 넘어갑니다.');
     if (isCorp && !r.ok) taxWarns.push('사업 개월 수가 0이라 세액을 계산하지 않았습니다. 사업개시 · 종료일을 확인하세요.');
-    if (num(S.reduceRate) > 0 && S.reduceKind === '창중감' && Y > 2024) taxWarns.push('창업중소기업세액감면은 2025년 귀속부터 감면 한도 5억원을 배포본과 같이 적용했습니다.');
+    // 감면 한도 · 중복지원 배제(조특법 제127조 제4항) — 막지 않고 경고만
+    if (num(S.reduceRate) > 0) {
+      const kindNm = S.reduceKind === '창중감' ? '창업중소기업세액감면' : '중소기업특별세액감면';
+      const has = (id) => S.credits.some((c) => c.id === id && num(c.amt) > 0);
+      if (S.reduceKind === '창중감' && !S.founded) taxWarns.push('창업일(첫 화면의 개업연월일 · 설립일)이 비어 있어 감면 한도는 귀속연도 기준(2025년 귀속부터 5억원)으로 적용했습니다. 2024년 이전 창업이면 한도가 없으니 첫 화면에서 창업일을 넣으세요.');
+      if (has('invest')) taxWarns.push(kindNm + '과 통합투자세액공제는 같은 해에 하나만 선택할 수 있습니다(제127조 제4항).');
+      if (S.reduceKind === '창중감' && has('insure')) taxWarns.push('창업중소기업세액감면과 중소기업 사회보험료 세액공제는 같은 해에 하나만 선택할 수 있습니다(제127조 제4항).');
+      if (S.reduceKind === '창중감' && (has('emp') || has('hire'))) {
+        const nm = [has('emp') ? '통합고용세액공제' : '', has('hire') ? '고용증대세액공제' : ''].filter(Boolean).join(' · ');
+        if (!S.founded) taxWarns.push('2025년 이후 창업이거나 고용증가 추가감면을 받으면 ' + nm + '(2·3차 포함)를 같이 받을 수 없습니다(제127조 제4항 단서).');
+        else if (S.founded >= '2025-01-01') taxWarns.push('창업중소기업감면을 받는 해에는 ' + nm + '(2·3차 계속 공제분 포함)를 같이 받을 수 없습니다(제127조 제4항 단서).');
+        else if (S.addEmp) taxWarns.push('고용증가 추가감면을 받는 해에는 ' + nm + '(2·3차 계속 공제분 포함, 정규직 전환·육아휴직 복귀 공제는 제외)를 같이 받을 수 없습니다(제127조 제4항 단서).');
+      }
+    }
     // ----- 보고서 -----
     const repRows = []; const rr = (k, key, lv, cls) => { const g = G[key]; repRows.push({ k, lv: lv ? 'lv1' : '', cls: cls || '', d: txW(g.act), e: txW(g.ann), f: txW(g.prev), g: txChange(g.ann, g.prev) }); };
     const rs = (k, d, e, f, cls, pct) => repRows.push({ k, lv: '', cls: cls === undefined ? 'gs' : cls, d: pct ? txP(d) : txW(d), e: pct ? txP(e) : txW(e), f: pct ? txP(f) : txW(f), g: pct ? '' : txChange(e, f) });
@@ -1661,10 +1693,15 @@ class Component extends DCLogic {
       adjTitle: isCorp ? '세무조정 · 결손금' : '소득 · 공제 · 결손금', adjFields,
       redSme: () => this.setState({ reduceKind: '중특감' }), redNew: () => this.setState({ reduceKind: '창중감' }),
       redSmeP: rS.p, redSmeBg: rS.bg, redSmeFg: rS.fg, redNewP: nS.p, redNewBg: nS.bg, redNewFg: nS.fg,
-      redNote: S.reduceKind === '중특감' ? '중소기업특별세액감면 · 감면 한도 1억원(배포본 기준) · 최저한세 적용' : '창업중소기업세액감면 · ' + (Y > 2024 ? '감면 한도 5억원(배포본 기준) · ' : '') + '100% 감면이면 최저한세 미적용',
+      redNote: S.reduceKind === '중특감' ? '중소기업특별세액감면 · 감면 한도 ' + txWU(redCap) + (redHead < 0 ? '(상시근로자 ' + Math.abs(redHead) + '명 감소)' : '') + ' · 최저한세 적용'
+        : '창업중소기업세액감면 · ' + (redCap === Infinity ? '감면 한도 없음(' + (S.founded ? '2024년 이전 창업' : '창업일 미입력 · ' + Y + '년 귀속') + ')' : '감면 한도 5억원(' + (S.founded ? '2025.1.1 이후 창업' : '창업일 미입력 · 귀속연도 기준') + ')') + ' · 100% 감면이면 최저한세 미적용',
+      rateNote: '감면을 받지 않으면 비워 두세요. 100%이면 최저한세를 적용하지 않습니다.' + (S.reduceKind === '창중감' ? ' 2026.1.1 이후 창업분은 25% · 75% 구간도 있습니다.' : ''),
+      isSmeRed: S.reduceKind === '중특감', isNewRed: S.reduceKind === '창중감',
+      headDiff: S.headDiff, onHeadDiff: (e) => this.setState({ headDiff: txDecIn(e.target.value) }),
+      addEmp: !!S.addEmp, onAddEmp: (e) => this.setState({ addEmp: !!e.target.checked }),
       reduceRate: S.reduceRate, onRedRate: (e) => this.setState({ reduceRate: txPctIn(e.target.value) }),
       excl: S.excl, onExcl: (e) => this.setState({ excl: txIn(e.target.value) }), exclPh: '비우면 ' + txW(exclDefault),
-      exclNote: isCorp ? '감면 대상이 아닌 소득. 비우면 영업외수익 연간 추정액을 씁니다(배포본과 같음).' : '감면 대상이 아닌 소득. 비우면 다른 종합소득금액을 씁니다.',
+      exclNote: (isCorp ? '감면 대상이 아닌 소득. 비우면 영업외수익 연간 추정액을 씁니다(배포본과 같음).' : '감면 대상이 아닌 소득. 비우면 다른 종합소득금액을 씁니다.') + ' 사업장별로 감면율이 다르거나 감면 사업과 비감면 사업이 섞이면 실제 신고 금액과 차이가 클 수 있습니다.',
       minRate: S.minRate, minOpts: TX_MIN_CORP, onMinRate: (e) => this.setState({ minRate: e.target.value }),
       crOpts, crRows, crCorpNote: isCorp ? '(개인 전용 공제는 법인 목록에서 뺐습니다)' : '',
       rdOpts, rdRows, hasReduces: S.reduces.length > 0, addReduce: () => this.setState({ reduces: this.state.reduces.concat([{ id: (txReduceList(T)[0] || {}).id || 'custom', amt: '', name: '', min: true, nong: true }]) }),

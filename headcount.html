@@ -226,7 +226,7 @@ button,select,input,textarea{font-family:inherit}
     <div style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; line-height: 1.6; color: #4B5563">
       <p style="margin: 0">※ 근로자구분: 상시근로자(기간 정함 없는 정규직) · 계약직(총 계약기간 1년 이상) · 단시간예외0.5(월 소정근로 60시간 이상) · 단시간예외0.75(시간제 요건 충족) · 대표자/제외(옆 칸에서 제외 사유 선택: 대표자는 ⓒ 법인의 임원이 자동 선택되며 바꿀 수 있습니다)</p>
       <p style="margin: 0; color: #B45309; font-weight: 500">※ 상시근로자인데 실제 근로기간이 1년 미만(1년 근속일 전 퇴사, 또는 기준연도 말 현재 1년 미만 재직)이면 제외 사유 칸이 열립니다. 처음 근로계약기간이 1년 미만이었다면 ⓐ 근로계약기간 1년 미만을 선택하세요. 고용증대~통합고용(2025)에서만 빠지고, 현행은 실제 근로기간으로 자동 판정합니다.</p>
-      <p style="margin: 0">※ 60세 이상은 2021년 이후 입사자 중 입사일 현재 만 60세 이상이면 자동 판정, 탈북민은 2025년 이후 입사자부터 반영합니다.</p>
+      <p style="margin: 0">※ 60세 이상은 입사일(근로계약 체결일) 현재 만 60세 이상이면 자동 판정합니다. 2020년 이전에 근로계약을 맺은 사람은 60세 이상이어도 청년외로 계산합니다(규정 신설 취지와 주요 세무 프로그램의 처리 기준). 정년 후 재고용은 새 근로계약일을 입사일로 입력하세요. 탈북민은 2025년 이후 입사자부터 반영합니다.</p>
       <p style="margin: 0">※ 휴직 기간은 상시근로자 수에서 빼야 하는 경우에만 입력하세요. 한 달 전체가 휴직 기간이면 그 달이 빠집니다.</p>
       <p style="margin: 0; color: #9A5512; font-weight: 700">※ 번호(사번): 계산에서 근로자를 구분하는 고유 번호입니다. 회사 사번을 그대로 쓰는 것을 권합니다.</p>
       <p style="margin: 0; padding-left: 14px">· 근로자마다 달라야 하며, 비어 있거나 겹치면 빨간 테두리로 표시됩니다. 행 추가 시에는 가장 큰 번호 + 1이 자동으로 들어갑니다.</p>
@@ -293,6 +293,22 @@ button,select,input,textarea{font-family:inherit}
       </div>
     </div>
     <p style="margin: 0; font-size: 13px; color: #4B5563">연도를 누르면 아래에 그 연도의 근로자별 월별 계산 내역이 나옵니다. 증감은 바로 앞 연도 대비이며, 감소는 (괄호)로 표시합니다.</p>
+  </div>
+
+  <div id="red-headcount" style="background: #FFFFFF; border: 1px solid #E3DED3; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+    <div>
+      <h2 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 19px">감면용 상시근로자 수 <span style="font-size: 14px; font-weight: 500; color: #6B7280">중소기업 특별세액감면 · 창업중소기업감면</span></h2>
+      <p style="margin: 6px 0 0; font-size: 13px; line-height: 1.7; color: #3F4654">시행령 제6조⑦ · 제5조⑰ → 제23조⑩~⑬ 준용 기준입니다. 근로계약기간 1년 미만(ⓐ)은 빼고, 매월 말 인원 합계 ÷ 12로 셉니다. 청년 구분이 없고 1년 판정 방식이 달라 위 통합고용 인원과 다를 수 있습니다.</p>
+    </div>
+    <div style="overflow-x: auto">
+      <div style="min-width: 420px; max-width: 560px; font-size: 15px">
+        <div style="display: grid; grid-template-columns: 34% 1fr 1fr; background: #F6F4EF; border-bottom: 1px solid #E3DED3"><div style="padding: 10px 12px; font-size: 13px; font-weight: 500; color: #4B5563">연도</div><div style="padding: 10px 12px; font-size: 13px; font-weight: 500; color: #4B5563; text-align: right">상시근로자</div><div style="padding: 10px 12px; font-size: 13px; font-weight: 500; color: #4B5563; text-align: right">증감</div></div>
+        <sc-for list="{{redRows}}" as="rd" hint-placeholder-count="6">
+          <div style="display: grid; grid-template-columns: 34% 1fr 1fr; border-bottom: 1px solid #E3DED3"><div style="padding: 10px 12px; font-weight: 700">{{rd.year}}</div><div style="padding: 10px 12px; text-align: right">{{rd.total}}</div><div style="padding: 10px 12px; text-align: right; color: {{rd.diffC}}">{{rd.diff}}</div></div>
+        </sc-for>
+      </div>
+    </div>
+    <p style="margin: 0; font-size: 13px; line-height: 1.6; color: #4B5563">세금 간이계산기의 <b>상시근로자 증감 인원</b> 칸에 해당 연도 증감을 넣으세요. 감소(괄호)는 −로 넣습니다(예: (1.50) → −1.5).</p>
   </div>
 
   <div style="background: #FFFFFF; border: 1px solid #E3DED3; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
@@ -564,6 +580,7 @@ button,select,input,textarea{font-family:inherit}
       <sc-if value="{{crIsDirect}}" hint-placeholder-val="{{false}}">
         <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center"><div style="font-size: 14px; font-weight: 700">연도별 상시근로자 수 직접 입력</div><button type="button" onClick="{{crFill}}" style="min-height: 40px; padding: 0 14px; border: 1px solid #C9C2B4; border-radius: 8px; background: #FFFFFF; font-size: 13px; cursor: pointer">계산기 결과로 채우기</button></div>
         <p style="margin: 0; font-size: 12px; color: #6B7280">기준마다 상시근로자 수와 그중 청년등 수를 넣으세요. 청년외는 자동으로 계산합니다. 직접 입력에서는 청년의제(고용증대)를 반영하지 않습니다.</p>
+        <p style="margin: 0; font-size: 12px; line-height: 1.6; color: #B45309; font-weight: 500">※ 통합고용 (2026~) 칸의 2025년 이전 인원은 전년 신고서 숫자가 아니라 현행 방식(합친 뒤 절사, 근속 1년 기준)으로 다시 계산한 값을 넣으세요. 계산 방식이 섞이면 인원이 같아도 증가로 잡힐 수 있습니다.</p>
         <div style="overflow-x: auto"><div style="display: grid; grid-template-columns: 64px repeat(8, minmax(84px,1fr)); min-width: 780px; font-size: 13px; border: 1px solid #C9C2B4">
           <div style="padding: 6px; background: #F2F2F2; font-weight: 700; text-align: center; grid-row: span 2">연도</div><div style="padding: 6px; background: #F2F2F2; font-weight: 700; text-align: center; grid-column: span 2">고용증대</div><div style="padding: 6px; background: #F2F2F2; font-weight: 700; text-align: center; grid-column: span 2">통합고용 (2023~2024)</div><div style="padding: 6px; background: #F2F2F2; font-weight: 700; text-align: center; grid-column: span 2">통합고용 (2025)</div><div style="padding: 6px; background: #F2F2F2; font-weight: 700; text-align: center; grid-column: span 2">통합고용 (2026~)</div>
           <div style="padding: 4px; background: #F2F2F2; text-align: center">상시</div><div style="padding: 4px; background: #F2F2F2; text-align: center">청년등</div><div style="padding: 4px; background: #F2F2F2; text-align: center">상시</div><div style="padding: 4px; background: #F2F2F2; text-align: center">청년등</div><div style="padding: 4px; background: #F2F2F2; text-align: center">상시</div><div style="padding: 4px; background: #F2F2F2; text-align: center">청년등</div><div style="padding: 4px; background: #F2F2F2; text-align: center">상시</div><div style="padding: 4px; background: #F2F2F2; text-align: center">청년등</div>
@@ -776,7 +793,7 @@ function prepare(raw, ctx) {
   const hy = w.hireD.getUTCFullYear();
   // 1년 근속일 = 입사일 + 1년 - 1일
   w.y1D = new Date(D(hy + 1, w.hireD.getUTCMonth() + 1, w.hireD.getUTCDate()).getTime() - DAY);
-  // 60세 이상: 2021년 이후 입사 + 입사일 현재 만 60세 이상
+  // 60세 이상: 2021년 이후 입사 + 입사일 현재 만 60세 이상(2020년 이전 계약자는 청년외 — 규정 신설 취지 · 주요 세무 프로그램과 같은 처리)
   w.is60 = hy > 2020 && Math.floor((w.hireD - w.birth) / DAY / 365.2425) >= 60;
   w.isNK = raw.spec === '탈북민' && hy >= 2025;
   w.isDis = raw.spec === '장애인';
@@ -808,6 +825,8 @@ const REG = {
   t23: { method: 'old', age: 34, cats: (w) => w.isDis || w.is60 || w.isCB || w.isNK },
   t25: { method: 'newA', age: 34, cats: (w) => w.isDis || w.is60 || w.isCB || w.isNK },
   t26: { method: 'newB', age: 34, cats: (w) => w.isDis || w.is60 || w.isCB || w.isNK },
+  // 감면용(중소기업 특별세액감면 · 창업중소기업감면): 시행령 제23조⑩~⑬ 준용 — 근로계약기간 1년 미만(ⓐ) 제외, 매월 말 합계 ÷ 12. 청년 구분 없음
+  r23: { method: 'old', age: -1, cats: () => false },
 };
 
 function monthStatus(w, reg, y, m) {
@@ -871,7 +890,7 @@ const REGS = [['g', '고용증대'], ['t23', '통합고용 (2023~2024)'], ['t25'
 const NOTES = {
   g: ['고용증대 세액공제 상시근로자 수', '법 제29조의7 · 매월 말 상시근로자 수의 합 ÷ 12, 100분의 1 미만은 합계에서 절사 · 청년: 15~29세 정규직(병역기간 최대 6년 차감) · 청년등: 장애인, 60세 이상(2021년 이후 입사)', '1차년도 ~2024'],
   t23: ['통합고용 세액공제 (2023~2024) 상시근로자 수', '법 제29조의8 (2022.12.31 신설) · 매월 말 상시근로자 수의 합 ÷ 12, 100분의 1 미만은 합계에서 절사 · 청년: 15~34세 정규직 · 청년등: 장애인, 60세 이상, 경력단절', '1차년도 2023~2024'],
-  t25: ['통합고용 세액공제 (2025) 상시근로자 수', '시행령 제26조의8⑥ → 제11조의2⑧ 준용 (2026.2.27 개정) · 근로자별 (근무개월 ÷ 12 × 반영인원)을 근로자별로 100분의 1 미만 절사 후 합산 · 2025년 계약 34세 이하 입사자는 3년(대기업 2년)간 청년 간주', '1차년도 2025'],
+  t25: ['통합고용 세액공제 (2025) 상시근로자 수', '시행령 제26조의8⑥ → 제11조의2⑧ 준용 (2026.2.27 개정) · 근로자별 (근무개월 ÷ 12 × 반영인원)을 근로자별로 100분의 1 미만 절사 후 합산 · 2025년 계약 34세 이하 입사자는 3년(대기업 2년)간 청년 간주 · 2·3차 연도(2026 · 2027년)도 같은 방식으로 계산(2026.5.22 개정 부칙 취지)', '1차년도 2025'],
   t26: ['통합고용 세액공제 (2026~ · 현행) 상시근로자 수', '시행령 제26조의8② · 제11조의2⑧ (2026.5.22 개정) · 근로기간 1년 미만 제외(1년 근속일 전의 달은 제외) · 근로자별 합산 후 합계에서 100분의 1 미만 절사 · 2026년 이후 계약 34세 이하 입사자는 4년(대기업 3년)간 청년 간주', '1차년도 2026~'],
 };
 let UID = 1000;
@@ -3077,7 +3096,7 @@ class Component extends DCLogic {
     const reg = S.reg;
     const sel = years.indexOf(S.selYear) >= 0 ? S.selYear : by;
     let ovKeys = [];
-    out.sumRows = []; out.detRows = []; out.monthHeads = []; out.monthTotals = [];
+    out.sumRows = []; out.detRows = []; out.monthHeads = []; out.monthTotals = []; out.redRows = [];
     out.footYouth = out.footOther = out.footTotal = out.footMonths = '';
     if (S.section === 'calc') {
       const res = years.map((y) => calcYear(prepared, reg, y, S.ov));
@@ -3092,6 +3111,9 @@ class Component extends DCLogic {
       out.monthTotals = cur.mY.map((v, i) => ({ y: String(Math.round(v * 100) / 100), g: String(Math.round(cur.mG[i] * 100) / 100) }));
       const ym = cur.rows.reduce((a, x) => a + x.ym, 0), gm = cur.rows.reduce((a, x) => a + x.gm, 0);
       out.footYouth = f2(cur.youth); out.footOther = f2(cur.other); out.footTotal = f2(cur.total); out.footMonths = ym + ' / ' + gm;
+      // 감면용 상시근로자 수(제23조 기준): 세금 간이계산기의 '상시근로자 증감 인원' 칸에 옮겨 적는 값
+      const rr = [...years, by - 6].map((y) => calcYear(prepared, 'r23', y, null));
+      out.redRows = years.map((y, i) => { const o = rr[i], p = rr[i + 1], d = o.total - p.total; return { year: y + '년', total: f2(o.total), diff: diff(d), diffC: dc(d) }; });
       const pre = reg + '|', suf = '|' + sel + '|';
       ovKeys = Object.keys(S.ov).filter((k) => k.indexOf(pre) === 0 && k.indexOf(suf) > 0);
     }
@@ -3099,7 +3121,7 @@ class Component extends DCLogic {
     out.regTitle = N[0]; out.regNote = N[1] + ' · ' + N[2]; out.selYear = String(sel);
     out.ovText = ovKeys.length ? '수동 변경 ' + ovKeys.length + '건' : '수동 변경 없음'; out.hasOv = ovKeys.length > 0;
     out.resetOv = () => { const ov = { ...this.state.ov }; ovKeys.forEach((k) => { delete ov[k]; }); this.setState({ ov }); };
-    out.footNote = reg === 't25' ? '청년등·합계는 근로자별로 100분의 1 미만을 절사한 값의 합입니다. 청년외 = 합계 − 청년등.' : reg === 't26' ? '근로자별 값은 절사하지 않고 합산한 뒤, 합계에서 100분의 1 미만을 절사합니다. 청년외 = 합계 − 청년등.' : '월별 합계(반영인원 가중)를 12로 나눈 뒤 100분의 1 미만을 절사합니다. 근로자별 값은 참고용입니다. 청년외 = 합계 − 청년등.';
+    out.footNote = reg === 't25' ? '청년등·합계는 근로자별로 100분의 1 미만을 절사한 값의 합입니다. 2025년 최초공제분은 2·3차 연도에도 이 방식으로 셉니다. 청년외 = 합계 − 청년등.' : reg === 't26' ? '근로자별 값은 절사하지 않고 합산한 뒤, 합계에서 100분의 1 미만을 절사합니다. 청년외 = 합계 − 청년등.' : '월별 합계(반영인원 가중)를 12로 나눈 뒤 100분의 1 미만을 절사합니다. 근로자별 값은 참고용입니다. 청년외 = 합계 − 청년등.';
     out.footNote += ' 각 달의 칸을 눌러 청년 · 일반 · 미반영(–)을 직접 바꿀 수 있습니다. 자동 판정과 같은 값으로 되돌리면 수동 표시가 사라집니다. 수동 변경은 탭(제도)과 연도별로 따로 저장되며, 번호(사번)로 근로자와 연결되어 근로자 목록을 다시 붙여넣어도 같은 번호의 근로자에게 유지됩니다. ※는 성명·생년월일이 같은 근로자이니 성명에 구분 표시를 넣어 주세요.';
 
     // ---- 3. 명세서 (1차년도 기준: 2025 → 2025년, 현행 → 2026년 이후)
