@@ -390,7 +390,7 @@ class Component extends DCLogic {
   renderVals() {
     const accent = this.props.accent ?? '#E3A04A';
     // 베타 공개 서식: 여기에 id를 추가하면 목록·상황별 찾기에 나타납니다.
-    const BETA = ['employment-credit', 'bookkeeping', 'tax-estimate', 'trip-fx', 'car-mileage', 'cost-rate', 'startup-exemption'];
+    const BETA = ['employment-credit', 'bookkeeping', 'tax-estimate', 'trip-fx', 'car-mileage', 'cost-rate', 'startup-exemption', 'construction-split'];
     const all = [
       { id: 'income-corp-tax', name: '소득세·법인세 간이계산기', cat: '세무', sits: ['신고기간', '가결산기간'], desc: '과세표준을 넣으면 예상 세액을 빠르게 확인합니다.' },
       { id: 'employment-credit', name: '통합고용 세액공제 계산기', cat: '세무', sits: ['신고기간', '가결산기간', '공제감면 검토'], desc: '상시근로자 수 변동을 기준으로 공제 가능 여부와 금액을 검토합니다.',
@@ -453,6 +453,16 @@ class Component extends DCLogic {
           ['주의사항 · 판단 제외 범위', '도소매 상품 기준입니다(제품 · 원재료 · 재공품 제외). 차이가 적정한지 판정하지 않고, 누진원가율로 기말재고를 거꾸로 계산하지 않습니다. 결산연도 기말재고는 실사 · 수불부로 확인한 금액을 넣습니다.'],
           ['자주 하는 실수', '부가세 신고 매입 전체(비품 · 경비 포함)를 상품매입으로 넣음, 매입에 부가세를 포함, 상품 외 매출(용역 · 임대 등)을 섞음, 시작연도가 개업연도가 아닌데 기초재고를 비워 둠, 결산연도 재고를 원가율에 맞춰 정함.']
         ] },
+      { id: 'construction-split', name: '건설공사대금 과세·면세 안분 계산기', cat: '세무', sits: ['일상업무'], desc: '국민주택과 상가를 함께 짓는 공사대금을 층별 면적 비율로 과세 공급가액 · 면세 공급가액 · 부가세로 나누고, 기성 회차별 청구 금액도 같은 기준으로 나눕니다.',
+        ver: '배포본 ver.2.0.0', asOf: '2026.12.20', manual: 'construction-split-manual.html',
+        guide: [
+          ['이런 경우에 사용', '국민주택(면세)과 상가 · 국민주택규모를 넘는 주택(과세)을 함께 짓는 공사에서, 과세 · 면세 공사대가를 계약서로 나눌 수 없어 면적으로 안분할 때 씁니다. 기성 청구 때마다 세금계산서 · 계산서 금액을 나눌 때도 씁니다.'],
+          ['준비자료', '공사계약서(계약금액과 VAT 별도 · 포함 여부), 층별 면적과 용도(건축물대장 · 설계도서), 세대별 주거전용면적, 기성 청구 내역, 수정계약이 있으면 그 전까지 발행한 금액.'],
+          ['입력 순서', '1) VAT 구분 · 계약금액 입력 → 2) 층별 면적을 과세 · 면세 · 공용으로 입력 → 3) 면적 비율과 계약 전체 결과 확인 → 4) 기성 회차별 청구일 · 금액 입력(수정계약이면 기발행 누계 먼저) → 5) 엑셀 내려받기(값 전용)로 보관, 다음 회차에 파일 불러오기로 이어서.'],
+          ['결과 확인', '과세비율 = 과세 귀속면적 ÷ (과세 + 면세 귀속면적)입니다. 부가세는 과세 공급가액 × 10%(원 미만 절사)이고, 끝수 차이는 면세분이 있으면 면세 공급가액, 전부 과세이면서 VAT 포함이면 부가세에 반영합니다. 기성 회차 합계는 계약 전체 결과와 같습니다.'],
+          ['주의사항 · 판단 제외 범위', '면세 여부(국민주택규모 · 공급자 등록)는 판정하지 않습니다. 규모를 넘는 주택은 과세로 넣습니다. VAT 미확인이면 확정 결과를 내지 않습니다. 기발행 누계가 계약금액보다 크면 수정세금계산서 대상으로 안내만 합니다.'],
+          ['자주 하는 실수', '층 면적을 세대수로 나눈 평균으로 국민주택규모를 판단함, 상가 전용 계단 · 주차장을 공용으로 넣음, VAT 포함 계약을 별도로 넣음, 기성금액을 계약과 다른 기준(포함 · 별도)으로 넣음, 수정계약 뒤 기발행 금액을 빼지 않음.']
+        ] },
       { id: 'incorporation', name: '법인전환 세금 비교 시뮬레이션', cat: '세무', sits: ['법인전환·급여설계'], desc: '개인사업자를 유지할 때와 법인으로 전환할 때의 세 부담을 비교합니다.' },
       { id: 'salary-dividend', name: '주주 급여·배당 분산 세금 시뮬레이션', cat: '세무', sits: ['법인전환·급여설계', '가결산기간'], desc: '급여와 배당 비율에 따라 달라지는 총 세 부담을 비교합니다.' },
       { id: 'income-tax-report', name: '종소세 신고 결과서', cat: '세무', sits: ['신고기간'], desc: '종합소득세 신고 결과를 안내용 문서로 정리합니다.' },
@@ -480,7 +490,7 @@ class Component extends DCLogic {
       (!sit || d.sits.indexOf(sit) >= 0) &&
       (!qq || d.name.indexOf(qq) >= 0 || d.desc.indexOf(qq) >= 0)
     );
-    const PAGE_OF = { 'employment-credit': 'employment-credit.html', 'bookkeeping': 'bookkeeping.html', 'tax-estimate': 'tax-estimate.html', 'trip-fx': 'trip-fx.html', 'car-mileage': 'car-mileage.html', 'cost-rate': 'cost-rate.html', 'startup-exemption': 'startup-exemption.html' };
+    const PAGE_OF = { 'employment-credit': 'employment-credit.html', 'bookkeeping': 'bookkeeping.html', 'tax-estimate': 'tax-estimate.html', 'trip-fx': 'trip-fx.html', 'car-mileage': 'car-mileage.html', 'cost-rate': 'cost-rate.html', 'startup-exemption': 'startup-exemption.html', 'construction-split': 'construction-split.html' };
     const hrefOf = (id) => PAGE_OF[id] || './tools/' + id + '.html';
     const open = (id) => { this.setState({ view: id }); try { window.scrollTo(0, 0); } catch (e) {} };
     const verOf = (d) => (d.ver ? d.ver + (d.asOf ? ' · ' + d.asOf + ' 기준' : '') : '준비 중');
@@ -494,7 +504,7 @@ class Component extends DCLogic {
       const on = c === cat;
       return { label: c, pick: () => this.setState({ cat: c }), pressed: on ? 'true' : 'false', bg: on ? '#1B2230' : '#FFFFFF', fg: on ? '#F6F4EF' : '#1B2230' };
     });
-    const sits = ['신고기간', '가결산기간', '출장비 정산', '퇴사자 발생', '법인전환·급여설계', '공제감면 검토', '근태·인력관리'].filter((s) => data.some((d) => d.sits.indexOf(s) >= 0)).map((s) => {
+    const sits = ['일상업무', '신고기간', '가결산기간', '출장비 정산', '퇴사자 발생', '법인전환·급여설계', '공제감면 검토', '근태·인력관리'].filter((s) => data.some((d) => d.sits.indexOf(s) >= 0)).map((s) => {
       const on = s === sit;
       return { label: s, pick: () => this.setState({ sit: on ? '' : s }), pressed: on ? 'true' : 'false', bg: on ? '#1B2230' : '#FFFFFF', fg: on ? '#F6F4EF' : '#1B2230', border: on ? '#1B2230' : '#C9C2B4' };
     });
