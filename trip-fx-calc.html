@@ -125,7 +125,22 @@ button,select,input,textarea{font-family:inherit}
   <p style="margin: 0; padding: 8px 16px; border-radius: 10px; background: #FBEBD3; color: #5B3A0C; font-size: 14px; font-weight: 700">참고용 · 입력 정보는 서버로 보내지 않고 이 브라우저 안에서만 계산합니다</p>
 </div>
 
+<sc-if value="{{dlNoSave}}" hint-placeholder-val="{{false}}">
+<div role="note" style="max-width: 1400px; margin: 0 auto; padding: 12px 32px 0">
+  <p style="margin: 0; padding: 10px 16px; border: 1px solid #E8B4B4; border-radius: 10px; background: #FDECEC; color: #9A1B1B; font-size: 14px; line-height: 1.6"><b>이 화면에서는 엑셀로 내려받을 수 없습니다.</b> Claude 공유 링크는 Claude에 로그인한 사람만 내려받을 수 있습니다. 로그인 없이 쓰려면 <a href="{{publicUrl}}" target="_blank" rel="noopener" style="color: #9A1B1B; font-weight: 700">yageun-jeno.github.io</a>에서 여세요(이 화면에 입력한 내용은 옮겨지지 않습니다).</p>
+</div>
+</sc-if>
 <div style="max-width: 1400px; margin: 0 auto; padding: 20px 32px 56px; display: flex; flex-direction: column; gap: 20px">
+
+  <div role="group" aria-label="내려받기 · 불러오기" style="position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 14px; background: #FFFFFF; border: 1px solid #E3DED3; border-radius: 12px">
+    <div style="flex: 1 1 320px; min-width: 0"><div style="font-size: 13px; font-weight: 700; color: #1B2230">내려받기 · 불러오기 <span style="font-weight: 400; color: #6B7280">(엑셀 .xlsx)</span></div>
+      <div style="margin: 2px 0 4px; font-size: 13px; font-weight: 700; color: #9A1B1B">작업을 이어 하려면 엑셀로 내려받아 두세요. 창을 닫으면 입력한 내용이 사라집니다.</div>
+      <div style="font-size: 12px; line-height: 1.55; color: #4B5563">출장비 내역(엑셀 배포본과 같은 열 순서) · 통화별 합계 · 사용한 환율표를 담습니다. 다시 올리면 이어서 작업하고, 엑셀에서 고친 <span style="background: #FFFFCC; padding: 0 3px">노란 칸</span>(날짜 ~ 결제수단, 업로드 여부)도 반영됩니다. 직접 넣거나 올린 환율과 추가한 통화도 함께 저장됩니다.</div>
+      <div style="font-size: 12px; line-height: 1.55; color: #4B5563">엑셀 배포본(ver.1.0.3) 파일을 올리면 입력한 줄과 매매기준율 시트의 환율을 읽어 옵니다.</div></div>
+    <div id="tf-msg" role="status" aria-live="polite" style="order: 9; flex: 1 1 100%; font-size: 12px; color: #B45309">{{expMsg}}</div>
+    <label class="file" style="min-height: 44px; padding: 0 16px">파일 불러오기<input type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" onChange="{{onImport}}" aria-label="내려받은 엑셀 파일 불러오기"></label>
+    <sc-if value="{{dlCanSave}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{download}}" style="min-height: 44px; padding: 0 16px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; border: 1px solid #1B2230; background: #1B2230; color: #FFFFFF">엑셀로 내려받기</button></sc-if>
+  </div>
 
   <section aria-label="계산 결과" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px">
     <div style="background: #1B2230; color: #F6F4EF; border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px">
@@ -149,7 +164,6 @@ button,select,input,textarea{font-family:inherit}
       <span style="font-size: 12px; line-height: 1.5; color: #4B5563">{{autoSub}}</span>
     </div>
   </section>
-  <sc-if value="{{hasMsg}}" hint-placeholder-val="{{false}}"><p id="tf-msg" role="status" style="margin: 0; padding: 10px 16px; border-radius: 10px; background: #EEF1F5; color: #1B2230; font-size: 14px; font-weight: 500">{{expMsg}}</p></sc-if>
 
   <section class="card" aria-labelledby="tf-h1">
     <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between">
@@ -163,6 +177,7 @@ button,select,input,textarea{font-family:inherit}
       </div>
     </div>
     <p>한 줄에 한 건씩 넣습니다. <b>국가코드</b>는 0 원화(환율 1) · 1 미국 · 2 일본 · 3 유로 · 4 중국 · 5 영국이고, 3. 환율표에서 추가한 통화는 6번부터입니다. 외화 사용금액은 그 통화 금액 그대로(엔화도 100으로 나누지 않음), 환불은 음수로 넣습니다. 해외 카드 결제는 카드사 청구 원화가 있으면 국가코드 0으로 넣으세요.</p>
+    <sc-if value="{{hasRowMsg}}" hint-placeholder-val="{{false}}"><p id="tf-row-msg" role="status" style="padding: 8px 12px; border-radius: 8px; background: #EEF1F5; font-size: 13px">{{rowMsg}}</p></sc-if>
     <sc-if value="{{showPaste}}" hint-placeholder-val="{{false}}">
     <div id="tf-paste" style="border: 2px solid #1B2230; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; background: #FAF8F3">
       <label for="tf-paste-ta" class="lbl">엑셀에서 날짜 · 국가코드 · 외화 사용금액 · 계정코드 · 적요 · 결제수단(· 업로드 여부) 순서로 복사해 붙여 넣으세요</label>
@@ -253,16 +268,6 @@ button,select,input,textarea{font-family:inherit}
         <button type="button" class="btn dk" onClick="{{addCur}}">통화 추가</button>
       </div>
       <span style="font-size: 12px; color: #4B5563">추가한 통화는 6번부터 국가코드가 붙습니다. 서울외국환중개 파일을 올리면 통화가 자동으로 추가됩니다.</span>
-    </div>
-  </section>
-
-  <section class="card" aria-labelledby="tf-h4">
-    <h2 id="tf-h4">4. 내려받기 · 불러오기</h2>
-    <p>엑셀로 내려받은 파일을 다시 올리면 이어서 작업할 수 있습니다. 엑셀에서 고친 노란 칸(날짜 ~ 결제수단, 업로드 여부)도 반영되고, 환율 · 원화환산은 웹에서 다시 계산합니다. 직접 넣거나 올린 환율과 추가한 통화도 함께 저장됩니다. 엑셀 배포본(ver.1.0.3) 파일을 올리면 입력한 줄과 환율표를 읽어 옵니다.</p>
-    <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
-      <sc-if value="{{dlCanSave}}" hint-placeholder-val="{{true}}"><button type="button" class="btn dk" onClick="{{download}}">엑셀로 내려받기</button></sc-if>
-      <sc-if value="{{dlNoSave}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: #9A1B1B">이 화면에서는 내려받을 수 없습니다. 로그인 없이 받으려면 <a href="{{publicUrl}}">{{publicUrl}}</a> 에서 여세요.</span></sc-if>
-      <label class="file">파일 불러오기<input type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" onChange="{{onImport}}" aria-label="내려받은 엑셀 파일 불러오기"></label>
     </div>
   </section>
 
@@ -974,7 +979,7 @@ class Component extends DCLogic {
     super(props);
     this.state = { rows: [TF_BLANK(), TF_BLANK(), TF_BLANK()], extra: [], user: {}, sym: {},
       auto: { mode: 'snap', last: TF_SNAPSHOT.last_date, updated: TF_SNAPSHOT.updated, rates: tfSnapRates(TF_SNAPSHOT), err: '' },
-      showPaste: false, paste: '', rateOpen: -1, ratePaste: '', nc: { name: '', code: '', unit: '1', sym: '' }, expMsg: '', rateMsg: '', dlMode: '' };
+      showPaste: false, paste: '', rateOpen: -1, ratePaste: '', nc: { name: '', code: '', unit: '1', sym: '' }, expMsg: '', rowMsg: '', rateMsg: '', dlMode: '' };
     setTimeout(() => { this.loadAuto(false); saveMode().then((m) => { if (m !== this.state.dlMode) this.setState({ dlMode: m }); }); }, 0);
   }
   // ---- 자동 환율표(서울외국환중개 매매기준율, GitHub Actions 수집) ----
@@ -1210,20 +1215,20 @@ class Component extends DCLogic {
     return {
       totalShow: tfFmt(R.total, 0) + '원', rowCountText: '입력 ' + filled + '줄 · 원화환산된 줄 ' + R.rows.filter((o) => typeof o.i === 'number').length + '줄',
       warnShow: R.warnN + '건', warnFg: R.warnN ? '#C00000' : '#1B2230', dupShow: R.dupN + '줄', dupFg: R.dupN ? '#B4570B' : '#1B2230',
-      autoTitle, autoSub, hasMsg: !!S.expMsg, expMsg: S.expMsg, hasRateMsg: !!S.rateMsg, rateMsg: S.rateMsg,
+      autoTitle, autoSub, expMsg: S.expMsg, hasRowMsg: !!S.rowMsg, rowMsg: S.rowMsg, hasRateMsg: !!S.rateMsg, rateMsg: S.rateMsg,
       rowsV, codeOpts, payOpts, sumV, curV, rp, rateOpenOn: ro >= 0 && ro < nCur,
       showPaste: S.showPaste, pasteOpen: S.showPaste ? 'true' : 'false', paste: S.paste,
       onPaste: (e) => this.setState({ paste: e.target.value }),
       togglePaste: () => this.setState({ showPaste: !S.showPaste }),
       applyPaste: () => { const add = tfPasteRows(S.paste).map((r) => ({ ...TF_BLANK(), ...r }));
-        if (!add.length) { this.setState({ expMsg: '붙여 넣은 줄이 없습니다.' }); return; }
+        if (!add.length) { this.setState({ rowMsg: '붙여 넣은 줄이 없습니다.' }); return; }
         const keep = S.rows.filter((r) => r.date !== '' || r.amt !== '' || r.memo !== '');
         const rows = keep.concat(add).slice(0, TF_MAX_ROWS);
-        this.setState({ rows, paste: '', showPaste: false, expMsg: add.length + '줄을 붙여 넣었습니다' + (keep.length + add.length > TF_MAX_ROWS ? ' (' + TF_MAX_ROWS + '줄까지만)' : '') + '.' }); },
+        this.setState({ rows, paste: '', showPaste: false, rowMsg: add.length + '줄을 붙여 넣었습니다' + (keep.length + add.length > TF_MAX_ROWS ? ' (' + TF_MAX_ROWS + '줄까지만)' : '') + '.' }); },
       addRow: () => { if (S.rows.length < TF_MAX_ROWS) this.setState({ rows: S.rows.concat([TF_BLANK()]) }); },
       add10: () => { const n = Math.min(10, TF_MAX_ROWS - S.rows.length); if (n > 0) this.setState({ rows: S.rows.concat(Array.from({ length: n }, TF_BLANK)) }); },
-      loadSample: () => this.setState({ rows: TF_SAMPLE.map(([date, code, amt, acct, memo, pay, up]) => ({ ...TF_BLANK(), date, code: String(code), amt: String(amt), acct: String(acct), memo, pay, up: !!up })), expMsg: '예시(가짜 자료) 24줄을 불러왔습니다.' }),
-      clearAll: () => this.setState({ rows: [TF_BLANK(), TF_BLANK(), TF_BLANK()], expMsg: '', showPaste: false, paste: '' }),
+      loadSample: () => this.setState({ rows: TF_SAMPLE.map(([date, code, amt, acct, memo, pay, up]) => ({ ...TF_BLANK(), date, code: String(code), amt: String(amt), acct: String(acct), memo, pay, up: !!up })), rowMsg: '예시(가짜 자료) 24줄을 불러왔습니다.' }),
+      clearAll: () => this.setState({ rows: [TF_BLANK(), TF_BLANK(), TF_BLANK()], rowMsg: '', showPaste: false, paste: '' }),
       onRateFiles: (e) => this.rateFiles(e), reloadAuto: () => this.loadAuto(true),
       ratePaste: S.ratePaste, onRatePaste: (e) => this.setState({ ratePaste: e.target.value }),
       applyRatePaste: () => { const p = tfPasteRates(S.ratePaste); const n = Object.keys(p.rates).length;
