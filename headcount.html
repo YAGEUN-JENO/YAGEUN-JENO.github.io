@@ -1014,12 +1014,12 @@ function buildBook(sheets) {
     xfs.push(`<xf numFmtId="${nf}" fontId="${fid}" fillId="${flid}" borderId="${s.bd ? 1 : 0}" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1" applyNumberFormat="1" applyProtection="1">${al}<protection locked="${s.un ? 0 : 1}"/></xf>`);
     xfIdx[k] = xfs.length - 1;
   });
-  // 계산내역 시트: 칸마다 정한 스타일(글꼴·채우기·테두리·표시 형식)
+  // 계산내역 시트: 칸마다 정한 스타일(글꼴·채우기·테두리·표시 형식, un: 잠금 해제)
   sheets.forEach((sh) => Object.values(sh.cells || {}).forEach((c) => {
     const s = c.st; if (!s || typeof s !== 'object' || xfIdx[s.k] != null) return;
     const fid = idxOf(fonts, s.font); const flid = s.fill ? idxOf(fills, s.fill) : 0; const bid = s.border ? idxOf(borders, s.border) : 0;
     const nf = !s.nf || s.nf === 'General' ? 0 : s.nf === '0.00' ? 2 : 164 + idxOf(numFmts, s.nf);
-    xfs.push(`<xf numFmtId="${nf}" fontId="${fid}" fillId="${flid}" borderId="${bid}" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1" applyNumberFormat="1" applyProtection="1">${s.al}<protection locked="1"/></xf>`);
+    xfs.push(`<xf numFmtId="${nf}" fontId="${fid}" fillId="${flid}" borderId="${bid}" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1" applyNumberFormat="1" applyProtection="1">${s.al}<protection locked="${s.un ? 0 : 1}"/></xf>`);
     xfIdx[s.k] = xfs.length - 1;
   }));
   const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="${XN}">${numFmts.length ? `<numFmts count="${numFmts.length}">${numFmts.map((f, i) => `<numFmt numFmtId="${164 + i}" formatCode="${XE(f)}"/>`).join('')}</numFmts>` : ''}<fonts count="${fonts.length}">${fonts.join('')}</fonts><fills count="${fills.length}">${fills.join('')}</fills><borders count="${borders.length}">${borders.join('')}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${xfs.length}">${xfs.join('')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
@@ -1049,7 +1049,7 @@ function buildBook(sheets) {
       + (sh.vals.length ? `<dataValidations count="${sh.vals.length}">${sh.vals.map((v) => `<dataValidation type="list" allowBlank="1" showErrorMessage="1" errorTitle="목록에서 고르세요" error="목록에 있는 값만 입력할 수 있습니다." sqref="${v.ref}"><formula1>"${XE(v.items.join(','))}"</formula1></dataValidation>`).join('')}</dataValidations>` : '')
       + '<printOptions horizontalCentered="1"/><pageMargins left="0.3" right="0.3" top="0.4" bottom="0.5" header="0.2" footer="0.25"/>'
       + `<pageSetup paperSize="9" orientation="${o.portrait ? 'portrait' : 'landscape'}" fitToWidth="1" fitToHeight="0"/>`
-      + `<headerFooter><oddFooter>${XE('&L&8야근의 서식저장소 · 상시근로자 수 계산기 (BETA)&R&8&P / &N')}</oddFooter></headerFooter>`
+      + `<headerFooter><oddFooter>${XE('&L&8야근의 서식저장소 · ' + (o.footer || '상시근로자 수 계산기') + ' (BETA)&R&8&P / &N')}</oddFooter></headerFooter>`
       + (sh.breaks.length ? `<rowBreaks count="${sh.breaks.length}" manualBreakCount="${sh.breaks.length}">${sh.breaks.map((r) => `<brk id="${r}" max="16383" man="1"/>`).join('')}</rowBreaks>` : '')
       + '</worksheet>';
   };

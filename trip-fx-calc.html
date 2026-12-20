@@ -1,0 +1,1251 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="yageun-templates beta">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%231B2230%22/%3E%3Cpath d=%22M9 6h10l5 5v15H9z%22 fill=%22none%22 stroke=%22%23E3A04A%22 stroke-width=%222%22/%3E%3C/svg%3E">
+<title>해외출장비 원화환산 계산기 · 야근의 서식저장소 (BETA)</title>
+<meta name="claude:search" content="해외출장비 원화환산 계산기 화면입니다. 위쪽에 합계 · 환율 확인 필요 · 중복 의심 · 환율표 칸, 아래에 출장비 입력 표, 통화별 합계, 환율표(파일 올리기 · 통화 추가), 내려받기 · 불러오기 카드가 있습니다.">
+<meta name="description" content="해외출장비 원화환산 계산기: 외화 출장비를 사용일 매매기준율로 원화환산하고 세무사랑 업로드용 적요 · 날짜를 만듭니다. 미국 · 일본 · 유로 · 중국 · 영국 자동 환율표, 서울외국환중개 파일 올리기, 중복 경고, 엑셀 내려받기 · 불러오기. 입력 정보는 서버로 전송되지 않습니다. (베타)">
+<script>
+/* 방문자 수(TODAY · TOTAL) — 공개 주소(yageun-jeno.github.io)에서만 셉니다.
+   - GitHub Pages는 숫자를 저장할 곳이 없어 무료 카운터 Abacus(abacus.jasoncameron.dev)를 씁니다.
+   - 같은 브라우저는 한국 시간 하루 한 번만 셉니다(그 날 처음 연 페이지에서 +1, 그다음은 읽기만).
+   - TOTAL = 하루 방문자 수의 누적, TODAY = 오늘(한국 시간 0시부터) 방문자 수. 키는 total, d20261218 처럼 날짜별.
+   - 주소 뒤 ?nocount 로 한 번 열면 그 브라우저는 이후 세지 않습니다(관리자 본인용). ?count 로 되돌립니다.
+   - 계산 입력값은 보내지 않습니다. 실패하면 null(허브는 칸을 숨김).
+   결과: window.YG_VISITS = Promise<{ today, total } | null> */
+(function () {
+  var HOST = 'yageun-jeno.github.io';
+  var API = 'https://abacus.jasoncameron.dev';
+  var NS = 'yageunjenohub';
+  function done(v) { window.YG_VISITS = Promise.resolve(v); }
+  try {
+    if (location.hostname !== HOST || typeof fetch !== 'function' || typeof Promise !== 'function') return done(null);
+  } catch (e) { return done(null); }
+
+  var day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, '');
+  function getMark(k) {
+    try { return window.localStorage.getItem(k); } catch (e) {}
+    var m = document.cookie.match(new RegExp('(?:^|; )' + k + '=([^;]*)'));
+    return m ? m[1] : null;
+  }
+  function setMark(k, v) {
+    try { if (v === null) window.localStorage.removeItem(k); else window.localStorage.setItem(k, v); return; } catch (e) {}
+    try { document.cookie = k + '=' + (v === null ? '' : v) + '; path=/; max-age=' + (v === null ? 0 : 400 * 86400) + '; SameSite=Lax'; } catch (e) {}
+  }
+  try {
+    var q = location.search || '';
+    if (/[?&]nocount(?:[=&]|$)/.test(q)) setMark('yg-nocount', '1');
+    else if (/[?&]count(?:[=&]|$)/.test(q)) setMark('yg-nocount', null);
+  } catch (e) {}
+
+  var hit = getMark('yg-nocount') !== '1' && getMark('yg-visit-day') !== day;
+  if (hit) setMark('yg-visit-day', day);   // 보내기 전에 표시: 다시 열어도 두 번 세지 않음
+  function call(key) {
+    var ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, 6000) : 0;
+    return fetch(API + '/' + (hit ? 'hit' : 'get') + '/' + NS + '/' + key, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', signal: ctl ? ctl.signal : undefined })
+      .then(function (r) {
+        clearTimeout(timer);
+        if (r.status === 404) return 0;               // 아직 아무도 안 센 날
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json().then(function (j) { var n = Number(j && j.value); if (!isFinite(n) || n < 0) throw new Error('bad'); return n; });
+      });
+  }
+  window.YG_VISITS = Promise.all([call('d' + day), call('total')])
+    .then(function (v) { return { today: v[0], total: v[1] }; })
+    .catch(function () { return null; });
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EF;word-break:keep-all}
+a{color:#1B2230}a:hover{color:#9A5512}
+button,select,input,textarea{font-family:inherit}
+.inp{box-sizing:border-box;width:100%;height:34px;padding:0 6px;border:1px solid #C9C2B4;border-radius:6px;background:#FFFFCC;color:#1B2230;font-size:13px}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.card{min-width:0;background:#FFFFFF;border:1px solid #E3DED3;border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.card h2{margin:0;font-family:'IBM Plex Sans KR',sans-serif;font-size:19px}
+.card p{margin:0;font-size:14px;line-height:1.7;color:#3F4654}
+.tw{position:relative;overflow-x:auto;min-width:0;max-width:100%}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.g{display:grid;align-items:center;column-gap:5px;padding:5px 6px;border-bottom:1px solid #E3DED3;font-size:13px;color:#1B2230}
+.gh{background:#1B2230;color:#F6F4EF;font-size:12px;font-weight:500;line-height:1.35;border-radius:8px 8px 0 0;border-bottom:0}
+.gf{border-top:2px solid #1B2230;border-bottom:0;font-weight:700}
+.g-rows{grid-template-columns:28px 94px 92px 94px 58px minmax(110px,1fr) 76px 54px 82px 92px minmax(180px,1.3fr) 80px 44px 28px;min-width:1180px}
+.g-sum{grid-template-columns:70px minmax(120px,1fr) 80px 90px 150px 150px;min-width:700px}
+.g-cur{grid-template-columns:60px minmax(140px,1fr) 70px 70px minmax(200px,1.2fr) 150px 150px;min-width:900px}
+.g-rt{grid-template-columns:130px 130px 90px 40px;min-width:420px}
+.red{color:#C00000;font-weight:700}
+.btn{min-height:38px;padding:0 14px;border:1px solid #C9C2B4;border-radius:8px;background:#FFFFFF;color:#1B2230;font-size:14px;cursor:pointer}
+.btn.dk{border-color:#1B2230;background:#1B2230;color:#FFFFFF;font-weight:700}
+.file{position:relative;min-height:38px;padding:0 14px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;border:1px dashed #1B2230;background:#FFFFCC;color:#1B2230}
+.file input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.ta{box-sizing:border-box;width:100%;min-height:110px;padding:8px;border:1px solid #C9C2B4;border-radius:8px;background:#FFFFCC;font-size:13px;font-family:ui-monospace,Consolas,monospace}
+.lbl{font-size:12px;font-weight:700;color:#4B5563}
+.mlabel{display:none}
+@media (max-width:760px){
+.g-rows{min-width:0;grid-template-columns:1fr 1fr;row-gap:8px;padding:12px 8px}
+.g-rows.gh{display:none}
+.m2{grid-column:1/-1}.mh{display:none}.mlabel{display:inline}
+[data-l]::before{content:attr(data-l);display:block;margin-bottom:2px;font-size:11px;font-weight:500;color:#6B7280}
+}
+</style>
+
+</head>
+<body>
+
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div style="min-height: 100vh; background: #F6F4EF; color: #1B2230; font-family: 'Noto Sans KR', system-ui, sans-serif">
+
+<div style="background: #1B2230; color: #F6F4EF">
+  <div style="max-width: 1400px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+    <a href="index.html#list" aria-label="야근의 서식저장소 · 서식 목록으로" style="display: flex; align-items: center; gap: 12px; color: #F6F4EF; text-decoration: none">
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="#E3A04A" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h11l5 5v19H8z"></path><path d="M19 4v5h5"></path><path d="M12 15h8M12 19h8M12 23h5"></path></svg>
+      <span style="font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 17px">야근의 서식저장소</span>
+      <span style="flex: none; padding: 2px 8px; border-radius: 999px; border: 1px solid #E3A04A; color: #E3A04A; font-size: 11px; font-weight: 700; letter-spacing: 0.06em">BETA</span>
+    </a>
+    <span style="display: flex; flex-wrap: wrap; gap: 18px"><a href="trip-fx-manual.html" style="color: #F6F4EF; font-size: 14px; text-decoration: none">사용방법</a><a href="trip-fx.html" style="color: #F6F4EF; font-size: 14px; text-decoration: none">해외출장비 원화환산 안내로</a></span>
+  </div>
+  <div style="max-width: 1400px; margin: 0 auto; padding: 16px 32px 32px; display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 13px; color: #AEB6C2">서울외국환중개 고시 매매기준율 · 세무사랑 업로드용 날짜 · 적요</span>
+    <h1 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 34px; line-height: 1.3">해외출장비 원화환산</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #D5D9E0">외화로 쓴 출장비를 사용일의 매매기준율로 원화로 바꾸고, 세무사랑 업로드에 쓸 적요와 날짜를 만듭니다.</p>
+  </div>
+</div>
+
+<div style="max-width: 1400px; margin: 0 auto; padding: 24px 32px 0; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between">
+  <p style="margin: 0; padding: 8px 16px; border: 1px solid #C9C2B4; border-radius: 10px; background: #FFFFCC; font-size: 14px; font-weight: 700">노란 칸에 입력하세요</p>
+  <p style="margin: 0; padding: 8px 16px; border-radius: 10px; background: #FBEBD3; color: #5B3A0C; font-size: 14px; font-weight: 700">참고용 · 입력 정보는 서버로 보내지 않고 이 브라우저 안에서만 계산합니다</p>
+</div>
+
+<div style="max-width: 1400px; margin: 0 auto; padding: 20px 32px 56px; display: flex; flex-direction: column; gap: 20px">
+
+  <section aria-label="계산 결과" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px">
+    <div style="background: #1B2230; color: #F6F4EF; border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px">
+      <span style="font-size: 13px; font-weight: 700; color: #AEB6C2">해외출장비 합계 (원화)</span>
+      <output id="tf-total" aria-live="polite" style="font-family: 'IBM Plex Sans KR', sans-serif; font-size: 26px; font-weight: 700">{{totalShow}}</output>
+      <span style="font-size: 12px; color: #C3C9D3">{{rowCountText}}</span>
+    </div>
+    <div style="background: #FFFFFF; border: 1px solid #E3DED3; border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px">
+      <span style="font-size: 13px; font-weight: 700; color: #4B5563">환율 확인 필요</span>
+      <output id="tf-warn" aria-live="polite" style="font-family: 'IBM Plex Sans KR', sans-serif; font-size: 24px; font-weight: 700; color: {{warnFg}}">{{warnShow}}</output>
+      <span style="font-size: 12px; color: #4B5563">빨간 글씨 줄은 원화 합계에서 빠져 있습니다</span>
+    </div>
+    <div style="background: #FFFFFF; border: 1px solid #E3DED3; border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px">
+      <span style="font-size: 13px; font-weight: 700; color: #4B5563">중복 의심</span>
+      <output id="tf-dup" aria-live="polite" style="font-family: 'IBM Plex Sans KR', sans-serif; font-size: 24px; font-weight: 700; color: {{dupFg}}">{{dupShow}}</output>
+      <span style="font-size: 12px; color: #4B5563">주황색 줄 · 입력은 막지 않습니다</span>
+    </div>
+    <div style="background: #FFFFFF; border: 1px solid #E3DED3; border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px">
+      <span style="font-size: 13px; font-weight: 700; color: #4B5563">환율표</span>
+      <output id="tf-auto" aria-live="polite" style="font-family: 'IBM Plex Sans KR', sans-serif; font-size: 16px; font-weight: 700; line-height: 1.4">{{autoTitle}}</output>
+      <span style="font-size: 12px; line-height: 1.5; color: #4B5563">{{autoSub}}</span>
+    </div>
+  </section>
+  <sc-if value="{{hasMsg}}" hint-placeholder-val="{{false}}"><p id="tf-msg" role="status" style="margin: 0; padding: 10px 16px; border-radius: 10px; background: #EEF1F5; color: #1B2230; font-size: 14px; font-weight: 500">{{expMsg}}</p></sc-if>
+
+  <section class="card" aria-labelledby="tf-h1">
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between">
+      <h2 id="tf-h1">1. 출장비 입력</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <button type="button" class="btn dk" onClick="{{addRow}}">줄 추가</button>
+        <button type="button" class="btn" onClick="{{add10}}">10줄 추가</button>
+        <button type="button" class="btn" onClick="{{togglePaste}}" aria-expanded="{{pasteOpen}}">엑셀에서 붙여넣기</button>
+        <button type="button" class="btn" onClick="{{loadSample}}">예시 불러오기</button>
+        <button type="button" class="btn" onClick="{{clearAll}}">전체 지우기</button>
+      </div>
+    </div>
+    <p>한 줄에 한 건씩 넣습니다. <b>국가코드</b>는 0 원화(환율 1) · 1 미국 · 2 일본 · 3 유로 · 4 중국 · 5 영국이고, 3. 환율표에서 추가한 통화는 6번부터입니다. 외화 사용금액은 그 통화 금액 그대로(엔화도 100으로 나누지 않음), 환불은 음수로 넣습니다. 해외 카드 결제는 카드사 청구 원화가 있으면 국가코드 0으로 넣으세요.</p>
+    <sc-if value="{{showPaste}}" hint-placeholder-val="{{false}}">
+    <div id="tf-paste" style="border: 2px solid #1B2230; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; background: #FAF8F3">
+      <label for="tf-paste-ta" class="lbl">엑셀에서 날짜 · 국가코드 · 외화 사용금액 · 계정코드 · 적요 · 결제수단(· 업로드 여부) 순서로 복사해 붙여 넣으세요</label>
+      <textarea id="tf-paste-ta" class="ta" value="{{paste}}" onChange="{{onPaste}}" placeholder="2026.03.09	1	86.50	812	현지 교통비	현금"></textarea>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px"><button type="button" class="btn dk" onClick="{{applyPaste}}">붙여 넣은 줄 추가</button><button type="button" class="btn" onClick="{{togglePaste}}">닫기</button></div>
+    </div>
+    </sc-if>
+    <div class="tw" role="table" aria-label="출장비 입력">
+      <div class="g g-rows gh" role="row">
+        <span role="columnheader">#</span><span role="columnheader">날짜</span><span role="columnheader">국가코드</span><span role="columnheader">외화 사용금액</span><span role="columnheader">계정코드</span><span role="columnheader">적요</span><span role="columnheader">결제수단</span>
+        <span role="columnheader">국가</span><span role="columnheader">환율</span><span role="columnheader">원화환산</span><span role="columnheader">업로드 적요</span><span role="columnheader">날짜<br>(업로드서식)</span><span role="columnheader">업로드<br>여부</span><span role="columnheader"><span class="sr">삭제</span></span>
+      </div>
+      <sc-for list="{{rowsV}}" as="r" hint-placeholder-count="3">
+      <div class="g g-rows" role="row" style="background: {{r.bg}}">
+        <span role="cell" class="m2" style="text-align: center; font-weight: 700">{{r.no}}<span class="mlabel">번째 줄</span></span>
+        <span role="cell" data-l="날짜"><input class="inp" aria-label="{{r.no}}번 날짜" value="{{r.date}}" onChange="{{r.onDate}}" placeholder="2026.01.02" style="background: {{r.inBg}}"></span>
+        <span role="cell" data-l="국가코드"><select class="inp" aria-label="{{r.no}}번 국가코드" value="{{r.code}}" onChange="{{r.onCode}}" style="background: {{r.inBg}}"><sc-for list="{{codeOpts}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.label}}</option></sc-for></select></span>
+        <span role="cell" data-l="외화 사용금액"><input class="inp num" aria-label="{{r.no}}번 외화 사용금액" value="{{r.amt}}" onChange="{{r.onAmt}}" inputmode="decimal" placeholder="0.00" style="background: {{r.inBg}}"></span>
+        <span role="cell" data-l="계정코드"><input class="inp" aria-label="{{r.no}}번 계정코드" value="{{r.acct}}" onChange="{{r.onAcct}}" inputmode="numeric" style="background: {{r.inBg}}; text-align: center"></span>
+        <span role="cell" class="m2" data-l="적요"><input class="inp" aria-label="{{r.no}}번 적요" value="{{r.memo}}" onChange="{{r.onMemo}}" style="background: {{r.inBg}}"></span>
+        <span role="cell" data-l="결제수단"><select class="inp" aria-label="{{r.no}}번 결제수단" value="{{r.pay}}" onChange="{{r.onPay}}" style="background: {{r.inBg}}"><sc-for list="{{payOpts}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.label}}</option></sc-for></select></span>
+        <span role="cell" data-l="국가" class="{{r.gCls}}" style="text-align: center">{{r.g}}</span>
+        <span role="cell" data-l="환율" class="num {{r.hCls}}">{{r.h}}</span>
+        <span role="cell" data-l="원화환산" class="num" style="font-weight: 700">{{r.i}}</span>
+        <span role="cell" class="m2" data-l="업로드 적요" style="font-size: 12px; line-height: 1.4; overflow-wrap: anywhere">{{r.j}}</span>
+        <span role="cell" data-l="날짜(업로드서식)" class="{{r.kCls}}" style="text-align: center; font-variant-numeric: tabular-nums">{{r.k}}</span>
+        <span role="cell" data-l="업로드 여부" style="text-align: center"><button type="button" onClick="{{r.toggleUp}}" aria-pressed="{{r.upP}}" aria-label="{{r.no}}번 업로드 여부" style="width: 40px; height: 32px; border: 1px solid #C9C2B4; border-radius: 6px; background: {{r.upBg}}; color: #1B2230; font-weight: 700; cursor: pointer">{{r.upTxt}}</button></span>
+        <span role="cell" class="m2"><button type="button" onClick="{{r.del}}" aria-label="{{r.no}}번 줄 삭제" style="width: 28px; height: 28px; border: 1px solid #C9C2B4; border-radius: 6px; background: #FFFFFF; cursor: pointer">×</button></span>
+      </div>
+      </sc-for>
+      <div class="g g-rows gf" role="row"><span role="cell" class="mh"></span><span role="cell" style="grid-column: span 8">합계 (원화환산)</span><span role="cell" class="num" id="tf-krw-total">{{totalShow}}</span><span role="cell" class="mh" style="grid-column: span 4"></span></div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="tf-h2">
+    <h2 id="tf-h2">2. 통화별 합계</h2>
+    <p>통화 기호(노란 칸)는 업로드 적요에 쓰입니다.</p>
+    <div class="tw" role="table" aria-label="통화별 합계">
+      <div class="g g-sum gh" role="row"><span role="columnheader">국가코드</span><span role="columnheader">국가(통화)</span><span role="columnheader">고시 단위</span><span role="columnheader">기호</span><span role="columnheader" class="num">외화 사용금액</span><span role="columnheader" class="num">원화환산</span></div>
+      <sc-for list="{{sumV}}" as="s" hint-placeholder-count="6">
+      <div class="g g-sum" role="row"><span role="cell" style="text-align: center; font-weight: 700">{{s.code}}</span><span role="cell">{{s.name}}</span><span role="cell" style="text-align: center">{{s.unit}}</span>
+        <span role="cell"><sc-if value="{{s.symEdit}}" hint-placeholder-val="{{true}}"><input class="inp" aria-label="{{s.name}} 통화 기호" value="{{s.sym}}" onChange="{{s.onSym}}" style="text-align: center"></sc-if><sc-if value="{{s.symFix}}" hint-placeholder-val="{{false}}"><span style="display: block; text-align: center">{{s.sym}}</span></sc-if></span>
+        <span role="cell" class="num">{{s.fx}}</span><span role="cell" class="num" style="font-weight: 700">{{s.krw}}</span></div>
+      </sc-for>
+      <div class="g g-sum gf" role="row"><span role="cell" style="grid-column: span 5">해외출장비 합계</span><span role="cell" class="num" id="tf-sum-total">{{totalShow}}</span></div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="tf-h3">
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between">
+      <h2 id="tf-h3">3. 환율표</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <label class="file">서울외국환중개 파일 올리기<input type="file" multiple accept=".xls,.xlsx,.htm,.html" onChange="{{onRateFiles}}" aria-label="서울외국환중개 기간별 매매기준율 파일 올리기"></label>
+        <button type="button" class="btn" onClick="{{reloadAuto}}">자동 환율표 다시 불러오기</button>
+      </div>
+    </div>
+    <p>미국 · 일본 · 유로 · 중국 · 영국은 서울외국환중개 매매기준율을 평일 09:30 · 10:30에 자동으로 모아 둔 표를 씁니다. 그 밖의 통화나 자동표 이전 기간은 서울외국환중개 <b>기간별 매매기준율</b>에서 내려받은 파일을 올리거나(통화명의 코드로 통화를 알아봅니다), 통화별로 날짜 · 환율을 붙여 넣으세요. 자동표와 날짜가 겹치면 자동표 값을 씁니다.</p>
+    <sc-if value="{{hasRateMsg}}" hint-placeholder-val="{{false}}"><p id="tf-rate-msg" role="status" style="padding: 8px 12px; border-radius: 8px; background: #EEF1F5; font-size: 13px">{{rateMsg}}</p></sc-if>
+    <div class="tw" role="table" aria-label="통화 목록">
+      <div class="g g-cur gh" role="row"><span role="columnheader">국가코드</span><span role="columnheader">국가(통화)</span><span role="columnheader">코드</span><span role="columnheader">고시 단위</span><span role="columnheader">환율 자료</span><span role="columnheader"></span><span role="columnheader"></span></div>
+      <sc-for list="{{curV}}" as="c" hint-placeholder-count="5">
+      <div class="g g-cur" role="row" style="background: {{c.bg}}"><span role="cell" style="text-align: center; font-weight: 700">{{c.no}}</span><span role="cell">{{c.name}}</span><span role="cell">{{c.iso}}</span><span role="cell" style="text-align: center">{{c.unit}}</span><span role="cell" style="font-size: 12px; line-height: 1.45">{{c.info}}</span>
+        <span role="cell"><button type="button" class="btn" onClick="{{c.open}}" aria-expanded="{{c.isOpen}}" aria-label="{{c.name}} 환율 보기 · 입력" style="min-height: 32px; font-size: 13px">{{c.openTxt}}</button></span>
+        <span role="cell"><sc-if value="{{c.canDel}}" hint-placeholder-val="{{false}}"><button type="button" class="btn" onClick="{{c.del}}" aria-label="{{c.name}} 통화 삭제" style="min-height: 32px; font-size: 13px">통화 삭제</button></sc-if></span></div>
+      </sc-for>
+    </div>
+    <sc-if value="{{rateOpenOn}}" hint-placeholder-val="{{false}}">
+    <div id="tf-rate-panel" style="border: 2px solid #1B2230; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; background: #FAF8F3">
+      <b style="font-size: 15px">{{rp.title}}</b>
+      <span style="font-size: 13px; color: #3F4654">{{rp.sub}}</span>
+      <label for="tf-rate-ta" class="lbl">날짜와 환율을 한 줄에 하나씩 붙여 넣으세요(엑셀 두 칸 복사 · 서울외국환중개 표 복사 모두 됨)</label>
+      <textarea id="tf-rate-ta" class="ta" value="{{ratePaste}}" onChange="{{onRatePaste}}" placeholder="2026.03.09	79.52"></textarea>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px"><button type="button" class="btn dk" onClick="{{applyRatePaste}}">환율 넣기</button><button type="button" class="btn" onClick="{{clearUserRates}}">직접 넣은 환율 모두 지우기</button><button type="button" class="btn" onClick="{{closeRate}}">닫기</button></div>
+      <div class="tw" role="table" aria-label="최근 환율">
+        <div class="g g-rt gh" role="row"><span role="columnheader">날짜</span><span role="columnheader" class="num">환율</span><span role="columnheader">출처</span><span role="columnheader"><span class="sr">삭제</span></span></div>
+        <sc-for list="{{rp.list}}" as="x" hint-placeholder-count="3"><div class="g g-rt" role="row"><span role="cell">{{x.d}}</span><span role="cell" class="num">{{x.v}}</span><span role="cell">{{x.src}}</span><span role="cell"><sc-if value="{{x.canDel}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{x.del}}" aria-label="{{x.d}} 환율 삭제" style="width: 28px; height: 28px; border: 1px solid #C9C2B4; border-radius: 6px; background: #FFFFFF; cursor: pointer">×</button></sc-if></span></div></sc-for>
+      </div>
+      <span style="font-size: 12px; color: #4B5563">{{rp.more}}</span>
+    </div>
+    </sc-if>
+    <div style="border-top: 1px solid #E3DED3; padding-top: 12px; display: flex; flex-direction: column; gap: 8px">
+      <b style="font-size: 15px">통화 추가</b>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end">
+        <span style="display: flex; flex-direction: column; gap: 4px; width: 180px"><label for="tf-nc-name" class="lbl">국가(통화) 이름</label><input id="tf-nc-name" class="inp" value="{{nc.name}}" onChange="{{onNcName}}" placeholder="예: 멕시코"></span>
+        <span style="display: flex; flex-direction: column; gap: 4px; width: 110px"><label for="tf-nc-code" class="lbl">통화 코드(선택)</label><input id="tf-nc-code" class="inp" value="{{nc.code}}" onChange="{{onNcCode}}" placeholder="MXN" maxlength="3"></span>
+        <span style="display: flex; flex-direction: column; gap: 4px; width: 110px"><label for="tf-nc-unit" class="lbl">고시 단위</label><select id="tf-nc-unit" class="inp" value="{{nc.unit}}" onChange="{{onNcUnit}}"><option value="1">1</option><option value="100">100</option></select></span>
+        <span style="display: flex; flex-direction: column; gap: 4px; width: 110px"><label for="tf-nc-sym" class="lbl">기호(선택)</label><input id="tf-nc-sym" class="inp" value="{{nc.sym}}" onChange="{{onNcSym}}" placeholder="MXN$"></span>
+        <button type="button" class="btn dk" onClick="{{addCur}}">통화 추가</button>
+      </div>
+      <span style="font-size: 12px; color: #4B5563">추가한 통화는 6번부터 국가코드가 붙습니다. 서울외국환중개 파일을 올리면 통화가 자동으로 추가됩니다.</span>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="tf-h4">
+    <h2 id="tf-h4">4. 내려받기 · 불러오기</h2>
+    <p>엑셀로 내려받은 파일을 다시 올리면 이어서 작업할 수 있습니다. 엑셀에서 고친 노란 칸(날짜 ~ 결제수단, 업로드 여부)도 반영되고, 환율 · 원화환산은 웹에서 다시 계산합니다. 직접 넣거나 올린 환율과 추가한 통화도 함께 저장됩니다. 엑셀 배포본(ver.1.0.3) 파일을 올리면 입력한 줄과 환율표를 읽어 옵니다.</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+      <sc-if value="{{dlCanSave}}" hint-placeholder-val="{{true}}"><button type="button" class="btn dk" onClick="{{download}}">엑셀로 내려받기</button></sc-if>
+      <sc-if value="{{dlNoSave}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: #9A1B1B">이 화면에서는 내려받을 수 없습니다. 로그인 없이 받으려면 <a href="{{publicUrl}}">{{publicUrl}}</a> 에서 여세요.</span></sc-if>
+      <label class="file">파일 불러오기<input type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" onChange="{{onImport}}" aria-label="내려받은 엑셀 파일 불러오기"></label>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="tf-h5">
+    <h2 id="tf-h5">확인할 점 · 다루지 않는 것</h2>
+    <ul style="margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.8; color: #3F4654">
+      <li>비용으로 잡을 금액(사용일 매매기준율로 바꾼 금액)만 계산합니다. 환전할 때 실제로 낸 원화와의 차이(외환차손익) 정산은 다루지 않습니다.</li>
+      <li>고시가 없는 날(주말 · 공휴일)은 그 전 영업일 환율을 씁니다. 환율표 마지막 날 뒤의 평일은 '환율표 갱신'으로 표시합니다.</li>
+      <li>원 미만은 줄마다 0 쪽으로 버립니다(환불 같은 음수도 같은 방식). 회사가 합계 뒤 버림을 쓰면 몇 원 차이가 날 수 있습니다.</li>
+      <li>날짜(업로드서식)는 세무사랑 업로드 양식(YYYYMMDD)이고, 업로드 적요는 자유 양식입니다. 계정코드는 회사 계정과목 코드를 그대로 씁니다.</li>
+      <li>결과는 참고용입니다. 장부 반영 전 회사의 환산 기준과 증빙을 확인하세요.</li>
+    </ul>
+  </section>
+</div>
+
+<div style="border-top: 1px solid #E3DED3">
+  <div style="max-width: 1400px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #4B5563">
+    <span>야근의 서식저장소 · 해외출장비 원화환산 (배포본 ver.1.0.3 기반)</span>
+    <a href="https://blog.naver.com/jeno7304">blog.naver.com/jeno7304</a>
+  </div>
+</div>
+
+</div>
+</template>
+<noscript><p style="padding:24px">이 페이지는 자바스크립트가 필요합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</p></noscript>
+<script>
+/* 야근의 서식저장소 · 독립 실행기 (Claude 없이 일반 브라우저에서 계산기 화면을 그립니다)
+   - <template id="dc-tpl"> 안의 화면 정의를 읽어 {{값}}을 채우고, <sc-for>(반복) · <sc-if>(조건)을 처리합니다.
+   - 상태가 바뀌면 화면을 다시 만들되, 기존 요소를 최대한 재사용해 입력 중인 칸의 커서가 튀지 않게 합니다. */
+(function () {
+  'use strict';
+  var HOLE = /\{\{\s*([\w.$]+)\s*\}\}/g;
+  var PURE = /^\{\{\s*([\w.$]+)\s*\}\}$/;
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var comp = null, root = null, tpl = null, pending = false;
+
+  function lookup(path, scope) {
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    var ks = path.split('.'), v = scope[ks[0]];
+    for (var i = 1; i < ks.length; i++) { if (v == null) return undefined; v = v[ks[i]]; }
+    return v;
+  }
+  function fill(str, scope) {
+    return str.replace(HOLE, function (_, p) { var v = lookup(p, scope); return v == null || typeof v === 'function' ? '' : String(v); });
+  }
+  function child(scope, name, val) { var s = Object.create(scope); s[name] = val; return s; }
+
+  function buildList(nodes, scope, svg, out) {
+    for (var i = 0; i < nodes.length; i++) build(nodes[i], scope, svg, out);
+    return out;
+  }
+  function build(node, scope, svg, out) {
+    if (node.nodeType === 3) { out.push(document.createTextNode(fill(node.data, scope))); return; }
+    if (node.nodeType !== 1) return;
+    var tag = node.localName;
+    if (tag === 'sc-for') {
+      var m = PURE.exec(node.getAttribute('list') || ''); var list = m ? lookup(m[1], scope) : null; var as = node.getAttribute('as') || 'item';
+      (list || []).forEach(function (it, idx) { var s = child(scope, as, it); s.$index = idx; buildList(node.childNodes, s, svg, out); });
+      return;
+    }
+    if (tag === 'sc-if') {
+      var mv = PURE.exec(node.getAttribute('value') || '');
+      if (mv && lookup(mv[1], scope)) buildList(node.childNodes, scope, svg, out);
+      return;
+    }
+    var isSvg = svg || tag === 'svg';
+    var el = isSvg ? document.createElementNS(SVG_NS, node.nodeName.toLowerCase() === node.localName ? node.localName : node.nodeName) : document.createElement(tag);
+    var h = {}, val, hasVal = false;
+    for (var a = 0; a < node.attributes.length; a++) {
+      var at = node.attributes[a], name = at.name, raw = at.value;
+      if (name.indexOf('hint-') === 0) continue;
+      var pm = PURE.exec(raw);
+      if (/^on(click|change|input)$/.test(name)) {
+        var fn = pm ? lookup(pm[1], scope) : null; if (typeof fn !== 'function') continue;
+        var ev = name.slice(2);
+        if (ev === 'change' && (tag === 'textarea' || (tag === 'input' && !/^(checkbox|radio|file)$/i.test(node.getAttribute('type') || '')))) ev = 'input';
+        h[ev] = fn; continue;
+      }
+      if (name === 'value' && (tag === 'input' || tag === 'select' || tag === 'textarea')) { val = pm ? lookup(pm[1], scope) : fill(raw, scope); hasVal = true; continue; }
+      if (pm && (name === 'disabled' || name === 'checked' || name === 'selected' || name === 'readonly' || name === 'hidden')) {
+        if (lookup(pm[1], scope)) el.setAttribute(name, ''); continue;
+      }
+      el.setAttribute(name, pm ? (function (v) { return v == null ? '' : String(v); })(lookup(pm[1], scope)) : fill(raw, scope));
+    }
+    el.__h = h;
+    var kids = buildList((tag === 'template' ? node.content : node).childNodes, scope, isSvg && tag !== 'foreignObject', []);
+    for (var k = 0; k < kids.length; k++) el.appendChild(kids[k]);
+    if (hasVal) { el.__v = val; setVal(el, val); }
+    out.push(el);
+  }
+  function setVal(el, v) {
+    if (el.type === 'file') return;
+    var s = v == null ? '' : String(v);
+    if (el.value !== s) el.value = s;
+  }
+
+  function same(o, n) {
+    if (o.nodeType !== n.nodeType) return false;
+    if (o.nodeType !== 1) return true;
+    return o.nodeName === n.nodeName && (o.getAttribute('type') || '') === (n.getAttribute('type') || '');
+  }
+  function patch(o, n) {
+    if (o.nodeType === 3) { if (o.data !== n.data) o.data = n.data; return; }
+    var i, at;
+    for (i = o.attributes.length - 1; i >= 0; i--) { at = o.attributes[i]; if (!n.hasAttribute(at.name)) o.removeAttribute(at.name); }
+    for (i = 0; i < n.attributes.length; i++) { at = n.attributes[i]; if (o.getAttribute(at.name) !== at.value) o.setAttribute(at.name, at.value); }
+    o.__h = n.__h;
+    morph(o, Array.prototype.slice.call(n.childNodes));
+    if ('__v' in n) { o.__v = n.__v; setVal(o, n.__v); }
+  }
+  function morph(parent, kids) {
+    for (var i = 0; i < kids.length; i++) {
+      var o = parent.childNodes[i], n = kids[i];
+      if (!o) parent.appendChild(n);
+      else if (same(o, n)) patch(o, n);
+      else parent.replaceChild(n, o);
+    }
+    while (parent.childNodes.length > kids.length) parent.removeChild(parent.lastChild);
+  }
+
+  function render() {
+    pending = false;
+    var vals = comp.renderVals();
+    morph(root, buildList(tpl.content.childNodes, vals, false, []));
+  }
+  function schedule() { if (!pending) { pending = true; Promise.resolve().then(render); } }
+
+  window.DCLogic = function DCLogic(props) { this.props = props || {}; this.state = {}; };
+  window.DCLogic.prototype.setState = function (p) {
+    var next = typeof p === 'function' ? p(this.state) : p;
+    this.state = Object.assign({}, this.state, next);
+    if (comp === this) schedule();
+  };
+
+  function dispatch(type) {
+    return function (e) {
+      for (var el = e.target; el && el !== root.parentNode; el = el.parentNode) {
+        if (el.__h && el.__h[type]) { el.__h[type].call(null, e); return; }
+      }
+    };
+  }
+
+  window.DCStart = function (Component, props) {
+    tpl = document.getElementById('dc-tpl');
+    root = document.getElementById('dc-root');
+    comp = new Component(props || {}); window.__dc = comp;
+    ['click', 'change', 'input'].forEach(function (t) { root.addEventListener(t, dispatch(t)); });
+    render();
+  };
+})();
+
+</script>
+<script>
+
+// ===== 내보내기(엑셀 전용) · 불러오기 =====
+const XE = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
+const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(b) { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC_T[(c ^ b[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function zipStore(files) { // files: [{name, data:Uint8Array}] → Uint8Array (무압축 zip)
+  const enc = new TextEncoder(); const chunks = []; const cen = []; let off = 0;
+  const u16 = (v) => [v & 255, (v >>> 8) & 255], u32 = (v) => [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255];
+  files.forEach((f) => {
+    const nm = enc.encode(f.name), crc = crc32(f.data), sz = f.data.length;
+    const lh = new Uint8Array([0x50, 0x4B, 3, 4, ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(sz), ...u32(sz), ...u16(nm.length), ...u16(0)]);
+    chunks.push(lh, nm, f.data);
+    cen.push(new Uint8Array([0x50, 0x4B, 1, 2, ...u16(20), ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(sz), ...u32(sz), ...u16(nm.length), ...u16(0), ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(off)]), nm);
+    off += lh.length + nm.length + sz;
+  });
+  const cenLen = cen.reduce((a, b) => a + b.length, 0);
+  const end = new Uint8Array([0x50, 0x4B, 5, 6, 0, 0, 0, 0, ...u16(files.length), ...u16(files.length), ...u32(cenLen), ...u32(off), 0, 0]);
+  const all = chunks.concat(cen, [end]); const out = new Uint8Array(all.reduce((a, b) => a + b.length, 0)); let p = 0; all.forEach((b) => { out.set(b, p); p += b.length; }); return out;
+}
+const colName = (i) => { let s = ''; i++; while (i) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
+function packState(obj) { const u = new TextEncoder().encode(JSON.stringify(obj)); let b = ''; for (let i = 0; i < u.length; i += 8192) b += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); b = btoa(b); const n = Math.max(1, Math.ceil(b.length / 30000)); const out = []; for (let i = 0; i < n; i++) out.push('YGD|' + i + '|' + n + '|' + b.slice(i * 30000, (i + 1) * 30000)); return out; }
+const MIME = { pdf: 'application/pdf', xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' };
+// 이 화면에서 파일로 저장할 수 있는지: 'claude'(Claude 저장 확인 창) · 'browser'(일반 브라우저 내려받기) · 'none'(Claude 공유 링크에 로그인 안 함 등)
+async function saveMode() {
+  if (!(window.claude && typeof window.claude.use === 'function')) return 'browser';
+  try { const d = await window.claude.use('downloads'); return d && typeof d.save === 'function' ? 'claude' : 'none'; } catch (e) { return 'none'; }
+}
+async function saveFile(fname, data) {
+  let dl = null; const inClaude = !!(window.claude && typeof window.claude.use === 'function');
+  if (inClaude) { try { dl = await window.claude.use('downloads'); } catch (e) { dl = null; } }
+  if (dl) { await dl.save({ filename: fname, data }); return 'claude'; }
+  // Claude 화면 안인데 저장 기능이 없으면 브라우저 다운로드도 막혀 있으므로, 성공한 것처럼 안내하지 않습니다.
+  if (inClaude) { const err = new Error('unavailable'); err.code = 'unavailable'; throw err; }
+  const ext = fname.split('.').pop().toLowerCase();
+  const blob = new Blob([data], { type: MIME[ext] || 'application/octet-stream' });
+  if (window.navigator && typeof window.navigator.msSaveOrOpenBlob === 'function') { window.navigator.msSaveOrOpenBlob(blob, fname); return 'browser'; }
+  const url = URL.createObjectURL(blob); const a = document.createElement('a');
+  a.href = url; a.download = fname; a.rel = 'noopener'; a.style.display = 'none'; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 4000);
+  return 'browser';
+}
+const safeName = (s) => String(s || '').replace(/[^0-9A-Za-zㄱ-ㆎ가-힣 ._-]/g, '').trim() || '회사';
+const pDate = (d) => (d ? d.getUTCFullYear() + '.' + String(d.getUTCMonth() + 1).padStart(2, '0') + '.' + String(d.getUTCDate()).padStart(2, '0') : '');
+// ===== 엑셀(.xlsx) 작성기: 서식·병합·보호·드롭다운·인쇄 설정까지 직접 만듭니다 (외부 라이브러리 없음) =====
+const XN = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+// 스타일 이름 → 속성. fill: 배경색, b: 굵게, sz: 글자 크기, col: 글자색, h: 가로 정렬, wrap, bd: 테두리, nf: 숫자 서식, un: 잠금 해제(입력칸)
+const XST = {
+  base: {},
+  title: { b: 1, sz: 16, h: 'center' },
+  sub: { sz: 9, col: '1F3B8C' },
+  brand: { sz: 8, col: '1F3B8C' },
+  warn: { b: 1, sz: 10, col: 'C00000' },
+  note: { sz: 9, col: '555555', wrap: 1 },
+  noteBox: { b: 1, sz: 10, col: 'C00000', h: 'center', bd: 1 },
+  cap: { b: 1, sz: 10 },
+  th: { b: 1, fill: 'F2F2F2', h: 'center', wrap: 1, bd: 1 },
+  thG: { b: 1, fill: 'C6E0B4', h: 'center', wrap: 1, bd: 1 },
+  td: { h: 'center', bd: 1 },
+  tdL: { h: 'left', bd: 1 },
+  tdN: { h: 'right', bd: 1, nf: '0.00' },
+  tdD: { h: 'right', bd: 1, nf: '0.00;-0.00;"-"' },
+  sumD: { b: 1, h: 'right', bd: 1, fill: 'FDF6EA', nf: '0.00;-0.00;"-"' },
+  tdB: { h: 'center', bd: 1, b: 1 },
+  inp: { h: 'center', bd: 1, fill: 'FFFFCC', un: 1, nf: '@' },
+  inpL: { h: 'left', bd: 1, fill: 'FFFFCC', un: 1, nf: '@' },
+  blue: { h: 'center', bd: 1, fill: 'DDEBF7' },
+  yel: { h: 'center', bd: 1, fill: 'FFFFCC' },
+  sum: { b: 1, h: 'center', bd: 1, fill: 'FDF6EA' },
+  sumN: { b: 1, h: 'right', bd: 1, fill: 'FDF6EA', nf: '0.00' },
+};
+class XSheet {
+  constructor(name, opt) { this.name = name; this.opt = opt || {}; this.cells = {}; this.widths = {}; this.heights = {}; this.merges = []; this.vals = []; this.breaks = []; this.maxR = 0; this.maxC = 0; }
+  // r, c 는 1부터. v: 문자열·숫자·{f:수식}. st: XST 이름
+  put(r, c, v, st) { this.cells[r + ',' + c] = { r, c, v, st: st || 'base' }; if (r > this.maxR) this.maxR = r; if (c > this.maxC) this.maxC = c; return this; }
+  // 병합 범위 전체에 같은 스타일(테두리)을 깔고 왼쪽 위에 값
+  box(r1, c1, r2, c2, v, st) { for (let r = r1; r <= r2; r++) for (let c = c1; c <= c2; c++) this.put(r, c, r === r1 && c === c1 ? v : '', st); if (r1 !== r2 || c1 !== c2) this.merges.push([r1, c1, r2, c2]); return this; }
+  w(c, wd) { this.widths[c] = wd; return this; }
+  h(r, ht) { this.heights[r] = ht; return this; }
+  list(r1, c1, r2, c2, items) { this.vals.push({ ref: colName(c1 - 1) + r1 + ':' + colName(c2 - 1) + r2, items }); return this; }
+  brk(r) { this.breaks.push(r); return this; }
+}
+const ref = (r, c) => colName(c - 1) + r;
+function buildBook(sheets) {
+  const enc = new TextEncoder();
+  // 스타일 등록
+  const fonts = ['<font><sz val="10"/><name val="맑은 고딕"/><family val="2"/></font>'], fills = ['<fill><patternFill patternType="none"/></fill>', '<fill><patternFill patternType="gray125"/></fill>'];
+  const borders = ['<border><left/><right/><top/><bottom/><diagonal/></border>', '<border><left style="thin"><color rgb="FF000000"/></left><right style="thin"><color rgb="FF000000"/></right><top style="thin"><color rgb="FF000000"/></top><bottom style="thin"><color rgb="FF000000"/></bottom><diagonal/></border>'];
+  const numFmts = []; const xfs = ['<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>']; const xfIdx = { base: 0 };
+  const idxOf = (arr, x) => { let i = arr.indexOf(x); if (i < 0) { arr.push(x); i = arr.length - 1; } return i; };
+  Object.keys(XST).forEach((k) => {
+    if (k === 'base') return; const s = XST[k];
+    const fid = idxOf(fonts, `<font>${s.b ? '<b/>' : ''}<sz val="${s.sz || 10}"/>${s.col ? `<color rgb="FF${s.col}"/>` : ''}<name val="맑은 고딕"/><family val="2"/></font>`);
+    const flid = s.fill ? idxOf(fills, `<fill><patternFill patternType="solid"><fgColor rgb="FF${s.fill}"/><bgColor indexed="64"/></patternFill></fill>`) : 0;
+    let nf = 0; if (s.nf === '@') nf = 49; else if (s.nf === '0.00') nf = 2; else if (s.nf) nf = 164 + idxOf(numFmts, s.nf);
+    const al = `<alignment horizontal="${s.h || 'general'}" vertical="center"${s.wrap ? ' wrapText="1"' : ''}/>`;
+    xfs.push(`<xf numFmtId="${nf}" fontId="${fid}" fillId="${flid}" borderId="${s.bd ? 1 : 0}" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1" applyNumberFormat="1" applyProtection="1">${al}<protection locked="${s.un ? 0 : 1}"/></xf>`);
+    xfIdx[k] = xfs.length - 1;
+  });
+  // 계산내역 시트: 칸마다 정한 스타일(글꼴·채우기·테두리·표시 형식, un: 잠금 해제)
+  sheets.forEach((sh) => Object.values(sh.cells || {}).forEach((c) => {
+    const s = c.st; if (!s || typeof s !== 'object' || xfIdx[s.k] != null) return;
+    const fid = idxOf(fonts, s.font); const flid = s.fill ? idxOf(fills, s.fill) : 0; const bid = s.border ? idxOf(borders, s.border) : 0;
+    const nf = !s.nf || s.nf === 'General' ? 0 : s.nf === '0.00' ? 2 : 164 + idxOf(numFmts, s.nf);
+    xfs.push(`<xf numFmtId="${nf}" fontId="${fid}" fillId="${flid}" borderId="${bid}" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1" applyNumberFormat="1" applyProtection="1">${s.al}<protection locked="${s.un ? 0 : 1}"/></xf>`);
+    xfIdx[s.k] = xfs.length - 1;
+  }));
+  const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="${XN}">${numFmts.length ? `<numFmts count="${numFmts.length}">${numFmts.map((f, i) => `<numFmt numFmtId="${164 + i}" formatCode="${XE(f)}"/>`).join('')}</numFmts>` : ''}<fonts count="${fonts.length}">${fonts.join('')}</fonts><fills count="${fills.length}">${fills.join('')}</fills><borders count="${borders.length}">${borders.join('')}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${xfs.length}">${xfs.join('')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  const sheetXml = (sh) => {
+    if (sh.opt.raw) return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="${XN}"><sheetData>${sh.opt.raw.map((t, i) => `<row r="${i + 1}"><c r="A${i + 1}" t="inlineStr"><is><t>${XE(t)}</t></is></c></row>`).join('')}</sheetData></worksheet>`;
+    const rows = {}; Object.values(sh.cells).forEach((c) => { (rows[c.r] = rows[c.r] || []).push(c); });
+    const data = Object.keys(rows).map(Number).sort((a, b) => a - b).map((r) => {
+      const cs = rows[r].sort((a, b) => a.c - b.c).map((c) => {
+        const s = (c.st && typeof c.st === 'object' ? xfIdx[c.st.k] : xfIdx[c.st]) || 0, rf = ref(c.r, c.c), v = c.v;
+        if (v && typeof v === 'object' && v.f) return `<c r="${rf}" s="${s}" t="str"><f>${XE(v.f)}</f><v></v></c>`;
+        if (typeof v === 'number' && isFinite(v)) return `<c r="${rf}" s="${s}"><v>${v}</v></c>`;
+        if (v === '' || v == null) return `<c r="${rf}" s="${s}"/>`;
+        return `<c r="${rf}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${XE(v)}</t></is></c>`;
+      }).join('');
+      return `<row r="${r}"${sh.heights[r] ? ` ht="${sh.heights[r]}" customHeight="1"` : ''}>${cs}</row>`;
+    }).join('');
+    const cols = Object.keys(sh.widths).map(Number).sort((a, b) => a - b).map((c) => `<col min="${c}" max="${c}" width="${sh.widths[c]}" customWidth="1"/>`).join('');
+    const o = sh.opt;
+    const pane = o.freeze ? `<pane ySplit="${o.freeze - 1}" topLeftCell="A${o.freeze}" activePane="bottomLeft" state="frozen"/>` : '';
+    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="${XN}" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">`
+      + `<sheetPr>${o.tab ? `<tabColor rgb="FF${o.tab}"/>` : ''}<pageSetUpPr fitToPage="1"/></sheetPr>`
+      + `<dimension ref="A1:${ref(Math.max(1, sh.maxR), Math.max(1, sh.maxC))}"/>`
+      + `<sheetViews><sheetView workbookViewId="0" zoomScale="90">${pane}</sheetView></sheetViews><sheetFormatPr defaultRowHeight="16.5"/>`
+      + (cols ? `<cols>${cols}</cols>` : '') + `<sheetData>${data}</sheetData>`
+      + (o.protect ? '<sheetProtection sheet="1" objects="1" scenarios="1" formatColumns="0" formatRows="0"/>' : '')
+      + (sh.merges.length ? `<mergeCells count="${sh.merges.length}">${sh.merges.map(([a, b, c, d]) => `<mergeCell ref="${ref(a, b)}:${ref(c, d)}"/>`).join('')}</mergeCells>` : '')
+      + (sh.vals.length ? `<dataValidations count="${sh.vals.length}">${sh.vals.map((v) => `<dataValidation type="list" allowBlank="1" showErrorMessage="1" errorTitle="목록에서 고르세요" error="목록에 있는 값만 입력할 수 있습니다." sqref="${v.ref}"><formula1>"${XE(v.items.join(','))}"</formula1></dataValidation>`).join('')}</dataValidations>` : '')
+      + '<printOptions horizontalCentered="1"/><pageMargins left="0.3" right="0.3" top="0.4" bottom="0.5" header="0.2" footer="0.25"/>'
+      + `<pageSetup paperSize="9" orientation="${o.portrait ? 'portrait' : 'landscape'}" fitToWidth="1" fitToHeight="0"/>`
+      + `<headerFooter><oddFooter>${XE('&L&8야근의 서식저장소 · ' + (o.footer || '상시근로자 수 계산기') + ' (BETA)&R&8&P / &N')}</oddFooter></headerFooter>`
+      + (sh.breaks.length ? `<rowBreaks count="${sh.breaks.length}" manualBreakCount="${sh.breaks.length}">${sh.breaks.map((r) => `<brk id="${r}" max="16383" man="1"/>`).join('')}</rowBreaks>` : '')
+      + '</worksheet>';
+  };
+  const used = {};
+  const names = sheets.map((s) => { let n = String(s.name).replace(/[\[\]:*?\/\\]/g, ' ').slice(0, 31) || 'Sheet'; let k = n, i = 2; while (used[k]) k = n.slice(0, 28) + ' ' + i++; used[k] = 1; return k; });
+  const defined = sheets.map((s, i) => (s.opt.titles ? `<definedName name="_xlnm.Print_Titles" localSheetId="${i}">'${names[i].replace(/'/g, "''")}'!$${s.opt.titles[0]}:$${s.opt.titles[1]}</definedName>` : '')).join('');
+  const files = [
+    { name: '[Content_Types].xml', s: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>` },
+    { name: '_rels/.rels', s: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>` },
+    { name: 'xl/workbook.xml', s: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="${XN}" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView activeTab="0"/></bookViews><sheets>${names.map((n, i) => `<sheet name="${XE(n)}" sheetId="${i + 1}"${sheets[i].opt.hidden ? ' state="veryHidden"' : ''} r:id="rId${i + 1}"/>`).join('')}</sheets>${defined ? `<definedNames>${defined}</definedNames>` : ''}<calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>` },
+    { name: 'xl/_rels/workbook.xml.rels', s: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>` },
+    { name: 'xl/styles.xml', s: styles },
+  ].concat(sheets.map((sh, i) => ({ name: `xl/worksheets/sheet${i + 1}.xml`, s: sheetXml(sh) })));
+  return zipStore(files.map((f) => ({ name: f.name, data: enc.encode(f.s) })));
+}
+
+// ===== 엑셀 읽기: 근로자 정보 시트의 노란 칸 =====
+async function unzipMap(u8) {
+  const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength); let e = -1;
+  for (let i = u8.length - 22; i >= Math.max(0, u8.length - 70000); i--) if (dv.getUint32(i, true) === 0x06054b50) { e = i; break; }
+  if (e < 0) throw new Error('zip');
+  const cnt = dv.getUint16(e + 10, true); let p = dv.getUint32(e + 16, true); const dec = new TextDecoder(); const out = {};
+  for (let k = 0; k < cnt; k++) {
+    const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true), nlen = dv.getUint16(p + 28, true), xlen = dv.getUint16(p + 30, true), clen = dv.getUint16(p + 32, true), lo = dv.getUint32(p + 42, true);
+    const name = dec.decode(u8.subarray(p + 46, p + 46 + nlen)); p += 46 + nlen + xlen + clen;
+    if (!/\.(xml|rels)$/i.test(name)) continue;
+    const ds = lo + 30 + dv.getUint16(lo + 26, true) + dv.getUint16(lo + 28, true); const raw = u8.subarray(ds, ds + csize);
+    if (method === 0) out[name.replace(/^\//, '')] = dec.decode(raw);
+    else if (method === 8) { const st = new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw')); out[name.replace(/^\//, '')] = await new Response(st).text(); }
+  }
+  return out;
+}
+const xmlDoc = (t) => new DOMParser().parseFromString(t, 'application/xml');
+const byTag = (node, tag) => Array.prototype.filter.call(node.getElementsByTagName('*'), (n) => n.localName === tag);
+// 시트 이름으로 셀 값 지도 {A6: '값'} 를 돌려줍니다.
+function readSheet(files, sheetName) {
+  const wb = xmlDoc(files['xl/workbook.xml'] || '');
+  const sh = byTag(wb, 'sheet').find((s) => s.getAttribute('name') === sheetName); if (!sh) return null;
+  const rid = sh.getAttribute('r:id') || sh.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id');
+  const rels = xmlDoc(files['xl/_rels/workbook.xml.rels'] || '');
+  const rel = byTag(rels, 'Relationship').find((r) => r.getAttribute('Id') === rid); if (!rel) return null;
+  let target = rel.getAttribute('Target').replace(/^\//, ''); if (!target.startsWith('xl/')) target = 'xl/' + target;
+  const sst = files['xl/sharedStrings.xml'] ? byTag(xmlDoc(files['xl/sharedStrings.xml']), 'si').map((si) => byTag(si, 't').filter((t) => !byTag(si, 'rPh').some((ph) => ph.contains(t))).map((t) => t.textContent).join('')) : [];
+  const doc = xmlDoc(files[target] || ''); const cells = {};
+  byTag(doc, 'c').forEach((c) => {
+    const r = c.getAttribute('r'), t = c.getAttribute('t'); const v = byTag(c, 'v')[0];
+    let val = '';
+    if (t === 's') val = v ? (sst[+v.textContent] || '') : '';
+    else if (t === 'inlineStr') val = byTag(c, 't').map((x) => x.textContent).join('');
+    else if (t === 'b') val = v ? (v.textContent === '1' ? 'TRUE' : 'FALSE') : '';
+    else val = v ? v.textContent : '';
+    cells[r] = { v: val, num: !t || t === 'n' };
+  });
+  return cells;
+}
+// 날짜 칸: 20250331 · 2025-03-31 · 2025.3.31 · 엑셀 날짜 숫자 모두 YYYYMMDD 로
+function normDate(cell) {
+  if (!cell) return '';
+  let s = String(cell.v || '').trim(); if (!s) return '';
+  if (cell.num && /^\d+(\.\d+)?$/.test(s) && Number(s) > 0 && Number(s) < 100000) { const d = new Date(Date.UTC(1899, 11, 30) + Math.floor(Number(s)) * 86400000); return d.toISOString().slice(0, 10).replace(/-/g, ''); }
+  const m = s.match(/^(\d{4})\D+(\d{1,2})\D+(\d{1,2})/); if (m) return m[1] + m[2].padStart(2, '0') + m[3].padStart(2, '0');
+  const t = s.replace(/[^0-9]/g, ''); return t.length >= 8 ? t.slice(0, 8) : s;
+}
+const cellText = (cell) => (cell ? String(cell.v == null ? '' : cell.v).trim() : '');
+
+
+// ===== 엑셀 97-2003(.xls) 읽기: 복합 문서(CFB) → Workbook 스트림 → BIFF8/BIFF5 셀 값 =====
+// 세무사랑 · 위하고 등이 내려 주는 .xls 의 셀 값만 읽습니다(서식 · 수식은 읽지 않고 저장된 결과값을 씁니다).
+// 돌려주는 모양은 xlsx-reader 의 readSheet 와 같습니다: [{ name, cells: { A1: { v, num } } }]
+function cfbStreams(u8) {
+  const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+  const sig = [0xD0, 0xCF, 0x11, 0xE0, 0xA1, 0xB1, 0x1A, 0xE1];
+  if (u8.length < 512 || sig.some((b, i) => u8[i] !== b)) throw new Error('cfb');
+  const ssz = 1 << dv.getUint16(0x1E, true), msz = 1 << dv.getUint16(0x20, true);
+  const nFat = dv.getUint32(0x2C, true), dir0 = dv.getUint32(0x30, true), cutoff = dv.getUint32(0x38, true);
+  const mfat0 = dv.getUint32(0x3C, true), nMfat = dv.getUint32(0x40, true);
+  let difat = dv.getUint32(0x44, true); const nDifat = dv.getUint32(0x48, true);
+  const off = (id) => (id + 1) * ssz;
+  const END = 0xFFFFFFFE, FREE = 0xFFFFFFFF;
+  const fatIds = [];
+  for (let i = 0; i < 109 && fatIds.length < nFat; i++) { const id = dv.getUint32(0x4C + i * 4, true); if (id !== FREE) fatIds.push(id); }
+  for (let k = 0; k < nDifat && difat !== END && difat !== FREE && fatIds.length < nFat; k++) {
+    const per = ssz / 4 - 1; for (let i = 0; i < per && fatIds.length < nFat; i++) { const id = dv.getUint32(off(difat) + i * 4, true); if (id !== FREE) fatIds.push(id); }
+    difat = dv.getUint32(off(difat) + per * 4, true);
+  }
+  const fat = [];
+  fatIds.forEach((id) => { for (let i = 0; i < ssz / 4; i++) { const p = off(id) + i * 4; fat.push(p + 4 <= u8.length ? dv.getUint32(p, true) : END); } });
+  const chain = (start, tbl) => { const out = []; let s = start; const seen = new Set(); while (s !== END && s !== FREE && s < tbl.length && !seen.has(s)) { seen.add(s); out.push(s); s = tbl[s]; } return out; };
+  const readBig = (start, size) => { const ids = chain(start, fat); const out = new Uint8Array(ids.length * ssz); ids.forEach((id, i) => out.set(u8.subarray(off(id), Math.min(off(id) + ssz, u8.length)), i * ssz)); return size == null ? out : out.subarray(0, size); };
+  const dirB = readBig(dir0);
+  const ddv = new DataView(dirB.buffer, dirB.byteOffset, dirB.byteLength);
+  const ents = [];
+  for (let p = 0; p + 128 <= dirB.length; p += 128) {
+    const nl = ddv.getUint16(p + 0x40, true); let name = '';
+    for (let i = 0; i + 1 < Math.min(nl, 64) - 1; i += 2) name += String.fromCharCode(ddv.getUint16(p + i, true));
+    ents.push({ name, type: dirB[p + 0x42], start: ddv.getUint32(p + 0x74, true), size: ddv.getUint32(p + 0x78, true) });
+  }
+  const root = ents[0] || { start: END, size: 0 };
+  const mini = root.start !== END ? readBig(root.start, root.size) : new Uint8Array(0);
+  const mfatB = nMfat ? readBig(mfat0) : new Uint8Array(0); const mdv = new DataView(mfatB.buffer, mfatB.byteOffset, mfatB.byteLength);
+  const mfat = []; for (let i = 0; i + 4 <= mfatB.length; i += 4) mfat.push(mdv.getUint32(i, true));
+  const readMini = (start, size) => { const ids = chain(start, mfat); const out = new Uint8Array(ids.length * msz); ids.forEach((id, i) => out.set(mini.subarray(id * msz, id * msz + msz), i * msz)); return out.subarray(0, size); };
+  const streams = {};
+  ents.forEach((e) => { if (e.type !== 2) return; streams[e.name] = e.size < cutoff ? readMini(e.start, e.size) : readBig(e.start, e.size); });
+  return streams;
+}
+function xlsColName(c) { let s = ''; c += 1; while (c > 0) { const m = (c - 1) % 26; s = String.fromCharCode(65 + m) + s; c = Math.floor((c - 1) / 26); } return s; }
+function xlsRk(rk) {
+  let n;
+  if (rk & 2) n = rk >> 2;
+  else { const b = new DataView(new ArrayBuffer(8)); b.setUint32(4, rk & 0xFFFFFFFC, true); b.setUint32(0, 0, true); n = b.getFloat64(0, true); }
+  return rk & 1 ? n / 100 : n;
+}
+function xlsNum(n) { if (!isFinite(n)) return ''; const r = Math.round(n * 1e6) / 1e6; return String(Math.abs(r - Math.round(r)) < 1e-9 ? Math.round(r) : r); }
+// 셀 값 지도를 시트별로 돌려줍니다.
+function xlsSheets(u8) {
+  const st = cfbStreams(u8); const wb = st.Workbook || st.Book; if (!wb) throw new Error('Workbook 스트림 없음');
+  const dv = new DataView(wb.buffer, wb.byteOffset, wb.byteLength);
+  let biff = 8, cp = 1252; const sheets = [], sst = [];
+  const dec8 = (bytes) => { try { return new TextDecoder(cp === 949 ? 'euc-kr' : cp === 1200 ? 'utf-16le' : cp === 65001 ? 'utf-8' : 'windows-' + cp).decode(bytes); } catch (e) { return Array.from(bytes, (b) => String.fromCharCode(b)).join(''); } };
+  const latin = (bytes) => { let s = ''; for (let i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]); return s; };
+  const u16le = (bytes) => { let s = ''; for (let i = 0; i + 1 < bytes.length; i += 2) s += String.fromCharCode(bytes[i] | (bytes[i + 1] << 8)); return s; };
+  // 레코드 목록
+  const recs = [];
+  for (let p = 0; p + 4 <= wb.length;) { const t = dv.getUint16(p, true), l = dv.getUint16(p + 2, true); recs.push({ t, p: p + 4, l }); p += 4 + l; }
+  // 여러 레코드(CONTINUE)에 걸친 문자열 읽기
+  const reader = (segs) => {
+    let si = 0, pos = 0;
+    const left = () => (si < segs.length ? segs[si].length - pos : 0);
+    const next = () => { si++; pos = 0; };
+    const bytes = (n) => { const out = new Uint8Array(n); let k = 0; while (k < n) { if (left() <= 0) { if (si >= segs.length - 1) break; next(); continue; } const m = Math.min(n - k, left()); out.set(segs[si].subarray(pos, pos + m), k); pos += m; k += m; } return out; };
+    const u8r = () => bytes(1)[0]; const u16 = () => { const b = bytes(2); return b[0] | (b[1] << 8); }; const u32 = () => { const b = bytes(4); return (b[0] | (b[1] << 8) | (b[2] << 16)) + b[3] * 16777216; };
+    const chars = (cch, high) => { let s = ''; let rem = cch; let hi = high;
+      while (rem > 0) { if (left() <= 0) { if (si >= segs.length - 1) break; next(); hi = u8r() & 1; continue; }
+        const can = hi ? Math.floor(left() / 2) : left(); const m = Math.min(rem, can); if (m <= 0) { next(); hi = u8r() & 1; continue; }
+        const b = bytes(hi ? m * 2 : m); s += hi ? u16le(b) : latin(b); rem -= m; }
+      return s; };
+    const str8 = () => { const cch = u16(), fl = u8r(); const rich = fl & 8 ? u16() : 0, ext = fl & 4 ? u32() : 0; const s = chars(cch, fl & 1); if (rich) bytes(rich * 4); if (ext) bytes(ext); return s; };
+    return { u8r, u16, u32, bytes, chars, str8, done: () => si >= segs.length || (si === segs.length - 1 && left() <= 0) };
+  };
+  const seg = (r) => wb.subarray(r.p, r.p + r.l);
+  const withCont = (i) => { const segs = [seg(recs[i])]; for (let j = i + 1; j < recs.length && recs[j].t === 0x003C; j++) segs.push(seg(recs[j])); return segs; };
+  const bounds = [];
+  for (let i = 0; i < recs.length; i++) {
+    const r = recs[i];
+    if (r.t === 0x0809 && i === 0) { const v = dv.getUint16(r.p, true); biff = v === 0x0500 ? 5 : 8; }
+    else if (r.t === 0x002F) throw new Error('암호가 걸린 파일');
+    else if (r.t === 0x0042) cp = dv.getUint16(r.p, true);
+    else if (r.t === 0x0085) {
+      const pos = dv.getUint32(r.p, true), typ = wb[r.p + 5]; let name;
+      if (biff === 8) { const cch = wb[r.p + 6], fl = wb[r.p + 7]; const b = wb.subarray(r.p + 8, r.p + 8 + (fl & 1 ? cch * 2 : cch)); name = fl & 1 ? u16le(b) : latin(b); }
+      else { const cch = wb[r.p + 6]; name = dec8(wb.subarray(r.p + 7, r.p + 7 + cch)); }
+      if (typ === 0) bounds.push({ pos, name });
+    } else if (r.t === 0x00FC) { const rd = reader(withCont(i)); rd.u32(); const n = rd.u32(); for (let k = 0; k < n && !rd.done(); k++) sst.push(rd.str8()); }
+    else if (r.t === 0x000A) break;   // 통합 문서 머리 끝
+  }
+  const at = {}; recs.forEach((r, i) => { at[r.p - 4] = i; });
+  bounds.forEach((b) => {
+    const cells = {}; let i = at[b.pos]; if (i == null) return; i++;
+    const put = (row, col, v, num) => { cells[xlsColName(col) + (row + 1)] = { v, num }; };
+    let pendStr = null;
+    for (; i < recs.length; i++) {
+      const r = recs[i], p = r.p; if (r.t === 0x000A) break;
+      const row = r.l >= 4 ? dv.getUint16(p, true) : 0, col = r.l >= 4 ? dv.getUint16(p + 2, true) : 0;
+      if (r.t === 0x00FD) put(row, col, sst[dv.getUint32(p + 6, true)] || '', false);
+      else if (r.t === 0x0203) put(row, col, xlsNum(dv.getFloat64(p + 6, true)), true);
+      else if (r.t === 0x027E) put(row, col, xlsNum(xlsRk(dv.getUint32(p + 6, true))), true);
+      else if (r.t === 0x00BD) { const last = dv.getUint16(p + r.l - 2, true); for (let c = col, q = p + 4; c <= last && q + 6 <= p + r.l - 2; c++, q += 6) put(row, c, xlsNum(xlsRk(dv.getUint32(q + 2, true))), true); }
+      else if (r.t === 0x0204 || r.t === 0x00D6) {
+        if (biff === 8) { const rd = reader([wb.subarray(p + 6, p + r.l)]); const cch = rd.u16(), fl = rd.u8r(); put(row, col, rd.chars(cch, fl & 1), false); }
+        else { const cch = dv.getUint16(p + 6, true); put(row, col, dec8(wb.subarray(p + 8, p + 8 + cch)), false); }
+      } else if (r.t === 0x0006) {
+        if (wb[p + 12] === 0xFF && wb[p + 13] === 0xFF) { const k = wb[p + 6]; if (k === 0) pendStr = { row, col }; else if (k === 1) put(row, col, wb[p + 8] ? 'TRUE' : 'FALSE', false); else if (k === 3) put(row, col, '', false); }
+        else put(row, col, xlsNum(dv.getFloat64(p + 6, true)), true);
+      } else if (r.t === 0x0207 && pendStr) {
+        let s; if (biff === 8) s = reader(withCont(i)).str8(); else { const cch = dv.getUint16(p, true); s = dec8(wb.subarray(p + 2, p + 2 + cch)); }
+        put(pendStr.row, pendStr.col, s, false); pendStr = null;
+      } else if (r.t === 0x0205) { if (!wb[p + 7]) put(row, col, wb[p + 6] ? 'TRUE' : 'FALSE', false); }
+    }
+    sheets.push({ name: b.name, cells });
+  });
+  return sheets;
+}
+// .xls 라고 저장된 HTML 표(일부 프로그램의 내보내기)를 같은 모양으로 읽습니다.
+function htmlSheets(text) {
+  const doc = new DOMParser().parseFromString(text, 'text/html'); const out = [];
+  Array.prototype.forEach.call(doc.querySelectorAll('table'), (tb, ti) => {
+    const cells = {}; const taken = {};
+    Array.prototype.forEach.call(tb.rows, (tr, r) => { let c = 0;
+      Array.prototype.forEach.call(tr.cells, (td) => { while (taken[r + ':' + c]) c++;
+        const rs = Math.max(1, +td.rowSpan || 1), cs = Math.max(1, +td.colSpan || 1);
+        const v = (td.textContent || '').replace(/\u00A0/g, ' ').trim(); if (v) cells[xlsColName(c) + (r + 1)] = { v, num: false };
+        for (let a = 0; a < rs; a++) for (let b = 0; b < cs; b++) taken[(r + a) + ':' + (c + b)] = true; c += cs; }); });
+    out.push({ name: 'Sheet' + (ti + 1), cells });
+  });
+  return out;
+}
+// ===== 해외출장비 원화환산: 계산 규칙 (엑셀 배포본 ver.1.0.3과 같음) =====
+// 국가코드 0 = 원화(환율 1), 1~5 = 기본 통화, 6부터 = 웹에서 추가한 통화
+const TF_BASE = [
+  { code: 'USD', name: '미국', unit: 1, sym: '＄' },
+  { code: 'JPY', name: '일본', unit: 100, sym: '￥' },
+  { code: 'EUR', name: '유로', unit: 1, sym: '€' },
+  { code: 'CNH', name: '중국', unit: 1, sym: 'CN¥' },
+  { code: 'GBP', name: '영국', unit: 1, sym: '£' }
+];
+const TF_PAY = ['현금', '이체', '카드', '기타1', '기타2'];
+const TF_AUTO_URL = 'https://raw.githubusercontent.com/YAGEUN-JENO/fx-rates/main/rates.json';
+
+// 날짜 → 'YYYYMMDD' (빈칸이면 '', 읽을 수 없으면 '날짜 확인')
+// 2026.1.2 · 2026. 1. 2. · 2026-01-02 · 2026/1/2 · 20260102 · 엑셀 날짜 일련번호(숫자)
+function tfYmd(v) {
+  if (v == null) return '';
+  if (typeof v === 'number') {
+    if (!isFinite(v)) return '날짜 확인';
+    if (v > 19000000) return tfYmdParts(Math.floor(v / 10000), Math.floor(v / 100) % 100, v % 100, true);
+    const d = new Date(Date.UTC(1899, 11, 30) + Math.floor(v) * 86400000);
+    return d.toISOString().slice(0, 10).replace(/-/g, '');
+  }
+  let s = String(v).replace(/\s+/g, '');
+  if (!s) return '';
+  if (/^\d{8}$/.test(s)) return tfYmdParts(+s.slice(0, 4), +s.slice(4, 6), +s.slice(6, 8), true);
+  if (s.endsWith('.')) s = s.slice(0, -1);
+  const m = s.replace(/[./]/g, '-').match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+  return m ? tfYmdParts(+m[1], +m[2], +m[3], false) : '날짜 확인';
+}
+// roll: 엑셀 DATE()처럼 넘치는 월 · 일을 넘겨 계산(숫자 yyyymmdd 입력과 같은 동작)
+function tfYmdParts(y, mo, d, roll) {
+  const t = new Date(Date.UTC(y, mo - 1, d));
+  if (!roll && (t.getUTCFullYear() !== y || t.getUTCMonth() !== mo - 1 || t.getUTCDate() !== d)) return '날짜 확인';
+  if (isNaN(t)) return '날짜 확인';
+  return t.toISOString().slice(0, 10).replace(/-/g, '');
+}
+const tfIso = (ymd) => ymd.slice(0, 4) + '-' + ymd.slice(4, 6) + '-' + ymd.slice(6, 8);
+const tfDot = (ymd) => ymd.slice(0, 4) + '.' + ymd.slice(4, 6) + '.' + ymd.slice(6, 8);
+function tfWeekdays(a, b) { // a < 날짜 ≤ b 사이(a 다음날부터 b까지)의 평일 수, ISO 문자열
+  let n = 0; const d = new Date(a + 'T00:00:00Z'); const e = new Date(b + 'T00:00:00Z');
+  for (d.setUTCDate(d.getUTCDate() + 1); d <= e; d.setUTCDate(d.getUTCDate() + 1)) { const w = d.getUTCDay(); if (w && w !== 6) n++; }
+  return n;
+}
+// 금액: 쉼표 · 공백 제거. 빈칸 → null, 숫자가 아니면 NaN
+function tfNum(v) {
+  if (v == null) return null; if (typeof v === 'number') return v;
+  const s = String(v).replace(/[,\s]/g, ''); if (!s) return null;
+  return /^-?(\d+\.?\d*|\.\d+)$/.test(s) ? Number(s) : NaN;
+}
+// 정렬된 배열에서 x 이하 가장 큰 값의 위치(-1: 없음)
+function tfFloor(arr, x) { let lo = 0, hi = arr.length - 1, r = -1; while (lo <= hi) { const m = (lo + hi) >> 1; if (arr[m] <= x) { r = m; lo = m + 1; } else hi = m - 1; } return r; }
+
+// 통화 목록 + 환율표 → 계산용 표
+// cur: [{ name, unit, sym, rates: { 'YYYY-MM-DD': 값 } }] (순서 = 국가코드 1, 2, …)
+function tfTables(cur) {
+  const good = (c) => Object.keys(c.rates || {}).filter((d) => isFinite(c.rates[d]) && c.rates[d] > 0);
+  const baseDates = {}; cur.slice(0, 5).forEach((c) => good(c).forEach((d) => { baseDates[d] = 1; }));
+  const baseCal = Object.keys(baseDates).sort();
+  return cur.map((c, n) => {
+    const own = good(c).sort();
+    let cal = baseCal;
+    if (n >= 5 && own.some((d) => !baseDates[d])) { const u = Object.assign({}, baseDates); own.forEach((d) => { u[d] = 1; }); cal = Object.keys(u).sort(); }
+    return { name: c.name, unit: Math.max(1, Number(c.unit) || 1), sym: c.sym || '', own, cal, rates: c.rates || {} };
+  });
+}
+// 사용일의 환율: 고시가 없는 날은 그 전 영업일(달력 = 기본 통화 날짜 + 그 통화 날짜)
+function tfRate(t, ymd) {
+  const d = tfIso(ymd);
+  if (!t.cal.length || d < t.cal[0]) return '환율 없음';
+  const last = t.cal[t.cal.length - 1];
+  if (d > last && tfWeekdays(last, d) > 0) return '환율표 갱신';
+  const c = t.cal[tfFloor(t.cal, d)];
+  const v = t.rates[c];
+  return isFinite(v) && v > 0 ? v : '환율 없음';
+}
+const tfR6 = (x) => Math.sign(x) * Math.round(Math.abs(x) * 1e6) / 1e6;
+const tfKrw = (amt, unit, rate) => Math.trunc(tfR6(amt / unit * rate)); // 원 미만 0 쪽으로 버림
+function tfFmt(n, dec) {
+  const s = Math.abs(n).toFixed(dec).split('.');
+  return (n < 0 ? '-' : '') + s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (dec ? '.' + s[1] : '');
+}
+// 한 줄 계산: G 국가 · H 환율 · I 원화환산 · J 업로드 적요 · K 날짜(업로드서식)
+function tfRow(r, tabs) {
+  const k = tfYmd(r.date);
+  const amt = tfNum(r.amt);
+  const code = r.code === '' || r.code == null ? null : Number(r.code);
+  let g = '';
+  if (code == null) g = amt == null ? '' : '코드 확인';
+  else if (code === 0) g = '한국';
+  else if (Number.isInteger(code) && code >= 1 && code <= tabs.length) g = tabs[code - 1].name || '코드 확인';
+  else g = '코드 확인';
+  let h = '';
+  if (amt != null && g && g !== '코드 확인') {
+    if (Number.isNaN(amt)) h = '금액 확인';
+    else if (g === '한국') h = 1;
+    else if (k.length !== 8) h = '날짜 확인';
+    else h = tfRate(tabs[code - 1], k);
+  }
+  const unit = code > 0 && code <= tabs.length ? tabs[code - 1].unit : 1;
+  const i = typeof h === 'number' ? tfKrw(amt, unit, h) : '';
+  let j = '';
+  if (amt && !Number.isNaN(amt)) {
+    const memo = r.memo || '';
+    j = g === '한국' || typeof h !== 'number' ? memo
+      : memo + '( ' + tabs[code - 1].sym + tfFmt(amt, 2) + ' x @' + tfFmt(h, 2) + (unit === 1 ? '' : '/' + unit) + ' )';
+  }
+  return { g, h, i, j, k, amt, code };
+}
+// 전체 계산: 줄별 결과 · 통화별 합계 · 확인 필요 · 중복
+function tfCalc(rows, cur) {
+  const tabs = tfTables(cur);
+  const out = rows.map((r) => tfRow(r, tabs));
+  // 중복: 날짜 · 국가코드 · 금액 · 계정코드 · 적요 · 결제수단이 모두 같은 줄(금액이 있는 줄만)
+  const key = (r, o) => [o.k, String(r.code == null ? '' : r.code), o.amt == null ? '' : String(o.amt), String(r.acct || '').trim(), String(r.memo || '').trim(), String(r.pay || '')].join('\u0001');
+  const cnt = {}; rows.forEach((r, n) => { if (out[n].amt != null) { const x = key(r, out[n]); cnt[x] = (cnt[x] || 0) + 1; } });
+  out.forEach((o, n) => { o.dup = o.amt != null && cnt[key(rows[n], o)] > 1; o.warn = o.amt != null && o.i === ''; });
+  const sum = [{ code: 0, name: '한국', sym: '￦', unit: 1, fx: 0, krw: 0 }].concat(tabs.map((t, n) => ({ code: n + 1, name: t.name, sym: t.sym, unit: t.unit, fx: 0, krw: 0 })));
+  out.forEach((o) => { if (o.code == null || !Number.isInteger(o.code) || o.code < 0 || o.code > tabs.length) return;
+    const s = sum[o.code]; if (o.amt != null && !Number.isNaN(o.amt)) s.fx += o.amt; if (typeof o.i === 'number') s.krw += o.i; });
+  sum.forEach((s) => { s.fx = tfR6(s.fx); });
+  const total = sum.reduce((a, s) => a + s.krw, 0);
+  return { rows: out, sum, total, warnN: out.filter((o) => o.warn).length, dupN: out.filter((o) => o.dup).length, tabs };
+}
+
+// ===== 서울외국환중개 '기간별 매매기준율' 파일 읽기 =====
+// 셀 지도 → { code, name, unit, rates: { 'YYYY-MM-DD': 값 } }. A열 날짜 · B열 통화명(예: '일본 엔 (JPY) (100)') · C열 환율
+function tfSmbsCells(cells) {
+  const T = (a) => (cells[a] ? String(cells[a].v == null ? '' : cells[a].v).trim() : '');
+  const rows = Object.keys(cells).reduce((m, k) => Math.max(m, parseInt(k.replace(/^[A-Z]+/, ''), 10) || 0), 0);
+  const rates = {}; let label = '';
+  for (let r = 1; r <= rows; r++) {
+    const ymd = tfYmd(cells['A' + r] && cells['A' + r].num ? Number(T('A' + r)) : T('A' + r));
+    const v = tfNum(T('C' + r));
+    if (ymd.length !== 8 || v == null || Number.isNaN(v) || v <= 0) continue;
+    rates[tfIso(ymd)] = v; if (!label) label = T('B' + r);
+  }
+  if (!Object.keys(rates).length) return null;
+  const cm = label.match(/\(([A-Z]{3})\)/); const um = label.match(/\((\d+)\)\s*$/);
+  return { code: cm ? cm[1] : '', name: label.replace(/\s*\([^)]*\)/g, '').trim() || label, unit: um ? Number(um[1]) : 1, rates, label };
+}
+// 파일 바이트 → [{ code, name, unit, rates }] (.xls로 저장된 HTML 표 · .xls · .xlsx)
+async function tfReadSmbs(u8) {
+  let sheets = [];
+  if (u8[0] === 0x50 && u8[1] === 0x4B) {
+    const files = await unzipMap(u8);
+    const wb = xmlDoc(files['xl/workbook.xml'] || '');
+    sheets = byTag(wb, 'sheet').map((s) => ({ name: s.getAttribute('name'), cells: readSheet(files, s.getAttribute('name')) || {} }));
+  } else if (u8[0] === 0xD0 && u8[1] === 0xCF && u8[2] === 0x11 && u8[3] === 0xE0) sheets = xlsSheets(u8);
+  else {
+    let text = new TextDecoder().decode(u8); const cs = (text.slice(0, 4000).match(/charset\s*=\s*["']?([\w-]+)/i) || [])[1];
+    if (cs && !/utf-?8/i.test(cs)) { try { text = new TextDecoder(cs.toLowerCase() === 'ks_c_5601-1987' ? 'euc-kr' : cs).decode(u8); } catch (e) { /* 그대로 */ } }
+    if (!/<table/i.test(text)) throw new Error('표를 찾지 못했습니다');
+    sheets = htmlSheets(text);
+  }
+  return sheets.map((s) => tfSmbsCells(s.cells)).filter(Boolean);
+}
+// 붙여 넣은 글(날짜 · 환율 두 칸) → { 'YYYY-MM-DD': 값 }
+function tfPasteRates(text) {
+  const rates = {}; let bad = 0;
+  String(text || '').split(/\r?\n/).forEach((line) => {
+    if (!line.trim()) return;
+    let date = '', v = null;
+    const p = line.split('\t').map((x) => x.trim());
+    if (p.length >= 2) { date = p[0]; const hit = p.slice(1).map(tfNum).find((x) => x != null && !Number.isNaN(x)); v = hit == null ? null : hit; }
+    else { const m = line.trim().match(/^(.+?)\s+(-?[\d,]*\.?\d+)$/); if (m) { date = m[1]; v = tfNum(m[2]); } }
+    const ymd = tfYmd(date);
+    if (ymd.length === 8 && v > 0) rates[tfIso(ymd)] = v; else bad++;
+  });
+  return { rates, bad };
+}
+// 붙여 넣은 출장비(엑셀 A~F열 순서: 날짜 · 국가코드 · 외화 사용금액 · 계정코드 · 적요 · 결제수단 [· 업로드 여부])
+function tfPasteRows(text) {
+  return String(text || '').split(/\r?\n/).map((l) => l.split('\t')).filter((p) => p.some((x) => x.trim())).map((p) => ({
+    date: (p[0] || '').trim(), code: (p[1] || '').trim(), amt: (p[2] || '').trim(), acct: (p[3] || '').trim(),
+    memo: (p[4] || '').trim(), pay: (p[5] || '').trim(), up: /^o$/i.test((p[6] || '').trim()) }));
+}
+// 자동 생성(tools/trip/make_snapshot.py): 서울외국환중개 매매기준율 내장 환율표 · 마지막 고시일 2026-12-18
+const TF_SNAPSHOT = {"source":"서울외국환중개 고시 매매기준율(재정된 매매기준율 포함)","last_date":"2026-12-18","updated":"2026-12-20T03:10:00+09:00","currencies":[{"code":"USD","name":"미국","unit":1},{"code":"JPY","name":"일본","unit":100},{"code":"EUR","name":"유로","unit":1},{"code":"CNH","name":"중국","unit":1},{"code":"GBP","name":"영국","unit":1}],"dates":["2025-12-31","2026-01-02","2026-01-05","2026-01-06","2026-01-07","2026-01-08","2026-01-09","2026-01-12","2026-01-13","2026-01-14","2026-01-15","2026-01-16","2026-01-19","2026-01-20","2026-01-21","2026-01-22","2026-01-23","2026-01-26","2026-01-27","2026-01-28","2026-01-29","2026-01-30","2026-02-02","2026-02-03","2026-02-04","2026-02-05","2026-02-06","2026-02-09","2026-02-10","2026-02-11","2026-02-12","2026-02-13","2026-02-19","2026-02-20","2026-02-23","2026-02-24","2026-02-25","2026-02-26","2026-02-27","2026-03-03","2026-03-04","2026-03-05","2026-03-06","2026-03-09","2026-03-10","2026-03-11","2026-03-12","2026-03-13","2026-03-16","2026-03-17","2026-03-18","2026-03-19","2026-03-20","2026-03-23","2026-03-24","2026-03-25","2026-03-26","2026-03-27","2026-03-30","2026-03-31","2026-04-01","2026-04-02","2026-04-03","2026-04-06","2026-04-07","2026-04-08","2026-04-09","2026-04-10","2026-04-13","2026-04-14","2026-04-15","2026-04-16","2026-04-17","2026-04-20","2026-04-21","2026-04-22","2026-04-23","2026-04-24","2026-04-27","2026-04-28","2026-04-29","2026-04-30","2026-05-04","2026-05-06","2026-05-07","2026-05-08","2026-05-11","2026-05-12","2026-05-13","2026-05-14","2026-05-15","2026-05-18","2026-05-19","2026-05-20","2026-05-21","2026-05-22","2026-05-26","2026-05-27","2026-05-28","2026-05-29","2026-06-01","2026-06-02","2026-06-04","2026-06-05","2026-06-08","2026-06-09","2026-06-10","2026-06-11","2026-06-12","2026-06-15","2026-06-16","2026-06-17","2026-06-18","2026-06-19","2026-06-22","2026-06-23","2026-06-24","2026-06-25","2026-06-26","2026-06-29","2026-06-30","2026-07-01","2026-07-02","2026-07-03","2026-07-06","2026-07-07","2026-07-08","2026-07-09","2026-07-10","2026-07-13","2026-07-14","2026-07-15","2026-07-16","2026-07-20","2026-07-21","2026-07-22","2026-07-23","2026-07-24","2026-07-27","2026-07-28","2026-07-29","2026-07-30","2026-07-31","2026-08-03","2026-08-04","2026-08-05","2026-08-06","2026-08-07","2026-08-10","2026-08-11","2026-08-12","2026-08-13","2026-08-14","2026-08-18","2026-08-19","2026-08-20","2026-08-21","2026-08-24","2026-08-25","2026-08-26","2026-08-27","2026-08-28","2026-08-31","2026-09-01","2026-09-02","2026-09-03","2026-09-04","2026-09-07","2026-09-08","2026-09-09","2026-09-10","2026-09-11","2026-09-14","2026-09-15","2026-09-16","2026-09-17","2026-09-18","2026-09-21","2026-09-22","2026-09-23","2026-09-28","2026-09-29","2026-09-30","2026-10-01","2026-10-02","2026-10-06","2026-10-07","2026-10-08","2026-10-12","2026-10-13","2026-10-14","2026-10-15","2026-10-16","2026-10-19","2026-10-20","2026-10-21","2026-10-22","2026-10-23","2026-10-26","2026-10-27","2026-10-28","2026-10-29","2026-10-30","2026-11-02","2026-11-03","2026-11-04","2026-11-05","2026-11-06","2026-11-09","2026-11-10","2026-11-11","2026-11-12","2026-11-13","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27","2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-04","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18"],"rates":{"USD":[1434.9,1434.9,1442.1,1446.8,1445.7,1448.3,1449.4,1455.7,1464.1,1472.8,1477.5,1469.7,1473.5,1473.6,1477.0,1472.8,1468.4,1467.2,1442.8,1448.8,1428.6,1427.0,1436.7,1457.3,1449.0,1451.2,1464.1,1470.3,1464.3,1457.7,1454.4,1443.4,1443.1,1450.7,1448.7,1442.0,1445.8,1435.3,1424.5,1435.4,1464.5,1478.8,1464.3,1474.5,1493.1,1472.8,1467.3,1479.8,1489.5,1496.0,1491.6,1486.0,1499.7,1494.9,1509.6,1498.3,1495.6,1506.2,1508.1,1513.4,1530.5,1507.8,1518.8,1507.6,1507.2,1506.8,1476.1,1481.1,1479.8,1489.8,1481.4,1473.1,1472.6,1480.0,1475.6,1470.8,1477.6,1480.6,1482.9,1473.1,1473.3,1476.1,1484.8,1470.5,1456.8,1450.8,1466.0,1473.0,1484.3,1495.1,1491.8,1499.8,1503.4,1503.8,1509.7,1503.5,1513.3,1507.9,1501.6,1505.8,1503.2,1511.3,1515.6,1528.6,1543.0,1546.5,1518.4,1522.4,1527.0,1520.4,1510.0,1513.5,1512.8,1523.4,1535.0,1535.7,1537.2,1538.3,1545.3,1544.2,1541.5,1548.4,1554.4,1554.1,1539.7,1531.8,1526.6,1509.9,1504.2,1507.1,1504.9,1492.2,1488.8,1484.3,1482.0,1475.6,1480.9,1469.4,1466.3,1465.4,1466.2,1450.1,1441.1,1433.6,1429.9,1428.2,1424.8,1418.8,1420.1,1415.3,1415.0,1415.0,1414.9,1415.2,1411.0,1402.5,1393.0,1383.6,1380.6,1383.1,1384.6,1380.3,1376.5,1373.6,1370.3,1369.4,1359.5,1355.2,1342.6,1341.1,1337.9,1338.2,1346.4,1345.3,1353.3,1368.3,1380.3,1383.8,1384.3,1360.0,1352.0,1360.0,1358.4,1355.7,1359.6,1358.5,1343.4,1339.2,1338.0,1335.8,1340.5,1338.6,1348.5,1342.4,1332.1,1328.0,1325.5,1324.6,1324.3,1322.6,1324.3,1336.3,1335.3,1337.2,1341.0,1341.2,1340.7,1342.0,1357.9,1355.7,1343.3,1336.7,1332.4,1333.7,1335.0,1338.8,1331.1,1330.8,1337.3,1346.6,1343.6,1343.9,1342.7,1341.1,1333.7,1324.7,1326.1,1321.0,1317.3,1315.2,1316.8,1320.0,1319.6,1331.5,1321.5,1335.7,1350.8,1349.9],"JPY":[917.63,915.06,919.79,924.21,923.06,924.46,923.89,921.01,925.62,925.33,933.47,926.52,934.58,931.74,934.01,930.41,927.02,948.88,935.7,950.81,931.32,932.89,924.01,936.66,930.19,925.39,932.46,932.81,938.89,943.62,949.29,944.73,932.63,936.15,935.55,932.91,927.66,918.39,913.38,912.35,929.28,941.58,929.33,931.61,946.17,931.21,922.86,928.94,933.62,939.82,938.26,929.71,949.93,939.45,953.51,944.08,938.18,943.47,940.09,946.73,964.22,950.9,952.11,944.23,944.01,948.6,930.88,931.19,925.83,935.1,932.55,927.62,925.35,930.73,929.31,922.45,926.51,927.0,929.63,924.24,923.26,920.58,946.67,932.79,931.82,924.69,934.44,937.02,941.75,947.47,941.76,944.4,946.52,945.52,950.39,945.51,952.21,946.7,941.41,945.56,943.21,946.63,947.55,955.35,962.54,965.51,946.6,948.18,954.29,950.76,942.04,943.55,942.03,944.33,950.88,950.49,951.53,950.92,955.13,954.45,951.98,952.25,956.32,963.69,953.61,945.41,941.04,928.85,926.55,930.08,926.52,919.83,918.36,913.27,912.0,904.11,907.83,896.82,895.81,895.01,894.79,887.92,902.13,910.66,908.88,905.16,903.72,895.51,899.45,888.56,888.4,887.84,887.33,888.02,884.31,886.45,876.43,870.44,867.95,868.64,869.42,866.12,859.27,859.49,855.21,862.15,871.2,867.66,871.54,873.23,872.42,866.49,876.25,872.07,871.97,875.96,885.29,881.01,879.84,863.68,857.9,863.9,863.16,861.28,860.32,860.16,849.1,847.46,845.42,842.3,846.57,846.65,853.02,850.24,840.18,839.07,838.26,846.12,843.83,839.83,838.3,846.89,846.41,848.21,849.03,845.17,846.35,852.31,856.72,858.42,846.44,837.45,833.45,834.37,837.17,839.45,835.23,833.73,842.95,846.76,843.41,844.37,842.95,840.92,835.39,823.82,824.84,820.9,819.7,820.1,819.13,819.44,816.53,824.82,816.57,825.58,832.75,835.72],"EUR":[1685.72,1685.72,1688.99,1695.5,1689.95,1691.18,1690.0,1693.42,1708.09,1715.0,1720.62,1706.1,1709.55,1715.79,1731.71,1720.89,1726.62,1744.06,1713.9,1743.05,1707.75,1708.33,1701.2,1718.59,1712.5,1713.43,1724.49,1736.72,1743.98,1733.28,1726.59,1713.39,1701.27,1708.13,1709.47,1700.26,1702.28,1695.59,1680.7,1678.48,1701.09,1720.58,1699.54,1700.84,1736.48,1709.48,1694.51,1704.73,1702.72,1720.03,1721.23,1702.66,1736.58,1728.48,1753.1,1739.75,1728.99,1737.93,1732.81,1733.37,1769.33,1748.14,1752.85,1735.7,1739.84,1757.68,1721.58,1732.22,1727.0,1752.68,1747.46,1738.92,1735.31,1737.89,1739.44,1726.5,1729.6,1729.86,1736.4,1726.84,1726.19,1723.57,1741.97,1722.54,1712.03,1701.14,1724.75,1735.86,1742.49,1751.81,1740.18,1742.92,1752.59,1745.76,1755.18,1746.69,1761.86,1754.22,1745.91,1754.48,1752.05,1758.47,1758.7,1775.09,1777.38,1783.73,1752.01,1754.87,1768.57,1764.73,1750.24,1757.7,1740.63,1746.04,1760.03,1754.92,1749.64,1746.66,1756.47,1758.38,1761.09,1768.2,1768.75,1776.1,1760.49,1753.3,1741.24,1724.0,1719.9,1717.34,1712.88,1704.39,1707.36,1695.96,1691.41,1682.11,1689.48,1672.03,1670.12,1666.16,1668.98,1663.7,1661.16,1655.09,1645.67,1647.07,1646.36,1634.81,1641.28,1633.68,1633.41,1631.07,1631.87,1638.87,1633.59,1637.49,1627.72,1615.49,1610.54,1614.91,1613.68,1608.53,1594.47,1595.23,1588.52,1586.59,1580.35,1573.93,1561.04,1559.23,1556.98,1553.52,1560.81,1554.09,1561.44,1569.17,1584.31,1588.6,1587.1,1556.93,1538.04,1546.46,1540.29,1536.14,1528.67,1524.1,1512.27,1500.04,1498.43,1490.42,1500.96,1495.48,1512.14,1505.17,1493.48,1491.14,1488.6,1486.4,1483.81,1477.87,1473.81,1490.51,1494.0,1492.72,1499.91,1500.53,1506.14,1505.86,1513.65,1521.43,1500.47,1483.47,1472.97,1470.14,1468.63,1471.94,1460.68,1459.62,1467.69,1468.8,1472.72,1475.06,1472.94,1466.9,1451.87,1438.69,1437.23,1428.93,1425.78,1429.56,1430.37,1437.48,1420.29,1436.42,1419.42,1437.68,1441.17,1448.31],"CNH":[204.76,204.76,206.92,207.52,207.26,207.47,207.26,208.44,210.64,211.25,211.83,211.18,211.63,211.87,212.48,211.43,211.26,210.93,207.21,208.18,205.78,205.46,206.79,209.87,208.9,209.23,210.86,211.82,211.4,210.84,210.66,209.26,208.96,210.24,210.04,209.58,209.8,209.27,207.91,209.51,212.82,213.71,212.7,213.29,215.67,213.94,213.8,215.16,216.22,216.97,216.74,215.99,217.25,217.13,218.26,217.53,217.17,218.1,217.91,218.7,221.35,219.24,220.93,219.26,219.11,219.25,216.32,216.67,216.59,218.0,217.55,216.06,216.01,216.81,216.4,215.96,216.72,216.83,216.83,215.4,215.76,215.9,217.14,215.76,213.76,213.49,215.33,216.91,218.74,220.28,219.94,220.47,220.76,221.08,221.48,221.01,221.97,222.12,221.57,222.18,221.9,224.0,224.45,225.57,228.02,228.23,224.07,224.84,225.3,224.64,223.85,223.78,223.98,225.09,226.42,226.84,226.82,226.04,227.17,227.66,226.97,227.81,229.19,228.74,227.41,225.86,224.34,222.12,221.37,222.43,222.05,219.93,220.23,219.26,218.78,218.31,218.8,216.71,216.07,216.66,216.7,214.41,213.56,212.63,211.7,211.69,211.23,210.22,210.32,209.77,209.83,209.75,209.75,209.61,209.24,207.82,207.38,205.55,205.25,205.63,205.9,205.4,205.05,204.54,204.08,203.79,202.22,201.9,200.6,199.72,199.65,199.42,200.59,200.54,201.8,204.14,205.49,206.76,207.0,203.28,201.73,202.2,202.51,202.19,202.55,202.69,200.31,199.71,199.58,199.34,200.23,199.94,201.61,201.03,199.41,198.85,198.66,198.37,198.29,198.43,198.69,200.21,200.39,200.93,202.09,201.41,200.52,201.34,203.43,203.67,201.74,200.37,199.98,199.78,200.12,200.79,199.59,199.65,200.62,201.76,201.7,201.57,201.43,201.24,199.92,199.28,199.06,198.33,197.55,197.2,197.5,197.62,197.73,199.39,197.57,199.48,200.82,200.75],"GBP":[1932.31,1933.31,1940.2,1958.61,1951.98,1949.19,1947.63,1950.57,1971.26,1977.23,1985.98,1966.46,1971.4,1977.79,1985.46,1977.9,1983.44,2007.06,1973.53,2004.27,1971.83,1970.62,1963.18,1991.76,1984.99,1980.82,1981.0,1999.61,2005.21,1987.21,1981.18,1966.13,1947.9,1953.8,1955.6,1945.91,1951.18,1946.12,1920.58,1924.51,1956.13,1977.23,1955.28,1963.67,2005.91,1975.69,1964.49,1975.46,1972.17,1991.48,1992.55,1970.36,2013.87,1993.08,2027.54,2009.97,1998.5,2008.82,1996.65,1993.37,2025.23,2006.88,2008.92,1988.52,1994.7,2015.12,1977.83,1988.97,1981.38,2013.32,2010.11,1999.0,1992.58,1996.59,1997.45,1986.02,1994.91,1993.7,2004.36,1994.06,1992.2,1989.56,2017.69,1995.17,1980.74,1965.62,1992.37,2004.61,2009.82,2022.42,1997.52,1997.66,2019.67,2014.94,2028.51,2019.58,2043.41,2028.2,2016.35,2024.4,2021.8,2034.13,2034.01,2052.07,2056.59,2063.11,2030.78,2032.78,2049.62,2045.01,2025.59,2032.55,2011.8,2011.73,2027.74,2034.73,2029.18,2025.1,2038.1,2037.88,2044.11,2052.79,2064.17,2073.79,2055.11,2052.54,2038.39,2021.83,2017.51,2015.52,2008.97,1998.5,2015.69,1995.57,1990.03,1973.62,1980.19,1956.43,1956.63,1947.37,1947.26,1939.44,1940.15,1934.14,1920.36,1921.14,1918.78,1908.71,1915.86,1911.79,1911.74,1909.75,1908.7,1917.03,1909.93,1908.24,1899.77,1887.78,1882.52,1887.79,1882.57,1876.72,1863.09,1860.54,1851.89,1846.29,1838.79,1831.82,1818.48,1816.12,1813.06,1807.91,1820.8,1816.76,1823.37,1830.92,1844.08,1852.63,1850.88,1814.51,1788.09,1802.54,1796.76,1798.2,1794.13,1796.07,1782.83,1770.02,1770.64,1764.12,1776.63,1767.69,1789.66,1788.61,1772.49,1776.0,1775.04,1775.56,1770.26,1764.55,1762.11,1780.55,1787.23,1790.64,1797.41,1798.55,1806.39,1805.46,1814.09,1822.26,1792.97,1775.2,1763.5,1762.42,1760.4,1767.95,1750.2,1741.55,1750.73,1755.16,1761.46,1762.79,1759.68,1756.71,1739.61,1724.43,1725.72,1713.67,1710.84,1709.43,1713.49,1722.27,1703.8,1720.3,1697.8,1715.64,1723.28,1726.52]}};
+// ===== 해외출장비 원화환산 계산기 화면 =====
+const YGD_APP = 'yageun-tripfx';
+const PUBLIC_URL = 'https://yageun-jeno.github.io/';   // 로그인 없이 누구나 여는 공개 주소
+const TF_MAX_ROWS = 1000, TF_MAX_EXTRA = 10;
+let TF_UID = 1;
+const TF_BLANK = () => ({ id: 't' + (TF_UID++), date: '', code: '', amt: '', acct: '', memo: '', pay: '', up: false });
+// 견본(가짜 자료) — 엑셀 배포본 ver.1.0.3 견본과 같음
+const TF_SAMPLE = [
+  ['2026.02.20', 0, 1856400, 812, '항공권(인천-LA)', '이체', 1], ['2026.03.09', 1, 86.5, 812, '현지 교통비', '현금', 1],
+  ['2026.03.09', 1, 42.3, 812, '출장 식대', '현금', 1], ['2026.03.10', 1, 318.75, 813, '거래처 식사', '현금', 1],
+  ['2026.3.12', 1, 57.8, 812, '출장 식대', '현금', 1], ['2026.03.12', 1, -10.5, 812, '현지 교통비 환불', '현금', 1],
+  ['2026.03.14', 1, 64, 812, '공항 교통비', '현금', 1], ['2026.03.14', 0, 1734820, 812, '숙박비(카드 청구)', '카드', 1],
+  ['2026.05.18', 2, 12400, 812, '현지 교통비', '현금', 1], ['2026.05.18', 2, 3850, 812, '출장 식대', '현금', 1],
+  ['2026.05.19', 2, 28600, 813, '거래처 식사', '현금', 1], ['2026.05.20', 2, 2180, 830, '소모품', '현금', 1],
+  ['2026.07.06', 3, 125, 812, '현지 교통비', '현금', 0], ['2026.07.07', 3, 38.9, 812, '출장 식대', '현금', 0],
+  ['2026.07.08', 3, 19.99, 830, '소모품', '현금', 0], ['2026.07.08', 0, 33000, 814, '로밍 요금', '카드', 0],
+  ['2026.07.09', 3, 212.4, 813, '거래처 식사', '현금', 0], ['2026.09.14', 4, 520, 812, '현지 교통비', '현금', 0],
+  ['2026.09.15', 4, 268, 812, '출장 식대', '현금', 0], ['2026.09.15', 4, 1380, 813, '거래처 식사', '현금', 0],
+  ['2026.11.23', 5, 64.2, 812, '현지 교통비', '현금', 0], ['2026.11.24', 5, 27.5, 812, '출장 식대', '현금', 0],
+  ['2026.11.25', 5, 145, 813, '거래처 식사', '현금', 0], ['2026.11.26', 0, 1286000, 812, '숙박비(카드 청구)', '카드', 0]
+];
+function tfSnapRates(j) {
+  const out = {};
+  (j.currencies || []).forEach((c) => { const m = {}; (j.dates || []).forEach((d, i) => { const v = j.rates && j.rates[c.code] ? j.rates[c.code][i] : null; if (v > 0) m[d] = v; }); out[c.code] = m; });
+  return out;
+}
+const tfAmtTxt = (v) => (v == null || v === '' ? '' : String(v));
+const tfShowRate = (h) => (typeof h === 'number' ? tfFmt(h, 2) : h);
+const tfDateIn = (v) => { const y = tfYmd(v); return y.length === 8 ? tfDot(y) : String(v == null ? '' : v); };
+const tfHourKey = () => { const d = new Date(); return d.getUTCFullYear() + '' + (d.getUTCMonth() + 1) + d.getUTCDate() + d.getUTCHours(); };
+const TF_BD = '<border><left style="thin"><color rgb="FF000000"/></left><right style="thin"><color rgb="FF000000"/></right><top style="thin"><color rgb="FF000000"/></top><bottom style="thin"><color rgb="FF000000"/></bottom><diagonal/></border>';
+const TFX = (k, o) => ({ k: 'tf_' + k, font: `<font>${o.b ? '<b/>' : ''}<sz val="${o.sz || 10}"/>${o.col ? `<color rgb="FF${o.col}"/>` : ''}<name val="맑은 고딕"/><family val="2"/></font>`,
+  fill: o.fill ? `<fill><patternFill patternType="solid"><fgColor rgb="FF${o.fill}"/><bgColor indexed="64"/></patternFill></fill>` : '',
+  border: o.bd === false ? '' : TF_BD, nf: o.nf || 'General', al: `<alignment horizontal="${o.h || 'center'}" vertical="center"${o.wrap ? ' wrapText="1"' : ''}/>` });
+const TFS = {
+  title: TFX('title', { b: 1, sz: 14, h: 'left', bd: false }), note: TFX('note', { sz: 9, col: '555555', h: 'left', bd: false }),
+  th: TFX('th', { b: 1, fill: 'F2F2F2', wrap: 1 }), td: TFX('td', {}), tdL: TFX('tdL', { h: 'left' }),
+  inp: TFX('inp', { fill: 'FFFFCC' }), inpL: TFX('inpL', { fill: 'FFFFCC', h: 'left' }), inpN: TFX('inpN', { fill: 'FFFFCC', h: 'right', nf: '#,##0.00' }),
+  fx: TFX('fx', { h: 'right', nf: '#,##0.00' }), krw: TFX('krw', { h: 'right', nf: '#,##0' }), red: TFX('red', { b: 1, col: 'C00000' }),
+  sum: TFX('sum', { b: 1, fill: 'FDF6EA' }), sumK: TFX('sumK', { b: 1, fill: 'FDF6EA', h: 'right', nf: '#,##0' }),
+  dup: TFX('dup', { fill: 'F8CBAD' }), dupN: TFX('dupN', { fill: 'F8CBAD', h: 'right', nf: '#,##0.00' }), dupL: TFX('dupL', { fill: 'F8CBAD', h: 'left' })
+};
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { rows: [TF_BLANK(), TF_BLANK(), TF_BLANK()], extra: [], user: {}, sym: {},
+      auto: { mode: 'snap', last: TF_SNAPSHOT.last_date, updated: TF_SNAPSHOT.updated, rates: tfSnapRates(TF_SNAPSHOT), err: '' },
+      showPaste: false, paste: '', rateOpen: -1, ratePaste: '', nc: { name: '', code: '', unit: '1', sym: '' }, expMsg: '', rateMsg: '', dlMode: '' };
+    setTimeout(() => { this.loadAuto(false); saveMode().then((m) => { if (m !== this.state.dlMode) this.setState({ dlMode: m }); }); }, 0);
+  }
+  // ---- 자동 환율표(서울외국환중개 매매기준율, GitHub Actions 수집) ----
+  async loadAuto(manual) {
+    if (manual) this.setState({ rateMsg: '자동 환율표를 불러오는 중입니다…' });
+    try {
+      if (typeof fetch !== 'function') throw new Error('fetch');
+      const ctl = typeof AbortController === 'function' ? new AbortController() : null;
+      const t = setTimeout(() => { try { ctl && ctl.abort(); } catch (e) {} }, 8000);
+      const res = await fetch(TF_AUTO_URL + '?t=' + tfHourKey(), ctl ? { signal: ctl.signal, cache: 'no-store' } : {});
+      clearTimeout(t);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const j = await res.json();
+      if (!j || !Array.isArray(j.dates) || !j.rates || !j.last_date) throw new Error('형식');
+      const better = j.last_date >= TF_SNAPSHOT.last_date;
+      const auto = better ? { mode: 'live', last: j.last_date, updated: j.updated || '', rates: tfSnapRates(j), err: '' } : { ...this.state.auto, err: '' };
+      this.setState({ auto, rateMsg: manual ? '자동 환율표를 불러왔습니다 · 마지막 고시일 ' + tfDot(auto.last.replace(/-/g, '')) : this.state.rateMsg });
+    } catch (e) {
+      this.setState({ auto: { ...this.state.auto, err: '불러오지 못함' }, rateMsg: manual ? '자동 환율표를 불러오지 못했습니다. 이 화면에 들어 있는 환율표(마지막 고시일 ' + tfDot(TF_SNAPSHOT.last_date.replace(/-/g, '')) + ')를 씁니다. 그 뒤 날짜는 서울외국환중개 파일을 올리거나 직접 넣으세요.' : this.state.rateMsg });
+    }
+  }
+  // 계산용 통화 목록: 기본 5개(자동 + 직접) + 추가 통화
+  curList() {
+    const S = this.state, A = S.auto.rates || {};
+    let conflicts = 0;
+    const base = TF_BASE.map((b) => {
+      const u = S.user[b.code] || {}, a = A[b.code] || {};
+      Object.keys(u).forEach((d) => { if (a[d] != null && Math.abs(a[d] - u[d]) > 1e-9) conflicts++; });
+      return { ...b, sym: S.sym[b.code] != null ? S.sym[b.code] : b.sym, rates: Object.assign({}, u, a), auto: a, user: u };
+    });
+    const extra = S.extra.map((x) => ({ ...x, rates: x.rates || {}, auto: {}, user: x.rates || {} }));
+    return { list: base.concat(extra), conflicts };
+  }
+  setRow(i, k, v) { const rows = this.state.rows.slice(); rows[i] = { ...rows[i], [k]: v }; this.setState({ rows }); }
+  addRates(idx, rates) { // idx: 0~4 기본 통화, 5~ 추가 통화
+    const S = this.state; const n = Object.keys(rates).length;
+    if (idx < 5) { const code = TF_BASE[idx].code; const user = { ...S.user, [code]: { ...(S.user[code] || {}), ...rates } }; this.setState({ user }); }
+    else { const extra = S.extra.slice(); const x = extra[idx - 5]; extra[idx - 5] = { ...x, rates: { ...(x.rates || {}), ...rates } }; this.setState({ extra }); }
+    return n;
+  }
+  // ---- 서울외국환중개 파일 올리기(여러 개) ----
+  async rateFiles(e) {
+    const fl = e && e.target && e.target.files ? Array.prototype.slice.call(e.target.files) : []; if (e && e.target) { try { e.target.value = ''; } catch (_) {} }
+    if (!fl.length) return;
+    const msgs = [];
+    const user = { ...this.state.user }; const extra = this.state.extra.map((x) => ({ ...x, rates: { ...(x.rates || {}) } }));
+    for (const f of fl) {
+      try {
+        const tabs = await tfReadSmbs(new Uint8Array(await f.arrayBuffer()));
+        if (!tabs.length) { msgs.push(f.name + ': 날짜 · 환율 표를 찾지 못함'); continue; }
+        tabs.forEach((t) => {
+          const code = t.code === 'CNY' ? 'CNH' : t.code;
+          const ds = Object.keys(t.rates).sort(); const span = ds.length + '일(' + tfDot(ds[0].replace(/-/g, '')) + '~' + tfDot(ds[ds.length - 1].replace(/-/g, '')) + ')';
+          const bi = TF_BASE.findIndex((b) => b.code === code);
+          if (bi >= 0) { user[code] = { ...(user[code] || {}), ...t.rates }; msgs.push(TF_BASE[bi].name + ' ' + span); return; }
+          let k = extra.findIndex((x) => (code && x.code === code) || (!code && x.name === t.name));
+          if (k < 0) {
+            if (extra.length >= TF_MAX_EXTRA) { msgs.push(f.name + ': 추가 통화는 ' + TF_MAX_EXTRA + '개까지입니다'); return; }
+            extra.push({ name: t.name || code || '추가 통화', code: code || '', unit: t.unit || 1, sym: code ? code + ' ' : '', rates: {} });
+            k = extra.length - 1; msgs.push((t.name || code) + ' 통화를 국가코드 ' + (k + 6) + '번으로 추가');
+          }
+          extra[k].rates = { ...extra[k].rates, ...t.rates }; msgs.push(extra[k].name + ' ' + span);
+        });
+      } catch (err) { msgs.push(f.name + ': 읽지 못함(' + (err && err.message ? err.message : '형식') + ')'); }
+    }
+    this.setState({ user, extra, rateMsg: '올린 환율: ' + msgs.join(' · ') });
+  }
+  // ---- 내려받기(저장용 엑셀) ----
+  sheets() {
+    const S = this.state, C = this.curList(), R = tfCalc(S.rows, C.list);
+    const sh = new XSheet('해외출장비', { freeze: 0, footer: '해외출장비 원화환산' });
+    sh.put(1, 1, '해외출장비 원화환산 (야근의 서식저장소 웹 · 저장용)', TFS.title);
+    sh.put(2, 1, '노란 칸(날짜 ~ 결제수단, 업로드 여부)을 고쳐 다시 올리면 반영됩니다. 환율 · 원화환산은 웹에서 다시 계산합니다. 날짜(업로드서식)는 세무사랑 업로드 양식입니다.', TFS.note);
+    let r = 4;
+    ['국가코드', '국가(통화)', '고시 단위', '기호', '외화 사용금액', '원화환산'].forEach((h, c) => sh.put(r, c + 1, h, TFS.th));
+    const order = R.sum.slice(1).concat([R.sum[0]]);
+    order.forEach((s) => { r++; sh.put(r, 1, s.code, TFS.td); sh.put(r, 2, s.name, TFS.td); sh.put(r, 3, s.unit, TFS.td); sh.put(r, 4, s.sym, TFS.td); sh.put(r, 5, s.fx, TFS.fx); sh.put(r, 6, s.krw, TFS.krw); });
+    r++; sh.box(r, 1, r, 5, '해외출장비 합계', TFS.sum); sh.put(r, 6, R.total, TFS.sumK);
+    if (R.warnN) { r++; sh.put(r, 1, '※ 환율 확인 필요 ' + R.warnN + '건', TFS.red); }
+    r += 2; const H0 = r;
+    ['날짜', '국가코드', '외화 사용금액', '계정코드', '적요', '결제수단', '국가', '환율', '원화환산', '업로드 적요', '날짜(업로드서식)', '업로드 여부'].forEach((h, c) => sh.put(H0, c + 1, h, TFS.th));
+    S.rows.forEach((row, n) => {
+      const o = R.rows[n]; const y = H0 + 1 + n; const d = o.dup;
+      const num = (v) => { const x = tfNum(v); return x == null || Number.isNaN(x) ? (v == null ? '' : String(v)) : x; };
+      sh.put(y, 1, tfDateIn(row.date), d ? TFS.dup : TFS.inp);
+      sh.put(y, 2, row.code === '' || row.code == null ? '' : num(row.code), d ? TFS.dup : TFS.inp);
+      sh.put(y, 3, num(row.amt), d ? TFS.dupN : TFS.inpN);
+      sh.put(y, 4, num(row.acct), d ? TFS.dup : TFS.inp);
+      sh.put(y, 5, row.memo || '', d ? TFS.dupL : TFS.inpL);
+      sh.put(y, 6, row.pay || '', d ? TFS.dup : TFS.inp);
+      sh.put(y, 7, o.g, o.g === '코드 확인' ? TFS.red : TFS.td);
+      sh.put(y, 8, o.h, typeof o.h === 'number' ? TFS.fx : TFS.red);
+      sh.put(y, 9, o.i, TFS.krw); sh.put(y, 10, o.j, TFS.tdL);
+      sh.put(y, 11, o.k, o.k === '날짜 확인' ? TFS.red : TFS.td); sh.put(y, 12, row.up ? 'O' : '', TFS.inp);
+    });
+    [12, 9, 14, 9, 22, 9, 10, 11, 13, 40, 13, 9].forEach((w, c) => sh.w(c + 1, w));
+    sh.list(H0 + 1, 6, H0 + Math.max(1, S.rows.length), 6, TF_PAY); sh.list(H0 + 1, 12, H0 + Math.max(1, S.rows.length), 12, ['O']);
+    // 사용 환율표
+    const rt = new XSheet('매매기준율', { freeze: 4, footer: '해외출장비 원화환산' });
+    rt.put(1, 1, '매매기준율 (서울외국환중개 고시 · ' + (S.auto.mode === 'live' ? '자동 수집' : '내장 환율표') + ' 마지막 고시일 ' + S.auto.last + ' + 직접 넣거나 올린 환율)', TFS.title);
+    rt.put(2, 1, '고시 단위', TFS.th); rt.put(3, 1, '통화 코드', TFS.th); rt.put(4, 1, '날짜', TFS.th);
+    const all = {}; C.list.forEach((c) => Object.keys(c.rates).forEach((dd) => { all[dd] = 1; }));
+    const dates = Object.keys(all).sort();
+    C.list.forEach((c, k) => { rt.put(2, k + 2, c.unit, TFS.td); rt.put(3, k + 2, c.code || '', TFS.td); rt.put(4, k + 2, (k + 1) + ' ' + c.name, TFS.th); rt.w(k + 2, 12); });
+    dates.forEach((dd, n) => { rt.put(5 + n, 1, dd.replace(/-/g, '.'), TFS.td); C.list.forEach((c, k) => { const v = c.rates[dd]; rt.put(5 + n, k + 2, v > 0 ? v : '', TFS.fx); }); });
+    rt.w(1, 12);
+    return [sh, rt];
+  }
+  snapshot() {
+    const S = this.state;
+    return { app: YGD_APP, v: 1, saved: new Date().toISOString(), state: { rows: S.rows.map(({ id, ...r }) => r), extra: S.extra, user: S.user, sym: S.sym } };
+  }
+  async download() {
+    const S = this.state; const say = (t) => this.setState({ expMsg: t });
+    try {
+      const sheets = this.sheets(); sheets.push(new XSheet('_복원데이터', { hidden: true, raw: packState(this.snapshot()) }));
+      const t = new Date(); const ymd = t.getFullYear() + String(t.getMonth() + 1).padStart(2, '0') + String(t.getDate()).padStart(2, '0');
+      const fname = '해외출장비_원화환산_' + ymd + '.xlsx';
+      say(S.dlMode === 'claude' ? '저장 확인 창(Let this artifact download a file?)이 뜨면 [Save file]을 눌러 주세요.' : '엑셀 파일을 만드는 중입니다…');
+      const how = await saveFile(fname, buildBook(sheets));
+      say((how === 'browser' ? fname + ' 을(를) 내려받았습니다. 브라우저의 다운로드 폴더를 확인하세요.' : fname + ' 내려받기를 요청했습니다.') + ' 이 파일을 다시 올리면 이어서 작업할 수 있습니다.');
+    } catch (e) {
+      const c = e && e.code;
+      say(c === 'unavailable' ? '이 화면에서는 내려받을 수 없습니다. 로그인 없이 받으려면 ' + PUBLIC_URL + ' 에서 여세요.' : c === 'declined' ? '내려받기를 취소했습니다.' : c === 'rate_limited' ? '이미 열린 저장 확인 창이 있습니다. 잠시 뒤 다시 눌러 주세요.' : '파일을 만들지 못했습니다' + (e && e.message ? ': ' + e.message : '.'));
+    }
+  }
+  // ---- 불러오기: 이 계산기에서 받은 엑셀(복원 데이터 + 노란 칸) 또는 엑셀 배포본 ver.1.0.3 ----
+  async importFile(e) {
+    const f = e && e.target && e.target.files && e.target.files[0]; if (e && e.target) { try { e.target.value = ''; } catch (_) {} }
+    if (!f) return;
+    const say = (t) => this.setState({ expMsg: t });
+    try {
+      const u8 = new Uint8Array(await f.arrayBuffer());
+      if (!(u8[0] === 0x50 && u8[1] === 0x4B)) { say(f.name + ': 엑셀(.xlsx) 파일이 아닙니다. 이 계산기에서 내려받은 엑셀이나 엑셀 배포본을 올려 주세요.'); return; }
+      const files = await unzipMap(u8);
+      const all = Object.values(files).join('\n'); const parts = {}; let total = 0; const re = /YGD\|(\d+)\|(\d+)\|([A-Za-z0-9+\/=]+)/g; let m;
+      while ((m = re.exec(all))) { parts[+m[1]] = m[3]; total = +m[2]; }
+      let o = null;
+      if (total) { let b64 = ''; for (let i = 0; i < total; i++) { if (parts[i] == null) { b64 = ''; break; } b64 += parts[i]; }
+        if (b64) { const bin = atob(b64); o = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)))); } }
+      if (o && o.app !== YGD_APP) { say(f.name + ': 다른 계산기에서 받은 파일이라 불러올 수 없습니다.'); return; }
+      const patch = { showPaste: false, rateOpen: -1 };
+      const warn = [];
+      if (o) { const st = o.state || {}; patch.extra = Array.isArray(st.extra) ? st.extra.slice(0, TF_MAX_EXTRA) : []; patch.user = st.user && typeof st.user === 'object' ? st.user : {}; patch.sym = st.sym && typeof st.sym === 'object' ? st.sym : {};
+        patch.rows = (st.rows || []).map((r) => ({ ...TF_BLANK(), ...r })); }
+      // 노란 칸 읽기(머리 줄 '날짜 | 국가코드'를 찾아 그 아래)
+      const cells = readSheet(files, '해외출장비');
+      let fromSheet = null;
+      if (cells) {
+        const T = (a) => cellText(cells[a]);
+        const maxR = Object.keys(cells).reduce((mx, k) => Math.max(mx, parseInt(k.replace(/^[A-Z]+/, ''), 10) || 0), 0);
+        let H0 = 0; for (let y = 1; y <= Math.min(maxR, 80); y++) if (T('A' + y) === '날짜' && T('B' + y) === '국가코드') { H0 = y; break; }
+        if (H0) {
+          fromSheet = [];
+          for (let y = H0 + 1; y <= maxR; y++) {
+            const v = ['A', 'B', 'C', 'D', 'E', 'F', 'L'].map((L) => T(L + y));
+            if (!v.some((x) => x)) continue;
+            const a = cells['A' + y]; const date = a && a.num && /^\d+(\.\d+)?$/.test(v[0]) ? tfDateIn(Number(v[0])) : v[0];
+            const nz = (s) => s.replace(/\.0+$/, '');
+            fromSheet.push({ ...TF_BLANK(), date, code: nz(v[1]), amt: v[2], acct: nz(v[3]), memo: v[4], pay: v[5], up: /^o$/i.test(v[6]) });
+          }
+        }
+      }
+      if (fromSheet) patch.rows = fromSheet;
+      if (!o) { // 엑셀 배포본: 매매기준율 시트도 읽음
+        const rc = readSheet(files, '매매기준율');
+        if (!fromSheet || !rc) { say(f.name + ': 이 계산기에서 내려받은 엑셀이나 엑셀 배포본(ver.1.0.3)이 아니라 불러올 수 없습니다.'); return; }
+        const T = (a) => cellText(rc[a]); const user = {}; let cnt = 0;
+        TF_BASE.forEach((b, k) => { const col = 'CDEFG'[k]; if (T(col + '6') && T(col + '6') !== b.name) warn.push('매매기준율 ' + col + '열 "' + T(col + '6') + '"을 ' + b.name + '(으)로 읽음'); user[b.code] = {}; });
+        const maxR = Object.keys(rc).reduce((mx, k) => Math.max(mx, parseInt(k.replace(/^[A-Z]+/, ''), 10) || 0), 0);
+        for (let y = 7; y <= maxR; y++) { const b = rc['B' + y]; const ymd = tfYmd(b && b.num ? Number(T('B' + y)) : T('B' + y)); if (ymd.length !== 8) continue;
+          TF_BASE.forEach((bb, k) => { const v = tfNum(T('CDEFG'[k] + y)); if (v > 0) { user[bb.code][tfIso(ymd)] = v; cnt++; } }); }
+        patch.user = user; patch.extra = []; patch.sym = {};
+        warn.unshift('엑셀 배포본에서 환율 ' + cnt + '개를 읽음(자동표와 겹치는 날은 자동표 값)');
+      }
+      patch.rows = (patch.rows && patch.rows.length ? patch.rows : [TF_BLANK()]).slice(0, TF_MAX_ROWS);
+      patch.expMsg = f.name + ' 불러옴 · ' + patch.rows.filter((r) => r.amt !== '' || r.date !== '').length + '줄' + (fromSheet && o ? ' · 엑셀 노란 칸 반영' : '') + (warn.length ? ' · ' + warn.join(' · ') : '');
+      this.setState(patch);
+    } catch (err) { say(f.name + '을(를) 읽지 못했습니다. 이 계산기에서 내려받은 엑셀 파일인지 확인해 주세요.'); }
+  }
+  renderVals() {
+    const S = this.state; const C = this.curList(); const R = tfCalc(S.rows, C.list);
+    const nCur = C.list.length;
+    const codeOpts = [{ v: '', label: '—' }, { v: '0', label: '0 원화' }].concat(C.list.map((c, k) => ({ v: String(k + 1), label: (k + 1) + ' ' + c.name })));
+    const payOpts = [{ v: '', label: '—' }].concat(TF_PAY.map((p) => ({ v: p, label: p })));
+    const rowsV = S.rows.map((r, i) => {
+      const o = R.rows[i];
+      const codeOk = r.code === '' || r.code == null || codeOpts.some((x) => x.v === String(r.code));
+      return {
+        no: String(i + 1), date: r.date, code: codeOk ? String(r.code == null ? '' : r.code) : '', amt: tfAmtTxt(r.amt), acct: tfAmtTxt(r.acct), memo: r.memo || '', pay: TF_PAY.indexOf(r.pay) >= 0 ? r.pay : '',
+        bg: o.dup ? '#F8CBAD' : '#FFFFFF', inBg: o.dup ? '#F8CBAD' : '#FFFFCC',
+        g: o.g, gCls: o.g === '코드 확인' ? 'red' : '', h: tfShowRate(o.h), hCls: o.h !== '' && typeof o.h !== 'number' ? 'red' : '',
+        i: typeof o.i === 'number' ? tfFmt(o.i, 0) : '', j: o.j, k: o.k, kCls: o.k === '날짜 확인' ? 'red' : '',
+        upTxt: r.up ? 'O' : '', upP: r.up ? 'true' : 'false', upBg: r.up ? '#E3A04A' : '#FFFFCC',
+        onDate: (e) => this.setRow(i, 'date', e.target.value), onCode: (e) => this.setRow(i, 'code', e.target.value),
+        onAmt: (e) => this.setRow(i, 'amt', e.target.value.replace(/[^\d.,\-]/g, '')), onAcct: (e) => this.setRow(i, 'acct', e.target.value),
+        onMemo: (e) => this.setRow(i, 'memo', e.target.value), onPay: (e) => this.setRow(i, 'pay', e.target.value),
+        toggleUp: () => this.setRow(i, 'up', !r.up),
+        del: () => { const next = S.rows.filter((_, k) => k !== i); this.setState({ rows: next.length ? next : [TF_BLANK()] }); }
+      };
+    });
+    const order = R.sum.slice(1).concat([R.sum[0]]);
+    const sumV = order.map((s) => ({ code: String(s.code), name: s.name, unit: String(s.unit), sym: s.sym, fx: tfFmt(s.fx, s.code === 0 ? 0 : 2), krw: tfFmt(s.krw, 0),
+      symEdit: s.code > 0, symFix: s.code === 0,
+      onSym: (e) => { const v = e.target.value.slice(0, 6); if (s.code <= 5) this.setState({ sym: { ...S.sym, [TF_BASE[s.code - 1].code]: v } }); else { const extra = S.extra.slice(); extra[s.code - 6] = { ...extra[s.code - 6], sym: v }; this.setState({ extra }); } } }));
+    const fd = (iso) => tfDot(iso.replace(/-/g, ''));
+    const curV = C.list.map((c, k) => {
+      const ds = Object.keys(c.rates).sort(); const na = Object.keys(c.auto).length; const nu = Object.keys(c.user).filter((d) => c.auto[d] == null).length;
+      const info = ds.length ? fd(ds[0]) + ' ~ ' + fd(ds[ds.length - 1]) + ' · ' + ds.length + '일' + (k < 5 ? ' (자동 ' + na + ' · 직접 ' + nu + ')' : ' (직접)') : '환율 없음 — 파일을 올리거나 직접 넣으세요';
+      return { no: String(k + 1), name: c.name, iso: c.code || '', unit: String(c.unit), info, bg: S.rateOpen === k ? '#FFF7E6' : '#FFFFFF', isOpen: S.rateOpen === k ? 'true' : 'false',
+        openTxt: S.rateOpen === k ? '닫기' : '환율 보기 · 입력', open: () => this.setState({ rateOpen: S.rateOpen === k ? -1 : k, ratePaste: '' }),
+        canDel: k >= 5, del: () => { const used = S.rows.some((r) => String(r.code) === String(k + 1)); const extra = S.extra.filter((_, n) => n !== k - 5);
+          const rows = S.rows.map((r) => { const cn = Number(r.code); return cn > k + 1 ? { ...r, code: String(cn - 1) } : r; });
+          this.setState({ extra, rows, rateOpen: -1, rateMsg: c.name + ' 통화를 지웠습니다' + (used ? '. 이 통화를 쓰던 줄은 국가코드를 다시 고르세요(코드 확인).' : '.') }); } };
+    });
+    let rp = { title: '', sub: '', list: [], more: '' };
+    const ro = S.rateOpen;
+    if (ro >= 0 && ro < nCur) {
+      const c = C.list[ro]; const ds = Object.keys(c.rates).sort().reverse();
+      const userOnly = (d) => c.user[d] != null && (ro >= 5 || c.auto[d] == null);
+      const delRate = (d) => { if (ro < 5) { const code = TF_BASE[ro].code; const u = { ...(S.user[code] || {}) }; delete u[d]; this.setState({ user: { ...S.user, [code]: u } }); }
+        else { const extra = S.extra.slice(); const r2 = { ...(extra[ro - 5].rates || {}) }; delete r2[d]; extra[ro - 5] = { ...extra[ro - 5], rates: r2 }; this.setState({ extra }); } };
+      rp = { title: (ro + 1) + ' ' + c.name + (c.code ? ' (' + c.code + ')' : '') + ' 환율', sub: '고시 단위 ' + c.unit + (c.unit === 100 ? ' — 환율은 100단위당 원화로 넣습니다' : '') + ' · 최근 날짜부터 30개를 보여 줍니다.',
+        list: ds.slice(0, 30).map((d) => ({ d: fd(d), v: tfFmt(c.rates[d], 2), src: c.auto[d] != null ? '자동(서울외국환중개)' : '직접 · 파일', canDel: userOnly(d), del: () => delRate(d) })),
+        more: ds.length > 30 ? '전체 ' + ds.length + '일 중 30일만 표시' : '' };
+    }
+    const a = S.auto; const last = a.last ? fd(a.last) : '';
+    const autoTitle = a.mode === 'live' ? '자동 수집 · ' + last + '까지' : '내장 환율표 · ' + last + '까지';
+    const upd = a.updated ? String(a.updated).replace('T', ' ').slice(0, 16) : '';
+    const autoSub = a.mode === 'live' ? '서울외국환중개 매매기준율(미국 · 일본 · 유로 · 중국 · 영국), ' + upd + ' 수집' + (C.conflicts ? ' · 직접 넣은 환율 중 ' + C.conflicts + '개가 자동값과 달라 자동값을 씀' : '')
+      : (a.err ? '최신 자동 환율표를 불러오지 못해 이 화면에 들어 있는 표를 씁니다.' : '최신 자동 환율표를 확인하는 중입니다…');
+    const filled = S.rows.filter((r) => r.amt !== '' && r.amt != null).length;
+    return {
+      totalShow: tfFmt(R.total, 0) + '원', rowCountText: '입력 ' + filled + '줄 · 원화환산된 줄 ' + R.rows.filter((o) => typeof o.i === 'number').length + '줄',
+      warnShow: R.warnN + '건', warnFg: R.warnN ? '#C00000' : '#1B2230', dupShow: R.dupN + '줄', dupFg: R.dupN ? '#B4570B' : '#1B2230',
+      autoTitle, autoSub, hasMsg: !!S.expMsg, expMsg: S.expMsg, hasRateMsg: !!S.rateMsg, rateMsg: S.rateMsg,
+      rowsV, codeOpts, payOpts, sumV, curV, rp, rateOpenOn: ro >= 0 && ro < nCur,
+      showPaste: S.showPaste, pasteOpen: S.showPaste ? 'true' : 'false', paste: S.paste,
+      onPaste: (e) => this.setState({ paste: e.target.value }),
+      togglePaste: () => this.setState({ showPaste: !S.showPaste }),
+      applyPaste: () => { const add = tfPasteRows(S.paste).map((r) => ({ ...TF_BLANK(), ...r }));
+        if (!add.length) { this.setState({ expMsg: '붙여 넣은 줄이 없습니다.' }); return; }
+        const keep = S.rows.filter((r) => r.date !== '' || r.amt !== '' || r.memo !== '');
+        const rows = keep.concat(add).slice(0, TF_MAX_ROWS);
+        this.setState({ rows, paste: '', showPaste: false, expMsg: add.length + '줄을 붙여 넣었습니다' + (keep.length + add.length > TF_MAX_ROWS ? ' (' + TF_MAX_ROWS + '줄까지만)' : '') + '.' }); },
+      addRow: () => { if (S.rows.length < TF_MAX_ROWS) this.setState({ rows: S.rows.concat([TF_BLANK()]) }); },
+      add10: () => { const n = Math.min(10, TF_MAX_ROWS - S.rows.length); if (n > 0) this.setState({ rows: S.rows.concat(Array.from({ length: n }, TF_BLANK)) }); },
+      loadSample: () => this.setState({ rows: TF_SAMPLE.map(([date, code, amt, acct, memo, pay, up]) => ({ ...TF_BLANK(), date, code: String(code), amt: String(amt), acct: String(acct), memo, pay, up: !!up })), expMsg: '예시(가짜 자료) 24줄을 불러왔습니다.' }),
+      clearAll: () => this.setState({ rows: [TF_BLANK(), TF_BLANK(), TF_BLANK()], expMsg: '', showPaste: false, paste: '' }),
+      onRateFiles: (e) => this.rateFiles(e), reloadAuto: () => this.loadAuto(true),
+      ratePaste: S.ratePaste, onRatePaste: (e) => this.setState({ ratePaste: e.target.value }),
+      applyRatePaste: () => { const p = tfPasteRates(S.ratePaste); const n = Object.keys(p.rates).length;
+        if (!n) { this.setState({ rateMsg: '넣을 환율을 찾지 못했습니다. 날짜와 환율을 한 줄에 하나씩 넣어 주세요.' }); return; }
+        this.addRates(ro, p.rates); this.setState({ ratePaste: '', rateMsg: C.list[ro].name + ' 환율 ' + n + '개를 넣었습니다' + (p.bad ? ' (읽지 못한 줄 ' + p.bad + '개)' : '') + '.' }); },
+      clearUserRates: () => { if (ro < 0) return; if (ro < 5) { const user = { ...S.user }; delete user[TF_BASE[ro].code]; this.setState({ user, rateMsg: C.list[ro].name + '에 직접 넣은 환율을 지웠습니다.' }); }
+        else { const extra = S.extra.slice(); extra[ro - 5] = { ...extra[ro - 5], rates: {} }; this.setState({ extra, rateMsg: C.list[ro].name + ' 환율을 지웠습니다.' }); } },
+      closeRate: () => this.setState({ rateOpen: -1 }),
+      nc: S.nc, onNcName: (e) => this.setState({ nc: { ...S.nc, name: e.target.value } }), onNcCode: (e) => this.setState({ nc: { ...S.nc, code: e.target.value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 3) } }),
+      onNcUnit: (e) => this.setState({ nc: { ...S.nc, unit: e.target.value } }), onNcSym: (e) => this.setState({ nc: { ...S.nc, sym: e.target.value.slice(0, 6) } }),
+      addCur: () => { const nm = S.nc.name.trim(); if (!nm) { this.setState({ rateMsg: '추가할 국가(통화) 이름을 넣어 주세요.' }); return; }
+        if (S.extra.length >= TF_MAX_EXTRA) { this.setState({ rateMsg: '추가 통화는 ' + TF_MAX_EXTRA + '개까지입니다.' }); return; }
+        if (TF_BASE.some((b) => b.code === S.nc.code) || S.extra.some((x) => (S.nc.code && x.code === S.nc.code) || x.name === nm)) { this.setState({ rateMsg: '이미 있는 통화입니다.' }); return; }
+        const extra = S.extra.concat([{ name: nm, code: S.nc.code, unit: Number(S.nc.unit) || 1, sym: S.nc.sym || (S.nc.code ? S.nc.code + ' ' : ''), rates: {} }]);
+        this.setState({ extra, nc: { name: '', code: '', unit: '1', sym: '' }, rateOpen: 4 + extra.length, rateMsg: nm + ' 통화를 국가코드 ' + (5 + extra.length) + '번으로 추가했습니다. 환율을 붙여 넣거나 서울외국환중개 파일을 올려 주세요.' }); },
+      download: () => this.download(), onImport: (e) => this.importFile(e),
+      dlCanSave: S.dlMode !== 'none', dlNoSave: S.dlMode === 'none', publicUrl: PUBLIC_URL + 'trip-fx-calc.html'
+    };
+  }
+}
+
+</script>
+<script>DCStart(Component, {});</script>
+</body>
+</html>

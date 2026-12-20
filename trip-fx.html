@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="yageun-templates beta">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%231B2230%22/%3E%3Cpath d=%22M9 6h10l5 5v15H9z%22 fill=%22none%22 stroke=%22%23E3A04A%22 stroke-width=%222%22/%3E%3C/svg%3E">
+<title>해외출장비 원화환산 · 야근의 서식저장소 (BETA)</title>
+<meta name="claude:search" content="해외출장비 원화환산 안내 화면입니다. 왼쪽 메뉴의 계산하러 가기와, 무엇을 하나요 · 환산 기준 표 · 환율표 · 계산기로 할 수 있는 것 카드가 있습니다.">
+<meta name="description" content="해외출장비 원화환산 안내: 사용일 매매기준율(서울외국환중개) 환산 기준, 고시 단위, 원 미만 처리, 환율표와 세무사랑 업로드 적요 · 날짜를 설명하고 계산기로 이어집니다. (베타)">
+<script>
+/* 방문자 수(TODAY · TOTAL) — 공개 주소(yageun-jeno.github.io)에서만 셉니다.
+   - GitHub Pages는 숫자를 저장할 곳이 없어 무료 카운터 Abacus(abacus.jasoncameron.dev)를 씁니다.
+   - 같은 브라우저는 한국 시간 하루 한 번만 셉니다(그 날 처음 연 페이지에서 +1, 그다음은 읽기만).
+   - TOTAL = 하루 방문자 수의 누적, TODAY = 오늘(한국 시간 0시부터) 방문자 수. 키는 total, d20261218 처럼 날짜별.
+   - 주소 뒤 ?nocount 로 한 번 열면 그 브라우저는 이후 세지 않습니다(관리자 본인용). ?count 로 되돌립니다.
+   - 계산 입력값은 보내지 않습니다. 실패하면 null(허브는 칸을 숨김).
+   결과: window.YG_VISITS = Promise<{ today, total } | null> */
+(function () {
+  var HOST = 'yageun-jeno.github.io';
+  var API = 'https://abacus.jasoncameron.dev';
+  var NS = 'yageunjenohub';
+  function done(v) { window.YG_VISITS = Promise.resolve(v); }
+  try {
+    if (location.hostname !== HOST || typeof fetch !== 'function' || typeof Promise !== 'function') return done(null);
+  } catch (e) { return done(null); }
+
+  var day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, '');
+  function getMark(k) {
+    try { return window.localStorage.getItem(k); } catch (e) {}
+    var m = document.cookie.match(new RegExp('(?:^|; )' + k + '=([^;]*)'));
+    return m ? m[1] : null;
+  }
+  function setMark(k, v) {
+    try { if (v === null) window.localStorage.removeItem(k); else window.localStorage.setItem(k, v); return; } catch (e) {}
+    try { document.cookie = k + '=' + (v === null ? '' : v) + '; path=/; max-age=' + (v === null ? 0 : 400 * 86400) + '; SameSite=Lax'; } catch (e) {}
+  }
+  try {
+    var q = location.search || '';
+    if (/[?&]nocount(?:[=&]|$)/.test(q)) setMark('yg-nocount', '1');
+    else if (/[?&]count(?:[=&]|$)/.test(q)) setMark('yg-nocount', null);
+  } catch (e) {}
+
+  var hit = getMark('yg-nocount') !== '1' && getMark('yg-visit-day') !== day;
+  if (hit) setMark('yg-visit-day', day);   // 보내기 전에 표시: 다시 열어도 두 번 세지 않음
+  function call(key) {
+    var ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, 6000) : 0;
+    return fetch(API + '/' + (hit ? 'hit' : 'get') + '/' + NS + '/' + key, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', signal: ctl ? ctl.signal : undefined })
+      .then(function (r) {
+        clearTimeout(timer);
+        if (r.status === 404) return 0;               // 아직 아무도 안 센 날
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json().then(function (j) { var n = Number(j && j.value); if (!isFinite(n) || n < 0) throw new Error('bad'); return n; });
+      });
+  }
+  window.YG_VISITS = Promise.all([call('d' + day), call('total')])
+    .then(function (v) { return { today: v[0], total: v[1] }; })
+    .catch(function () { return null; });
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EF;word-break:keep-all}
+a{color:#1B2230}a:hover{color:#9A5512}
+button{font-family:inherit}
+.card{background:#FFFFFF;border:1px solid #E3DED3;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.card h2{margin:0;font-family:'IBM Plex Sans KR',sans-serif;font-size:22px}
+.card h3{margin:0;font-family:'IBM Plex Sans KR',sans-serif;font-size:19px}
+.card p{margin:0;font-size:15px;line-height:1.8;color:#3F4654}
+.card ul,.card ol{margin:0;padding-left:20px;font-size:15px;line-height:1.8;color:#3F4654}
+.card li+li{margin-top:4px}
+.note{padding:12px 14px;border-radius:8px;background:#FBEBD3;font-size:14px !important;line-height:1.6 !important;color:#5B3A0C !important}
+.tw{overflow-x:auto}
+.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;color:#1B2230}
+.t th,.t td{padding:10px 12px;border-bottom:1px solid #E3DED3;text-align:left;vertical-align:top;line-height:1.6}
+.t thead th{font-size:13px;font-weight:500;color:#4B5563;background:#F6F4EF}
+.t tbody th{font-weight:700;white-space:nowrap}
+.t .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
+</style>
+
+</head>
+<body>
+
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div style="min-height: 100vh; background: #F6F4EF; color: #1B2230; font-family: 'Noto Sans KR', system-ui, sans-serif">
+
+<div style="background: #1B2230; color: #F6F4EF">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+    <a href="index.html#list" aria-label="야근의 서식저장소 · 서식 목록으로" style="display: flex; align-items: center; gap: 12px; color: #F6F4EF; text-decoration: none">
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="#E3A04A" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h11l5 5v19H8z"></path><path d="M19 4v5h5"></path><path d="M12 15h8M12 19h8M12 23h5"></path></svg>
+      <span style="font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 17px">야근의 서식저장소</span>
+      <span style="flex: none; padding: 2px 8px; border-radius: 999px; border: 1px solid #E3A04A; color: #E3A04A; font-size: 11px; font-weight: 700; letter-spacing: 0.06em">BETA</span>
+    </a>
+    <a href="index.html#list" style="color: #F6F4EF; font-size: 14px; text-decoration: none">서식 목록으로</a>
+  </div>
+  <div style="max-width: 1200px; margin: 0 auto; padding: 24px 32px 40px; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+      <span style="font-size: 13px; font-weight: 500; padding: 4px 10px; border-radius: 6px; background: #262F40; color: #E5E7EB">회계</span>
+      <span style="font-size: 13px; color: #AEB6C2">서울외국환중개 고시 매매기준율 · 세무사랑 업로드</span>
+    </div>
+    <h1 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 36px; line-height: 1.3">해외출장비 원화환산</h1>
+    <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #D5D9E0">환산 기준을 보고, 왼쪽 메뉴의 '계산하러 가기'를 누르면 계산기가 열립니다.</p>
+  </div>
+</div>
+
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px 32px 56px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+  <nav aria-label="해외출장비 원화환산 메뉴" style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 8px">
+    <button type="button" onClick="{{goTop}}" aria-pressed="true" style="min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: #1B2230; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 15px; font-weight: 700; text-align: left; cursor: pointer">해외출장비 원화환산 안내</button>
+    <a href="trip-fx-calc.html" style="min-height: 48px; padding: 0 14px; display: flex; align-items: center; gap: 10px; border: 1px solid #1B2230; border-radius: 10px; background: #1B2230; color: #F6F4EF; font-size: 15px; font-weight: 700; text-decoration: none"><span style="flex: none; width: 4px; height: 20px; border-radius: 2px; background: #E3A04A"></span>계산하러 가기 →</a>
+    <a href="trip-fx-manual.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border: 1px solid #C9C2B4; border-radius: 10px; background: #FFFFFF; color: #1B2230; font-size: 14px; font-weight: 500; text-decoration: none">계산기 사용방법</a>
+  </nav>
+  <div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+
+    <section class="card" aria-labelledby="ti-1">
+      <h2 id="ti-1">무엇을 하나요</h2>
+      <p>해외출장 중 외화로 쓴 금액을 <b>사용한 날의 매매기준율</b>(서울외국환중개 고시)로 원화로 바꾸고, 세무사랑 전표 업로드에 쓸 <b>업로드 적요</b>와 <b>날짜(YYYYMMDD)</b>를 만듭니다. 통화별 · 전체 출장비 합계를 함께 보여 줍니다.</p>
+      <p class="note">비용으로 잡을 금액(사용일 환율로 바꾼 금액)만 계산합니다. 환전할 때 실제로 낸 원화와의 차이(외환차손익) 정산은 다루지 않습니다.</p>
+    </section>
+
+    <section class="card" aria-labelledby="ti-2">
+      <h3 id="ti-2">환산 기준</h3>
+      <div class="tw"><table class="t" style="min-width: 640px">
+        <thead><tr><th scope="col">항목</th><th scope="col">기준</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">적용 환율</th><td>사용일의 매매기준율. 주말 · 공휴일처럼 고시가 없는 날은 그 전 영업일 환율을 씁니다.</td></tr>
+          <tr><th scope="row">원화환산</th><td>외화 사용금액 ÷ 고시 단위 × 환율. 원 미만은 줄마다 0 쪽으로 버립니다(환불 같은 음수도 같은 방식).</td></tr>
+          <tr><th scope="row">고시 단위</th><td>엔화처럼 100단위로 고시되는 통화는 100으로 나눕니다. 외화 금액은 그 통화 금액 그대로 넣습니다.</td></tr>
+          <tr><th scope="row">원화 결제</th><td>국가코드 0은 원화(환율 1)입니다. 해외 카드 결제는 카드사가 청구한 원화가 확정 금액이므로, 청구 원화가 있으면 0으로 넣습니다.</td></tr>
+          <tr><th scope="row">업로드 적요</th><td>적요( 통화기호 금액 x @환율 ) 모양. 고시 단위가 100이면 '@환율/100'을 붙입니다. 적요는 자유 양식입니다.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="card" aria-labelledby="ti-3">
+      <h3 id="ti-3">환율표</h3>
+      <ul>
+        <li><b>미국 달러 · 일본 엔 · 유로 · 중국 위안 · 영국 파운드</b>: 서울외국환중개 매매기준율을 평일 09:30 · 10:30(한국 시간)에 자동으로 모아 둔 표를 씁니다. 자동표를 불러오지 못하는 곳에서는 계산기에 들어 있는 표를 씁니다.</li>
+        <li><b>그 밖의 통화 · 자동표 이전 기간</b>: 서울외국환중개 '기간별 매매기준율'에서 내려받은 파일을 올리거나, 날짜 · 환율을 붙여 넣습니다. 올린 파일의 통화명(예: 멕시코 페소 (MXN))으로 통화를 알아보고 6번부터 국가코드를 붙입니다.</li>
+        <li>환율표 마지막 날 뒤의 평일은 '환율표 갱신', 첫 날 앞이나 그날 환율이 비어 있으면 '환율 없음'으로 표시하고 원화 합계에서 뺍니다.</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="ti-4">
+      <h3 id="ti-4">계산기로 할 수 있는 것</h3>
+      <ul>
+        <li>엑셀에서 출장비 내역을 복사해 붙여 넣고, 줄마다 환율 · 원화환산 · 업로드 적요 · 업로드 날짜를 바로 확인합니다.</li>
+        <li>날짜는 2026.01.02 · 2026.1.2 · 2026-01-02 모두 됩니다. 읽을 수 없는 날짜, 없는 국가코드, 환율표 밖 날짜는 빨간 글씨로 알려 줍니다.</li>
+        <li>날짜 · 국가코드 · 금액 · 계정코드 · 적요 · 결제수단이 모두 같은 줄은 중복 의심으로 주황색 표시합니다(입력은 막지 않음).</li>
+        <li>엑셀로 내려받은 파일을 다시 올리면 이어서 작업하고, 엑셀에서 고친 노란 칸도 반영합니다. 엑셀 배포본(ver.1.0.3) 파일도 불러올 수 있습니다.</li>
+        <li>야근의 서식저장소 엑셀 배포본(해외출장비 원화환산 ver.1.0.3)과 같은 기준으로 계산합니다.</li>
+      </ul>
+      <p style="font-size: 14px; color: #4B5563">결과는 참고용입니다. 장부에 반영하기 전에 회사의 환산 기준과 증빙을 확인하세요.</p>
+    </section>
+
+  </div>
+</div>
+
+<div style="border-top: 1px solid #E3DED3">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #4B5563">
+    <span>야근의 서식저장소</span>
+    <a href="https://blog.naver.com/jeno7304">blog.naver.com/jeno7304</a>
+  </div>
+</div>
+
+</div>
+</template>
+<noscript><p style="padding:24px">이 페이지는 자바스크립트가 필요합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</p></noscript>
+<script>
+/* 야근의 서식저장소 · 독립 실행기 (Claude 없이 일반 브라우저에서 계산기 화면을 그립니다)
+   - <template id="dc-tpl"> 안의 화면 정의를 읽어 {{값}}을 채우고, <sc-for>(반복) · <sc-if>(조건)을 처리합니다.
+   - 상태가 바뀌면 화면을 다시 만들되, 기존 요소를 최대한 재사용해 입력 중인 칸의 커서가 튀지 않게 합니다. */
+(function () {
+  'use strict';
+  var HOLE = /\{\{\s*([\w.$]+)\s*\}\}/g;
+  var PURE = /^\{\{\s*([\w.$]+)\s*\}\}$/;
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var comp = null, root = null, tpl = null, pending = false;
+
+  function lookup(path, scope) {
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    var ks = path.split('.'), v = scope[ks[0]];
+    for (var i = 1; i < ks.length; i++) { if (v == null) return undefined; v = v[ks[i]]; }
+    return v;
+  }
+  function fill(str, scope) {
+    return str.replace(HOLE, function (_, p) { var v = lookup(p, scope); return v == null || typeof v === 'function' ? '' : String(v); });
+  }
+  function child(scope, name, val) { var s = Object.create(scope); s[name] = val; return s; }
+
+  function buildList(nodes, scope, svg, out) {
+    for (var i = 0; i < nodes.length; i++) build(nodes[i], scope, svg, out);
+    return out;
+  }
+  function build(node, scope, svg, out) {
+    if (node.nodeType === 3) { out.push(document.createTextNode(fill(node.data, scope))); return; }
+    if (node.nodeType !== 1) return;
+    var tag = node.localName;
+    if (tag === 'sc-for') {
+      var m = PURE.exec(node.getAttribute('list') || ''); var list = m ? lookup(m[1], scope) : null; var as = node.getAttribute('as') || 'item';
+      (list || []).forEach(function (it, idx) { var s = child(scope, as, it); s.$index = idx; buildList(node.childNodes, s, svg, out); });
+      return;
+    }
+    if (tag === 'sc-if') {
+      var mv = PURE.exec(node.getAttribute('value') || '');
+      if (mv && lookup(mv[1], scope)) buildList(node.childNodes, scope, svg, out);
+      return;
+    }
+    var isSvg = svg || tag === 'svg';
+    var el = isSvg ? document.createElementNS(SVG_NS, node.nodeName.toLowerCase() === node.localName ? node.localName : node.nodeName) : document.createElement(tag);
+    var h = {}, val, hasVal = false;
+    for (var a = 0; a < node.attributes.length; a++) {
+      var at = node.attributes[a], name = at.name, raw = at.value;
+      if (name.indexOf('hint-') === 0) continue;
+      var pm = PURE.exec(raw);
+      if (/^on(click|change|input)$/.test(name)) {
+        var fn = pm ? lookup(pm[1], scope) : null; if (typeof fn !== 'function') continue;
+        var ev = name.slice(2);
+        if (ev === 'change' && (tag === 'textarea' || (tag === 'input' && !/^(checkbox|radio|file)$/i.test(node.getAttribute('type') || '')))) ev = 'input';
+        h[ev] = fn; continue;
+      }
+      if (name === 'value' && (tag === 'input' || tag === 'select' || tag === 'textarea')) { val = pm ? lookup(pm[1], scope) : fill(raw, scope); hasVal = true; continue; }
+      if (pm && (name === 'disabled' || name === 'checked' || name === 'selected' || name === 'readonly' || name === 'hidden')) {
+        if (lookup(pm[1], scope)) el.setAttribute(name, ''); continue;
+      }
+      el.setAttribute(name, pm ? (function (v) { return v == null ? '' : String(v); })(lookup(pm[1], scope)) : fill(raw, scope));
+    }
+    el.__h = h;
+    var kids = buildList((tag === 'template' ? node.content : node).childNodes, scope, isSvg && tag !== 'foreignObject', []);
+    for (var k = 0; k < kids.length; k++) el.appendChild(kids[k]);
+    if (hasVal) { el.__v = val; setVal(el, val); }
+    out.push(el);
+  }
+  function setVal(el, v) {
+    if (el.type === 'file') return;
+    var s = v == null ? '' : String(v);
+    if (el.value !== s) el.value = s;
+  }
+
+  function same(o, n) {
+    if (o.nodeType !== n.nodeType) return false;
+    if (o.nodeType !== 1) return true;
+    return o.nodeName === n.nodeName && (o.getAttribute('type') || '') === (n.getAttribute('type') || '');
+  }
+  function patch(o, n) {
+    if (o.nodeType === 3) { if (o.data !== n.data) o.data = n.data; return; }
+    var i, at;
+    for (i = o.attributes.length - 1; i >= 0; i--) { at = o.attributes[i]; if (!n.hasAttribute(at.name)) o.removeAttribute(at.name); }
+    for (i = 0; i < n.attributes.length; i++) { at = n.attributes[i]; if (o.getAttribute(at.name) !== at.value) o.setAttribute(at.name, at.value); }
+    o.__h = n.__h;
+    morph(o, Array.prototype.slice.call(n.childNodes));
+    if ('__v' in n) { o.__v = n.__v; setVal(o, n.__v); }
+  }
+  function morph(parent, kids) {
+    for (var i = 0; i < kids.length; i++) {
+      var o = parent.childNodes[i], n = kids[i];
+      if (!o) parent.appendChild(n);
+      else if (same(o, n)) patch(o, n);
+      else parent.replaceChild(n, o);
+    }
+    while (parent.childNodes.length > kids.length) parent.removeChild(parent.lastChild);
+  }
+
+  function render() {
+    pending = false;
+    var vals = comp.renderVals();
+    morph(root, buildList(tpl.content.childNodes, vals, false, []));
+  }
+  function schedule() { if (!pending) { pending = true; Promise.resolve().then(render); } }
+
+  window.DCLogic = function DCLogic(props) { this.props = props || {}; this.state = {}; };
+  window.DCLogic.prototype.setState = function (p) {
+    var next = typeof p === 'function' ? p(this.state) : p;
+    this.state = Object.assign({}, this.state, next);
+    if (comp === this) schedule();
+  };
+
+  function dispatch(type) {
+    return function (e) {
+      for (var el = e.target; el && el !== root.parentNode; el = el.parentNode) {
+        if (el.__h && el.__h[type]) { el.__h[type].call(null, e); return; }
+      }
+    };
+  }
+
+  window.DCStart = function (Component, props) {
+    tpl = document.getElementById('dc-tpl');
+    root = document.getElementById('dc-root');
+    comp = new Component(props || {}); window.__dc = comp;
+    ['click', 'change', 'input'].forEach(function (t) { root.addEventListener(t, dispatch(t)); });
+    render();
+  };
+})();
+
+</script>
+<script>
+
+class Component extends DCLogic {
+  renderVals() {
+    return { goTop: () => { try { window.scrollTo(0, 0); } catch (e) {} } };
+  }
+}
+
+</script>
+<script>DCStart(Component, {});</script>
+</body>
+</html>
