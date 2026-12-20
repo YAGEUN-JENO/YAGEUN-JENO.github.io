@@ -390,7 +390,7 @@ class Component extends DCLogic {
   renderVals() {
     const accent = this.props.accent ?? '#E3A04A';
     // 베타 공개 서식: 여기에 id를 추가하면 목록·상황별 찾기에 나타납니다.
-    const BETA = ['employment-credit', 'bookkeeping', 'tax-estimate', 'trip-fx'];
+    const BETA = ['employment-credit', 'bookkeeping', 'tax-estimate', 'trip-fx', 'car-mileage'];
     const all = [
       { id: 'income-corp-tax', name: '소득세·법인세 간이계산기', cat: '세무', sits: ['신고기간', '가결산기간'], desc: '과세표준을 넣으면 예상 세액을 빠르게 확인합니다.' },
       { id: 'employment-credit', name: '통합고용 세액공제 계산기', cat: '세무', sits: ['신고기간', '가결산기간', '공제감면 검토'], desc: '상시근로자 수 변동을 기준으로 공제 가능 여부와 금액을 검토합니다.',
