@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="yageun-templates beta">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%231B2230%22/%3E%3Cpath d=%22M9 6h10l5 5v15H9z%22 fill=%22none%22 stroke=%22%23E3A04A%22 stroke-width=%222%22/%3E%3C/svg%3E">
+<title>도소매 상품 누진원가율 사용방법 · 야근의 서식저장소 (BETA)</title>
+<meta name="claude:search" content="도소매 상품 누진원가율 사용방법 화면입니다. 왼쪽 목차와 일곱 장의 카드로 화면별 사용 방법, 입력 시 확인사항, 체크리스트, 자주 발생하는 문제, 버전별 달라진 점을 안내합니다.">
+<meta name="description" content="도소매 상품 누진원가율 화면별 사용방법, 입력 시 확인사항, 검토 체크리스트, 자주 발생하는 문제, 버전별 달라진 점. (베타)">
+<script>
+/* 방문자 수(TODAY · TOTAL) — 공개 주소(yageun-jeno.github.io)에서만 셉니다.
+   - GitHub Pages는 숫자를 저장할 곳이 없어 무료 카운터 Abacus(abacus.jasoncameron.dev)를 씁니다.
+   - 같은 브라우저는 한국 시간 하루 한 번만 셉니다(그 날 처음 연 페이지에서 +1, 그다음은 읽기만).
+   - TOTAL = 하루 방문자 수의 누적, TODAY = 오늘(한국 시간 0시부터) 방문자 수. 키는 total, d20261218 처럼 날짜별.
+   - 주소 뒤 ?nocount 로 한 번 열면 그 브라우저는 이후 세지 않습니다(관리자 본인용). ?count 로 되돌립니다.
+   - 계산 입력값은 보내지 않습니다. 실패하면 null(허브는 칸을 숨김).
+   결과: window.YG_VISITS = Promise<{ today, total } | null> */
+(function () {
+  var HOST = 'yageun-jeno.github.io';
+  var API = 'https://abacus.jasoncameron.dev';
+  var NS = 'yageunjenohub';
+  function done(v) { window.YG_VISITS = Promise.resolve(v); }
+  try {
+    if (location.hostname !== HOST || typeof fetch !== 'function' || typeof Promise !== 'function') return done(null);
+  } catch (e) { return done(null); }
+
+  var day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, '');
+  function getMark(k) {
+    try { return window.localStorage.getItem(k); } catch (e) {}
+    var m = document.cookie.match(new RegExp('(?:^|; )' + k + '=([^;]*)'));
+    return m ? m[1] : null;
+  }
+  function setMark(k, v) {
+    try { if (v === null) window.localStorage.removeItem(k); else window.localStorage.setItem(k, v); return; } catch (e) {}
+    try { document.cookie = k + '=' + (v === null ? '' : v) + '; path=/; max-age=' + (v === null ? 0 : 400 * 86400) + '; SameSite=Lax'; } catch (e) {}
+  }
+  try {
+    var q = location.search || '';
+    if (/[?&]nocount(?:[=&]|$)/.test(q)) setMark('yg-nocount', '1');
+    else if (/[?&]count(?:[=&]|$)/.test(q)) setMark('yg-nocount', null);
+  } catch (e) {}
+
+  var hit = getMark('yg-nocount') !== '1' && getMark('yg-visit-day') !== day;
+  if (hit) setMark('yg-visit-day', day);   // 보내기 전에 표시: 다시 열어도 두 번 세지 않음
+  function call(key) {
+    var ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, 6000) : 0;
+    return fetch(API + '/' + (hit ? 'hit' : 'get') + '/' + NS + '/' + key, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', signal: ctl ? ctl.signal : undefined })
+      .then(function (r) {
+        clearTimeout(timer);
+        if (r.status === 404) return 0;               // 아직 아무도 안 센 날
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json().then(function (j) { var n = Number(j && j.value); if (!isFinite(n) || n < 0) throw new Error('bad'); return n; });
+      });
+  }
+  window.YG_VISITS = Promise.all([call('d' + day), call('total')])
+    .then(function (v) { return { today: v[0], total: v[1] }; })
+    .catch(function () { return null; });
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EF;word-break:keep-all}
+a{color:#1B2230}a:hover{color:#9A5512}
+html{scroll-behavior:smooth}
+.card{background:#FFFFFF;border:1px solid #E3DED3;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:12px;scroll-margin-top:16px}
+.card h2{margin:0;font-family:'IBM Plex Sans KR',sans-serif;font-size:22px;line-height:1.4}
+.card h3{margin:8px 0 0;font-family:'IBM Plex Sans KR',sans-serif;font-size:17px;line-height:1.4}
+.card p{margin:0;font-size:15px;line-height:1.8;color:#3F4654}
+.card ul,.card ol{margin:0;padding-left:20px;font-size:15px;line-height:1.8;color:#3F4654}
+.card li+li{margin-top:2px}
+.no{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;margin-right:10px;border-radius:50%;background:#1B2230;color:#F6F4EF;font-size:15px;vertical-align:2px}
+.ui{padding:1px 6px;border-radius:4px;background:#EFEAE0;color:#1B2230;font-weight:500;white-space:nowrap}
+.yl{padding:1px 6px;border-radius:4px;background:#FFFFCC;border:1px solid #C9C2B4;white-space:nowrap}
+.note{margin:0;padding:12px 14px;border-radius:8px;background:#FBEBD3;font-size:14px;line-height:1.7;color:#5B3A0C}
+.info{margin:0;padding:12px 14px;border-radius:8px;background:#EEF1F5;font-size:14px;line-height:1.7;color:#262F40}
+.tw{overflow-x:auto}
+.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;line-height:1.7;color:#1B2230}
+.t th,.t td{padding:10px 12px;border-bottom:1px solid #E3DED3;text-align:left;vertical-align:top}
+.t thead th{background:#1B2230;color:#F6F4EF;font-weight:500;white-space:nowrap}
+.t thead th:first-child{border-radius:8px 0 0 0}.t thead th:last-child{border-radius:0 8px 0 0}
+.t tbody th{font-weight:700;background:#FAF8F3;min-width:96px}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
+@media (min-width:900px){.toc{position:sticky;top:16px}}
+.toc a{display:flex;align-items:center;min-height:40px;padding:0 10px;border-radius:8px;color:#1B2230;font-size:14px;text-decoration:none}
+.toc a:hover{background:#EFEAE0;color:#1B2230}
+@media (max-width:640px){.t.stack thead{display:none}.t.stack tr{display:block;border-bottom:1px solid #E3DED3}.t.stack tbody tr:last-child{border-bottom:0}.t.stack th,.t.stack td{display:block;border-bottom:0}.t.stack tbody th{padding-bottom:0;background:transparent}}
+.chk{list-style:none;padding-left:0 !important}
+.chk li{position:relative;padding-left:30px}
+.chk li::before{content:'';position:absolute;left:2px;top:6px;width:16px;height:16px;border:2px solid #1B2230;border-radius:4px}
+</style>
+
+</head>
+<body>
+
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div style="min-height: 100vh; background: #F6F4EF; color: #1B2230; font-family: 'Noto Sans KR', system-ui, sans-serif">
+
+<div style="background: #1B2230; color: #F6F4EF">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+    <a href="index.html#list" aria-label="야근의 서식저장소 · 서식 목록으로" style="display: flex; align-items: center; gap: 12px; color: #F6F4EF; text-decoration: none">
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="#E3A04A" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h11l5 5v19H8z"></path><path d="M19 4v5h5"></path><path d="M12 15h8M12 19h8M12 23h5"></path></svg>
+      <span style="font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 17px">야근의 서식저장소</span>
+      <span style="flex: none; padding: 2px 8px; border-radius: 999px; border: 1px solid #E3A04A; color: #E3A04A; font-size: 11px; font-weight: 700; letter-spacing: 0.06em">BETA</span>
+    </a>
+    <a href="cost-rate.html" style="color: #F6F4EF; font-size: 14px; text-decoration: none">누진원가율 안내로</a>
+  </div>
+  <div style="max-width: 1200px; margin: 0 auto; padding: 24px 32px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+    <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+        <span style="font-size: 13px; font-weight: 500; padding: 4px 10px; border-radius: 6px; background: #262F40; color: #E5E7EB">사용방법</span>
+        <span style="font-size: 13px; color: #AEB6C2">웹 계산기 · 2026.12.20 기준</span>
+      </div>
+      <h1 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 36px; line-height: 1.3">도소매 상품 누진원가율 사용방법</h1>
+      <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #D5D9E0">엑셀 배포본(도소매 상품 누진원가율 ver.2.0.0)과 같은 계산을 웹 계산기 화면에 맞게 정리했습니다. 처음이라면 1~3장을 읽고, 입력을 마친 뒤에는 5장 체크리스트로 점검하세요.</p>
+    </div>
+    <a href="cost-rate-calc.html" style="flex: none; min-height: 52px; padding: 0 28px; display: flex; align-items: center; gap: 8px; border-radius: 10px; background: #E3A04A; color: #1B2230; font-size: 16px; font-weight: 700; text-decoration: none">계산기 열기 →</a>
+  </div>
+</div>
+
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px 32px 56px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+  <nav class="toc" aria-label="사용방법 목차" style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 2px; padding: 12px; border: 1px solid #E3DED3; border-radius: 14px; background: #FFFFFF">
+    <p style="margin: 0 0 6px; padding: 0 10px; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 15px; font-weight: 700">목차</p>
+    <a href="#m1">1. 이 계산기는 무엇을 하는 파일인가요?</a>
+    <a href="#m2">2. 사용 전 꼭 확인하세요</a>
+    <a href="#m3">3. 화면별 사용 방법</a>
+    <a href="#m4">4. 입력 시 확인사항</a>
+    <a href="#m5">5. 입력 후 검토 체크리스트</a>
+    <a href="#m6">6. 자주 발생하는 문제</a>
+    <a href="#m7">7. 버전별 달라진 점</a>
+  </nav>
+
+  <div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+
+    <section id="m1" class="card" aria-labelledby="m1h">
+      <h2 id="m1h"><span class="no">1</span>이 계산기는 무엇을 하는 파일인가요?</h2>
+      <p>도소매업의 연도별 상품매출 · 상품매입 · 기말재고를 넣으면 해마다의 <b>매입률</b>과 <b>상품원가율</b>, 여러 해를 합친 <b>누진원가율</b>을 보여 주는 참고용 계산기입니다. 결산연도 원가율이 직전연도까지의 누진원가율과 얼마나 다른지도 함께 보여 줍니다.</p>
+      <p>해마다의 원가율은 그해 기말재고에 따라 크게 흔들리지만, 여러 해를 합치면 중간 해의 재고가 서로 지워져(어느 해의 기말재고는 다음 해의 기초재고) 흐름이 보입니다. 이 계산기는 원가율에 맞춰 재고를 정하는 도구가 아니라, 확인한 재고로 계산한 원가율이 흐름과 맞는지 점검하는 데 씁니다.</p>
+      <p class="info">계산식은 야근의 서식저장소 엑셀 배포본(도소매 상품 누진원가율 ver.2.0.0)과 같습니다. 배포본을 LibreOffice로 다시 계산한 154가지 입력(연도 1~7개 · 빈 행 · 기초재고 빈칸 · 매출 0 · 반올림 경계 포함)과 칸마다 같은 결과인지 대조했습니다.</p>
+    </section>
+
+    <section id="m2" class="card" aria-labelledby="m2h">
+      <h2 id="m2h"><span class="no">2</span>사용 전 꼭 확인하세요</h2>
+      <ul>
+        <li><b>노란 칸</b><span class="yl" style="margin-left: 6px">예</span>에만 입력합니다. 결과는 입력할 때마다 바로 다시 계산됩니다.</li>
+        <li><b>도소매 상품 기준</b>입니다. 제품 · 원재료 · 재공품이 있는 제조업, 상품 외 매출(용역 · 임대 등)이 섞인 매출에는 맞지 않습니다.</li>
+        <li><b>입력한 내용은 저장되지 않습니다.</b> 새로고침하거나 창을 닫으면 사라집니다. 남기려면 <span class="ui">엑셀 내려받기</span>로 받아 두세요.</li>
+        <li>입력 정보는 서버로 보내지 않고 이 브라우저 안에서만 계산합니다. 결과는 참고용입니다. 기말재고는 실사 · 수불부로 확인한 금액을 넣고, 신고 전에는 장부와 사실관계를 확인하고 필요하면 세무전문가의 검토를 받으세요.</li>
+      </ul>
+    </section>
+
+    <section id="m3" class="card" aria-labelledby="m3h">
+      <h2 id="m3h"><span class="no">3</span>화면별 사용 방법</h2>
+      <p>계산기는 위에서부터 1. 기본 정보 → 2. 누진합계 → 3. 연도별 원가율 → 결산연도 점검 → 계산 과정 → 확인할 점 순서입니다. 입력은 1 · 2 · 3번에서 합니다.</p>
+
+      <h3>3.1 기본 정보</h3>
+      <ul>
+        <li><span class="ui">상호</span> — 구분용이며 계산에는 쓰지 않습니다. 엑셀로 내려받을 때 제목과 파일 이름에 붙습니다.</li>
+        <li><span class="ui">개업일</span> — 2016.04.01처럼 넣습니다. 넣으면 시작연도가 개업연도보다 앞서는지, 개업연도부터 넣었는데 기초재고가 있는지 확인해 안내합니다.</li>
+        <li><span class="ui">결산연도</span> — 지금 결산하는 연도입니다. 표의 맨 위 줄이 됩니다.</li>
+        <li><span class="ui">시작연도</span> — 표의 맨 아래 줄입니다. 개업연도로 고르는 것이 기본이고, 최근 몇 해만 보려면 그 해를 고릅니다(최대 30년). 연도를 바꿔도 이미 넣은 금액은 연도별로 남아 있습니다.</li>
+        <li><span class="ui">예시 불러오기</span>는 엑셀 배포본과 같은 가상 예시(야근컴퍼니 2020~2026)를, <span class="ui">전체 지우기</span>는 모든 칸을 비웁니다.</li>
+      </ul>
+
+      <h3>3.2 누진합계</h3>
+      <ul>
+        <li><span class="ui">시작연도 기초재고</span> — 표 맨 아래 연도의 기초재고(그 전 연도 기말재고)입니다. 개업연도부터 넣었으면 0입니다. 시작연도가 개업연도가 아닌데 비워 두면 안내가 뜹니다.</li>
+        <li><span class="ui">총매출</span> · <span class="ui">총매입(매입률)</span> — 표의 모든 연도 합계입니다. 매입률은 총매입 ÷ 총매출입니다.</li>
+        <li><span class="ui">재고</span> — 결산연도 기말재고입니다.</li>
+        <li><span class="ui">누진원가율</span> — (총매입 + 시작연도 기초재고 − 결산연도 기말재고) ÷ 총매출입니다. 결산연도 기말재고를 비워 두면 '재고 입력 전'으로 둡니다.</li>
+      </ul>
+      <p class="info">예시: (7,826,223,600원 + 45,200,000원 − 96,450,000원) ÷ 11,827,062,900원 = 누진원가율 65.74%</p>
+
+      <h3>3.3 연도별 원가율</h3>
+      <div class="tw"><table class="t stack">
+        <thead><tr><th scope="col">칸</th><th scope="col">계산식 · 읽는 법</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">상품매출 · 상품매입 · 기말재고</th><td>그해 장부상 상품 금액(공급가액, 원)을 숫자로 넣습니다(쉼표는 자동). 결산연도 기말재고는 실사 · 수불부 금액입니다.</td></tr>
+          <tr><th scope="row">매입률</th><td>상품매입 ÷ 상품매출(소수 둘째 자리 반올림). 재고를 빼지 않은 단순 비율입니다. 매출이 0이면 —입니다.</td></tr>
+          <tr><th scope="row">상품원가율</th><td>(전년 기말재고 + 상품매입 − 기말재고) ÷ 상품매출. 맨 아래 연도의 전년 기말재고는 시작연도 기초재고입니다. 매출이 0이면 —입니다.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>3.4 결산연도 점검 · 계산 과정 · 엑셀 내려받기</h3>
+      <ul>
+        <li><span class="ui">결산연도 점검</span> — 결산연도 원가율, 직전연도까지(시작연도 ~ 결산연도 직전)의 누진원가율, 그 차이(%p)를 보여 주고 확인할 곳을 안내합니다. 결산연도 재고는 결산연도 원가율에만 들어가므로 재고를 바꾸면 차이가 그대로 드러납니다. 차이는 판정 기준이 아닙니다.</li>
+        <li><span class="ui">계산 과정</span> — 누진 매출원가, 누진원가율, 결산연도 원가율, 직전연도까지 누진원가율을 금액으로 보여 줍니다.</li>
+        <li><span class="ui">엑셀 내려받기</span> — 엑셀 배포본 ver.2.0.0과 같은 모양 · 수식의 파일 한 장을 받습니다. 행은 화면의 연도 수만큼 만들고, 엑셀에서 노란 칸을 고치면 다시 계산됩니다. Claude 공유 링크에서는 Claude에 로그인해야 받을 수 있고, 로그인 없이 받으려면 공개 주소(yageun-jeno.github.io)에서 여세요.</li>
+      </ul>
+      <p class="note">누진원가율로 기말재고를 거꾸로 계산하는 기능은 넣지 않았습니다. 재고를 원가율에 맞추면 실제 재고와 장부가 어긋나고, 원가율 점검도 의미가 없어집니다.</p>
+    </section>
+
+    <section id="m4" class="card" aria-labelledby="m4h">
+      <h2 id="m4h"><span class="no">4</span>입력 시 확인사항</h2>
+      <div class="tw"><table class="t stack">
+        <thead><tr><th scope="col">항목</th><th scope="col">확인사항</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">상품매출</th><td>상품 판매 매출만 넣습니다. 용역 · 임대 · 수수료 같은 상품 외 매출과 영업외수익은 뺍니다. 매출할인 · 환입이 있으면 뺀 순매출로 맞춥니다.</td></tr>
+          <tr><th scope="row">상품매입</th><td>장부상 상품 매입액(공급가액)입니다. 부가세 신고 매입 전체를 넣으면 비품 · 소모품 · 경비 매입이 섞입니다. 매입할인 · 환출은 빼고, 부가세는 넣지 않습니다.</td></tr>
+          <tr><th scope="row">기말재고</th><td>지난 연도는 결산서(재무제표)의 기말 상품재고를, 결산연도는 실사 · 수불부로 확인한 금액을 넣습니다. 다른 장소 · 위탁 재고와 이미 팔렸거나 반품된 재고를 확인합니다.</td></tr>
+          <tr><th scope="row">시작연도 기초재고</th><td>시작연도 바로 전 연도의 기말재고입니다. 개업연도부터 넣으면 0이고, 개업 전에 사 둔 상품이 있으면 그 금액입니다.</td></tr>
+          <tr><th scope="row">연도 범위</th><td>연도가 이어져야 합니다. 중간에 매출이 없는 해(휴업 등)도 줄을 지우지 말고 재고를 넣어 둡니다.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="m5" class="card" aria-labelledby="m5h">
+      <h2 id="m5h"><span class="no">5</span>입력 후 검토 체크리스트</h2>
+      <ul class="chk">
+        <li>시작연도가 개업연도이거나, 아니라면 시작연도 기초재고를 넣었는가?</li>
+        <li>상품매출 · 상품매입에 상품 외 매출 · 비품 · 경비가 섞이지 않았는가?</li>
+        <li>지난 연도 기말재고가 결산서 금액과 같은가?</li>
+        <li>결산연도 기말재고를 실사 · 수불부로 확인했는가? 원가율에 맞춰 정하지 않았는가?</li>
+        <li>결산연도 점검의 차이가 크다면 원인(재고 · 매입 · 매출 · 가격 변화)을 설명할 수 있는가?</li>
+        <li>한 해만 튀는 연도가 있다면 그해 기말재고(= 다음 해 기초재고)를 다시 확인했는가?</li>
+      </ul>
+    </section>
+
+    <section id="m6" class="card" aria-labelledby="m6h">
+      <h2 id="m6h"><span class="no">6</span>자주 발생하는 문제</h2>
+      <div class="tw"><table class="t stack">
+        <thead><tr><th scope="col">증상</th><th scope="col">확인 방법</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">'재고 입력 전'</th><td>결산연도 기말재고를 비워 두었습니다. 재고가 없으면 0을 넣습니다.</td></tr>
+          <tr><th scope="row">매입률 · 원가율이 —</th><td>그해 상품매출이 비어 있거나 0입니다.</td></tr>
+          <tr><th scope="row">맨 아래 연도 원가율이 지나치게 높거나 낮음</th><td>시작연도 기초재고를 빠뜨렸거나 잘못 넣었는지 확인합니다. 개업 첫해는 영업 기간이 짧아 원가율이 달라질 수 있습니다.</td></tr>
+          <tr><th scope="row">기초재고 안내가 계속 뜸</th><td>시작연도가 개업연도가 아니면 기초재고 칸을 비울 수 없습니다. 재고가 없었으면 0을 넣습니다.</td></tr>
+          <tr><th scope="row">엑셀과 숫자가 다름</th><td>엑셀에서 연도를 7개보다 적게 쓸 때는 위에서부터 채우고 아래 행을 비워야 합니다. 중간 행을 비우면 그 위 연도의 기초재고가 기초재고 칸으로 바뀝니다.</td></tr>
+          <tr><th scope="row">엑셀이 내려받아지지 않음</th><td>네이버 · 카카오톡 앱 안의 브라우저에서는 막힐 수 있습니다. 크롬 · 사파리 등 다른 브라우저로 여세요. Claude 공유 링크는 로그인한 사람만 받을 수 있습니다.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="m7" class="card" aria-labelledby="m7h">
+      <h2 id="m7h"><span class="no">7</span>버전별 달라진 점</h2>
+      <h3>7.1 웹 계산기 (26.12.20)</h3>
+      <ul>
+        <li><b>엑셀 배포본 ver.2.0.0과 같은 식</b>으로 계산합니다(매입률 · 상품원가율 · 누진합계 · 기초재고 이름).</li>
+        <li><b>웹에만 있는 것:</b> 결산연도 · 시작연도로 연도 줄 만들기(최대 30년), 결산연도 점검(직전연도까지 누진원가율과의 차이), 결산연도 재고를 비우면 '재고 입력 전' 표시, 개업일 · 기초재고 확인 안내, 계산 과정.</li>
+        <li><b>저장:</b> 화면에는 저장되지 않으므로 엑셀로 내려받아 보관합니다.</li>
+      </ul>
+      <h3>7.2 엑셀 배포본 ver.2.0.0 (26.12.20)</h3>
+      <ul>
+        <li>파일 이름을 '도소매 상품 누진원가율'로 바꾸고, 도소매 상품 기준이라는 안내를 넣었습니다.</li>
+        <li>첫 연도 원가율이 표 아래 빈칸 대신 기초재고 칸을 쓰게 고쳐, 누진원가율과 같은 기초재고를 씁니다.</li>
+        <li>누진합계 재고가 숫자 대신 결산연도 기말재고를 참조하게 고쳤습니다.</li>
+        <li>매입률을 반올림하고 끝자리 0을 남기게 고쳤습니다(예: 65% → 65.00%). '매입율'을 '매입률'로 고쳤습니다.</li>
+        <li>매출이 0이거나 빈 행이면 #DIV/0! 대신 빈칸으로 둡니다. 연도가 7개보다 적으면 맨 아래 채운 연도가 기초재고 칸을 씁니다.</li>
+        <li>숨겨 둔 행을 지우고, 시트 이름 · 제목 · 기초재고 이름 · 입력칸 연노랑 · 버전 표기를 정리했습니다. 예시 상호 · 금액은 가상의 값입니다.</li>
+      </ul>
+    </section>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 12px">
+      <a href="cost-rate-calc.html" style="min-height: 48px; padding: 0 22px; display: flex; align-items: center; border-radius: 10px; background: #1B2230; color: #F6F4EF; font-size: 15px; font-weight: 700; text-decoration: none">계산기 열기 →</a>
+      <a href="cost-rate.html" style="min-height: 48px; padding: 0 22px; display: flex; align-items: center; border: 1px solid #1B2230; border-radius: 10px; background: #FFFFFF; color: #1B2230; font-size: 15px; font-weight: 700; text-decoration: none">안내 보기</a>
+    </div>
+  </div>
+</div>
+
+<div style="border-top: 1px solid #E3DED3">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #4B5563">
+    <span>야근의 서식저장소</span>
+    <a href="https://blog.naver.com/jeno7304">blog.naver.com/jeno7304</a>
+  </div>
+</div>
+
+</div>
+</template>
+<noscript><p style="padding:24px">이 페이지는 자바스크립트가 필요합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</p></noscript>
+<script>
+/* 야근의 서식저장소 · 독립 실행기 (Claude 없이 일반 브라우저에서 계산기 화면을 그립니다)
+   - <template id="dc-tpl"> 안의 화면 정의를 읽어 {{값}}을 채우고, <sc-for>(반복) · <sc-if>(조건)을 처리합니다.
+   - 상태가 바뀌면 화면을 다시 만들되, 기존 요소를 최대한 재사용해 입력 중인 칸의 커서가 튀지 않게 합니다. */
+(function () {
+  'use strict';
+  var HOLE = /\{\{\s*([\w.$]+)\s*\}\}/g;
+  var PURE = /^\{\{\s*([\w.$]+)\s*\}\}$/;
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var comp = null, root = null, tpl = null, pending = false;
+
+  function lookup(path, scope) {
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    var ks = path.split('.'), v = scope[ks[0]];
+    for (var i = 1; i < ks.length; i++) { if (v == null) return undefined; v = v[ks[i]]; }
+    return v;
+  }
+  function fill(str, scope) {
+    return str.replace(HOLE, function (_, p) { var v = lookup(p, scope); return v == null || typeof v === 'function' ? '' : String(v); });
+  }
+  function child(scope, name, val) { var s = Object.create(scope); s[name] = val; return s; }
+
+  function buildList(nodes, scope, svg, out) {
+    for (var i = 0; i < nodes.length; i++) build(nodes[i], scope, svg, out);
+    return out;
+  }
+  function build(node, scope, svg, out) {
+    if (node.nodeType === 3) { out.push(document.createTextNode(fill(node.data, scope))); return; }
+    if (node.nodeType !== 1) return;
+    var tag = node.localName;
+    if (tag === 'sc-for') {
+      var m = PURE.exec(node.getAttribute('list') || ''); var list = m ? lookup(m[1], scope) : null; var as = node.getAttribute('as') || 'item';
+      (list || []).forEach(function (it, idx) { var s = child(scope, as, it); s.$index = idx; buildList(node.childNodes, s, svg, out); });
+      return;
+    }
+    if (tag === 'sc-if') {
+      var mv = PURE.exec(node.getAttribute('value') || '');
+      if (mv && lookup(mv[1], scope)) buildList(node.childNodes, scope, svg, out);
+      return;
+    }
+    var isSvg = svg || tag === 'svg';
+    var el = isSvg ? document.createElementNS(SVG_NS, node.nodeName.toLowerCase() === node.localName ? node.localName : node.nodeName) : document.createElement(tag);
+    var h = {}, val, hasVal = false;
+    for (var a = 0; a < node.attributes.length; a++) {
+      var at = node.attributes[a], name = at.name, raw = at.value;
+      if (name.indexOf('hint-') === 0) continue;
+      var pm = PURE.exec(raw);
+      if (/^on(click|change|input)$/.test(name)) {
+        var fn = pm ? lookup(pm[1], scope) : null; if (typeof fn !== 'function') continue;
+        var ev = name.slice(2);
+        if (ev === 'change' && (tag === 'textarea' || (tag === 'input' && !/^(checkbox|radio|file)$/i.test(node.getAttribute('type') || '')))) ev = 'input';
+        h[ev] = fn; continue;
+      }
+      if (name === 'value' && (tag === 'input' || tag === 'select' || tag === 'textarea')) { val = pm ? lookup(pm[1], scope) : fill(raw, scope); hasVal = true; continue; }
+      if (pm && (name === 'disabled' || name === 'checked' || name === 'selected' || name === 'readonly' || name === 'hidden')) {
+        if (lookup(pm[1], scope)) el.setAttribute(name, ''); continue;
+      }
+      el.setAttribute(name, pm ? (function (v) { return v == null ? '' : String(v); })(lookup(pm[1], scope)) : fill(raw, scope));
+    }
+    el.__h = h;
+    var kids = buildList((tag === 'template' ? node.content : node).childNodes, scope, isSvg && tag !== 'foreignObject', []);
+    for (var k = 0; k < kids.length; k++) el.appendChild(kids[k]);
+    if (hasVal) { el.__v = val; setVal(el, val); }
+    out.push(el);
+  }
+  function setVal(el, v) {
+    if (el.type === 'file') return;
+    var s = v == null ? '' : String(v);
+    if (el.value !== s) el.value = s;
+  }
+
+  function same(o, n) {
+    if (o.nodeType !== n.nodeType) return false;
+    if (o.nodeType !== 1) return true;
+    return o.nodeName === n.nodeName && (o.getAttribute('type') || '') === (n.getAttribute('type') || '');
+  }
+  function patch(o, n) {
+    if (o.nodeType === 3) { if (o.data !== n.data) o.data = n.data; return; }
+    var i, at;
+    for (i = o.attributes.length - 1; i >= 0; i--) { at = o.attributes[i]; if (!n.hasAttribute(at.name)) o.removeAttribute(at.name); }
+    for (i = 0; i < n.attributes.length; i++) { at = n.attributes[i]; if (o.getAttribute(at.name) !== at.value) o.setAttribute(at.name, at.value); }
+    o.__h = n.__h;
+    morph(o, Array.prototype.slice.call(n.childNodes));
+    if ('__v' in n) { o.__v = n.__v; setVal(o, n.__v); }
+  }
+  function morph(parent, kids) {
+    for (var i = 0; i < kids.length; i++) {
+      var o = parent.childNodes[i], n = kids[i];
+      if (!o) parent.appendChild(n);
+      else if (same(o, n)) patch(o, n);
+      else parent.replaceChild(n, o);
+    }
+    while (parent.childNodes.length > kids.length) parent.removeChild(parent.lastChild);
+  }
+
+  function render() {
+    pending = false;
+    var vals = comp.renderVals();
+    morph(root, buildList(tpl.content.childNodes, vals, false, []));
+  }
+  function schedule() { if (!pending) { pending = true; Promise.resolve().then(render); } }
+
+  window.DCLogic = function DCLogic(props) { this.props = props || {}; this.state = {}; };
+  window.DCLogic.prototype.setState = function (p) {
+    var next = typeof p === 'function' ? p(this.state) : p;
+    this.state = Object.assign({}, this.state, next);
+    if (comp === this) schedule();
+  };
+
+  function dispatch(type) {
+    return function (e) {
+      for (var el = e.target; el && el !== root.parentNode; el = el.parentNode) {
+        if (el.__h && el.__h[type]) { el.__h[type].call(null, e); return; }
+      }
+    };
+  }
+
+  window.DCStart = function (Component, props) {
+    tpl = document.getElementById('dc-tpl');
+    root = document.getElementById('dc-root');
+    comp = new Component(props || {}); window.__dc = comp;
+    ['click', 'change', 'input'].forEach(function (t) { root.addEventListener(t, dispatch(t)); });
+    render();
+  };
+})();
+
+</script>
+<script>
+
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+
+</script>
+<script>DCStart(Component, {});</script>
+</body>
+</html>

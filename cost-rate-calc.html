@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="yageun-templates beta">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%231B2230%22/%3E%3Cpath d=%22M9 6h10l5 5v15H9z%22 fill=%22none%22 stroke=%22%23E3A04A%22 stroke-width=%222%22/%3E%3C/svg%3E">
+<title>도소매 상품 누진원가율 · 야근의 서식저장소 (BETA)</title>
+<meta name="claude:search" content="도소매 상품 누진원가율 계산기 화면입니다. 기본 정보(상호 · 개업일 · 결산연도 · 시작연도), 기초재고와 누진합계, 연도별 매출 · 매입 · 기말재고 표, 결산연도 점검, 계산 과정 카드가 있습니다.">
+<meta name="description" content="도소매 상품 누진원가율 계산기: 연도별 상품매출 · 상품매입 · 기말재고로 매입률 · 상품원가율 · 누진원가율을 계산하고 결산연도 원가율을 직전연도까지 누진원가율과 비교합니다. 엑셀 내려받기. 입력 정보는 서버로 전송되지 않습니다. (베타)">
+<script>
+/* 방문자 수(TODAY · TOTAL) — 공개 주소(yageun-jeno.github.io)에서만 셉니다.
+   - GitHub Pages는 숫자를 저장할 곳이 없어 무료 카운터 Abacus(abacus.jasoncameron.dev)를 씁니다.
+   - 같은 브라우저는 한국 시간 하루 한 번만 셉니다(그 날 처음 연 페이지에서 +1, 그다음은 읽기만).
+   - TOTAL = 하루 방문자 수의 누적, TODAY = 오늘(한국 시간 0시부터) 방문자 수. 키는 total, d20261218 처럼 날짜별.
+   - 주소 뒤 ?nocount 로 한 번 열면 그 브라우저는 이후 세지 않습니다(관리자 본인용). ?count 로 되돌립니다.
+   - 계산 입력값은 보내지 않습니다. 실패하면 null(허브는 칸을 숨김).
+   결과: window.YG_VISITS = Promise<{ today, total } | null> */
+(function () {
+  var HOST = 'yageun-jeno.github.io';
+  var API = 'https://abacus.jasoncameron.dev';
+  var NS = 'yageunjenohub';
+  function done(v) { window.YG_VISITS = Promise.resolve(v); }
+  try {
+    if (location.hostname !== HOST || typeof fetch !== 'function' || typeof Promise !== 'function') return done(null);
+  } catch (e) { return done(null); }
+
+  var day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, '');
+  function getMark(k) {
+    try { return window.localStorage.getItem(k); } catch (e) {}
+    var m = document.cookie.match(new RegExp('(?:^|; )' + k + '=([^;]*)'));
+    return m ? m[1] : null;
+  }
+  function setMark(k, v) {
+    try { if (v === null) window.localStorage.removeItem(k); else window.localStorage.setItem(k, v); return; } catch (e) {}
+    try { document.cookie = k + '=' + (v === null ? '' : v) + '; path=/; max-age=' + (v === null ? 0 : 400 * 86400) + '; SameSite=Lax'; } catch (e) {}
+  }
+  try {
+    var q = location.search || '';
+    if (/[?&]nocount(?:[=&]|$)/.test(q)) setMark('yg-nocount', '1');
+    else if (/[?&]count(?:[=&]|$)/.test(q)) setMark('yg-nocount', null);
+  } catch (e) {}
+
+  var hit = getMark('yg-nocount') !== '1' && getMark('yg-visit-day') !== day;
+  if (hit) setMark('yg-visit-day', day);   // 보내기 전에 표시: 다시 열어도 두 번 세지 않음
+  function call(key) {
+    var ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, 6000) : 0;
+    return fetch(API + '/' + (hit ? 'hit' : 'get') + '/' + NS + '/' + key, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', signal: ctl ? ctl.signal : undefined })
+      .then(function (r) {
+        clearTimeout(timer);
+        if (r.status === 404) return 0;               // 아직 아무도 안 센 날
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json().then(function (j) { var n = Number(j && j.value); if (!isFinite(n) || n < 0) throw new Error('bad'); return n; });
+      });
+  }
+  window.YG_VISITS = Promise.all([call('d' + day), call('total')])
+    .then(function (v) { return { today: v[0], total: v[1] }; })
+    .catch(function () { return null; });
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EF;word-break:keep-all}
+a{color:#1B2230}a:hover{color:#9A5512}
+button,select,input{font-family:inherit}
+.card{min-width:0;background:#FFFFFF;border:1px solid #E3DED3;border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.card h2{margin:0;font-family:'IBM Plex Sans KR',sans-serif;font-size:19px}
+.card p{margin:0;font-size:14px;line-height:1.7;color:#3F4654}
+.card ul{margin:0;padding-left:20px;font-size:14px;line-height:1.8;color:#3F4654}
+.btn{min-height:40px;padding:0 14px;border:1px solid #C9C2B4;border-radius:8px;background:#FFFFFF;color:#1B2230;font-size:14px;cursor:pointer}
+.btn.dk{border-color:#1B2230;background:#1B2230;color:#FFFFFF;font-weight:700}
+.xs{display:grid;grid-template-columns:repeat(2,minmax(104px,0.7fr) minmax(150px,1fr));border-top:1px solid #1B2230;border-left:1px solid #1B2230}
+.xs>*,.tr>*{box-sizing:border-box;min-width:0;min-height:50px;display:flex;align-items:center;justify-content:center;padding:6px 8px;border-right:1px solid #1B2230;border-bottom:1px solid #1B2230;font-size:15px;text-align:center;color:#1B2230}
+.xs .lb,.tr .lb{background:#F2F2F2;font-weight:700}
+.in{padding:0 !important;background:#FFFFCC !important}
+.in input,.in select{box-sizing:border-box;width:100%;height:48px;padding:0 10px;border:0;background:transparent;color:#1B2230;font-size:15px;text-align:center;text-align-last:center;font-variant-numeric:tabular-nums}
+.in input.r{text-align:right}
+.in input:focus,.in select:focus{outline:2px solid #9A5512;outline-offset:-2px}
+.res{background:#1B2230 !important;color:#F6F4EF !important;font-family:'IBM Plex Sans KR',sans-serif;font-size:17px !important;font-weight:700;font-variant-numeric:tabular-nums}
+.num{font-variant-numeric:tabular-nums}
+.tb{border-top:1px solid #1B2230;border-left:1px solid #1B2230}
+.tr{display:grid;grid-template-columns:minmax(78px,0.55fr) minmax(130px,1fr) minmax(130px,1fr) minmax(92px,0.65fr) minmax(130px,1fr) minmax(104px,0.75fr)}
+.tr.hd>*{min-height:44px;background:#F2F2F2;font-weight:700;font-size:14px}
+.tr .yr{flex-direction:column;gap:2px;font-weight:700}
+.tag{padding:1px 6px;border-radius:999px;background:#1B2230;color:#F6F4EF;font-size:11px;font-weight:700}
+.pend{color:#9A5512 !important;font-size:13px !important;font-weight:700}
+.sm{display:grid;grid-template-columns:minmax(96px,0.6fr) repeat(4,minmax(120px,1fr));border-top:2px solid #1B2230;border-left:2px solid #1B2230}
+.sm>*{box-sizing:border-box;min-width:0;min-height:50px;display:flex;align-items:center;justify-content:center;padding:6px 8px;border-right:1px solid #1B2230;border-bottom:1px solid #1B2230;font-size:15px;text-align:center;color:#1B2230;font-variant-numeric:tabular-nums}
+.sm .lb{background:#F2F2F2;font-weight:700}
+.sm .lb0{grid-row:1 / span 2;grid-column:1;border-bottom:2px solid #1B2230;background:#F2F2F2;font-weight:700}
+.sm .h{grid-row:1}.sm .v{grid-row:2;font-weight:700;border-bottom:2px solid #1B2230}
+.sm .c1{grid-column:2}.sm .c2{grid-column:3}.sm .c3{grid-column:4}.sm .c4{grid-column:5}
+.sm .e{border-right:2px solid #1B2230}
+.op{display:flex;flex-wrap:wrap;justify-content:flex-end}
+.op .xs{grid-template-columns:minmax(150px,max-content) minmax(170px,220px)}
+@media (max-width:820px){
+  .xs{grid-template-columns:minmax(96px,0.7fr) 1fr}
+  .sm{grid-template-columns:minmax(104px,0.8fr) 1fr}.sm .lb0{grid-row:auto;grid-column:1 / span 2;border-bottom:1px solid #1B2230}
+  .sm .h,.sm .v{grid-row:auto;grid-column:auto}.sm .v{border-bottom:1px solid #1B2230}.sm .c4.v{border-bottom:2px solid #1B2230}
+  .op{justify-content:stretch}.op .xs{width:100%;grid-template-columns:minmax(104px,0.8fr) 1fr}
+  .tb{border-top:0;border-left:0;display:flex;flex-direction:column;gap:10px}
+  .tr.hd{display:none}
+  .tr{grid-template-columns:1fr 1fr;border-top:1px solid #1B2230;border-left:1px solid #1B2230}
+  .tr .yr{grid-column:span 2;flex-direction:row;gap:8px;background:#F2F2F2;min-height:40px}
+  .tr [data-l]{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:2px;padding:0}
+  .tr .wide{grid-column:span 2}
+  .tr [data-l]::before{content:attr(data-l);display:block;padding:4px 8px 0;font-size:11px;font-weight:500;color:#6B7280;text-align:left}
+  .tr .in input{height:40px}
+  .tr .out{padding:4px 8px 8px;text-align:right}
+}
+.note{margin:0;padding:10px 14px;border-radius:8px;background:#FBEBD3;color:#5B3A0C;font-size:14px;line-height:1.7}
+.info{margin:0;padding:10px 14px;border-radius:8px;background:#EEF1F5;color:#262F40;font-size:14px;line-height:1.7}
+.kv{display:grid;grid-template-columns:minmax(170px,max-content) 1fr;gap:6px 14px;margin:0;font-size:14px;line-height:1.6}
+.kv dt{color:#4B5563}.kv dd{margin:0;color:#1B2230;font-variant-numeric:tabular-nums}
+.ck{display:grid;grid-template-columns:repeat(3,minmax(150px,1fr));gap:10px}
+.ck>div{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border:1px solid #E3DED3;border-radius:10px;background:#FAF8F3}
+.ck span{font-size:13px;color:#4B5563}
+.ck output{font-family:'IBM Plex Sans KR',sans-serif;font-size:22px;font-weight:700;color:#1B2230;font-variant-numeric:tabular-nums}
+@media (max-width:520px){.kv{grid-template-columns:1fr}.kv dd{margin-bottom:6px}.ck{grid-template-columns:1fr}}
+</style>
+
+</head>
+<body>
+
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div style="min-height: 100vh; background: #F6F4EF; color: #1B2230; font-family: 'Noto Sans KR', system-ui, sans-serif">
+
+<div style="background: #1B2230; color: #F6F4EF">
+  <div style="max-width: 1100px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+    <a href="index.html#list" aria-label="야근의 서식저장소 · 서식 목록으로" style="display: flex; align-items: center; gap: 12px; color: #F6F4EF; text-decoration: none">
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="#E3A04A" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h11l5 5v19H8z"></path><path d="M19 4v5h5"></path><path d="M12 15h8M12 19h8M12 23h5"></path></svg>
+      <span style="font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 17px">야근의 서식저장소</span>
+      <span style="flex: none; padding: 2px 8px; border-radius: 999px; border: 1px solid #E3A04A; color: #E3A04A; font-size: 11px; font-weight: 700; letter-spacing: 0.06em">BETA</span>
+    </a>
+    <span style="display: flex; flex-wrap: wrap; gap: 18px"><a href="cost-rate-manual.html" style="color: #F6F4EF; font-size: 14px; text-decoration: none">사용방법</a><a href="cost-rate.html" style="color: #F6F4EF; font-size: 14px; text-decoration: none">누진원가율 안내로</a></span>
+  </div>
+  <div style="max-width: 1100px; margin: 0 auto; padding: 16px 32px 32px; display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 13px; color: #AEB6C2">도소매 상품 기준 · 결산 · 신고 때 원가율 흐름 점검</span>
+    <h1 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 34px; line-height: 1.3">도소매 상품 누진원가율</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #D5D9E0">연도별 상품매출 · 상품매입 · 기말재고로 해마다의 상품원가율과 여러 해를 합친 누진원가율을 계산하고, 결산연도 원가율이 지난해까지의 흐름과 얼마나 다른지 봅니다.</p>
+  </div>
+</div>
+
+<div style="max-width: 1100px; margin: 0 auto; padding: 24px 32px 0; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between">
+  <p style="margin: 0; padding: 8px 16px; border: 1px solid #C9C2B4; border-radius: 10px; background: #FFFFCC; font-size: 14px; font-weight: 700">노란 칸에 입력하세요</p>
+  <p style="margin: 0; padding: 8px 16px; border-radius: 10px; background: #FBEBD3; color: #5B3A0C; font-size: 14px; font-weight: 700">참고용 · 입력 정보는 저장되지 않고 이 브라우저 안에서만 계산합니다</p>
+</div>
+
+<div style="max-width: 1100px; margin: 0 auto; padding: 20px 32px 56px; display: flex; flex-direction: column; gap: 20px">
+
+  <section class="card" aria-labelledby="nj-h1">
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between">
+      <h2 id="nj-h1">1. 기본 정보</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <button type="button" class="btn" onClick="{{loadSample}}">예시 불러오기</button>
+        <button type="button" class="btn" onClick="{{clearAll}}">전체 지우기</button>
+        <button type="button" class="btn dk" onClick="{{download}}">엑셀 내려받기</button>
+      </div>
+    </div>
+    <p>맨 위(결산연도)는 지금 결산하는 연도입니다. 시작연도는 개업연도로 고르는 것이 기본이고, 최근 몇 해만 보려면 그 해를 고른 뒤 아래 기초재고를 넣습니다(최대 30년).</p>
+    <div class="xs" role="group" aria-label="기본 정보">
+      <label for="nj-name" class="lb">상호</label>
+      <span class="in"><input id="nj-name" value="{{name}}" onChange="{{onName}}" placeholder="야근컴퍼니" autocomplete="off"></span>
+      <label for="nj-open" class="lb">개업일</label>
+      <span class="in"><input id="nj-open" value="{{openDate}}" onChange="{{onOpen}}" placeholder="2016.04.01" autocomplete="off"></span>
+      <label for="nj-end" class="lb">결산연도</label>
+      <span class="in"><select id="nj-end" value="{{endS}}" onChange="{{onEnd}}"><sc-for list="{{endOpts}}" as="o" hint-placeholder-count="5"><option value="{{o}}">{{o}}</option></sc-for></select></span>
+      <label for="nj-start" class="lb">시작연도</label>
+      <span class="in"><select id="nj-start" value="{{startS}}" onChange="{{onStart}}"><sc-for list="{{startOpts}}" as="o" hint-placeholder-count="5"><option value="{{o}}">{{o}}</option></sc-for></select></span>
+    </div>
+    <sc-for list="{{warns}}" as="w" hint-placeholder-count="0"><p role="status" class="note">{{w}}</p></sc-for>
+    <sc-if value="{{hasDl}}" hint-placeholder-val="{{false}}"><p role="status" class="info">{{dl}}</p></sc-if>
+  </section>
+
+  <section class="card" aria-labelledby="nj-h2">
+    <h2 id="nj-h2">2. 누진합계</h2>
+    <div class="op">
+      <div class="xs" role="group" aria-label="기초재고">
+        <label for="nj-opening" class="lb" style="flex-direction: column; gap: 0">{{openLabel}}<span style="font-size: 12px; font-weight: 500; color: #4B5563">{{openSub}}</span></label>
+        <span class="in"><input id="nj-opening" class="r" value="{{opening}}" onChange="{{onOpening}}" inputmode="numeric" placeholder="원"></span>
+      </div>
+    </div>
+    <div class="sm" role="group" aria-label="누진합계">
+      <span class="lb0">누진합계</span>
+      <span class="lb h c1">총매출</span><output id="nj-tsales" class="v c1">{{tSales}}</output>
+      <span class="lb h c2">총매입(매입률)</span><output id="nj-tpurch" class="v c2">{{tPurch}}</output>
+      <span class="lb h c3">재고</span><output id="nj-tinv" class="v c3">{{tInv}}</output>
+      <span class="lb h c4 e">누진원가율</span><output id="nj-trate" class="v c4 res e" aria-live="polite">{{tRate}}</output>
+    </div>
+    <p style="font-size: 13px; color: #4B5563">누진원가율 = (총매입 + {{openLabel}} − 결산연도 기말재고) ÷ 총매출. 재고 칸은 결산연도({{endS}}) 기말재고입니다.</p>
+  </section>
+
+  <section class="card" aria-labelledby="nj-h3">
+    <h2 id="nj-h3">3. 연도별 원가율</h2>
+    <p>금액은 장부상 상품 금액(공급가액, 원)입니다. 상품원가율 = (전년 기말재고 + 상품매입 − 기말재고) ÷ 상품매출이고, 맨 아래 연도의 전년 기말재고는 위 기초재고입니다.</p>
+    <div class="tb" role="table" aria-label="연도별 상품매출 · 상품매입 · 기말재고">
+      <div class="tr hd" role="row"><span role="columnheader">년도</span><span role="columnheader">상품매출</span><span role="columnheader">상품매입</span><span role="columnheader">매입률</span><span role="columnheader">기말재고</span><span role="columnheader">상품원가율</span></div>
+      <sc-for list="{{rowsV}}" as="r" hint-placeholder-count="7">
+        <div class="tr" role="row">
+          <span role="rowheader" class="yr lb">{{r.year}}<sc-if value="{{r.isTop}}" hint-placeholder-val="{{false}}"><span class="tag">결산연도</span></sc-if></span>
+          <span role="cell" class="in" data-l="상품매출"><input id="nj-s-{{r.year}}" class="r" aria-label="{{r.year}}년 상품매출" value="{{r.sales}}" onChange="{{r.onSales}}" inputmode="numeric" placeholder="원"></span>
+          <span role="cell" class="in" data-l="상품매입"><input id="nj-p-{{r.year}}" class="r" aria-label="{{r.year}}년 상품매입" value="{{r.purch}}" onChange="{{r.onPurch}}" inputmode="numeric" placeholder="원"></span>
+          <span role="cell" data-l="매입률"><output id="nj-b-{{r.year}}" class="out num">{{r.buy}}</output></span>
+          <span role="cell" class="in" data-l="기말재고"><input id="nj-i-{{r.year}}" class="r" aria-label="{{r.year}}년 기말재고" value="{{r.inv}}" onChange="{{r.onInv}}" inputmode="numeric" placeholder="{{r.invPh}}"></span>
+          <span role="cell" class="wide" data-l="상품원가율"><output id="nj-f-{{r.year}}" class="out num {{r.rateCls}}" style="font-weight: 700">{{r.rate}}</output></span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="nj-h4">
+    <h2 id="nj-h4">결산연도 점검</h2>
+    <p>결산연도({{endS}}) 원가율을 직전연도까지({{prevRange}})의 누진원가율과 비교합니다. 결산연도 재고는 두 값 중 결산연도 원가율에만 들어가므로, 재고를 바꾸면 차이가 그대로 드러납니다. 적정 · 과다는 판정하지 않습니다.</p>
+    <div class="ck" role="group" aria-label="결산연도 점검">
+      <div><span>결산연도 원가율</span><output id="nj-cur">{{cCur}}</output></div>
+      <div><span>직전연도까지 누진원가율</span><output id="nj-prev">{{cPrev}}</output></div>
+      <div><span>차이</span><output id="nj-diff">{{cDiff}}</output></div>
+    </div>
+    <p class="note" id="nj-read">{{read}}</p>
+  </section>
+
+  <section class="card" aria-labelledby="nj-h5">
+    <h2 id="nj-h5">계산 과정</h2>
+    <dl class="kv">
+      <sc-for list="{{steps}}" as="s" hint-placeholder-count="3"><dt>{{s.k}}</dt><dd>{{s.v}}</dd></sc-for>
+    </dl>
+    <p style="font-size: 13px; color: #4B5563">엑셀 배포본(도소매 상품 누진원가율 {{ver}})과 같은 식입니다. 매입률은 소수 둘째 자리로 반올림하고, 매출이 0인 해는 매입률 · 원가율을 비워 둡니다.</p>
+  </section>
+
+  <section class="card" aria-labelledby="nj-h6">
+    <h2 id="nj-h6">확인할 점</h2>
+    <ul>
+      <li>도소매 상품 기준입니다. 제품 · 원재료 · 재공품이 있는 제조업, 상품 외 매출(용역 · 임대 등)이 섞인 매출은 이 계산에 맞지 않습니다.</li>
+      <li>상품매입은 장부상 상품 매입액(공급가액)입니다. 부가세 신고 매입 전체를 넣으면 비품 · 경비 매입이 섞여 원가율이 높게 나옵니다.</li>
+      <li>결산연도 기말재고는 실사 · 수불부로 확인한 금액을 넣습니다. 이 계산기는 원가율에 맞춰 재고를 정하는 도구가 아니며, 누진원가율로 기말재고를 거꾸로 계산하지 않습니다.</li>
+      <li>해마다의 원가율은 기말재고에 따라 크게 흔들립니다. 한 해가 튀면 그해와 다음 해 재고를 함께 확인하세요.</li>
+      <li>차이는 판정 기준이 아닙니다. 차이가 크면 입력값과 재고 · 매입 · 매출 자료를 다시 확인하세요. 결과는 참고용입니다.</li>
+    </ul>
+  </section>
+</div>
+
+<div style="border-top: 1px solid #E3DED3">
+  <div style="max-width: 1100px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #4B5563">
+    <span>야근의 서식저장소 · 도소매 상품 누진원가율 (배포본 {{ver}} 기반)</span>
+    <a href="https://blog.naver.com/jeno7304">blog.naver.com/jeno7304</a>
+  </div>
+</div>
+
+</div>
+</template>
+<noscript><p style="padding:24px">이 페이지는 자바스크립트가 필요합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</p></noscript>
+<script>
+/* 야근의 서식저장소 · 독립 실행기 (Claude 없이 일반 브라우저에서 계산기 화면을 그립니다)
+   - <template id="dc-tpl"> 안의 화면 정의를 읽어 {{값}}을 채우고, <sc-for>(반복) · <sc-if>(조건)을 처리합니다.
+   - 상태가 바뀌면 화면을 다시 만들되, 기존 요소를 최대한 재사용해 입력 중인 칸의 커서가 튀지 않게 합니다. */
+(function () {
+  'use strict';
+  var HOLE = /\{\{\s*([\w.$]+)\s*\}\}/g;
+  var PURE = /^\{\{\s*([\w.$]+)\s*\}\}$/;
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var comp = null, root = null, tpl = null, pending = false;
+
+  function lookup(path, scope) {
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    var ks = path.split('.'), v = scope[ks[0]];
+    for (var i = 1; i < ks.length; i++) { if (v == null) return undefined; v = v[ks[i]]; }
+    return v;
+  }
+  function fill(str, scope) {
+    return str.replace(HOLE, function (_, p) { var v = lookup(p, scope); return v == null || typeof v === 'function' ? '' : String(v); });
+  }
+  function child(scope, name, val) { var s = Object.create(scope); s[name] = val; return s; }
+
+  function buildList(nodes, scope, svg, out) {
+    for (var i = 0; i < nodes.length; i++) build(nodes[i], scope, svg, out);
+    return out;
+  }
+  function build(node, scope, svg, out) {
+    if (node.nodeType === 3) { out.push(document.createTextNode(fill(node.data, scope))); return; }
+    if (node.nodeType !== 1) return;
+    var tag = node.localName;
+    if (tag === 'sc-for') {
+      var m = PURE.exec(node.getAttribute('list') || ''); var list = m ? lookup(m[1], scope) : null; var as = node.getAttribute('as') || 'item';
+      (list || []).forEach(function (it, idx) { var s = child(scope, as, it); s.$index = idx; buildList(node.childNodes, s, svg, out); });
+      return;
+    }
+    if (tag === 'sc-if') {
+      var mv = PURE.exec(node.getAttribute('value') || '');
+      if (mv && lookup(mv[1], scope)) buildList(node.childNodes, scope, svg, out);
+      return;
+    }
+    var isSvg = svg || tag === 'svg';
+    var el = isSvg ? document.createElementNS(SVG_NS, node.nodeName.toLowerCase() === node.localName ? node.localName : node.nodeName) : document.createElement(tag);
+    var h = {}, val, hasVal = false;
+    for (var a = 0; a < node.attributes.length; a++) {
+      var at = node.attributes[a], name = at.name, raw = at.value;
+      if (name.indexOf('hint-') === 0) continue;
+      var pm = PURE.exec(raw);
+      if (/^on(click|change|input)$/.test(name)) {
+        var fn = pm ? lookup(pm[1], scope) : null; if (typeof fn !== 'function') continue;
+        var ev = name.slice(2);
+        if (ev === 'change' && (tag === 'textarea' || (tag === 'input' && !/^(checkbox|radio|file)$/i.test(node.getAttribute('type') || '')))) ev = 'input';
+        h[ev] = fn; continue;
+      }
+      if (name === 'value' && (tag === 'input' || tag === 'select' || tag === 'textarea')) { val = pm ? lookup(pm[1], scope) : fill(raw, scope); hasVal = true; continue; }
+      if (pm && (name === 'disabled' || name === 'checked' || name === 'selected' || name === 'readonly' || name === 'hidden')) {
+        if (lookup(pm[1], scope)) el.setAttribute(name, ''); continue;
+      }
+      el.setAttribute(name, pm ? (function (v) { return v == null ? '' : String(v); })(lookup(pm[1], scope)) : fill(raw, scope));
+    }
+    el.__h = h;
+    var kids = buildList((tag === 'template' ? node.content : node).childNodes, scope, isSvg && tag !== 'foreignObject', []);
+    for (var k = 0; k < kids.length; k++) el.appendChild(kids[k]);
+    if (hasVal) { el.__v = val; setVal(el, val); }
+    out.push(el);
+  }
+  function setVal(el, v) {
+    if (el.type === 'file') return;
+    var s = v == null ? '' : String(v);
+    if (el.value !== s) el.value = s;
+  }
+
+  function same(o, n) {
+    if (o.nodeType !== n.nodeType) return false;
+    if (o.nodeType !== 1) return true;
+    return o.nodeName === n.nodeName && (o.getAttribute('type') || '') === (n.getAttribute('type') || '');
+  }
+  function patch(o, n) {
+    if (o.nodeType === 3) { if (o.data !== n.data) o.data = n.data; return; }
+    var i, at;
+    for (i = o.attributes.length - 1; i >= 0; i--) { at = o.attributes[i]; if (!n.hasAttribute(at.name)) o.removeAttribute(at.name); }
+    for (i = 0; i < n.attributes.length; i++) { at = n.attributes[i]; if (o.getAttribute(at.name) !== at.value) o.setAttribute(at.name, at.value); }
+    o.__h = n.__h;
+    morph(o, Array.prototype.slice.call(n.childNodes));
+    if ('__v' in n) { o.__v = n.__v; setVal(o, n.__v); }
+  }
+  function morph(parent, kids) {
+    for (var i = 0; i < kids.length; i++) {
+      var o = parent.childNodes[i], n = kids[i];
+      if (!o) parent.appendChild(n);
+      else if (same(o, n)) patch(o, n);
+      else parent.replaceChild(n, o);
+    }
+    while (parent.childNodes.length > kids.length) parent.removeChild(parent.lastChild);
+  }
+
+  function render() {
+    pending = false;
+    var vals = comp.renderVals();
+    morph(root, buildList(tpl.content.childNodes, vals, false, []));
+  }
+  function schedule() { if (!pending) { pending = true; Promise.resolve().then(render); } }
+
+  window.DCLogic = function DCLogic(props) { this.props = props || {}; this.state = {}; };
+  window.DCLogic.prototype.setState = function (p) {
+    var next = typeof p === 'function' ? p(this.state) : p;
+    this.state = Object.assign({}, this.state, next);
+    if (comp === this) schedule();
+  };
+
+  function dispatch(type) {
+    return function (e) {
+      for (var el = e.target; el && el !== root.parentNode; el = el.parentNode) {
+        if (el.__h && el.__h[type]) { el.__h[type].call(null, e); return; }
+      }
+    };
+  }
+
+  window.DCStart = function (Component, props) {
+    tpl = document.getElementById('dc-tpl');
+    root = document.getElementById('dc-root');
+    comp = new Component(props || {}); window.__dc = comp;
+    ['click', 'change', 'input'].forEach(function (t) { root.addEventListener(t, dispatch(t)); });
+    render();
+  };
+})();
+
+</script>
+<script>
+
+// ===== 내보내기(엑셀 전용) · 불러오기 =====
+const XE = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
+const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(b) { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC_T[(c ^ b[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function zipStore(files) { // files: [{name, data:Uint8Array}] → Uint8Array (무압축 zip)
+  const enc = new TextEncoder(); const chunks = []; const cen = []; let off = 0;
+  const u16 = (v) => [v & 255, (v >>> 8) & 255], u32 = (v) => [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255];
+  files.forEach((f) => {
+    const nm = enc.encode(f.name), crc = crc32(f.data), sz = f.data.length;
+    const lh = new Uint8Array([0x50, 0x4B, 3, 4, ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(sz), ...u32(sz), ...u16(nm.length), ...u16(0)]);
+    chunks.push(lh, nm, f.data);
+    cen.push(new Uint8Array([0x50, 0x4B, 1, 2, ...u16(20), ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(sz), ...u32(sz), ...u16(nm.length), ...u16(0), ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(off)]), nm);
+    off += lh.length + nm.length + sz;
+  });
+  const cenLen = cen.reduce((a, b) => a + b.length, 0);
+  const end = new Uint8Array([0x50, 0x4B, 5, 6, 0, 0, 0, 0, ...u16(files.length), ...u16(files.length), ...u32(cenLen), ...u32(off), 0, 0]);
+  const all = chunks.concat(cen, [end]); const out = new Uint8Array(all.reduce((a, b) => a + b.length, 0)); let p = 0; all.forEach((b) => { out.set(b, p); p += b.length; }); return out;
+}
+const colName = (i) => { let s = ''; i++; while (i) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
+function packState(obj) { const u = new TextEncoder().encode(JSON.stringify(obj)); let b = ''; for (let i = 0; i < u.length; i += 8192) b += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); b = btoa(b); const n = Math.max(1, Math.ceil(b.length / 30000)); const out = []; for (let i = 0; i < n; i++) out.push('YGD|' + i + '|' + n + '|' + b.slice(i * 30000, (i + 1) * 30000)); return out; }
+const MIME = { pdf: 'application/pdf', xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' };
+// 이 화면에서 파일로 저장할 수 있는지: 'claude'(Claude 저장 확인 창) · 'browser'(일반 브라우저 내려받기) · 'none'(Claude 공유 링크에 로그인 안 함 등)
+async function saveMode() {
+  if (!(window.claude && typeof window.claude.use === 'function')) return 'browser';
+  try { const d = await window.claude.use('downloads'); return d && typeof d.save === 'function' ? 'claude' : 'none'; } catch (e) { return 'none'; }
+}
+async function saveFile(fname, data) {
+  let dl = null; const inClaude = !!(window.claude && typeof window.claude.use === 'function');
+  if (inClaude) { try { dl = await window.claude.use('downloads'); } catch (e) { dl = null; } }
+  if (dl) { await dl.save({ filename: fname, data }); return 'claude'; }
+  // Claude 화면 안인데 저장 기능이 없으면 브라우저 다운로드도 막혀 있으므로, 성공한 것처럼 안내하지 않습니다.
+  if (inClaude) { const err = new Error('unavailable'); err.code = 'unavailable'; throw err; }
+  const ext = fname.split('.').pop().toLowerCase();
+  const blob = new Blob([data], { type: MIME[ext] || 'application/octet-stream' });
+  if (window.navigator && typeof window.navigator.msSaveOrOpenBlob === 'function') { window.navigator.msSaveOrOpenBlob(blob, fname); return 'browser'; }
+  const url = URL.createObjectURL(blob); const a = document.createElement('a');
+  a.href = url; a.download = fname; a.rel = 'noopener'; a.style.display = 'none'; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 4000);
+  return 'browser';
+}
+const safeName = (s) => String(s || '').replace(/[^0-9A-Za-zㄱ-ㆎ가-힣 ._-]/g, '').trim() || '회사';
+const pDate = (d) => (d ? d.getUTCFullYear() + '.' + String(d.getUTCMonth() + 1).padStart(2, '0') + '.' + String(d.getUTCDate()).padStart(2, '0') : '');
+// ===== 엑셀(.xlsx) 작성기: 서식·병합·보호·드롭다운·인쇄 설정까지 직접 만듭니다 (외부 라이브러리 없음) =====
+const XN = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+// 스타일 이름 → 속성. fill: 배경색, b: 굵게, sz: 글자 크기, col: 글자색, h: 가로 정렬, wrap, bd: 테두리, nf: 숫자 서식, un: 잠금 해제(입력칸)
+const XST = {
+  base: {},
+  title: { b: 1, sz: 16, h: 'center' },
+  sub: { sz: 9, col: '1F3B8C' },
+  brand: { sz: 8, col: '1F3B8C' },
+  warn: { b: 1, sz: 10, col: 'C00000' },
+  note: { sz: 9, col: '555555', wrap: 1 },
+  noteBox: { b: 1, sz: 10, col: 'C00000', h: 'center', bd: 1 },
+  cap: { b: 1, sz: 10 },
+  th: { b: 1, fill: 'F2F2F2', h: 'center', wrap: 1, bd: 1 },
+  thG: { b: 1, fill: 'C6E0B4', h: 'center', wrap: 1, bd: 1 },
+  td: { h: 'center', bd: 1 },
+  tdL: { h: 'left', bd: 1 },
+  tdN: { h: 'right', bd: 1, nf: '0.00' },
+  tdD: { h: 'right', bd: 1, nf: '0.00;-0.00;"-"' },
+  sumD: { b: 1, h: 'right', bd: 1, fill: 'FDF6EA', nf: '0.00;-0.00;"-"' },
+  tdB: { h: 'center', bd: 1, b: 1 },
+  inp: { h: 'center', bd: 1, fill: 'FFFFCC', un: 1, nf: '@' },
+  inpL: { h: 'left', bd: 1, fill: 'FFFFCC', un: 1, nf: '@' },
+  blue: { h: 'center', bd: 1, fill: 'DDEBF7' },
+  yel: { h: 'center', bd: 1, fill: 'FFFFCC' },
+  sum: { b: 1, h: 'center', bd: 1, fill: 'FDF6EA' },
+  sumN: { b: 1, h: 'right', bd: 1, fill: 'FDF6EA', nf: '0.00' },
+};
+class XSheet {
+  constructor(name, opt) { this.name = name; this.opt = opt || {}; this.cells = {}; this.widths = {}; this.heights = {}; this.merges = []; this.vals = []; this.breaks = []; this.maxR = 0; this.maxC = 0; }
+  // r, c 는 1부터. v: 문자열·숫자·{f:수식}. st: XST 이름
+  put(r, c, v, st) { this.cells[r + ',' + c] = { r, c, v, st: st || 'base' }; if (r > this.maxR) this.maxR = r; if (c > this.maxC) this.maxC = c; return this; }
+  // 병합 범위 전체에 같은 스타일(테두리)을 깔고 왼쪽 위에 값
+  box(r1, c1, r2, c2, v, st) { for (let r = r1; r <= r2; r++) for (let c = c1; c <= c2; c++) this.put(r, c, r === r1 && c === c1 ? v : '', st); if (r1 !== r2 || c1 !== c2) this.merges.push([r1, c1, r2, c2]); return this; }
+  w(c, wd) { this.widths[c] = wd; return this; }
+  h(r, ht) { this.heights[r] = ht; return this; }
+  list(r1, c1, r2, c2, items) { this.vals.push({ ref: colName(c1 - 1) + r1 + ':' + colName(c2 - 1) + r2, items }); return this; }
+  brk(r) { this.breaks.push(r); return this; }
+}
+const ref = (r, c) => colName(c - 1) + r;
+function buildBook(sheets) {
+  const enc = new TextEncoder();
+  // 스타일 등록
+  const fonts = ['<font><sz val="10"/><name val="맑은 고딕"/><family val="2"/></font>'], fills = ['<fill><patternFill patternType="none"/></fill>', '<fill><patternFill patternType="gray125"/></fill>'];
+  const borders = ['<border><left/><right/><top/><bottom/><diagonal/></border>', '<border><left style="thin"><color rgb="FF000000"/></left><right style="thin"><color rgb="FF000000"/></right><top style="thin"><color rgb="FF000000"/></top><bottom style="thin"><color rgb="FF000000"/></bottom><diagonal/></border>'];
+  const numFmts = []; const xfs = ['<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>']; const xfIdx = { base: 0 };
+  const idxOf = (arr, x) => { let i = arr.indexOf(x); if (i < 0) { arr.push(x); i = arr.length - 1; } return i; };
+  Object.keys(XST).forEach((k) => {
+    if (k === 'base') return; const s = XST[k];
+    const fid = idxOf(fonts, `<font>${s.b ? '<b/>' : ''}<sz val="${s.sz || 10}"/>${s.col ? `<color rgb="FF${s.col}"/>` : ''}<name val="맑은 고딕"/><family val="2"/></font>`);
+    const flid = s.fill ? idxOf(fills, `<fill><patternFill patternType="solid"><fgColor rgb="FF${s.fill}"/><bgColor indexed="64"/></patternFill></fill>`) : 0;
+    let nf = 0; if (s.nf === '@') nf = 49; else if (s.nf === '0.00') nf = 2; else if (s.nf) nf = 164 + idxOf(numFmts, s.nf);
+    const al = `<alignment horizontal="${s.h || 'general'}" vertical="center"${s.wrap ? ' wrapText="1"' : ''}/>`;
+    xfs.push(`<xf numFmtId="${nf}" fontId="${fid}" fillId="${flid}" borderId="${s.bd ? 1 : 0}" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1" applyNumberFormat="1" applyProtection="1">${al}<protection locked="${s.un ? 0 : 1}"/></xf>`);
+    xfIdx[k] = xfs.length - 1;
+  });
+  // 계산내역 시트: 칸마다 정한 스타일(글꼴·채우기·테두리·표시 형식, un: 잠금 해제)
+  sheets.forEach((sh) => Object.values(sh.cells || {}).forEach((c) => {
+    const s = c.st; if (!s || typeof s !== 'object' || xfIdx[s.k] != null) return;
+    const fid = idxOf(fonts, s.font); const flid = s.fill ? idxOf(fills, s.fill) : 0; const bid = s.border ? idxOf(borders, s.border) : 0;
+    const nf = !s.nf || s.nf === 'General' ? 0 : s.nf === '0.00' ? 2 : 164 + idxOf(numFmts, s.nf);
+    xfs.push(`<xf numFmtId="${nf}" fontId="${fid}" fillId="${flid}" borderId="${bid}" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1" applyNumberFormat="1" applyProtection="1">${s.al}<protection locked="${s.un ? 0 : 1}"/></xf>`);
+    xfIdx[s.k] = xfs.length - 1;
+  }));
+  const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="${XN}">${numFmts.length ? `<numFmts count="${numFmts.length}">${numFmts.map((f, i) => `<numFmt numFmtId="${164 + i}" formatCode="${XE(f)}"/>`).join('')}</numFmts>` : ''}<fonts count="${fonts.length}">${fonts.join('')}</fonts><fills count="${fills.length}">${fills.join('')}</fills><borders count="${borders.length}">${borders.join('')}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${xfs.length}">${xfs.join('')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  const sheetXml = (sh) => {
+    if (sh.opt.raw) return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="${XN}"><sheetData>${sh.opt.raw.map((t, i) => `<row r="${i + 1}"><c r="A${i + 1}" t="inlineStr"><is><t>${XE(t)}</t></is></c></row>`).join('')}</sheetData></worksheet>`;
+    const rows = {}; Object.values(sh.cells).forEach((c) => { (rows[c.r] = rows[c.r] || []).push(c); });
+    const data = Object.keys(rows).map(Number).sort((a, b) => a - b).map((r) => {
+      const cs = rows[r].sort((a, b) => a.c - b.c).map((c) => {
+        const s = (c.st && typeof c.st === 'object' ? xfIdx[c.st.k] : xfIdx[c.st]) || 0, rf = ref(c.r, c.c), v = c.v;
+        if (v && typeof v === 'object' && v.f) return `<c r="${rf}" s="${s}" t="str"><f>${XE(v.f)}</f><v></v></c>`;
+        if (typeof v === 'number' && isFinite(v)) return `<c r="${rf}" s="${s}"><v>${v}</v></c>`;
+        if (v === '' || v == null) return `<c r="${rf}" s="${s}"/>`;
+        return `<c r="${rf}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${XE(v)}</t></is></c>`;
+      }).join('');
+      return `<row r="${r}"${sh.heights[r] ? ` ht="${sh.heights[r]}" customHeight="1"` : ''}>${cs}</row>`;
+    }).join('');
+    const cols = Object.keys(sh.widths).map(Number).sort((a, b) => a - b).map((c) => `<col min="${c}" max="${c}" width="${sh.widths[c]}" customWidth="1"/>`).join('');
+    const o = sh.opt;
+    const pane = o.freeze ? `<pane ySplit="${o.freeze - 1}" topLeftCell="A${o.freeze}" activePane="bottomLeft" state="frozen"/>` : '';
+    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="${XN}" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">`
+      + `<sheetPr>${o.tab ? `<tabColor rgb="FF${o.tab}"/>` : ''}<pageSetUpPr fitToPage="1"/></sheetPr>`
+      + `<dimension ref="A1:${ref(Math.max(1, sh.maxR), Math.max(1, sh.maxC))}"/>`
+      + `<sheetViews><sheetView workbookViewId="0" zoomScale="90">${pane}</sheetView></sheetViews><sheetFormatPr defaultRowHeight="16.5"/>`
+      + (cols ? `<cols>${cols}</cols>` : '') + `<sheetData>${data}</sheetData>`
+      + (o.protect ? '<sheetProtection sheet="1" objects="1" scenarios="1" formatColumns="0" formatRows="0"/>' : '')
+      + (sh.merges.length ? `<mergeCells count="${sh.merges.length}">${sh.merges.map(([a, b, c, d]) => `<mergeCell ref="${ref(a, b)}:${ref(c, d)}"/>`).join('')}</mergeCells>` : '')
+      + (sh.vals.length ? `<dataValidations count="${sh.vals.length}">${sh.vals.map((v) => `<dataValidation type="list" allowBlank="1" showErrorMessage="1" errorTitle="목록에서 고르세요" error="목록에 있는 값만 입력할 수 있습니다." sqref="${v.ref}"><formula1>"${XE(v.items.join(','))}"</formula1></dataValidation>`).join('')}</dataValidations>` : '')
+      + '<printOptions horizontalCentered="1"/><pageMargins left="0.3" right="0.3" top="0.4" bottom="0.5" header="0.2" footer="0.25"/>'
+      + `<pageSetup paperSize="9" orientation="${o.portrait ? 'portrait' : 'landscape'}" fitToWidth="1" fitToHeight="0"/>`
+      + `<headerFooter><oddFooter>${XE('&L&8야근의 서식저장소 · ' + (o.footer || '상시근로자 수 계산기') + ' (BETA)&R&8&P / &N')}</oddFooter></headerFooter>`
+      + (sh.breaks.length ? `<rowBreaks count="${sh.breaks.length}" manualBreakCount="${sh.breaks.length}">${sh.breaks.map((r) => `<brk id="${r}" max="16383" man="1"/>`).join('')}</rowBreaks>` : '')
+      + '</worksheet>';
+  };
+  const used = {};
+  const names = sheets.map((s) => { let n = String(s.name).replace(/[\[\]:*?\/\\]/g, ' ').slice(0, 31) || 'Sheet'; let k = n, i = 2; while (used[k]) k = n.slice(0, 28) + ' ' + i++; used[k] = 1; return k; });
+  const defined = sheets.map((s, i) => (s.opt.titles ? `<definedName name="_xlnm.Print_Titles" localSheetId="${i}">'${names[i].replace(/'/g, "''")}'!$${s.opt.titles[0]}:$${s.opt.titles[1]}</definedName>` : '')).join('');
+  const files = [
+    { name: '[Content_Types].xml', s: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>` },
+    { name: '_rels/.rels', s: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>` },
+    { name: 'xl/workbook.xml', s: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="${XN}" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView activeTab="0"/></bookViews><sheets>${names.map((n, i) => `<sheet name="${XE(n)}" sheetId="${i + 1}"${sheets[i].opt.hidden ? ' state="veryHidden"' : ''} r:id="rId${i + 1}"/>`).join('')}</sheets>${defined ? `<definedNames>${defined}</definedNames>` : ''}<calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>` },
+    { name: 'xl/_rels/workbook.xml.rels', s: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>` },
+    { name: 'xl/styles.xml', s: styles },
+  ].concat(sheets.map((sh, i) => ({ name: `xl/worksheets/sheet${i + 1}.xml`, s: sheetXml(sh) })));
+  return zipStore(files.map((f) => ({ name: f.name, data: enc.encode(f.s) })));
+}
+
+// ===== 도소매 상품 누진원가율 (배포본 '12 도소매 상품 누진원가율' ver.2.0.0) =====
+// 엑셀 칸: E5 기초재고(표의 가장 이른 연도), 10행부터 연도(A) · 상품매출(B) · 상품매입(C) · 기말재고(E). 맨 위 행이 결산연도
+//   → D 매입률(글자), F 상품원가율, 7행 누진합계(B7 총매출 · C7 총매입 · D7 매입률 · E7 재고 · F7 누진원가율), C5 기초재고 이름
+// 엑셀 N()처럼 숫자가 아니면 0, 매출이 0이면 매입률 · 원가율은 빈칸(null)입니다. ROUND는 엑셀처럼 15자리로 맞춘 뒤 반올림합니다.
+const NJ_VER = 'ver.2.0.0';
+const njN15 = (x) => (typeof x === 'number' && isFinite(x) && x !== 0 ? Number(x.toPrecision(15)) : x);
+// 엑셀 ROUND(x, 2)
+function njRound2(x) {
+  const y = njN15(x); if (!y) return 0;
+  return Math.sign(y) * Math.floor(njN15(Math.abs(y) * 100) + 0.5) / 100;
+}
+// 엑셀 "("&TEXT(ROUND(x,2),"0.00")&"%)"
+const njBuyText = (pct) => '(' + njRound2(pct).toFixed(2) + '%)';
+// 엑셀 0.00% 표시
+const njPct = (x) => njRound2(x * 100).toFixed(2) + '%';
+// 화면 입력 → 숫자. 쉼표 · 공백 · '원'은 무시하고, 숫자가 아니면 0(엑셀 N()과 같음)
+function njNum(v) {
+  if (typeof v === 'number') return isFinite(v) ? v : 0;
+  const s = String(v == null ? '' : v).replace(/[,\s]/g, '').replace(/원$/, '');
+  if (!/^-?(\d+\.?\d*|\.\d+)$/.test(s)) return 0;
+  return Number(s);
+}
+const njBlank = (v) => v == null || String(v).trim() === '';
+// 계산. inp = { opening, rows: [{ year, sales, purch, inv }] } — rows는 위(결산연도)에서 아래(가장 이른 연도) 순서
+function njCalc(inp) {
+  const opening = njNum(inp.opening);
+  const rows = (inp.rows || []).map((r) => ({ year: njNum(r.year), sales: njNum(r.sales), purch: njNum(r.purch), inv: njNum(r.inv), invBlank: njBlank(r.inv) }));
+  const n = rows.length;
+  rows.forEach((r, i) => {
+    const below = i + 1 < n ? rows[i + 1] : null;
+    r.open = !below || below.year === 0 ? opening : below.inv;               // IF(N(A아래)=0,$E$5,E아래), 마지막 행은 $E$5
+    r.cogs = r.open + r.purch - r.inv;
+    r.rate = r.sales === 0 ? null : r.cogs / r.sales;                          // F = IF(N(B)=0,"",(기초+C-E)/B)
+    r.buy = r.sales === 0 ? null : njBuyText(r.purch / r.sales * 100);         // D = IF(N(B)=0,"","("&TEXT(ROUND(C/B*100,2),"0.00")&"%)")
+  });
+  const sum = (a, k) => a.reduce((s, r) => s + r[k], 0);
+  const sales = sum(rows, 'sales'), purch = sum(rows, 'purch'), inv = n ? rows[0].inv : 0;
+  const tot = {
+    sales, purch, inv,                                                          // B7 · C7 = SUM, E7 = E10
+    cogs: purch + opening - inv,
+    buy: sales === 0 ? null : njBuyText(purch / sales * 100),                   // D7
+    rate: sales === 0 ? null : (purch + opening - inv) / sales                  // F7 = IF(N(B7)=0,"",(C7+E5-E7)/B7)
+  };
+  const years = rows.map((r) => r.year).filter((y) => y !== 0);
+  const label = years.length ? Math.min.apply(null, years) + '년 기초재고' : '기초재고';   // C5
+  // 결산연도 점검(웹에만): 결산연도 원가율과 직전연도까지(2번째 행 ~ 마지막 행)의 누진원가율
+  let prev = null;
+  if (n >= 2 && rows[1].year !== 0) {
+    const rest = rows.slice(1), ps = sum(rest, 'sales'), pp = sum(rest, 'purch');
+    prev = ps === 0 ? null : { sales: ps, purch: pp, inv: rows[1].inv, cogs: pp + opening - rows[1].inv, rate: (pp + opening - rows[1].inv) / ps, from: years.length ? Math.min.apply(null, years) : 0, to: rows[1].year };
+  }
+  const cur = n ? rows[0].rate : null;
+  const check = { cur, prev, diff: cur !== null && prev && prev.rate !== null ? cur - prev.rate : null };
+  return { opening, label, rows, tot, check };
+}
+// ===== 도소매 상품 누진원가율 · 엑셀 내려받기: 배포본 ver.2.0.0과 같은 모양 한 장(수식 · 연노랑 입력칸, 시트 보호 없음) =====
+// 쓰는 부품: core/file-io(XE · zipStore · colName), core/xlsx-writer(XSheet · buildBook), costrate/engine(NJ_VER · njNum)
+// 행은 웹에서 고른 연도 수만큼 만듭니다(배포본은 7행). 수식은 배포본과 같고 마지막 행 번호만 다릅니다.
+function njStyles() {
+  const font = (o) => `<font>${o.b ? '<b/>' : ''}<sz val="${o.sz || 11}"/><name val="돋움"/><family val="3"/><charset val="129"/></font>`;
+  const fill = (rgb) => `<fill><patternFill patternType="solid"><fgColor rgb="FF${rgb}"/><bgColor indexed="64"/></patternFill></fill>`;
+  const side = (n, s) => (s ? `<${n} style="${s}"><color rgb="FF000000"/></${n}>` : `<${n}/>`);
+  const bd = (l, r, t, b) => `<border>${side('left', l)}${side('right', r)}${side('top', t)}${side('bottom', b)}<diagonal/></border>`;
+  const al = (h, wrap) => `<alignment horizontal="${h}" vertical="center"${wrap ? ' wrapText="1"' : ''}/>`;
+  const ACC = '_-* #,##0_-;\\-* #,##0_-;_-* "-"_-;_-@_-', GR = 'F2F2F2', YL = 'FFFFCC';
+  const T = 'thin', M = 'medium';
+  const mk = (k, o) => ({ k: 'nj_' + k, font: font(o.f || {}), fill: o.fill ? fill(o.fill) : '', border: o.bd || '', nf: o.nf || '', al: al(o.h || 'center', o.wrap), un: o.un ? 1 : 0 });
+  return {
+    title: mk('title', { f: { b: 1, sz: 20 } }),
+    ver: mk('ver', { h: 'right' }),
+    plain: mk('plain', { h: 'left' }),
+    openLab: mk('openLab', { f: { b: 1 }, fill: GR, bd: bd(M, T, M, M) }),
+    openIn: mk('openIn', { fill: YL, nf: ACC, bd: bd(T, M, M, M), un: 1 }),
+    sumLab: mk('sumLab', { f: { b: 1, sz: 12 }, fill: GR, bd: bd(M, T, M, M) }),
+    sumHd: mk('sumHd', { f: { b: 1, sz: 12 }, fill: GR, bd: bd(T, T, M, T) }),
+    sumHdR: mk('sumHdR', { f: { b: 1, sz: 12 }, fill: GR, bd: bd(T, M, M, T) }),
+    sumN: mk('sumN', { f: { b: 1 }, nf: ACC, bd: bd(T, T, T, M) }),
+    sumNL: mk('sumNL', { f: { b: 1 }, nf: ACC, h: 'right', bd: bd(T, '', T, M) }),
+    sumBuy: mk('sumBuy', { f: { b: 1 }, nf: '0.00%', h: 'left', bd: bd('', T, T, M) }),
+    sumRate: mk('sumRate', { f: { b: 1, sz: 12 }, nf: '0.00%', bd: bd(T, M, T, M) }),
+    th: mk('th', { f: { b: 1, sz: 12 }, bd: bd(T, T, T, T) }),
+    year: mk('year', { f: { b: 1, sz: 12 }, fill: YL, bd: bd(T, T, T, T), un: 1 }),
+    inN: mk('inN', { fill: YL, nf: ACC, bd: bd(T, T, T, T), un: 1 }),
+    inNL: mk('inNL', { fill: YL, nf: ACC, h: 'right', bd: bd(T, '', T, T), un: 1 }),
+    buy: mk('buy', { nf: '0.00%', h: 'left', bd: bd('', T, T, T) }),
+    rate: mk('rate', { nf: '0.00%', bd: bd(T, T, T, T) }),
+    note: mk('note', { f: { sz: 10 }, h: 'left', wrap: 1 })
+  };
+}
+function njNotes(n) {
+  return [
+    ['※ 도소매 상품 기준 서식입니다. 제품 · 원재료 · 재공품(제조업)은 이 서식으로 계산하지 않습니다.', 1],
+    ['※ 노란색 칸만 고칩니다. 결과는 참고용입니다.', 1],
+    ['※ 상품매출 · 상품매입은 장부상 상품 금액(공급가액)을 넣습니다. 부가세 신고 매입 전체를 넣으면 비품 · 경비 매입이 섞여 원가율이 높게 나옵니다.', 2],
+    ['※ 맨 위 연도는 지금 결산하는 연도입니다. 그 연도의 기말재고는 실사 · 수불부로 확인한 금액을 직접 넣습니다.', 1],
+    ['※ 기초재고 칸에는 표 첫 연도의 기초재고(그 전 연도 기말재고)를 넣습니다. 개업연도부터 넣으면 0입니다. 연도가 ' + n + '개보다 적으면 위에서부터 채우고 아래 행은 비워 둡니다.', 2]
+  ];
+}
+// S: { name, openDate, opening, rows: [{ year, sales, purch, inv }] } (rows는 결산연도부터). 빈칸은 빈칸으로 둡니다.
+function njBook(S) {
+  const T = njStyles(), rows = S.rows || [], n = Math.max(1, rows.length), TOP = 10, LAST = TOP + n - 1;
+  const v = (s) => { const t = String(s == null ? '' : s).trim(); return t ? njNum(t) : ''; };
+  const sh = new XSheet('누진원가율', { portrait: true, footer: '도소매 상품 누진원가율 ' + NJ_VER });
+  [10.9921875, 18.59375, 18.59375, 9.12109375, 18.828125, 17.421875].forEach((w, i) => sh.w(i + 1, w));
+  [[1, 24], [2, 24], [3, 6], [4, 18.75], [5, 20.1], [6, 30], [7, 30], [9, 50.1]].forEach(([r, h]) => sh.h(r, h));
+  const title = String(S.name || '').trim();
+  sh.box(1, 1, 1, 6, (title ? title + ' ' : '') + '원가율', T.title).put(2, 6, NJ_VER, T.ver);
+  sh.put(4, 1, '개업일 : ' + String(S.openDate || '').trim(), T.plain).put(4, 6, { f: '"작성일 : "&TEXT(TODAY(),"yy.mm.dd")' }, T.plain);
+  sh.box(5, 3, 5, 4, { f: `IF(COUNT(A${TOP}:A${LAST})=0,"기초재고",MIN(A${TOP}:A${LAST})&"년 기초재고")` }, T.openLab).put(5, 5, v(S.opening), T.openIn);
+  sh.box(6, 1, 7, 1, '누진합계', T.sumLab).put(6, 2, '총매출', T.sumHd).box(6, 3, 6, 4, '총매입(매입률)', T.sumHd).put(6, 5, '재고', T.sumHd).put(6, 6, '누진원가율', T.sumHdR);
+  sh.put(7, 2, { f: `SUM(B9:B${LAST})` }, T.sumN).put(7, 3, { f: `SUM(C9:C${LAST})` }, T.sumNL)
+    .put(7, 4, { f: 'IF(N(B7)=0,"","("&TEXT(ROUND(C7/B7*100,2),"0.00")&"%)")' }, T.sumBuy)
+    .put(7, 5, { f: 'E' + TOP }, T.sumN).put(7, 6, { f: 'IF(N(B7)=0,"",(C7+E5-E7)/B7)' }, T.sumRate);
+  sh.put(9, 1, '년도', T.th).put(9, 2, '상품매출', T.th).box(9, 3, 9, 4, '상품매입 (매입률)', T.th).put(9, 5, '재고', T.th).put(9, 6, '상품원가율', T.th);
+  for (let i = 0; i < n; i++) {
+    const r = TOP + i, d = rows[i] || {};
+    const prev = r < LAST ? `IF(N(A${r + 1})=0,$E$5,E${r + 1})` : '$E$5';
+    sh.h(r, 50.1).put(r, 1, v(d.year), T.year).put(r, 2, v(d.sales), T.inN).put(r, 3, v(d.purch), T.inNL)
+      .put(r, 4, { f: `IF(N(B${r})=0,"","("&TEXT(ROUND(C${r}/B${r}*100,2),"0.00")&"%)")` }, T.buy)
+      .put(r, 5, v(d.inv), T.inN).put(r, 6, { f: `IF(N(B${r})=0,"",(${prev}+C${r}-E${r})/B${r})` }, T.rate);
+  }
+  njNotes(n).forEach(([t, lines], i) => { const r = LAST + 2 + i; sh.box(r, 1, r, 6, t, T.note).h(r, lines === 1 ? 16.5 : 28.5); });
+  return [sh];
+}
+const NJ_PUBLIC = 'https://yageun-jeno.github.io/cost-rate-calc.html';
+const NJ_MAX = 30;
+// 결산연도 기본값: 6월부터는 올해, 1~5월은 지난해(신고 기간)
+const NJ_THIS = (() => { const d = new Date(); return d.getMonth() + 1 <= 5 ? d.getFullYear() - 1 : d.getFullYear(); })();
+const njEmpty = () => ({ name: '', openDate: '', endYear: NJ_THIS, startYear: NJ_THIS - 6, opening: '', data: {} });
+const NJ_SAMPLE = {
+  name: '야근컴퍼니', openDate: '2016.04.01', endYear: 2026, startYear: 2020, opening: '45,200,000',
+  data: {
+    2026: { sales: '2,486,320,500', purch: '1,712,845,300', inv: '96,450,000' }, 2025: { sales: '2,213,780,400', purch: '1,438,920,600', inv: '121,380,000' },
+    2024: { sales: '1,965,410,200', purch: '1,327,650,800', inv: '74,260,000' }, 2023: { sales: '1,742,860,300', purch: '1,104,370,900', inv: '88,915,000' },
+    2022: { sales: '1,418,230,600', purch: '952,640,100', inv: '52,730,000' }, 2021: { sales: '1,126,540,800', purch: '701,385,200', inv: '64,180,000' },
+    2020: { sales: '873,920,100', purch: '588,410,700', inv: '39,640,000' }
+  }
+};
+const njComma = (n) => (n < 0 ? '−' : '') + Math.abs(Number(n)).toLocaleString('ko-KR');
+// 입력 칸 정리: 숫자만 남기고 쉼표(원 단위 정수, 15자리까지)
+function njTidy(s) {
+  const t = String(s == null ? '' : s).replace(/[^\d]/g, '').replace(/^0+(?=\d)/, '').slice(0, 15);
+  return t ? Number(t).toLocaleString('ko-KR') : '';
+}
+const njYearOf = (s) => { const m = /(\d{4})/.exec(String(s || '')); const y = m ? Number(m[1]) : 0; return y >= 1900 && y <= 2100 ? y : 0; };
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { ...njEmpty(), dl: '' };
+  }
+  rowsIn() {
+    const S = this.state, out = [];
+    for (let y = S.endYear; y >= S.startYear; y--) { const d = S.data[y] || {}; out.push({ year: y, sales: d.sales || '', purch: d.purch || '', inv: d.inv || '' }); }
+    return out;
+  }
+  setCell(y, k, val) {
+    const data = { ...this.state.data, [y]: { ...(this.state.data[y] || {}), [k]: njTidy(val) } };
+    this.setState({ data });
+  }
+  async download() {
+    const S = this.state;
+    const fname = '도소매_상품_누진원가율_' + NJ_VER + (S.name.trim() ? '_' + safeName(S.name) : '') + '.xlsx';
+    try {
+      const how = await saveFile(fname, buildBook(njBook({ name: S.name, openDate: S.openDate, opening: S.opening, rows: this.rowsIn() })));
+      this.setState({ dl: how === 'browser' ? fname + ' 을(를) 내려받았습니다. 브라우저의 다운로드 폴더를 확인하세요. 엑셀에서 노란 칸을 고치면 다시 계산됩니다.' : fname + ' 내려받기를 요청했습니다. 저장 확인 창이 뜨면 [Save file]을 눌러 주세요.' });
+    } catch (e) {
+      const c = e && e.code;
+      this.setState({ dl: c === 'unavailable' ? '이 화면에서는 내려받을 수 없습니다. Claude 공유 링크는 Claude에 로그인한 사람만 내려받을 수 있습니다. 로그인 없이 받으려면 ' + NJ_PUBLIC + ' 에서 여세요.' : c === 'declined' ? '내려받기를 취소했습니다.' : '파일을 만들지 못했습니다' + (e && e.message ? ': ' + e.message : '.') });
+    }
+  }
+  renderVals() {
+    const S = this.state, rin = this.rowsIn();
+    const R = njCalc({ opening: S.opening, rows: rin }), top = R.rows[0], T = R.tot;
+    const pend = !!top && top.invBlank, start = S.startYear, end = S.endYear;
+    const anyData = rin.some((r) => r.sales || r.purch || r.inv);
+    const pct = (x) => (x === null ? '—' : njPct(x));
+    const won = (x) => njComma(x) + '원';
+    const rowsV = R.rows.map((w, i) => {
+      const d = rin[i], y = d.year;
+      return {
+        year: String(y), isTop: i === 0, sales: d.sales, purch: d.purch, inv: d.inv,
+        invPh: i === 0 ? '실사 금액' : '원',
+        buy: w.buy === null ? '—' : w.buy,
+        rate: i === 0 && pend && w.sales !== 0 ? '재고 입력 전' : pct(w.rate), rateCls: i === 0 && pend && w.sales !== 0 ? 'pend' : '',
+        onSales: (e) => this.setCell(y, 'sales', e.target.value), onPurch: (e) => this.setCell(y, 'purch', e.target.value), onInv: (e) => this.setCell(y, 'inv', e.target.value)
+      };
+    });
+    // 기본 정보 안내
+    const oy = njYearOf(S.openDate), warns = [];
+    if (oy && start < oy) warns.push('시작연도(' + start + ')가 개업연도(' + oy + ')보다 앞섭니다. 시작연도를 개업연도 이후로 고르세요.');
+    else if (oy && start === oy && njNum(S.opening) > 0) warns.push('개업연도부터 넣었으면 기초재고는 보통 0입니다. 개업 전에 사 둔 상품을 기초재고로 넣은 것인지 확인하세요.');
+    else if (anyData && (!oy || start > oy) && !String(S.opening).trim()) warns.push(start + '년 기초재고(' + (start - 1) + '년 기말재고)를 넣으세요. 개업연도부터 넣었거나 재고가 없었으면 0을 넣습니다.');
+    // 결산연도 점검
+    const C = R.check, P = C.prev;
+    const prevRange = rin.length >= 2 ? start + '~' + (end - 1) : '—';
+    let cCur = '—', cPrev = '—', cDiff = '—', read = '';
+    if (P && P.rate !== null) cPrev = njPct(P.rate);
+    if (!anyData) read = '';
+    else if (rin.length < 2) read = '연도가 둘 이상이어야 직전연도까지의 누진원가율과 비교할 수 있습니다. 시작연도를 결산연도보다 앞으로 고르세요.';
+    else if (pend) { cCur = '재고 입력 전'; read = '결산연도(' + end + ') 기말재고를 넣으면 점검 결과가 나옵니다. 실사 · 수불부로 확인한 금액을 넣으세요.'; }
+    else if (C.cur === null) read = '결산연도(' + end + ') 상품매출을 넣으면 점검 결과가 나옵니다.';
+    else if (!P || P.rate === null) { cCur = njPct(C.cur); read = '직전연도까지 상품매출이 0이라 비교할 수 없습니다.'; }
+    else {
+      cCur = njPct(C.cur);
+      const d = njRound2(C.diff * 100), mag = Math.abs(d).toFixed(2) + '%p';
+      cDiff = d > 0 ? '+' + mag : d < 0 ? '−' + mag : '0.00%p';
+      read = d > 0 ? '결산연도 원가율이 직전연도까지의 누진원가율보다 ' + mag + ' 높습니다. 기말재고가 실제보다 적게 잡혔는지(실사 누락 · 다른 장소 재고), 상품매입에 비품 · 경비나 다음 해 입고분이 섞였는지, 매출이 빠졌는지, 판매가 · 매입가 · 상품 구성이 바뀌었는지 확인하세요.'
+        : d < 0 ? '결산연도 원가율이 직전연도까지의 누진원가율보다 ' + mag + ' 낮습니다. 기말재고가 실제보다 많게 잡혔는지(팔린 상품 · 불량 · 반품 재고), 상품매입이 빠졌는지(다음 해로 넘어간 세금계산서), 상품 외 매출이 섞였는지, 판매가 · 상품 구성이 바뀌었는지 확인하세요.'
+        : '결산연도 원가율과 직전연도까지의 누진원가율이 같습니다.';
+      read += ' 기말재고는 원가율에 맞추지 말고 실사 · 수불부로 확인한 금액을 넣으세요.';
+    }
+    // 계산 과정
+    const steps = [];
+    if (T.rate !== null && !pend) {
+      steps.push({ k: '누진 매출원가', v: won(T.purch) + '(총매입) + ' + won(R.opening) + '(' + start + '년 기초재고) − ' + won(T.inv) + '(' + end + '년 기말재고) = ' + won(T.cogs) });
+      steps.push({ k: '누진원가율', v: won(T.cogs) + ' ÷ ' + won(T.sales) + '(총매출) = ' + njPct(T.rate) });
+    } else steps.push({ k: '누진원가율', v: pend && anyData ? '결산연도 기말재고를 넣으면 계산 과정이 나옵니다.' : '연도별 상품매출 · 상품매입 · 기말재고를 넣으면 계산 과정이 나옵니다.' });
+    if (top && top.rate !== null && !pend) steps.push({ k: '결산연도(' + end + ') 원가율', v: '(' + won(top.open) + '(' + (rin.length >= 2 ? (end - 1) + '년 기말재고' : start + '년 기초재고') + ') + ' + won(top.purch) + ' − ' + won(top.inv) + ') ÷ ' + won(top.sales) + ' = ' + njPct(top.rate) });
+    if (P && P.rate !== null && !pend) steps.push({ k: '직전연도까지 누진원가율(' + prevRange + ')', v: '(' + won(P.purch) + ' + ' + won(R.opening) + ' − ' + won(P.inv) + '(' + (end - 1) + '년 기말재고)) ÷ ' + won(P.sales) + ' = ' + njPct(P.rate) });
+    if (cDiff !== '—') steps.push({ k: '차이', v: cCur + ' − ' + cPrev + ' = ' + cDiff + ' (반올림 전 값으로 계산)' });
+    const endOpts = []; for (let y = Math.max(NJ_THIS + 1, end); y >= 2000; y--) endOpts.push(String(y));
+    const startOpts = []; for (let y = end; y > end - NJ_MAX; y--) startOpts.push(String(y));
+    return {
+      ver: NJ_VER, name: S.name, openDate: S.openDate, endS: String(end), startS: String(start), endOpts, startOpts,
+      onName: (e) => this.setState({ name: e.target.value.slice(0, 40) }), onOpen: (e) => this.setState({ openDate: e.target.value.slice(0, 12) }),
+      onEnd: (e) => { const v = Number(e.target.value) || end; this.setState({ endYear: v, startYear: Math.min(v, Math.max(v - NJ_MAX + 1, this.state.startYear)) }); },
+      onStart: (e) => { const v = Number(e.target.value) || start; this.setState({ startYear: Math.min(end, Math.max(end - NJ_MAX + 1, v)) }); },
+      warns, opening: S.opening, onOpening: (e) => this.setState({ opening: njTidy(e.target.value) }),
+      openLabel: start + '년 기초재고', openSub: '(' + (start - 1) + '년 기말재고)',
+      tSales: T.sales ? njComma(T.sales) : '—', tPurch: T.purch ? njComma(T.purch) + (T.buy ? ' ' + T.buy : '') : '—',
+      tInv: pend ? '—' : njComma(T.inv), tRate: pend && T.sales ? '재고 입력 전' : pct(T.rate),
+      rowsV, prevRange, cCur, cPrev, cDiff, read: read || '연도별 금액을 넣으면 점검 결과가 나옵니다.', steps,
+      hasDl: !!S.dl, dl: S.dl,
+      loadSample: () => this.setState({ ...JSON.parse(JSON.stringify(NJ_SAMPLE)), dl: '' }),
+      clearAll: () => this.setState({ ...njEmpty(), dl: '' }),
+      download: () => this.download()
+    };
+  }
+}
+
+</script>
+<script>DCStart(Component, {});</script>
+</body>
+</html>

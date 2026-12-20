@@ -390,7 +390,7 @@ class Component extends DCLogic {
   renderVals() {
     const accent = this.props.accent ?? '#E3A04A';
     // 베타 공개 서식: 여기에 id를 추가하면 목록·상황별 찾기에 나타납니다.
-    const BETA = ['employment-credit', 'bookkeeping', 'tax-estimate', 'trip-fx', 'car-mileage'];
+    const BETA = ['employment-credit', 'bookkeeping', 'tax-estimate', 'trip-fx', 'car-mileage', 'cost-rate'];
     const all = [
       { id: 'income-corp-tax', name: '소득세·법인세 간이계산기', cat: '세무', sits: ['신고기간', '가결산기간'], desc: '과세표준을 넣으면 예상 세액을 빠르게 확인합니다.' },
       { id: 'employment-credit', name: '통합고용 세액공제 계산기', cat: '세무', sits: ['신고기간', '가결산기간', '공제감면 검토'], desc: '상시근로자 수 변동을 기준으로 공제 가능 여부와 금액을 검토합니다.',
@@ -443,6 +443,16 @@ class Component extends DCLogic {
           ['주의사항 · 판단 제외 범위', '차이가 적정한지 과다한지는 판정하지 않습니다(법령 · 해석에 기준이 없음). 업무사용비율 · 손금불산입 계산과 여러 대 합산은 하지 않습니다. 업무사용비율은 운행기록 등으로 확인되는 총 주행거리로 계산합니다(법인세법 시행령 제50조의2 제5항).'],
           ['자주 하는 실수', '표시연비를 그대로 넣어 거리가 크게 나옴, 주유소 결제액의 세차 · 편의점 금액이나 다른 차량 주유분을 빼지 않음, 다른 카드 · 현금 주유분 누락, 주유비와 계기판 거리의 기간이 다름, 추정 거리를 운행기록부에 그대로 옮겨 적음.']
         ] },
+      { id: 'cost-rate', name: '도소매 상품 누진원가율', cat: '회계', sits: ['가결산기간', '신고기간'], desc: '연도별 상품매출 · 상품매입 · 기말재고로 해마다의 상품원가율과 여러 해를 합친 누진원가율을 계산하고, 결산연도 원가율이 직전연도까지의 흐름과 얼마나 다른지 봅니다.',
+        ver: '배포본 ver.2.0.0', asOf: '2026.12.20', manual: 'cost-rate-manual.html',
+        guide: [
+          ['이런 경우에 사용', '도소매업 결산 · 신고 때 결산연도 상품원가율이 지난 몇 해의 흐름에서 얼마나 벗어나는지 볼 때 씁니다. 해마다의 원가율은 기말재고에 따라 크게 흔들리므로, 여러 해를 합친 누진원가율로 흐름을 보고 재고 · 매입 · 매출 자료를 점검합니다.'],
+          ['준비자료', '연도별 장부상 상품매출 · 상품매입(공급가액)과 기말 상품재고(지난 연도는 결산서), 결산연도 기말재고 실사 · 수불부 금액, 개업일, 시작연도가 개업연도가 아니면 시작연도 기초재고.'],
+          ['입력 순서', '1) 상호 · 개업일 입력(선택) → 2) 결산연도 · 시작연도 고르기 → 3) 시작연도 기초재고 입력(개업연도부터면 0) → 4) 연도별 상품매출 · 상품매입 · 기말재고 입력 → 5) 누진합계와 결산연도 점검 확인 → 6) 필요하면 엑셀 내려받기.'],
+          ['결과 확인', '상품원가율 = (전년 기말재고 + 상품매입 − 기말재고) ÷ 상품매출, 누진원가율 = (총매입 + 시작연도 기초재고 − 결산연도 기말재고) ÷ 총매출입니다. 결산연도 점검에서 결산연도 원가율과 직전연도까지 누진원가율의 차이(%p)를 보고, 계산 과정에서 금액을 확인하세요.'],
+          ['주의사항 · 판단 제외 범위', '도소매 상품 기준입니다(제품 · 원재료 · 재공품 제외). 차이가 적정한지 판정하지 않고, 누진원가율로 기말재고를 거꾸로 계산하지 않습니다. 결산연도 기말재고는 실사 · 수불부로 확인한 금액을 넣습니다.'],
+          ['자주 하는 실수', '부가세 신고 매입 전체(비품 · 경비 포함)를 상품매입으로 넣음, 매입에 부가세를 포함, 상품 외 매출(용역 · 임대 등)을 섞음, 시작연도가 개업연도가 아닌데 기초재고를 비워 둠, 결산연도 재고를 원가율에 맞춰 정함.']
+        ] },
       { id: 'incorporation', name: '법인전환 세금 비교 시뮬레이션', cat: '세무', sits: ['법인전환·급여설계'], desc: '개인사업자를 유지할 때와 법인으로 전환할 때의 세 부담을 비교합니다.' },
       { id: 'salary-dividend', name: '주주 급여·배당 분산 세금 시뮬레이션', cat: '세무', sits: ['법인전환·급여설계', '가결산기간'], desc: '급여와 배당 비율에 따라 달라지는 총 세 부담을 비교합니다.' },
       { id: 'income-tax-report', name: '종소세 신고 결과서', cat: '세무', sits: ['신고기간'], desc: '종합소득세 신고 결과를 안내용 문서로 정리합니다.' },
@@ -461,7 +471,7 @@ class Component extends DCLogic {
       (!sit || d.sits.indexOf(sit) >= 0) &&
       (!qq || d.name.indexOf(qq) >= 0 || d.desc.indexOf(qq) >= 0)
     );
-    const PAGE_OF = { 'employment-credit': 'employment-credit.html', 'bookkeeping': 'bookkeeping.html', 'tax-estimate': 'tax-estimate.html', 'trip-fx': 'trip-fx.html', 'car-mileage': 'car-mileage.html' };
+    const PAGE_OF = { 'employment-credit': 'employment-credit.html', 'bookkeeping': 'bookkeeping.html', 'tax-estimate': 'tax-estimate.html', 'trip-fx': 'trip-fx.html', 'car-mileage': 'car-mileage.html', 'cost-rate': 'cost-rate.html' };
     const hrefOf = (id) => PAGE_OF[id] || './tools/' + id + '.html';
     const open = (id) => { this.setState({ view: id }); try { window.scrollTo(0, 0); } catch (e) {} };
     const verOf = (d) => (d.ver ? d.ver + (d.asOf ? ' · ' + d.asOf + ' 기준' : '') : '준비 중');
