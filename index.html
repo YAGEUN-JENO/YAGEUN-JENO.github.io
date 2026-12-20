@@ -390,7 +390,7 @@ class Component extends DCLogic {
   renderVals() {
     const accent = this.props.accent ?? '#E3A04A';
     // 베타 공개 서식: 여기에 id를 추가하면 목록·상황별 찾기에 나타납니다.
-    const BETA = ['employment-credit', 'bookkeeping', 'tax-estimate', 'trip-fx', 'car-mileage', 'cost-rate'];
+    const BETA = ['employment-credit', 'bookkeeping', 'tax-estimate', 'trip-fx', 'car-mileage', 'cost-rate', 'startup-exemption'];
     const all = [
       { id: 'income-corp-tax', name: '소득세·법인세 간이계산기', cat: '세무', sits: ['신고기간', '가결산기간'], desc: '과세표준을 넣으면 예상 세액을 빠르게 확인합니다.' },
       { id: 'employment-credit', name: '통합고용 세액공제 계산기', cat: '세무', sits: ['신고기간', '가결산기간', '공제감면 검토'], desc: '상시근로자 수 변동을 기준으로 공제 가능 여부와 금액을 검토합니다.',
@@ -456,7 +456,16 @@ class Component extends DCLogic {
       { id: 'incorporation', name: '법인전환 세금 비교 시뮬레이션', cat: '세무', sits: ['법인전환·급여설계'], desc: '개인사업자를 유지할 때와 법인으로 전환할 때의 세 부담을 비교합니다.' },
       { id: 'salary-dividend', name: '주주 급여·배당 분산 세금 시뮬레이션', cat: '세무', sits: ['법인전환·급여설계', '가결산기간'], desc: '급여와 배당 비율에 따라 달라지는 총 세 부담을 비교합니다.' },
       { id: 'income-tax-report', name: '종소세 신고 결과서', cat: '세무', sits: ['신고기간'], desc: '종합소득세 신고 결과를 안내용 문서로 정리합니다.' },
-      { id: 'startup-exemption', name: '창업중소기업감면 체크리스트', cat: '세무', sits: ['공제감면 검토'], desc: '기본정보만으로 감면 대상 여부를 판정합니다.' },
+      { id: 'startup-exemption', name: '창업중소기업감면 체크리스트', cat: '세무', sits: ['공제감면 검토', '신고기간'], desc: '기본정보와 확인 질문으로 창업중소기업 세액감면(조특법 제6조) 가능 여부와 감면율을 판정하고, 업종코드로 중특감 · 창중감 가부를 봅니다.',
+        ver: '배포본 ver.2.2.4', asOf: '2026.12.20', manual: 'startup-exemption-manual.html',
+        guide: [
+          ['이런 경우에 사용', '신고 전이나 경정청구를 검토할 때, 창업한 사업자가 그 귀속연도에 창업중소기업 세액감면을 받을 수 있는지와 감면율(참고)을 빠르게 확인할 때 씁니다. 기본정보만으로 먼저 판정하고, 확인 질문에 답할수록 창업 요건 · 청년 요건 · 창업 당시 지역 · 생계형까지 반영합니다.'],
+          ['준비자료', '사업자등록증(개업연월일 · 업종코드 · 사업장 주소, 법인은 설립일), 대표자 생년월일과 병역 기간(입대일 · 전역일), 기업 규모(소기업 · 중기업 등), 최초 소득 발생 연도, 공동사업이면 손익분배비율, 법인이면 주주 현황, 사업 양수 · 자산 인수 · 이전 · 업종 변경 이력. 생계형을 보려면 귀속연도 수입금액.'],
+          ['입력 순서', '1) 기본정보 입력(업종코드를 모르면 찾기) → 2) 주소 판정 · 청년 여부 확인 → 3) 결과 칸의 기본정보 기준 판정 확인 → 4) 확인 사항 질문에 O · X로 답하기(필요한 질문만 나옴) → 5) 판정 결과와 근거 · 불가 사유 · 안내 확인 → 6) 업종코드 조회로 중특감 · 통합고용 가부 참고.'],
+          ['결과 확인', '결과 칸은 O (감면율) · X · 입력 필요 · 업종코드 확인 중 하나이고, 확인 질문에 답하지 않았으면 (기본정보 기준), 사업장을 옮겼으면 (확인필요)가 붙습니다. 판정 근거에서 감면기간 · 업종 · 청년 · 지역 · 창업 요건을, 불가 사유에서 조문을 확인하세요.'],
+          ['주의사항 · 판단 제외 범위', '창업보육센터 · 창업벤처 · 에너지신기술중소기업, 고용증가 추가감면 금액, 5억원 한도 · 최저한세 · 농특세 계산, 다른 공제 · 감면과의 중복 배제(제127조)는 하지 않습니다. 업종표는 2026년 귀속 업종코드 – 11차 표준산업분류 연계표입니다. 실제 영위 업종과 창업 경위는 서류와 상담으로 확인하세요.'],
+          ['자주 하는 실수', '법인인데 개업일에 사업자등록일을 넣음(설립일), 인천 서구 · 남양주를 도로명 주소로 넣음, 경제자유구역 · 반월특수지역 선택 누락, 최초 소득 발생 연도를 비워 감면기간이 개업연도부터 잡힘, 법인 청년 대표인데 최대주주 질문(Q).1)에 답하지 않음, 개업 후 바뀐 현재 업종코드로만 판단.']
+        ] },
       { id: 'refund-claim', name: '개인·법인 5개년 경정청구 예상 시뮬레이션', cat: '세무', sits: ['공제감면 검토'], desc: '사업장 주소로 지역을 판정하고 최근 5개년 경정청구 가능 연도를 산출합니다.' },
       { id: 'severance', name: '퇴직금 계산기', cat: '인사·노무', sits: ['퇴사자 발생'], desc: '입사일, 퇴사일, 최근 급여로 법정 퇴직금을 계산합니다.' },
       { id: 'exec-severance', name: '임원퇴직금 한도계산', cat: '인사·노무', sits: ['퇴사자 발생', '법인전환·급여설계'], desc: '임원 퇴직금의 손금 인정 한도를 계산합니다.' },
@@ -471,7 +480,7 @@ class Component extends DCLogic {
       (!sit || d.sits.indexOf(sit) >= 0) &&
       (!qq || d.name.indexOf(qq) >= 0 || d.desc.indexOf(qq) >= 0)
     );
-    const PAGE_OF = { 'employment-credit': 'employment-credit.html', 'bookkeeping': 'bookkeeping.html', 'tax-estimate': 'tax-estimate.html', 'trip-fx': 'trip-fx.html', 'car-mileage': 'car-mileage.html', 'cost-rate': 'cost-rate.html' };
+    const PAGE_OF = { 'employment-credit': 'employment-credit.html', 'bookkeeping': 'bookkeeping.html', 'tax-estimate': 'tax-estimate.html', 'trip-fx': 'trip-fx.html', 'car-mileage': 'car-mileage.html', 'cost-rate': 'cost-rate.html', 'startup-exemption': 'startup-exemption.html' };
     const hrefOf = (id) => PAGE_OF[id] || './tools/' + id + '.html';
     const open = (id) => { this.setState({ view: id }); try { window.scrollTo(0, 0); } catch (e) {} };
     const verOf = (d) => (d.ver ? d.ver + (d.asOf ? ' · ' + d.asOf + ' 기준' : '') : '준비 중');

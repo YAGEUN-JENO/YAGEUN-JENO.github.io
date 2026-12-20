@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="yageun-templates beta">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%231B2230%22/%3E%3Cpath d=%22M9 6h10l5 5v15H9z%22 fill=%22none%22 stroke=%22%23E3A04A%22 stroke-width=%222%22/%3E%3C/svg%3E">
+<title>창업중소기업감면 체크리스트 사용방법 · 야근의 서식저장소 (BETA)</title>
+<meta name="claude:search" content="창업중소기업감면 체크리스트 사용방법 화면입니다. 왼쪽 목차와 일곱 장의 카드로 화면별 사용 방법, 입력 시 확인사항, 체크리스트, 자주 발생하는 문제, 버전별 달라진 점을 안내합니다.">
+<meta name="description" content="창업중소기업감면 체크리스트 화면별 사용방법, 입력 시 확인사항, 검토 체크리스트, 자주 발생하는 문제, 버전별 달라진 점. (베타)">
+<script>
+/* 방문자 수(TODAY · TOTAL) — 공개 주소(yageun-jeno.github.io)에서만 셉니다.
+   - GitHub Pages는 숫자를 저장할 곳이 없어 무료 카운터 Abacus(abacus.jasoncameron.dev)를 씁니다.
+   - 같은 브라우저는 한국 시간 하루 한 번만 셉니다(그 날 처음 연 페이지에서 +1, 그다음은 읽기만).
+   - TOTAL = 하루 방문자 수의 누적, TODAY = 오늘(한국 시간 0시부터) 방문자 수. 키는 total, d20261218 처럼 날짜별.
+   - 주소 뒤 ?nocount 로 한 번 열면 그 브라우저는 이후 세지 않습니다(관리자 본인용). ?count 로 되돌립니다.
+   - 계산 입력값은 보내지 않습니다. 실패하면 null(허브는 칸을 숨김).
+   결과: window.YG_VISITS = Promise<{ today, total } | null> */
+(function () {
+  var HOST = 'yageun-jeno.github.io';
+  var API = 'https://abacus.jasoncameron.dev';
+  var NS = 'yageunjenohub';
+  function done(v) { window.YG_VISITS = Promise.resolve(v); }
+  try {
+    if (location.hostname !== HOST || typeof fetch !== 'function' || typeof Promise !== 'function') return done(null);
+  } catch (e) { return done(null); }
+
+  var day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, '');
+  function getMark(k) {
+    try { return window.localStorage.getItem(k); } catch (e) {}
+    var m = document.cookie.match(new RegExp('(?:^|; )' + k + '=([^;]*)'));
+    return m ? m[1] : null;
+  }
+  function setMark(k, v) {
+    try { if (v === null) window.localStorage.removeItem(k); else window.localStorage.setItem(k, v); return; } catch (e) {}
+    try { document.cookie = k + '=' + (v === null ? '' : v) + '; path=/; max-age=' + (v === null ? 0 : 400 * 86400) + '; SameSite=Lax'; } catch (e) {}
+  }
+  try {
+    var q = location.search || '';
+    if (/[?&]nocount(?:[=&]|$)/.test(q)) setMark('yg-nocount', '1');
+    else if (/[?&]count(?:[=&]|$)/.test(q)) setMark('yg-nocount', null);
+  } catch (e) {}
+
+  var hit = getMark('yg-nocount') !== '1' && getMark('yg-visit-day') !== day;
+  if (hit) setMark('yg-visit-day', day);   // 보내기 전에 표시: 다시 열어도 두 번 세지 않음
+  function call(key) {
+    var ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, 6000) : 0;
+    return fetch(API + '/' + (hit ? 'hit' : 'get') + '/' + NS + '/' + key, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', signal: ctl ? ctl.signal : undefined })
+      .then(function (r) {
+        clearTimeout(timer);
+        if (r.status === 404) return 0;               // 아직 아무도 안 센 날
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json().then(function (j) { var n = Number(j && j.value); if (!isFinite(n) || n < 0) throw new Error('bad'); return n; });
+      });
+  }
+  window.YG_VISITS = Promise.all([call('d' + day), call('total')])
+    .then(function (v) { return { today: v[0], total: v[1] }; })
+    .catch(function () { return null; });
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EF;word-break:keep-all}
+a{color:#1B2230}a:hover{color:#9A5512}
+html{scroll-behavior:smooth}
+.card{background:#FFFFFF;border:1px solid #E3DED3;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:12px;scroll-margin-top:16px}
+.card h2{margin:0;font-family:'IBM Plex Sans KR',sans-serif;font-size:22px;line-height:1.4}
+.card h3{margin:8px 0 0;font-family:'IBM Plex Sans KR',sans-serif;font-size:17px;line-height:1.4}
+.card p{margin:0;font-size:15px;line-height:1.8;color:#3F4654}
+.card ul,.card ol{margin:0;padding-left:20px;font-size:15px;line-height:1.8;color:#3F4654}
+.card li+li{margin-top:2px}
+.no{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;margin-right:10px;border-radius:50%;background:#1B2230;color:#F6F4EF;font-size:15px;vertical-align:2px}
+.ui{padding:1px 6px;border-radius:4px;background:#EFEAE0;color:#1B2230;font-weight:500;white-space:nowrap}
+.yl{padding:1px 6px;border-radius:4px;background:#FFFFCC;border:1px solid #C9C2B4;white-space:nowrap}
+.note{margin:0;padding:12px 14px;border-radius:8px;background:#FBEBD3;font-size:14px;line-height:1.7;color:#5B3A0C}
+.info{margin:0;padding:12px 14px;border-radius:8px;background:#EEF1F5;font-size:14px;line-height:1.7;color:#262F40}
+.tw{overflow-x:auto}
+.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;line-height:1.7;color:#1B2230}
+.t th,.t td{padding:10px 12px;border-bottom:1px solid #E3DED3;text-align:left;vertical-align:top}
+.t thead th{background:#1B2230;color:#F6F4EF;font-weight:500;white-space:nowrap}
+.t thead th:first-child{border-radius:8px 0 0 0}.t thead th:last-child{border-radius:0 8px 0 0}
+.t tbody th{font-weight:700;background:#FAF8F3;min-width:96px}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
+@media (min-width:900px){.toc{position:sticky;top:16px}}
+.toc a{display:flex;align-items:center;min-height:40px;padding:0 10px;border-radius:8px;color:#1B2230;font-size:14px;text-decoration:none}
+.toc a:hover{background:#EFEAE0;color:#1B2230}
+@media (max-width:640px){.t.stack thead{display:none}.t.stack tr{display:block;border-bottom:1px solid #E3DED3}.t.stack tbody tr:last-child{border-bottom:0}.t.stack th,.t.stack td{display:block;border-bottom:0}.t.stack tbody th{padding-bottom:0;background:transparent}}
+.chk{list-style:none;padding-left:0 !important}
+.chk li{position:relative;padding-left:30px}
+.chk li::before{content:'';position:absolute;left:2px;top:6px;width:16px;height:16px;border:2px solid #1B2230;border-radius:4px}
+</style>
+
+</head>
+<body>
+
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div style="min-height: 100vh; background: #F6F4EF; color: #1B2230; font-family: 'Noto Sans KR', system-ui, sans-serif">
+
+<div style="background: #1B2230; color: #F6F4EF">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+    <a href="index.html#list" aria-label="야근의 서식저장소 · 서식 목록으로" style="display: flex; align-items: center; gap: 12px; color: #F6F4EF; text-decoration: none">
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="#E3A04A" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h11l5 5v19H8z"></path><path d="M19 4v5h5"></path><path d="M12 15h8M12 19h8M12 23h5"></path></svg>
+      <span style="font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 17px">야근의 서식저장소</span>
+      <span style="flex: none; padding: 2px 8px; border-radius: 999px; border: 1px solid #E3A04A; color: #E3A04A; font-size: 11px; font-weight: 700; letter-spacing: 0.06em">BETA</span>
+    </a>
+    <a href="startup-exemption.html" style="color: #F6F4EF; font-size: 14px; text-decoration: none">창업중소기업감면 안내로</a>
+  </div>
+  <div style="max-width: 1200px; margin: 0 auto; padding: 24px 32px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+    <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+        <span style="font-size: 13px; font-weight: 500; padding: 4px 10px; border-radius: 6px; background: #262F40; color: #E5E7EB">사용방법</span>
+        <span style="font-size: 13px; color: #AEB6C2">웹 계산기 · 2026.12.20 기준</span>
+      </div>
+      <h1 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 36px; line-height: 1.3">창업중소기업감면 체크리스트 사용방법</h1>
+      <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #D5D9E0">엑셀 배포본 사용설명서(창업중소기업감면 체크리스트 ver.2.2.4)를 웹 계산기 화면에 맞게 정리했습니다. 처음이라면 1~3장을 읽고, 입력을 마친 뒤에는 5장 체크리스트로 점검하세요.</p>
+    </div>
+    <a href="startup-exemption-calc.html" style="flex: none; min-height: 52px; padding: 0 28px; display: flex; align-items: center; gap: 8px; border-radius: 10px; background: #E3A04A; color: #1B2230; font-size: 16px; font-weight: 700; text-decoration: none">계산기 열기 →</a>
+  </div>
+</div>
+
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px 32px 56px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+  <nav class="toc" aria-label="사용방법 목차" style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 2px; padding: 12px; border: 1px solid #E3DED3; border-radius: 14px; background: #FFFFFF">
+    <p style="margin: 0 0 6px; padding: 0 10px; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 15px; font-weight: 700">목차</p>
+    <a href="#m1">1. 이 계산기는 무엇을 하는 파일인가요?</a>
+    <a href="#m2">2. 사용 전 꼭 확인하세요</a>
+    <a href="#m3">3. 화면별 사용 방법</a>
+    <a href="#m4">4. 입력 시 확인사항</a>
+    <a href="#m5">5. 입력 후 검토 체크리스트</a>
+    <a href="#m6">6. 자주 발생하는 문제</a>
+    <a href="#m7">7. 버전별 달라진 점</a>
+  </nav>
+
+  <div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+
+    <section id="m1" class="card" aria-labelledby="m1h">
+      <h2 id="m1h"><span class="no">1</span>이 계산기는 무엇을 하는 파일인가요?</h2>
+      <p>창업중소기업 세액감면(조특법 제6조)을 받을 수 있는지 <b>귀속연도별로</b> 점검하는 체크리스트입니다. 기본정보(귀속연도 · 개업일 · 업종코드 · 사업장 주소 · 대표자 생년월일 · 규모)만 넣어도 먼저 판정하고, 확인 질문에 답할수록 창업 요건 · 청년 요건 · 창업 당시 지역 · 생계형까지 반영합니다.</p>
+      <p>결과는 <b>감면 가능 여부와 감면율(참고)</b>, 불가 사유, 확인할 안내입니다. 감면세액은 계산하지 않습니다. 세액은 법인세 · 소득세 간이계산기에서 감면율을 넣어 어림할 수 있습니다.</p>
+      <p class="info">판정 규칙은 야근의 서식저장소 엑셀 배포본(8. 창중감 체크리스트 및 창중감.중특감 가능코드 참고 ver.2.2.4)과 같습니다. 배포본을 LibreOffice로 다시 계산한 313가지 입력(창업일 경계 · 나이 경계 · 지역 갈래 · 업종 · 생계형 기준 · 인수 자산 30% 경계 · 건너뛴 질문의 남은 답 포함)과 칸마다 같은 결과인지 대조했습니다.</p>
+    </section>
+
+    <section id="m2" class="card" aria-labelledby="m2h">
+      <h2 id="m2h"><span class="no">2</span>사용 전 꼭 확인하세요</h2>
+      <ul>
+        <li><b>노란 칸</b><span class="yl" style="margin-left: 6px">예</span>에만 입력합니다. 결과는 입력할 때마다 바로 다시 계산됩니다.</li>
+        <li><b>입력한 내용은 저장되지 않습니다.</b> 새로고침하거나 창을 닫으면 사라집니다. 남기려면 <span class="ui">결과 요약(복사용)</span>을 복사하거나 <span class="ui">인쇄 · PDF</span>로 저장하세요.</li>
+        <li>판정은 <b>귀속연도 하나</b>를 기준으로 합니다. 여러 해를 보려면 귀속연도를 바꿔 가며 확인하세요(청년 지위 · 사업장 이전 · 수입금액은 해마다 다를 수 있습니다).</li>
+        <li>입력 정보는 서버로 보내지 않고 이 브라우저 안에서만 계산합니다. 결과는 참고용입니다. 실제 영위 업종 · 창업 경위 · 지분 관계는 서류로 확인하고, 신고 전에는 최신 법령을 확인하고 필요하면 세무전문가의 검토를 받으세요.</li>
+      </ul>
+    </section>
+
+    <section id="m3" class="card" aria-labelledby="m3h">
+      <h2 id="m3h"><span class="no">3</span>화면별 사용 방법</h2>
+      <p>계산기는 위에서부터 1. 기본정보 → 2. 확인 사항 → 3. 판정 결과와 근거 → 4. 업종코드 조회 → 확인할 점 순서입니다.</p>
+
+      <h3>3.1 기본정보</h3>
+      <ul>
+        <li><span class="ui">귀속연도</span> · <span class="ui">개업일</span> · <span class="ui">업종코드</span> · <span class="ui">사업장 주소</span>는 꼭 넣습니다. 빠지면 결과 칸에 '입력 필요'와 빠진 칸이 나옵니다.</li>
+        <li><span class="ui">사업자번호</span> — 가운데 두 자리가 81~88이면 법인으로 봅니다(개인 · 법인 칸에 표시). 법인이면 개업일 칸에 설립일을 넣습니다.</li>
+        <li><span class="ui">업종코드</span> — 6자리 숫자(앞의 0은 없어도 됨). 모르면 <span class="ui">찾기</span>로 업종 이름을 검색해 고릅니다. 표에 없는 코드는 '업종코드 확인'으로 나옵니다.</li>
+        <li><span class="ui">사업장 주소</span> — 시도 · 시군구 · 동 순서로 넣습니다. 아래에 '주소 판정'과 근거가 나옵니다. 인천 서구 · 남양주시는 동 이름으로 가르므로 도로명 대신 동(법정동) 주소를 넣으세요.</li>
+        <li><span class="ui">인천 · 시흥 해당되면 선택</span> — 인천경제자유구역 · 남동 국가산업단지 · 시흥 반월특수지역은 과밀억제권역에서 빠지므로 직접 고릅니다.</li>
+        <li><span class="ui">생년월일</span> · <span class="ui">입대일</span> · <span class="ui">전역일</span> — 창업 당시 나이와 병역 차감 나이(복무개월, 최대 72개월)를 날짜로 계산해 청년 여부를 보여 줍니다.</li>
+        <li><span class="ui">귀속연도 수입금액(생계형 · 선택)</span> — 넣으면 청년이 아닌 창업자의 생계형 해당 여부까지 판정합니다. 1년 미만 과세연도는 1년으로 환산한 금액을 넣습니다.</li>
+      </ul>
+
+      <h3>3.2 확인 사항</h3>
+      <ul>
+        <li>엑셀 체크리스트의 Q).0 ~ Q).7-3과 같은 질문입니다. 답에 따라 필요한 질문만 나오고, <span class="ui">건너뛴 질문도 보기</span>를 켜면 엑셀처럼 전부 보입니다(건너뛴 질문은 흐리게).</li>
+        <li>O · X 버튼으로 답하고, 같은 버튼을 한 번 더 누르면 지워집니다. 모르는 질문은 비워 두면 기본정보 기준으로 판정합니다.</li>
+        <li>Q).3-3은 인수 자산가액과 신규 투자액을, Q).4-1은 창업 당시 주소를 넣습니다. Q).5-1 · Q).7-1에 업종코드를 넣으면 업종표 판정을 옆에 보여 줍니다.</li>
+        <li>건너뛴 질문에 남아 있는 답은 판정에 쓰지 않습니다.</li>
+      </ul>
+
+      <h3>3.3 판정 결과와 근거</h3>
+      <div class="tw"><table class="t stack">
+        <thead><tr><th scope="col">결과 칸</th><th scope="col">읽는 법</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">O (감면율)</th><td>감면 가능(참고)입니다. 감면율 칸에 같은 율이 나옵니다. 2017.1.1~2018.5.28 창업한 청년창업은 '75% / 50%'(3년 · 이후 2년)로 표시하고, 2016.12.31 이전 창업은 청년도 50%입니다(청년창업 감면 신설 전).</td></tr>
+          <tr><th scope="row">(기본정보 기준)</th><td>확인 질문에 하나도 답하지 않은 상태의 결과입니다.</td></tr>
+          <tr><th scope="row">(확인필요)</th><td>사업장을 옮긴 경우(Q).4 X)입니다. 창업 당시 주소를 넣으면 창업지 기준 감면율과 이전 연도 반영 결과를 보여 주지만, 이전 경위는 따로 확인하세요.</td></tr>
+          <tr><th scope="row">X</th><td>감면 불가능(참고)입니다. '불가 사유'에 이유와 조문이 나옵니다.</td></tr>
+          <tr><th scope="row">입력 필요 · 업종코드 확인</th><td>기본정보가 빠졌거나 업종표에 없는 코드입니다.</td></tr>
+        </tbody>
+      </table></div>
+      <p><span class="ui">결과 요약(복사용)</span>은 판정 근거와 안내를 글로 모아 보여 주고, <span class="ui">인쇄 · PDF</span>는 화면을 인쇄합니다.</p>
+
+      <h3>3.4 업종코드 조회</h3>
+      <p>엑셀 '업종코드 조회' 시트와 같습니다. 중소기업특별세액감면 가능 여부와 감면율, 창업중소기업감면 가능 여부와 고용증가 추가감면의 업종별 최소고용인원, 통합고용세액공제 가능 여부와 <b>2026년 이후 직전 과세연도 대비 1인당 공제액(1차년도)</b>을 보여 줍니다. 공제세액 계산은 통합고용 세액공제 계산기에서 합니다. 업종코드 · 표준산업분류 계열표와, 한 코드에 표준산업분류가 여럿 연계된 경우 그 목록도 나옵니다.</p>
+    </section>
+
+    <section id="m4" class="card" aria-labelledby="m4h">
+      <h2 id="m4h"><span class="no">4</span>입력 시 확인사항</h2>
+      <div class="tw"><table class="t stack">
+        <thead><tr><th scope="col">항목</th><th scope="col">확인사항</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">개업일</th><td>개인은 사업자등록증의 개업연월일, 법인은 설립등기일입니다. 창업일 구간(2018.5.29 · 2025.1.1 · 2026.1.1)에 따라 감면율 · 청년 나이(29세 · 34세) · 5억 한도가 달라집니다.</td></tr>
+          <tr><th scope="row">최초 소득 발생 연도</th><td>해당 사업에서 처음 소득이 생긴 과세연도입니다. 모르면 비워 두면 개업연도로 봅니다. 개업 후 5년이 되는 해까지 소득이 없으면 그 해부터 셉니다.</td></tr>
+          <tr><th scope="row">업종코드</th><td>현재 주업종 코드입니다. 개업 당시와 다르면 Q).5에서 X로 답하고 개업 당시 업종을 확인합니다. 도소매 · 통신판매 업종은 통신판매업에 해당하는지, 오프라인 매장이 없는지 확인합니다.</td></tr>
+          <tr><th scope="row">주소</th><td>창업 당시 사업장 기준으로 감면율이 정해집니다. 지금 주소와 다르면 Q).4에서 X로 답하고 창업 당시 주소와 이전 연도를 넣습니다.</td></tr>
+          <tr><th scope="row">공동사업 · 법인</th><td>공동사업은 손익분배비율이 가장 큰 사람(같으면 모두)이 청년이어야 하고, 법인은 대표자가 최대주주(지배주주등)여야 합니다. 감면기간 중 그 지위를 잃으면 그 연도부터 일반 감면율입니다.</td></tr>
+          <tr><th scope="row">양수 · 자산 인수</th><td>같은 종류(표준산업분류 세분류)의 사업을 하면서 종전 사업자의 자산을 인수했다면, 사업 개시 당시 토지 · 감가상각자산 총액에서 인수 자산이 30% 이하일 때만 창업으로 봅니다.</td></tr>
+          <tr><th scope="row">수입금액</th><td>생계형 판정에만 씁니다. 청년창업이면 생계형은 해당하지 않습니다.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="m5" class="card" aria-labelledby="m5h">
+      <h2 id="m5h"><span class="no">5</span>입력 후 검토 체크리스트</h2>
+      <ul class="chk">
+        <li>귀속연도가 감면기간(최초 소득 발생 연도부터 5개 과세연도) 안에 있는가?</li>
+        <li>업종코드가 실제로 하는 사업과 맞고, 개업 당시에도 같은 업종이었는가?</li>
+        <li>주소 판정(과밀억제권역 · 인구감소지역)이 맞는가? 인천 서구 · 남양주 · 경제자유구역 · 반월특수지역을 확인했는가?</li>
+        <li>공동사업 · 법인의 청년 요건(손익분배비율 · 최대주주)을 확인했는가?</li>
+        <li>사업 양수 · 자산 인수, 폐업 후 재개업, 이전 사업장과 업종이 겹치는지 확인했는가?</li>
+        <li>결과에 '(확인필요)'나 안내 문구가 있다면 그 내용을 따로 확인했는가?</li>
+      </ul>
+    </section>
+
+    <section id="m6" class="card" aria-labelledby="m6h">
+      <h2 id="m6h"><span class="no">6</span>자주 발생하는 문제</h2>
+      <div class="tw"><table class="t stack">
+        <thead><tr><th scope="col">증상</th><th scope="col">확인 방법</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">결과가 '입력 필요'</th><td>귀속연도 · 개업일 · 업종코드 · 주소 중 빠진 칸이 결과 칸에 나옵니다.</td></tr>
+          <tr><th scope="row">'업종코드 확인'</th><td>2026년 귀속 업종코드 표에 없는 코드입니다. 찾기로 업종 이름을 검색해 고르세요.</td></tr>
+          <tr><th scope="row">청년인데 일반 감면율</th><td>법인이면 Q).1(최대주주)에 답했는지, 공동사업이면 Q).2 ~ Q).2-3 답을 확인하세요. 병역 기간은 입대일 · 전역일을 모두 넣어야 빠집니다.</td></tr>
+          <tr><th scope="row">과밀억제권역 판정이 이상함</th><td>주소를 시도 · 시군구 · 동 순서로 띄어 썼는지, 인천 서구 · 남양주시를 도로명으로 넣지 않았는지, 특수지역 선택이 맞는지 확인하세요.</td></tr>
+          <tr><th scope="row">감면기간 밖으로 나옴</th><td>최초 소득 발생 연도를 넣었는지 확인하세요. 비우면 개업연도부터 5개 과세연도로 봅니다.</td></tr>
+          <tr><th scope="row">인쇄가 안 됨</th><td>네이버 · 카카오톡 앱 안의 브라우저나 Claude 공유 링크에서는 막힐 수 있습니다. 크롬 · 사파리 등 다른 브라우저로 여세요. 결과 요약(복사용)을 복사해 쓸 수도 있습니다.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="m7" class="card" aria-labelledby="m7h">
+      <h2 id="m7h"><span class="no">7</span>버전별 달라진 점</h2>
+      <h3>7.1 웹 계산기 (26.12.20)</h3>
+      <ul>
+        <li><b>엑셀 배포본 ver.2.2.4와 같은 규칙</b>으로 판정합니다(감면율 · 청년 · 감면기간 · 창업 요건 · 지역 · 생계형 · 업종코드 조회).</li>
+        <li><b>웹에만 있는 것:</b> 업종 찾기, 필요한 질문만 보이기, 주소 판정 근거 표시, 판정 근거 · 결과 요약, 1:N 연계 목록, 개업 당시 업종코드 업종표 확인.</li>
+        <li><b>저장:</b> 화면에는 저장되지 않으므로 결과 요약을 복사하거나 인쇄 · PDF로 남깁니다.</li>
+        <li><b>날짜 칸:</b> 개업일 · 생년월일 · 입대일 · 전역일은 연도를 4자리로 받습니다. 20180528처럼 8자리를 이어 써도 2018-05-28로 들어갑니다.</li>
+      </ul>
+      <h3>7.2 엑셀 배포본 ver.2.2.4 (26.12.20)</h3>
+      <ul>
+        <li>인천 서구 제외 동을 구와 상관없이 비교해 인천 동구 금곡동을 과밀억제권역 아님으로 보던 오류를 고쳤습니다.</li>
+        <li>건너뛴 질문에 남은 답(양수 · 업종 변경 · 부업종)이 결과에 반영되던 오류를 고쳤습니다.</li>
+        <li>2016.12.31 이전 창업은 청년창업 감면(3년 75%)이 생기기 전이라(법률 제14390호 부칙 제3조) 청년도 일반 감면율 50%로 판정합니다.</li>
+        <li>생계형 창업중소기업 수입금액(선택) 칸, 사업장 이전 시 창업지 기준 감면율과 이전 연도 반영, 불가 사유 · 안내 문구를 넣었습니다.</li>
+        <li>나이 · 병역 기간을 날짜로 정확히 계산하고, LET 함수를 없애 Excel 2016 · LibreOffice에서도 결과가 나오게 했습니다.</li>
+        <li>가능 업종 표의 비고 줄 밀림과 오타 · 옛 용어를 정리했습니다.</li>
+      </ul>
+    </section>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 12px">
+      <a href="startup-exemption-calc.html" style="min-height: 48px; padding: 0 22px; display: flex; align-items: center; border-radius: 10px; background: #1B2230; color: #F6F4EF; font-size: 15px; font-weight: 700; text-decoration: none">계산기 열기 →</a>
+      <a href="startup-exemption.html" style="min-height: 48px; padding: 0 22px; display: flex; align-items: center; border: 1px solid #1B2230; border-radius: 10px; background: #FFFFFF; color: #1B2230; font-size: 15px; font-weight: 700; text-decoration: none">안내 보기</a>
+    </div>
+  </div>
+</div>
+
+<div style="border-top: 1px solid #E3DED3">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #4B5563">
+    <span>야근의 서식저장소</span>
+    <a href="https://blog.naver.com/jeno7304">blog.naver.com/jeno7304</a>
+  </div>
+</div>
+
+</div>
+</template>
+<noscript><p style="padding:24px">이 페이지는 자바스크립트가 필요합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</p></noscript>
+<script>
+/* 야근의 서식저장소 · 독립 실행기 (Claude 없이 일반 브라우저에서 계산기 화면을 그립니다)
+   - <template id="dc-tpl"> 안의 화면 정의를 읽어 {{값}}을 채우고, <sc-for>(반복) · <sc-if>(조건)을 처리합니다.
+   - 상태가 바뀌면 화면을 다시 만들되, 기존 요소를 최대한 재사용해 입력 중인 칸의 커서가 튀지 않게 합니다. */
+(function () {
+  'use strict';
+  var HOLE = /\{\{\s*([\w.$]+)\s*\}\}/g;
+  var PURE = /^\{\{\s*([\w.$]+)\s*\}\}$/;
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var comp = null, root = null, tpl = null, pending = false;
+
+  function lookup(path, scope) {
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    var ks = path.split('.'), v = scope[ks[0]];
+    for (var i = 1; i < ks.length; i++) { if (v == null) return undefined; v = v[ks[i]]; }
+    return v;
+  }
+  function fill(str, scope) {
+    return str.replace(HOLE, function (_, p) { var v = lookup(p, scope); return v == null || typeof v === 'function' ? '' : String(v); });
+  }
+  function child(scope, name, val) { var s = Object.create(scope); s[name] = val; return s; }
+
+  function buildList(nodes, scope, svg, out) {
+    for (var i = 0; i < nodes.length; i++) build(nodes[i], scope, svg, out);
+    return out;
+  }
+  function build(node, scope, svg, out) {
+    if (node.nodeType === 3) { out.push(document.createTextNode(fill(node.data, scope))); return; }
+    if (node.nodeType !== 1) return;
+    var tag = node.localName;
+    if (tag === 'sc-for') {
+      var m = PURE.exec(node.getAttribute('list') || ''); var list = m ? lookup(m[1], scope) : null; var as = node.getAttribute('as') || 'item';
+      (list || []).forEach(function (it, idx) { var s = child(scope, as, it); s.$index = idx; buildList(node.childNodes, s, svg, out); });
+      return;
+    }
+    if (tag === 'sc-if') {
+      var mv = PURE.exec(node.getAttribute('value') || '');
+      if (mv && lookup(mv[1], scope)) buildList(node.childNodes, scope, svg, out);
+      return;
+    }
+    var isSvg = svg || tag === 'svg';
+    var el = isSvg ? document.createElementNS(SVG_NS, node.nodeName.toLowerCase() === node.localName ? node.localName : node.nodeName) : document.createElement(tag);
+    var h = {}, val, hasVal = false;
+    for (var a = 0; a < node.attributes.length; a++) {
+      var at = node.attributes[a], name = at.name, raw = at.value;
+      if (name.indexOf('hint-') === 0) continue;
+      var pm = PURE.exec(raw);
+      if (/^on(click|change|input)$/.test(name)) {
+        var fn = pm ? lookup(pm[1], scope) : null; if (typeof fn !== 'function') continue;
+        var ev = name.slice(2);
+        if (ev === 'change' && (tag === 'textarea' || (tag === 'input' && !/^(checkbox|radio|file)$/i.test(node.getAttribute('type') || '')))) ev = 'input';
+        h[ev] = fn; continue;
+      }
+      if (name === 'value' && (tag === 'input' || tag === 'select' || tag === 'textarea')) { val = pm ? lookup(pm[1], scope) : fill(raw, scope); hasVal = true; continue; }
+      if (pm && (name === 'disabled' || name === 'checked' || name === 'selected' || name === 'readonly' || name === 'hidden')) {
+        if (lookup(pm[1], scope)) el.setAttribute(name, ''); continue;
+      }
+      el.setAttribute(name, pm ? (function (v) { return v == null ? '' : String(v); })(lookup(pm[1], scope)) : fill(raw, scope));
+    }
+    el.__h = h;
+    var kids = buildList((tag === 'template' ? node.content : node).childNodes, scope, isSvg && tag !== 'foreignObject', []);
+    for (var k = 0; k < kids.length; k++) el.appendChild(kids[k]);
+    if (hasVal) { el.__v = val; setVal(el, val); }
+    out.push(el);
+  }
+  function setVal(el, v) {
+    if (el.type === 'file') return;
+    var s = v == null ? '' : String(v);
+    if (el.value !== s) el.value = s;
+  }
+
+  function same(o, n) {
+    if (o.nodeType !== n.nodeType) return false;
+    if (o.nodeType !== 1) return true;
+    return o.nodeName === n.nodeName && (o.getAttribute('type') || '') === (n.getAttribute('type') || '');
+  }
+  function patch(o, n) {
+    if (o.nodeType === 3) { if (o.data !== n.data) o.data = n.data; return; }
+    var i, at;
+    for (i = o.attributes.length - 1; i >= 0; i--) { at = o.attributes[i]; if (!n.hasAttribute(at.name)) o.removeAttribute(at.name); }
+    for (i = 0; i < n.attributes.length; i++) { at = n.attributes[i]; if (o.getAttribute(at.name) !== at.value) o.setAttribute(at.name, at.value); }
+    o.__h = n.__h;
+    morph(o, Array.prototype.slice.call(n.childNodes));
+    if ('__v' in n) { o.__v = n.__v; setVal(o, n.__v); }
+  }
+  function morph(parent, kids) {
+    for (var i = 0; i < kids.length; i++) {
+      var o = parent.childNodes[i], n = kids[i];
+      if (!o) parent.appendChild(n);
+      else if (same(o, n)) patch(o, n);
+      else parent.replaceChild(n, o);
+    }
+    while (parent.childNodes.length > kids.length) parent.removeChild(parent.lastChild);
+  }
+
+  function render() {
+    pending = false;
+    var vals = comp.renderVals();
+    morph(root, buildList(tpl.content.childNodes, vals, false, []));
+  }
+  function schedule() { if (!pending) { pending = true; Promise.resolve().then(render); } }
+
+  window.DCLogic = function DCLogic(props) { this.props = props || {}; this.state = {}; };
+  window.DCLogic.prototype.setState = function (p) {
+    var next = typeof p === 'function' ? p(this.state) : p;
+    this.state = Object.assign({}, this.state, next);
+    if (comp === this) schedule();
+  };
+
+  function dispatch(type) {
+    return function (e) {
+      for (var el = e.target; el && el !== root.parentNode; el = el.parentNode) {
+        if (el.__h && el.__h[type]) { el.__h[type].call(null, e); return; }
+      }
+    };
+  }
+
+  window.DCStart = function (Component, props) {
+    tpl = document.getElementById('dc-tpl');
+    root = document.getElementById('dc-root');
+    comp = new Component(props || {}); window.__dc = comp;
+    ['click', 'change', 'input'].forEach(function (t) { root.addEventListener(t, dispatch(t)); });
+    render();
+  };
+})();
+
+</script>
+<script>
+
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+
+</script>
+<script>DCStart(Component, {});</script>
+</body>
+</html>
