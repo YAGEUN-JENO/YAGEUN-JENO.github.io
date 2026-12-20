@@ -219,7 +219,7 @@ button,select,input,textarea{font-family:inherit}
       <div style="min-width: 1600px; font-size: 13px">
         <div style="display: grid; grid-template-columns: 56px minmax(90px,1fr) 112px 100px 100px 132px 168px 64px 120px 100px 100px 64px 92px 84px 92px 44px; gap: 6px; background: #F6F4EF; border-bottom: 1px solid #E3DED3"><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center" title="계산에서 근로자를 구분하는 고유 번호(회사 사번 권장). 근로자마다 달라야 합니다.">번호<br>(사번) ⓘ</div><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center">성명</div><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center">주민등록번호</div><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center">입사일</div><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center">퇴사일</div><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center">근로자구분</div><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center">제외 사유</div><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center">복무월수</div><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center">장애인/경력단절 등</div><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center">휴직 시작일</div><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center">휴직 종료일</div><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center">나이</div><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center">청년 마지막일</div><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center">청년등 여부</div><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center">1년 근속일</div><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center">삭제</div></div>
         <sc-for list="{{inRows}}" as="r" hint-placeholder-count="5">
-          <div style="display: grid; grid-template-columns: 56px minmax(90px,1fr) 112px 100px 100px 132px 168px 64px 120px 100px 100px 64px 92px 84px 92px 44px; gap: 6px; align-items: center; padding: 6px 0; border-bottom: 1px solid #E3DED3"><div style="min-width: 0; text-align: center"><input class="inp" aria-label="번호(사번)" value="{{r.no}}" onChange="{{r.onNo}}" inputmode="numeric" style="text-align: center; border-color: {{r.noBorder}}"></div><div style="min-width: 0; text-align: center"><input class="inp" aria-label="성명" value="{{r.name}}" onChange="{{r.onName}}" style="border-color: {{r.nameBorder}}"></div><div style="min-width: 0; text-align: center"><input class="inp" aria-label="주민등록번호 앞 7자리" value="{{r.rrn}}" onChange="{{r.onRrn}}" onInput="{{r.onRrn}}" maxlength="8" inputmode="numeric" placeholder="900101-1" style="border-color: {{r.rrnBorder}}"></div><div style="min-width: 0; text-align: center"><input class="inp" aria-label="입사일" value="{{r.hire}}" onChange="{{r.onHire}}" placeholder="20250101" style="border-color: {{r.hireBorder}}"></div><div style="min-width: 0; text-align: center"><input class="inp" aria-label="퇴사일" value="{{r.leave}}" onChange="{{r.onLeave}}" placeholder="YYYYMMDD"></div><div style="min-width: 0; text-align: center"><select class="inp" aria-label="근로자구분" value="{{r.cat}}" onChange="{{r.onCat}}"><option value="상시근로자">상시근로자</option><option value="계약직">계약직</option><option value="단시간예외0.5">단시간예외0.5</option><option value="단시간예외0.75">단시간예외0.75</option><option value="대표자">대표자</option><option value="제외">제외</option></select></div><div style="min-width: 0; text-align: center"><select class="inp" aria-label="제외 사유" value="{{r.exclV}}" onChange="{{r.onExcl}}" disabled="{{r.exclDis}}" style="background: {{r.exclBg}}; border-color: {{r.exclBorder}}"><option value="">{{r.exclPh}}</option><option value="a">ⓐ 근로계약기간 1년 미만</option><option value="b">ⓑ 단시간 근로자(60시간 미만)</option><option value="c">ⓒ 법인의 임원</option><option value="d">ⓓ 최대주주(출자자) 및 그 친족</option><option value="e">ⓔ 원천징수사실 미확인 근로자 등</option><option value="f">ⓕ 기타</option></select><div style="font-size: 10px; line-height: 1.3; color: #B45309; text-align: left; margin-top: 2px">{{r.exclHint}}{{r.exclBad}}</div></div><div style="min-width: 0; text-align: center"><input class="inp" aria-label="복무월수 (최대 72개월)" title="병역 복무월수 — 6년(72개월)을 넘는 기간은 빼지 않습니다" value="{{r.svc}}" onChange="{{r.onSvc}}" inputmode="numeric" style="text-align: right; {{r.svcBad}}"></div><div style="min-width: 0; text-align: center"><select class="inp" aria-label="장애인/경력단절 등" value="{{r.spec}}" onChange="{{r.onSpec}}"><option value="">해당 없음</option><option value="경력단절">경력단절</option><option value="장애인">장애인</option><option value="탈북민">탈북민</option></select></div><div style="min-width: 0; text-align: center"><input class="inp" aria-label="휴직 시작일" value="{{r.lvS}}" onChange="{{r.onLvS}}" placeholder="YYYYMMDD"></div><div style="min-width: 0; text-align: center"><input class="inp" aria-label="휴직 종료일" value="{{r.lvE}}" onChange="{{r.onLvE}}" placeholder="YYYYMMDD"></div><div style="min-width: 0; text-align: center">{{r.age}}</div><div style="min-width: 0; text-align: center">{{r.yend}}</div><div style="min-width: 0; text-align: center">{{r.ycls}}</div><div style="min-width: 0; text-align: center">{{r.y1}}</div><div style="min-width: 0; text-align: center"><button type="button" onClick="{{r.onDel}}" aria-label="이 행 삭제" style="width: 32px; height: 32px; border: 1px solid #C9C2B4; border-radius: 6px; background: #FFFFFF; color: #9A1B1B; cursor: pointer">×</button></div></div>
+          <div style="display: grid; grid-template-columns: 56px minmax(90px,1fr) 112px 100px 100px 132px 168px 64px 120px 100px 100px 64px 92px 84px 92px 44px; gap: 6px; align-items: center; padding: 6px 0; border-bottom: 1px solid #E3DED3"><div style="min-width: 0; text-align: center"><input class="inp" aria-label="번호(사번)" value="{{r.no}}" onChange="{{r.onNo}}" inputmode="numeric" style="text-align: center; border-color: {{r.noBorder}}"></div><div style="min-width: 0; text-align: center"><input class="inp" aria-label="성명" value="{{r.name}}" onChange="{{r.onName}}" style="border-color: {{r.nameBorder}}"></div><div style="min-width: 0; text-align: center"><input class="inp" aria-label="주민등록번호 앞 7자리" data-date="rrn" data-date-label="주민등록번호 앞자리(생년월일)" value="{{r.rrn}}" onChange="{{r.onRrn}}" onInput="{{r.onRrn}}" maxlength="8" inputmode="numeric" placeholder="900101-1" style="border-color: {{r.rrnBorder}}"></div><div style="min-width: 0; text-align: center"><input class="inp" aria-label="입사일" data-date="ymd8" value="{{r.hire}}" onChange="{{r.onHire}}" placeholder="20250101" style="border-color: {{r.hireBorder}}"></div><div style="min-width: 0; text-align: center"><input class="inp" aria-label="퇴사일" data-date="ymd8" value="{{r.leave}}" onChange="{{r.onLeave}}" placeholder="YYYYMMDD" style="border-color: {{r.leaveBorder}}"></div><div style="min-width: 0; text-align: center"><select class="inp" aria-label="근로자구분" value="{{r.cat}}" onChange="{{r.onCat}}"><option value="상시근로자">상시근로자</option><option value="계약직">계약직</option><option value="단시간예외0.5">단시간예외0.5</option><option value="단시간예외0.75">단시간예외0.75</option><option value="대표자">대표자</option><option value="제외">제외</option></select></div><div style="min-width: 0; text-align: center"><select class="inp" aria-label="제외 사유" value="{{r.exclV}}" onChange="{{r.onExcl}}" disabled="{{r.exclDis}}" style="background: {{r.exclBg}}; border-color: {{r.exclBorder}}"><option value="">{{r.exclPh}}</option><option value="a">ⓐ 근로계약기간 1년 미만</option><option value="b">ⓑ 단시간 근로자(60시간 미만)</option><option value="c">ⓒ 법인의 임원</option><option value="d">ⓓ 최대주주(출자자) 및 그 친족</option><option value="e">ⓔ 원천징수사실 미확인 근로자 등</option><option value="f">ⓕ 기타</option></select><div style="font-size: 10px; line-height: 1.3; color: #B45309; text-align: left; margin-top: 2px">{{r.exclHint}}{{r.exclBad}}</div></div><div style="min-width: 0; text-align: center"><input class="inp" aria-label="복무월수 (최대 72개월)" title="병역 복무월수 — 6년(72개월)을 넘는 기간은 빼지 않습니다" value="{{r.svc}}" onChange="{{r.onSvc}}" inputmode="numeric" style="text-align: right; {{r.svcBad}}"></div><div style="min-width: 0; text-align: center"><select class="inp" aria-label="장애인/경력단절 등" value="{{r.spec}}" onChange="{{r.onSpec}}"><option value="">해당 없음</option><option value="경력단절">경력단절</option><option value="장애인">장애인</option><option value="탈북민">탈북민</option></select></div><div style="min-width: 0; text-align: center"><input class="inp" aria-label="휴직 시작일" data-date="ymd8" value="{{r.lvS}}" onChange="{{r.onLvS}}" placeholder="YYYYMMDD" style="border-color: {{r.lvSBorder}}"></div><div style="min-width: 0; text-align: center"><input class="inp" aria-label="휴직 종료일" data-date="ymd8" value="{{r.lvE}}" onChange="{{r.onLvE}}" placeholder="YYYYMMDD" style="border-color: {{r.lvEBorder}}"></div><div style="min-width: 0; text-align: center">{{r.age}}</div><div style="min-width: 0; text-align: center">{{r.yend}}</div><div style="min-width: 0; text-align: center">{{r.ycls}}</div><div style="min-width: 0; text-align: center">{{r.y1}}</div><div style="min-width: 0; text-align: center"><button type="button" onClick="{{r.onDel}}" aria-label="이 행 삭제" style="width: 32px; height: 32px; border: 1px solid #C9C2B4; border-radius: 6px; background: #FFFFFF; color: #9A1B1B; cursor: pointer">×</button></div></div>
         </sc-for>
       </div>
     </div>
@@ -610,10 +610,10 @@ button,select,input,textarea{font-family:inherit}
           <input class="inp" aria-label="성명" value="{{p.name}}" onChange="{{p.onName}}" style="height: 38px; margin: 3px">
           <input class="inp" aria-label="주민등록번호 앞 7자리" value="{{p.rrn}}" onChange="{{p.onRrn}}" maxlength="8" style="height: 38px; margin: 3px">
           <select class="inp" aria-label="사유" value="{{p.kind}}" onChange="{{p.onKind}}" style="height: 38px; margin: 3px"><option value="1">정규직 전환</option><option value="2">육아휴직 복귀</option></select>
-          <input class="inp" aria-label="입사일" value="{{p.hire}}" onChange="{{p.onHire}}" inputmode="numeric" placeholder="YYYYMMDD" style="height: 38px; margin: 3px">
-          <input class="inp" aria-label="휴직일" value="{{p.lvS}}" onChange="{{p.onLvS}}" inputmode="numeric" placeholder="육아휴직만" style="height: 38px; margin: 3px">
-          <input class="inp" aria-label="전환일 또는 복귀일" value="{{p.conv}}" onChange="{{p.onConv}}" inputmode="numeric" placeholder="YYYYMMDD" style="height: 38px; margin: 3px">
-          <input class="inp" aria-label="퇴사일" value="{{p.quit}}" onChange="{{p.onQuit}}" inputmode="numeric" placeholder="YYYYMMDD" style="height: 38px; margin: 3px">
+          <input class="inp" aria-label="입사일" data-date="ymd8" value="{{p.hire}}" onChange="{{p.onHire}}" inputmode="numeric" placeholder="YYYYMMDD" style="height: 38px; margin: 3px; border-color: {{p.hireBd}}">
+          <input class="inp" aria-label="휴직일" data-date="ymd8" value="{{p.lvS}}" onChange="{{p.onLvS}}" inputmode="numeric" placeholder="육아휴직만" style="height: 38px; margin: 3px; border-color: {{p.lvSBd}}">
+          <input class="inp" aria-label="전환일 또는 복귀일" data-date="ymd8" value="{{p.conv}}" onChange="{{p.onConv}}" inputmode="numeric" placeholder="YYYYMMDD" style="height: 38px; margin: 3px; border-color: {{p.convBd}}">
+          <input class="inp" aria-label="퇴사일" data-date="ymd8" value="{{p.quit}}" onChange="{{p.onQuit}}" inputmode="numeric" placeholder="YYYYMMDD" style="height: 38px; margin: 3px; border-color: {{p.quitBd}}">
           <div style="padding: 8px 6px; border-top: 1px solid #E3DED3; background: {{p.eligBg}}; font-size: 12px">{{p.elig}}</div><div style="padding: 8px 6px; border-top: 1px solid #E3DED3">{{p.recap}}</div><div style="padding: 8px 6px; border-top: 1px solid #E3DED3; font-size: 12px">{{p.post}}</div><div style="padding: 8px 6px; border-top: 1px solid #E3DED3; font-size: 12px">{{p.done}}</div>
           <button type="button" onClick="{{p.del}}" aria-label="이 대상자 삭제" style="margin: 3px; min-height: 38px; border: 1px solid #C9C2B4; border-radius: 6px; background: #FFFFFF; cursor: pointer">✕</button>
         </sc-for>
@@ -765,9 +765,149 @@ button,select,input,textarea{font-family:inherit}
 </script>
 <script>
 
+// ---- 부품: 날짜 입력 검사 · 입력중지 경고 (모든 서식 공통) ----
+// 칸에 data-date="ymd8|rrn|iso|text"를 달면, 칸을 벗어날 때 없는 날짜(2026-02-30, 2025-04-31, 13월 등)이면
+// 엑셀 데이터 유효성 검사의 '중지'처럼 경고창을 띄우고 값을 받지 않습니다.
+//   [다시 입력] → 그 칸으로 돌아가 고칩니다. [취소] → 칸에 들어오기 전 값으로 되돌립니다.
+//   ymd8 : YYYYMMDD 8자리(통합고용 입사일 등). 2026-02-28처럼 써도 숫자만 봅니다.
+//   rrn  : 주민등록번호 앞 7자리(앞 6자리 생년월일 + 성별 숫자). 6자리부터 생년월일을 봅니다.
+//   iso  : 달력 칸(<input type="date">). 브라우저가 받지 못한 날짜(validity.badInput)를 잡습니다.
+//   text : 2016.04.01 · 2016-04-01 · 2016/4/1 · 20160401 · 2016년 4월 1일
+//   그 밖 : 서식이 DG_KINDS[이름] = (값, 칸) => 이유 문장 으로 직접 정한 검사(예: 해외출장비 'trip')
+// 붙여넣기 · 파일 불러오기는 칸마다 멈출 수 없으므로 dgReport로 모아서 알립니다(값은 빨간 칸으로 남고 계산에서 빠짐).
+// data-date-label="입사일"을 달면 경고 문장에 그 이름을, data-date-fmt를 달면 '다시 넣으세요' 앞의 모양 안내를 씁니다.
+const DG_KINDS = {};
+const DG_MIN_Y = 1900;
+function dgReal(y, m, d) {
+  if (!(y >= DG_MIN_Y && y <= 9999 && m >= 1 && m <= 12 && d >= 1)) return false;
+  const t = new Date(Date.UTC(y, m - 1, d));
+  return t.getUTCFullYear() === y && t.getUTCMonth() === m - 1 && t.getUTCDate() === d;
+}
+// 칸 값 → 잘못이면 이유 문장, 맞거나 비었으면 ''
+function dgWhy(kind, v, el) {
+  const s = String(v == null ? '' : v).trim();
+  if (kind === 'iso') {
+    if (el && el.validity && el.validity.badInput) return '없는 날짜이거나 연 · 월 · 일을 끝까지 넣지 않았습니다.';
+    if (!s) return '';
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+    return m && dgReal(+m[1], +m[2], +m[3]) ? '' : '없는 날짜입니다.';
+  }
+  if (!s) return '';
+  if (DG_KINDS[kind]) return DG_KINDS[kind](s, el) || '';
+  if (kind === 'ymd8') {
+    const t = s.replace(/[^0-9]/g, '');
+    if (t.length !== 8) return 'YYYYMMDD 8자리로 넣어야 합니다(지금 ' + t.length + '자리).';
+    return dgReal(+t.slice(0, 4), +t.slice(4, 6), +t.slice(6, 8)) ? '' : '없는 날짜입니다(' + t.slice(0, 4) + '년 ' + (+t.slice(4, 6)) + '월 ' + (+t.slice(6, 8)) + '일).';
+  }
+  if (kind === 'rrn') {
+    const t = s.replace(/[^0-9]/g, '');
+    if (t.length < 6) return '';
+    const yy = +t.slice(0, 2), mo = +t.slice(2, 4), dd = +t.slice(4, 6), g = t[6];
+    const ok = g ? dgReal((['1', '2', '5', '6'].indexOf(g) >= 0 ? 1900 : 2000) + yy, mo, dd) : dgReal(1900 + yy, mo, dd) || dgReal(2000 + yy, mo, dd);
+    return ok ? '' : '앞 6자리 생년월일이 없는 날짜입니다(' + mo + '월 ' + dd + '일).';
+  }
+  // text
+  const p = dgParts(s);
+  if (!p) return '날짜 모양을 읽을 수 없습니다. 2016.04.01처럼 연 · 월 · 일을 모두 넣으세요.';
+  return dgReal(p.y, p.m, p.d) ? '' : '없는 날짜입니다(' + p.y + '년 ' + p.m + '월 ' + p.d + '일).';
+}
+function dgParts(s) {
+  const t = String(s || '').replace(/\s+/g, '');
+  let m = /^(\d{4})(\d{2})(\d{2})$/.exec(t) || /^(\d{4})[.\-/년](\d{1,2})[.\-/월](\d{1,2})[.일]?$/.exec(t);
+  return m ? { y: +m[1], m: +m[2], d: +m[3] } : null;
+}
+// 맞는 날짜만 {y, m, d}, 아니면 null (text 모양)
+function dgDate(s) { const p = dgParts(s); return p && dgReal(p.y, p.m, p.d) ? p : null; }
+
+// ---- 경고창
+let DG_OPEN = null, DG_PENDING = false;
+function dgEsc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function dgBox(title, html, buttons) {
+  const doc = document;
+  if (DG_OPEN) DG_OPEN.close();
+  const back = doc.createElement('div');
+  back.setAttribute('data-dg', 'stop');
+  back.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:rgba(27,34,48,.45);display:flex;align-items:center;justify-content:center;padding:16px;font-family:"Noto Sans KR",system-ui,sans-serif';
+  const id = 'dg-t-' + Date.now();
+  back.innerHTML = '<div role="alertdialog" aria-modal="true" aria-labelledby="' + id + '" style="box-sizing:border-box;width:100%;max-width:440px;background:#FFFFFF;border-radius:12px;border-top:6px solid #C0261D;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:20px 22px;color:#1B2230">'
+    + '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><span aria-hidden="true" style="flex:none;width:28px;height:28px;border-radius:50%;background:#C0261D;color:#FFFFFF;font-weight:700;display:flex;align-items:center;justify-content:center">✕</span>'
+    + '<h2 id="' + id + '" style="margin:0;font-size:17px;font-weight:700">' + dgEsc(title) + '</h2></div>'
+    + '<div style="font-size:14px;line-height:1.65">' + html + '</div>'
+    + '<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px">' + buttons.map((b, i) => '<button type="button" data-i="' + i + '" style="min-width:88px;height:38px;padding:0 14px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;'
+      + (b.main ? 'border:1px solid #1B2230;background:#1B2230;color:#F6F4EF' : 'border:1px solid #C9C2B4;background:#FFFFFF;color:#1B2230') + '">' + dgEsc(b.label) + '</button>').join('') + '</div></div>';
+  const btns = Array.prototype.slice.call(back.querySelectorAll('button'));
+  const box = { el: back, close() { if (DG_OPEN !== box) return; DG_OPEN = null; doc.removeEventListener('keydown', key, true); back.remove(); } };
+  const pick = (i) => { box.close(); buttons[i].run && buttons[i].run(); };
+  btns.forEach((b, i) => b.addEventListener('click', (e) => { e.preventDefault(); pick(i); }));
+  const key = (e) => {
+    if (DG_OPEN !== box) return;
+    if (e.key === 'Escape') { e.preventDefault(); pick(buttons.length - 1); }
+    else if (e.key === 'Tab') { e.preventDefault(); const k = btns.indexOf(doc.activeElement); btns[(k + (e.shiftKey ? btns.length - 1 : 1)) % btns.length].focus(); }
+  };
+  doc.addEventListener('keydown', key, true);
+  (doc.body || doc.documentElement).appendChild(back);
+  DG_OPEN = box;
+  const main = buttons.findIndex((b) => b.main);
+  btns[main >= 0 ? main : 0].focus();
+  return box;
+}
+// 칸 하나: 입력중지
+function dgStop(el, why) {
+  const label = el.getAttribute('data-date-label') || el.getAttribute('aria-label') || '날짜';
+  const shown = el.type === 'date' ? '' : String(el.value || '').trim();
+  const fmt = el.getAttribute('data-date-fmt') || { ymd8: 'YYYYMMDD 8자리(예: 20260228)', rrn: '900101-1처럼 생년월일 6자리 + 성별 숫자', iso: '연 · 월 · 일(예: 2026. 02. 28.)', text: '2016.04.01처럼 연 · 월 · 일' }[el.getAttribute('data-date')] || '';
+  dgBox('입력 중지 · 날짜 확인',
+    '<p style="margin:0 0 6px"><b>' + dgEsc(label) + '</b>' + (shown ? ' <b style="color:#C0261D">' + dgEsc(shown) + '</b>' : '') + ': ' + dgEsc(why) + '</p>'
+    + '<p style="margin:0;color:#4B5563">이 값은 받지 않습니다. ' + dgEsc(fmt) + '로 다시 넣으세요.</p>',
+    [{ label: '다시 입력', main: true, run: () => { if (!el.isConnected) return; el.__dgRetry = true; el.focus(); try { if (el.select && el.type !== 'date') el.select(); } catch (e) {} } },
+     { label: '취소', run: () => { dgSet(el, el.__dgPrev == null ? '' : el.__dgPrev); delete el.__dgPrev; } }]);
+}
+// 여러 줄(붙여넣기 · 불러오기): 알림만
+function dgReport(title, lines, tail) {
+  if (!lines || !lines.length) return;
+  const shown = lines.slice(0, 8);
+  dgBox(title, '<ul style="margin:0 0 8px;padding-left:20px">' + shown.map((l) => '<li>' + dgEsc(l) + '</li>').join('') + '</ul>'
+    + (lines.length > shown.length ? '<p style="margin:0 0 6px">외 ' + (lines.length - shown.length) + '건</p>' : '')
+    + '<p style="margin:0;color:#4B5563">' + dgEsc(tail || '빨간 칸을 고치기 전까지 그 줄은 계산에서 빠집니다.') + '</p>',
+    [{ label: '확인', main: true }]);
+}
+// 화면 틀(독립 실행기 · 캔버스)이 모두 알아듣도록 값을 바꾸고 input 이벤트를 보냅니다.
+function dgSet(el, v) {
+  const proto = el.tagName === 'TEXTAREA' ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+  const set = Object.getOwnPropertyDescriptor(proto, 'value').set;
+  set.call(el, v);
+  el.dispatchEvent(new Event('input', { bubbles: true }));
+}
+(function dgInstall() {
+  if (typeof document === 'undefined' || window.__dgOn) return;
+  window.__dgOn = true;
+  const target = (e) => { const p = e.composedPath ? e.composedPath() : []; const t = p[0] || e.target; return t && t.getAttribute && t.getAttribute('data-date') ? t : null; };
+  document.addEventListener('focusin', (e) => {
+    const el = target(e); if (!el) return;
+    if (el.__dgRetry) { el.__dgRetry = false; return; }
+    if (el.__dgPrev === undefined) el.__dgPrev = el.value;   // 이 칸에 들어오기 전 값(취소하면 되돌림)
+  }, true);
+  document.addEventListener('focusout', (e) => {
+    const el = target(e); if (!el || DG_OPEN) return;
+    if (!document.hasFocus()) return;                       // 다른 창으로 옮겨 간 것: 돌아오면 이어서 봄
+    const kind = el.getAttribute('data-date');
+    const changed = el.value !== el.__dgPrev || (kind === 'iso' && el.validity && el.validity.badInput);
+    const why = changed ? dgWhy(kind, el.value, el) : '';
+    if (!why) { delete el.__dgPrev; return; }
+    DG_PENDING = true;                                       // 경고창이 뜰 때까지 다른 버튼 누름을 막음
+    setTimeout(() => { DG_PENDING = false; if (!DG_OPEN) dgStop(el, why); }, 0);
+  }, true);
+  // 경고창이 떠 있는 동안(또는 뜨기 직전) 화면의 다른 버튼 · 탭은 눌리지 않게 합니다.
+  const block = (e) => { if (!(DG_PENDING || DG_OPEN)) return; if (DG_OPEN && DG_OPEN.el.contains(e.target)) return; e.preventDefault(); e.stopPropagation(); };
+  ['click', 'mousedown', 'mouseup'].forEach((t) => document.addEventListener(t, block, true));
+})();
 // 상시근로자 수 계산 엔진 (엑셀 '개정전/개정후 상시근로자' 시트 로직 이식)
 const DAY = 86400000;
-function ymd(s) { if (!s) return null; const t = String(s).replace(/[^0-9]/g, ''); if (t.length !== 8) return null; const d = new Date(Date.UTC(+t.slice(0, 4), +t.slice(4, 6) - 1, +t.slice(6, 8))); return isNaN(d) ? null : d; }
+// 없는 날짜(20260230 → 3월 2일로 넘어가던 것)는 null: 화면에서 빨간 칸 · '입력 확인'으로 계산에서 뺍니다(2026-12-20).
+function realD(y, m, d) { const t = new Date(Date.UTC(y, m - 1, d)); return y >= 1900 && t.getUTCFullYear() === y && t.getUTCMonth() === m - 1 && t.getUTCDate() === d ? t : null; }
+function ymd(s) { if (!s) return null; const t = String(s).replace(/[^0-9]/g, ''); if (t.length !== 8) return null; return realD(+t.slice(0, 4), +t.slice(4, 6), +t.slice(6, 8)); }
+// 날짜 칸에 무엇이든 들어 있는데 날짜로 읽을 수 없으면 true
+function badYmd(s) { return String(s == null ? '' : s).trim() !== '' && !ymd(s); }
 function D(y, m, d) { return new Date(Date.UTC(y, m - 1, d)); }
 function eom(y, m) { return new Date(D(y, m + 1, 1).getTime() - DAY); }
 function rd2(x) { return Math.floor(Math.round(x * 1e10) / 1e8 + 1e-9) / 100; }
@@ -778,8 +918,7 @@ function birthOf(rrn) {
   if (t.length < 7) return null;
   const g = t[6];
   const cent = ['1', '2', '5', '6'].includes(g) ? 1900 : 2000;
-  const d = D(cent + +t.slice(0, 2), +t.slice(2, 4), +t.slice(4, 6));
-  return isNaN(d) ? null : d;
+  return realD(cent + +t.slice(0, 2), +t.slice(2, 4), +t.slice(4, 6));
 }
 // 엑셀: ROUNDDOWN((DAYS(date, birth + 복무월수*30.436875))/365.2425, 0)
 function ageAt(w, date) { return Math.floor(((date - w.birth) / DAY - (w.svc || 0) * 30.436875) / 365.2425); }
@@ -796,7 +935,9 @@ function prepare(raw, ctx) {
   w.svc = Math.min(Math.max(+raw.svc || 0, 0), 72);
   w.cat = raw.cat || '상시근로자';
   w.weight = WEIGHT[w.cat] ?? 1;
-  w.valid = !!(w.birth && w.hireD);
+  // 퇴사일 · 휴직일을 잘못 넣었으면 빈칸(재직 중 · 휴직 없음)으로 보지 않고 그 사람을 계산에서 뺍니다.
+  w.dateBad = ['hire', 'leave', 'lvS', 'lvE'].filter((k) => badYmd(raw[k]));
+  w.valid = !!(w.birth && w.hireD) && !w.dateBad.length;
   if (!w.valid) return w;
   const hy = w.hireD.getUTCFullYear();
   // 1년 근속일 = 입사일 + 1년 - 1일
@@ -891,6 +1032,14 @@ const SAMPLE = [{"name": "test1", "rrn": "910215-1", "hire": "20250331", "leave"
 // 이 서식(모듈)의 메뉴와 저장 파일 표시
 const SECTIONS = [['input', '1. 근로자 정보 입력'], ['calc', '2. 상시근로자 계산내역'], ['stmt', '3. 상시근로자 명세서'], ['credit', '4. 통합고용(고용증대) 세액공제'], ['crcalc', '5. 통합고용(고용증대) 계산내역']];
 const YGD_APP = 'yageun-headcount';
+// 붙여넣기 · 불러오기는 칸마다 멈출 수 없으므로, 날짜로 읽을 수 없는 칸을 모아 한 번에 알립니다(빨간 칸 · 계산에서 빠짐).
+function hcDateReport(rows, title) {
+  const F = [['rrn', '주민번호 앞자리', 'rrn'], ['hire', '입사일'], ['leave', '퇴사일'], ['lvS', '휴직 시작일'], ['lvE', '휴직 종료일']];
+  const out = [];
+  (rows || []).forEach((r) => F.forEach(([k, lb, kind]) => { const why = dgWhy(kind || 'ymd8', r[k]); if (why) out.push((r.name || '(이름 없음)') + '(번호 ' + r.no + ') ' + lb + ' ' + r[k] + ' — ' + why); }));
+  dgReport(title, out);
+  return out;
+}
 // 로그인 없이 누구나 내려받을 수 있는 일반 주소(GitHub Pages)
 const PUBLIC_URL = 'https://yageun-jeno.github.io/';
 // 부품: 상시근로자 화면 상수·도우미 (제도 목록·설명, 제외 사유, 빈 행, 표시 형식)
@@ -1266,7 +1415,8 @@ const XL = (() => {
     return book;
   }
   // 엑셀 날짜 ↔ 일련번호
-  const toSerial = (ymd) => { const t = String(ymd || '').replace(/[^0-9]/g, ''); if (t.length !== 8) return null; return Math.round(Date.UTC(+t.slice(0, 4), +t.slice(4, 6) - 1, +t.slice(6, 8)) / 86400000) + 25569; };
+  // 없는 날짜(20260230 등)는 넘겨 계산하지 않고 null(빈칸)입니다(2026-12-20).
+  const toSerial = (ymd) => { const t = String(ymd || '').replace(/[^0-9]/g, ''); if (t.length !== 8) return null; const y = +t.slice(0, 4), m = +t.slice(4, 6), d = +t.slice(6, 8); const u = Date.UTC(y, m - 1, d), k = new Date(u); if (k.getUTCFullYear() !== y || k.getUTCMonth() !== m - 1 || k.getUTCDate() !== d) return null; return Math.round(u / 86400000) + 25569; };
   return { makeBook, Err, isErr: isE, toSerial };
 })();
 
@@ -2752,8 +2902,11 @@ class Component extends DCLogic {
       if (base.baseYear && base.baseYear !== st.baseYear) { patch.selYear = base.baseYear; patch.stYear = base.baseYear; }
       const nOv = Object.keys(patch.ov).length;
       const edits = changes.length || added || removed ? ' · 엑셀에서 바뀐 내용 반영: ' + [changes.length ? '수정 ' + changes.length + '건(' + changes.slice(0, 3).join(', ') + (changes.length > 3 ? ' 외' : '') + ')' : '', added ? '추가 ' + added + '명' : '', removed ? '삭제 ' + removed + '명' : ''].filter(Boolean).join(', ') : ' · 엑셀에서 바뀐 내용 없음';
+      const badDates = rows.reduce((n, r) => n + ['hire', 'leave', 'lvS', 'lvE'].filter((k) => badYmd(r[k])).length + (dgWhy('rrn', r.rrn) ? 1 : 0), 0);
+      if (badDates) warn.unshift('없는 날짜 ' + badDates + '칸(빨간 칸)');
       patch.expMsg = f.name + ' 불러옴 · 근로자 ' + rows.length + '명' + edits + (nOv ? ' · 수동 변경 ' + nOv + '건' : '') + (warn.length ? ' · 확인 필요: ' + warn.slice(0, 3).join(', ') : '');
       this.setState(patch);
+      hcDateReport(rows, '불러온 파일에 없는 날짜가 있습니다');
     } catch (err) { say(f.name + '을(를) 읽지 못했습니다. [전체(저장용)]으로 받은 엑셀 파일인지 확인해 주세요.'); }
   }
   // ---- 부품: 4. 통합고용(고용증대) 세액공제 화면 · 요약 엑셀 ----
@@ -2887,6 +3040,7 @@ class Component extends DCLogic {
         onName: set('name'), onRrn: set('rrn'), onKind: set('kind'), onHire: set('hire'), onLvS: set('lvS'), onConv: set('conv'), onQuit: set('quit'),
         elig, recap: o ? crFmtW(o.recap) : '', post: o ? crFmtW(o.post) : '', done,
         dupBd: dup.byIdx[i] ? '#D97706' : 'transparent', dupT: dup.byIdx[i] || '',
+        hireBd: badYmd(p.hire) ? '#C0261D' : '#C9C2B4', lvSBd: badYmd(p.lvS) ? '#C0261D' : '#C9C2B4', convBd: badYmd(p.conv) ? '#C0261D' : '#C9C2B4', quitBd: badYmd(p.quit) ? '#C0261D' : '#C9C2B4',
         eligBg: elig === '추가공제 해당' ? '#E7F2E7' : elig ? '#F6F4EF' : '#FFFFFF', del: () => this.setState({ yuga: (this.state.yuga || []).filter((_, j) => j !== i) }) };
     });
     v.crYugaNone = !Y.length;
@@ -3090,7 +3244,7 @@ class Component extends DCLogic {
       const shortReg = r.cat === '상시근로자' && shortOf(w, ctx.baseEnd);
       const age = w.birth ? Math.floor((ctx.baseEnd - w.birth) / 86400000 / 365.2425) + '(' + ageAt(w, ctx.baseEnd) + ')' : '';
       return { ...r, age, yend: fmtD(w.yendD), ycls: w.valid ? w.ycls : '입력 확인', y1: fmtD(w.y1D),
-        rrnBorder: r.rrn && !w.birth ? '#C0261D' : keyed[i].dup ? '#D97706' : '#C9C2B4', nameBorder: keyed[i].dup ? '#D97706' : '#C9C2B4', exclV: exclOf(r.cat, r.excl), exclDis: !(r.cat === '대표자' || r.cat === '제외' || shortReg), exclBg: (r.cat === '대표자' || r.cat === '제외' || shortReg) ? '#FFFFCC' : '#F1EEE8', exclPh: r.cat === '대표자' || r.cat === '제외' ? '선택하세요' : shortReg ? '계약기간 1년 이상' : '해당 없음', exclBorder: r.cat === '제외' && !r.excl ? '#C0261D' : shortReg && exclOf(r.cat, r.excl) !== 'a' ? '#D97706' : '#C9C2B4', exclHint: shortReg ? '근로기간 1년 미만 · 근로계약기간도 1년 미만이었다면 ⓐ 선택' : '', exclBad: r.cat === '상시근로자' && r.excl && r.excl !== 'a' && r.excl !== 'a1' && r.excl !== 'a2' ? '상시근로자는 ⓐ만 선택할 수 있습니다' : '', onExcl: h(i, 'excl'), noBorder: keyed[i].noDup || !String(r.no || '').trim() ? '#C0261D' : '#C9C2B4', onNo: h(i, 'no'), hireBorder: r.hire && !w.hireD ? '#C0261D' : '#C9C2B4',
+        rrnBorder: r.rrn && !w.birth ? '#C0261D' : keyed[i].dup ? '#D97706' : '#C9C2B4', nameBorder: keyed[i].dup ? '#D97706' : '#C9C2B4', exclV: exclOf(r.cat, r.excl), exclDis: !(r.cat === '대표자' || r.cat === '제외' || shortReg), exclBg: (r.cat === '대표자' || r.cat === '제외' || shortReg) ? '#FFFFCC' : '#F1EEE8', exclPh: r.cat === '대표자' || r.cat === '제외' ? '선택하세요' : shortReg ? '계약기간 1년 이상' : '해당 없음', exclBorder: r.cat === '제외' && !r.excl ? '#C0261D' : shortReg && exclOf(r.cat, r.excl) !== 'a' ? '#D97706' : '#C9C2B4', exclHint: shortReg ? '근로기간 1년 미만 · 근로계약기간도 1년 미만이었다면 ⓐ 선택' : '', exclBad: r.cat === '상시근로자' && r.excl && r.excl !== 'a' && r.excl !== 'a1' && r.excl !== 'a2' ? '상시근로자는 ⓐ만 선택할 수 있습니다' : '', onExcl: h(i, 'excl'), noBorder: keyed[i].noDup || !String(r.no || '').trim() ? '#C0261D' : '#C9C2B4', onNo: h(i, 'no'), hireBorder: r.hire && !w.hireD ? '#C0261D' : '#C9C2B4', leaveBorder: badYmd(r.leave) ? '#C0261D' : '#C9C2B4', lvSBorder: badYmd(r.lvS) ? '#C0261D' : '#C9C2B4', lvEBorder: badYmd(r.lvE) ? '#C0261D' : '#C9C2B4',
         svcBad: (+r.svc || 0) > 72 ? 'border-color: #C0261D; background: #FDECEC' : '',
         onName: h(i, 'name'), onRrn: h(i, 'rrn'), onHire: h(i, 'hire'), onLeave: h(i, 'leave'), onCat: h(i, 'cat'), onSvc: h(i, 'svc'), onSpec: h(i, 'spec'), onLvS: h(i, 'lvS'), onLvE: h(i, 'lvE'),
         onDel: () => this.setState({ rows: S.rows.filter((_, j) => j !== i) }) };
@@ -3216,8 +3370,8 @@ class Component extends DCLogic {
       clearAll: () => this.setState({ rows: [blank(1)], ov: {} }),
       showPaste: S.showPaste, togglePaste: () => this.setState({ showPaste: !S.showPaste }),
       paste: S.paste, onPaste: (e) => this.setState({ paste: e.target.value }),
-      applyPasteAdd: () => { const add = this.parsePaste(); if (add.length) this.setState({ rows: S.rows.filter((r) => r.name || r.rrn).concat(add), paste: '', showPaste: false }); },
-      applyPasteReplace: () => { const add = this.parsePaste(); if (add.length) this.setState({ rows: add, paste: '', showPaste: false }); },
+      applyPasteAdd: () => { const add = this.parsePaste(); if (add.length) { this.setState({ rows: S.rows.filter((r) => r.name || r.rrn).concat(add), paste: '', showPaste: false }); hcDateReport(add, '붙여넣은 내용에 없는 날짜가 있습니다'); } },
+      applyPasteReplace: () => { const add = this.parsePaste(); if (add.length) { this.setState({ rows: add, paste: '', showPaste: false }); hcDateReport(add, '붙여넣은 내용에 없는 날짜가 있습니다'); } },
     });
   }
 }
