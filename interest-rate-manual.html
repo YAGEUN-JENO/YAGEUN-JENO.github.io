@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="yageun-templates beta">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%231B2230%22/%3E%3Cpath d=%22M9 6h10l5 5v15H9z%22 fill=%22none%22 stroke=%22%23E3A04A%22 stroke-width=%222%22/%3E%3C/svg%3E">
+<title>이자율 간이계산 사용방법 · 야근의 서식저장소 (BETA)</title>
+<meta name="claude:search" content="이자율 간이계산 사용방법 화면입니다. 왼쪽 목차와 일곱 장의 카드로 화면별 사용 방법, 입력 시 확인사항, 체크리스트, 자주 발생하는 문제, 버전별 달라진 점을 안내합니다.">
+<meta name="description" content="이자율 간이계산 화면별 사용방법, 입력 시 확인사항, 검토 체크리스트, 자주 발생하는 문제, 버전별 달라진 점. (베타)">
+<script>
+/* 방문자 수(TODAY · TOTAL) — 공개 주소(yageun-jeno.github.io)에서만 셉니다.
+   - GitHub Pages는 숫자를 저장할 곳이 없어 무료 카운터 Abacus(abacus.jasoncameron.dev)를 씁니다.
+   - 같은 브라우저는 한국 시간 하루 한 번만 셉니다(그 날 처음 연 페이지에서 +1, 그다음은 읽기만).
+   - TOTAL = 하루 방문자 수의 누적, TODAY = 오늘(한국 시간 0시부터) 방문자 수. 키는 total, d20261218 처럼 날짜별.
+   - 주소 뒤 ?nocount 로 한 번 열면 그 브라우저는 이후 세지 않습니다(관리자 본인용). ?count 로 되돌립니다.
+   - 계산 입력값은 보내지 않습니다. 실패하면 null(허브는 칸을 숨김).
+   결과: window.YG_VISITS = Promise<{ today, total } | null> */
+(function () {
+  var HOST = 'yageun-jeno.github.io';
+  var API = 'https://abacus.jasoncameron.dev';
+  var NS = 'yageunjenohub';
+  function done(v) { window.YG_VISITS = Promise.resolve(v); }
+  try {
+    if (location.hostname !== HOST || typeof fetch !== 'function' || typeof Promise !== 'function') return done(null);
+  } catch (e) { return done(null); }
+
+  var day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, '');
+  function getMark(k) {
+    try { return window.localStorage.getItem(k); } catch (e) {}
+    var m = document.cookie.match(new RegExp('(?:^|; )' + k + '=([^;]*)'));
+    return m ? m[1] : null;
+  }
+  function setMark(k, v) {
+    try { if (v === null) window.localStorage.removeItem(k); else window.localStorage.setItem(k, v); return; } catch (e) {}
+    try { document.cookie = k + '=' + (v === null ? '' : v) + '; path=/; max-age=' + (v === null ? 0 : 400 * 86400) + '; SameSite=Lax'; } catch (e) {}
+  }
+  try {
+    var q = location.search || '';
+    if (/[?&]nocount(?:[=&]|$)/.test(q)) setMark('yg-nocount', '1');
+    else if (/[?&]count(?:[=&]|$)/.test(q)) setMark('yg-nocount', null);
+  } catch (e) {}
+
+  var hit = getMark('yg-nocount') !== '1' && getMark('yg-visit-day') !== day;
+  if (hit) setMark('yg-visit-day', day);   // 보내기 전에 표시: 다시 열어도 두 번 세지 않음
+  function call(key) {
+    var ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, 6000) : 0;
+    return fetch(API + '/' + (hit ? 'hit' : 'get') + '/' + NS + '/' + key, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', signal: ctl ? ctl.signal : undefined })
+      .then(function (r) {
+        clearTimeout(timer);
+        if (r.status === 404) return 0;               // 아직 아무도 안 센 날
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json().then(function (j) { var n = Number(j && j.value); if (!isFinite(n) || n < 0) throw new Error('bad'); return n; });
+      });
+  }
+  window.YG_VISITS = Promise.all([call('d' + day), call('total')])
+    .then(function (v) { return { today: v[0], total: v[1] }; })
+    .catch(function () { return null; });
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EF;word-break:keep-all}
+a{color:#1B2230}a:hover{color:#9A5512}
+html{scroll-behavior:smooth}
+.card{background:#FFFFFF;border:1px solid #E3DED3;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:12px;scroll-margin-top:16px}
+.card h2{margin:0;font-family:'IBM Plex Sans KR',sans-serif;font-size:22px;line-height:1.4}
+.card h3{margin:8px 0 0;font-family:'IBM Plex Sans KR',sans-serif;font-size:17px;line-height:1.4}
+.card p{margin:0;font-size:15px;line-height:1.8;color:#3F4654}
+.card ul,.card ol{margin:0;padding-left:20px;font-size:15px;line-height:1.8;color:#3F4654}
+.card li+li{margin-top:2px}
+.no{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;margin-right:10px;border-radius:50%;background:#1B2230;color:#F6F4EF;font-size:15px;vertical-align:2px}
+.ui{padding:1px 6px;border-radius:4px;background:#EFEAE0;color:#1B2230;font-weight:500;white-space:nowrap}
+.yl{padding:1px 6px;border-radius:4px;background:#FFFFCC;border:1px solid #C9C2B4;white-space:nowrap}
+.note{margin:0;padding:12px 14px;border-radius:8px;background:#FBEBD3;font-size:14px;line-height:1.7;color:#5B3A0C}
+.info{margin:0;padding:12px 14px;border-radius:8px;background:#EEF1F5;font-size:14px;line-height:1.7;color:#262F40}
+.tw{overflow-x:auto}
+.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;line-height:1.7;color:#1B2230}
+.t th,.t td{padding:10px 12px;border-bottom:1px solid #E3DED3;text-align:left;vertical-align:top}
+.t thead th{background:#1B2230;color:#F6F4EF;font-weight:500;white-space:nowrap}
+.t thead th:first-child{border-radius:8px 0 0 0}.t thead th:last-child{border-radius:0 8px 0 0}
+.t tbody th{font-weight:700;background:#FAF8F3;min-width:96px}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
+@media (min-width:900px){.toc{position:sticky;top:16px}}
+.toc a{display:flex;align-items:center;min-height:40px;padding:0 10px;border-radius:8px;color:#1B2230;font-size:14px;text-decoration:none}
+.toc a:hover{background:#EFEAE0;color:#1B2230}
+@media (max-width:640px){.t.stack thead{display:none}.t.stack tr{display:block;border-bottom:1px solid #E3DED3}.t.stack tbody tr:last-child{border-bottom:0}.t.stack th,.t.stack td{display:block;border-bottom:0}.t.stack tbody th{padding-bottom:0;background:transparent}}
+.chk{list-style:none;padding-left:0 !important}
+.chk li{position:relative;padding-left:30px}
+.chk li::before{content:'';position:absolute;left:2px;top:6px;width:16px;height:16px;border:2px solid #1B2230;border-radius:4px}
+</style>
+
+</head>
+<body>
+
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div style="min-height: 100vh; background: #F6F4EF; color: #1B2230; font-family: 'Noto Sans KR', system-ui, sans-serif">
+
+<div style="background: #1B2230; color: #F6F4EF">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+    <a href="index.html#list" aria-label="야근의 서식저장소 · 서식 목록으로" style="display: flex; align-items: center; gap: 12px; color: #F6F4EF; text-decoration: none">
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="#E3A04A" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h11l5 5v19H8z"></path><path d="M19 4v5h5"></path><path d="M12 15h8M12 19h8M12 23h5"></path></svg>
+      <span style="font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 17px">야근의 서식저장소</span>
+      <span style="flex: none; padding: 2px 8px; border-radius: 999px; border: 1px solid #E3A04A; color: #E3A04A; font-size: 11px; font-weight: 700; letter-spacing: 0.06em">BETA</span>
+    </a>
+    <a href="interest-rate.html" style="color: #F6F4EF; font-size: 14px; text-decoration: none">이자율 간이계산 안내로</a>
+  </div>
+  <div style="max-width: 1200px; margin: 0 auto; padding: 24px 32px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+    <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+        <span style="font-size: 13px; font-weight: 500; padding: 4px 10px; border-radius: 6px; background: #262F40; color: #E5E7EB">사용방법</span>
+        <span style="font-size: 13px; color: #AEB6C2">웹 계산기 · 2026.12.24 기준</span>
+      </div>
+      <h1 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 36px; line-height: 1.3">이자율 간이계산 사용방법</h1>
+      <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #D5D9E0">엑셀 배포본(이자율 간이계산 ver.2.0.0)과 같은 계산을 웹 계산기 화면에 맞게 정리했습니다. 처음이라면 1~3장을 읽고, 입력을 마친 뒤에는 5장 체크리스트로 점검하세요.</p>
+    </div>
+    <a href="interest-rate-calc.html" style="flex: none; min-height: 52px; padding: 0 28px; display: flex; align-items: center; gap: 8px; border-radius: 10px; background: #E3A04A; color: #1B2230; font-size: 16px; font-weight: 700; text-decoration: none">계산기 열기 →</a>
+  </div>
+</div>
+
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px 32px 56px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+  <nav class="toc" aria-label="사용방법 목차" style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 2px; padding: 12px; border: 1px solid #E3DED3; border-radius: 14px; background: #FFFFFF">
+    <p style="margin: 0 0 6px; padding: 0 10px; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 15px; font-weight: 700">목차</p>
+    <a href="#m1">1. 이 계산기는 무엇을 하는 파일인가요?</a>
+    <a href="#m2">2. 사용 전 꼭 확인하세요</a>
+    <a href="#m3">3. 화면별 사용 방법</a>
+    <a href="#m4">4. 입력 시 확인사항</a>
+    <a href="#m5">5. 입력 후 검토 체크리스트</a>
+    <a href="#m6">6. 자주 발생하는 문제</a>
+    <a href="#m7">7. 버전별 달라진 점</a>
+  </nav>
+
+  <div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+
+    <section id="m1" class="card" aria-labelledby="m1h">
+      <h2 id="m1h"><span class="no">1</span>이 계산기는 무엇을 하는 파일인가요?</h2>
+      <p>대출의 이자율을 알 수 없을 때 잔액 · 낸 이자 · 이자 기간으로 <b>연이율을 거꾸로 계산</b>하는 참고용 계산기입니다. 은행이 이자를 날짜 수로 계산했는지(일할), 달 수로 계산했는지(월할)도 함께 추정합니다.</p>
+      <p>약정서나 금융거래확인서처럼 이자율이 적힌 자료가 있으면 이 계산기를 쓸 필요가 없습니다.</p>
+      <p class="info">계산식은 엑셀 배포본(이자율 간이계산 ver.2.0.0)과 같습니다. 배포본을 LibreOffice로 다시 계산한 가상 대출 200건(윤년 · 말일 결제 · 빈 줄 · 잘못된 날짜 포함)과 칸마다 같은 결과인지 대조했습니다.</p>
+    </section>
+
+    <section id="m2" class="card" aria-labelledby="m2h">
+      <h2 id="m2h"><span class="no">2</span>사용 전 꼭 확인하세요</h2>
+      <ul>
+        <li><b>노란 칸</b><span class="yl" style="margin-left: 6px">예</span>에만 입력합니다. 결과는 입력할 때마다 바로 다시 계산됩니다.</li>
+        <li><b>결과는 추정치</b>이며 참고용입니다. 이자율이 적힌 자료를 받으면 그 값으로 바꾸세요.</li>
+        <li><b>가지급금 인정이자의 가중평균차입이자율로 쓰지 마세요.</b> 대여 시점의 차입금 잔액과 차입 당시 이자율로 따로 계산합니다(법인세법 시행규칙 제43조 제1항).</li>
+        <li><b>입력한 내용은 저장되지 않습니다.</b> 새로고침하거나 창을 닫으면 사라집니다. 남기려면 <span class="ui">엑셀 내려받기</span>로 받아 두세요. 입력 정보는 서버로 보내지 않습니다.</li>
+      </ul>
+    </section>
+
+    <section id="m3" class="card" aria-labelledby="m3h">
+      <h2 id="m3h"><span class="no">3</span>화면별 사용 방법</h2>
+      <h3>3.1 대출 내역 넣기</h3>
+      <ul>
+        <li><span class="ui">전기이월</span> — 첫 이자 기간이 시작한 날의 대출 원금입니다.</li>
+        <li><span class="ui">원금상환</span> — 그 기간 이자를 계산한 뒤에 갚은 원금입니다. 없으면 비워 두고, 추가로 빌렸으면 음수로 넣습니다.</li>
+        <li><span class="ui">이자</span> — 그 기간에 낸 정상이자입니다.</li>
+        <li><span class="ui">이자시작</span> · <span class="ui">이자종료</span> — 둘 다 이자가 붙은 날입니다. 12월 10일부터 1월 9일까지면 31일입니다.</li>
+        <li><span class="ui">날짜 이어 채우기</span> — 첫 줄 기간을 넣고 누르면 날짜가 빈 아래 줄을 같은 간격으로 채웁니다.</li>
+        <li><span class="ui">+ 12회차 추가</span> · <span class="ui">빈 줄 줄이기</span> — 60회차까지 늘리고, 끝의 빈 줄을 지웁니다.</li>
+      </ul>
+
+      <h3>3.2 추정 결과</h3>
+      <div class="tw"><table class="t stack">
+        <thead><tr><th scope="col">칸</th><th scope="col">읽는 법</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">이자 계산 방식</th><td>앞 회차와 이율이 같은 횟수를 일할과 월할로 세어 더 많은 쪽입니다. 이자를 원 단위로 끊어 생기는 차이는 같은 이율로 봅니다. 횟수가 같으면 판단 어려움입니다.</td></tr>
+          <tr><th scope="row">추정 약정이율</th><td>고른 방식으로 역산한 마지막 회차 이율입니다. 판단이 어려우면 일할과 월할을 함께 보여 줍니다.</td></tr>
+          <tr><th scope="row">기간 평균 이율</th><td>이자 합계 ÷ (회차별 잔액 × 기간)의 합계입니다. 변동금리면 최근 이율과 다릅니다.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>3.3 회차별 표</h3>
+      <p>일할 · 월할 연이율이 회차마다 나오고, 고른 방식의 칸은 바탕색이 진합니다. <span class="ui">확인</span> 칸은 빨간 글씨면 고쳐야 결과가 나오고, 갈색 글씨(이율 변동 · 기간 빔)는 알림입니다.</p>
+      <p class="info">예시는 가상의 5,000만원 대출입니다. 월할은 1~5회차 5.1000%, 7~12회차 4.8500%로 일정하고 일할은 4.7587~5.5402%로 흔들립니다. 그래서 방식은 월할, 최근 이율은 4.8500%, 기간 평균은 4.9653%입니다. 6회차 4.9710%는 기간 중간에 금리가 바뀌어 두 금리가 섞인 값입니다.</p>
+
+      <h3>3.4 엑셀 내려받기</h3>
+      <p>화면의 입력과 결과를 <b>값으로만</b> 담은 엑셀 한 장을 받습니다. 수식이 없어 엑셀에서 고쳐도 다시 계산되지 않습니다. 숫자를 바꾸려면 이 계산기에서 고친 뒤 다시 받으세요. Claude 공유 링크에서는 Claude에 로그인해야 받을 수 있습니다.</p>
+    </section>
+
+    <section id="m4" class="card" aria-labelledby="m4h">
+      <h2 id="m4h"><span class="no">4</span>입력 시 확인사항</h2>
+      <div class="tw"><table class="t stack">
+        <thead><tr><th scope="col">항목</th><th scope="col">확인사항</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">같은 날이 두 번 나오는 자료</th><td>은행 자료가 12.10~1.10, 1.10~2.10이면 종료일을 1.9, 2.9처럼 하루 앞으로 넣습니다. 하루를 두 번 세지 않기 위해서입니다.</td></tr>
+          <tr><th scope="row">이자</th><td>연체이자 · 수수료 · 보증료를 빼고 정상이자만 넣습니다.</td></tr>
+          <tr><th scope="row">기간 중간의 상환 · 추가 차입</th><td>그 날짜에서 줄을 나눠 넣습니다. 이자 내역이 나뉘어 있지 않으면 그 회차 이율은 맞지 않으니 앞뒤 회차 이율을 보세요.</td></tr>
+          <tr><th scope="row">윤년</th><td>2028년처럼 윤년에 든 날은 366일로 나눕니다. 은행이 윤년에도 365일로 계산하면 일할 이율이 5%일 때 0.01%p쯤 높게 나옵니다.</td></tr>
+          <tr><th scope="row">회차 수</th><td>두 회차부터 방식을 고르지만, 여섯 회차 이상 넣는 것이 좋습니다.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="m5" class="card" aria-labelledby="m5h">
+      <h2 id="m5h"><span class="no">5</span>입력 후 검토 체크리스트</h2>
+      <ul class="chk">
+        <li>이자율이 적힌 약정서 · 금융거래확인서를 정말 받을 수 없는가?</li>
+        <li>전기이월이 첫 이자 기간 시작일의 원금과 같은가?</li>
+        <li>마지막 잔액이 은행 잔액과 같은가?</li>
+        <li>이자에 연체이자 · 수수료가 섞이지 않았는가?</li>
+        <li>확인 칸의 이율 변동이 실제 금리 변동일과 맞는가?</li>
+        <li>결산일 이율이 필요한데 기간 평균 이율을 쓰지 않았는가?</li>
+      </ul>
+    </section>
+
+    <section id="m6" class="card" aria-labelledby="m6h">
+      <h2 id="m6h"><span class="no">6</span>자주 발생하는 문제</h2>
+      <div class="tw"><table class="t stack">
+        <thead><tr><th scope="col">증상</th><th scope="col">확인 방법</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">'입력 확인'</th><td>그 줄의 이자 · 이자시작 · 이자종료 가운데 빠진 칸이 있습니다. 쓰지 않을 줄이면 날짜까지 모두 지웁니다.</td></tr>
+          <tr><th scope="row">'잔액 확인'</th><td>전기이월이 비었거나, 갚은 원금이 잔액보다 큽니다.</td></tr>
+          <tr><th scope="row">'기간 겹침'</th><td>이자시작이 앞 회차 이자종료와 같거나 더 빠릅니다. 앞 회차 종료일을 하루 앞으로 넣습니다.</td></tr>
+          <tr><th scope="row">'기간 빔'</th><td>앞 회차와 사이에 빠진 날이 있습니다. 계산은 되지만 빠진 회차가 없는지 확인합니다.</td></tr>
+          <tr><th scope="row">'판단 어려움'</th><td>회차를 더 넣어 봅니다. 그래도 같으면 달마다 금리가 바뀌는 대출일 수 있으니 일할 · 월할 값을 모두 참고합니다.</td></tr>
+          <tr><th scope="row">이율이 약정보다 조금 다름</th><td>잔액이 작으면 원 미만을 끊은 영향이 커집니다. 여러 회차에서 되풀이되는 값을 보세요.</td></tr>
+          <tr><th scope="row">엑셀이 내려받아지지 않음</th><td>네이버 · 카카오톡 앱 안의 브라우저에서는 막힐 수 있습니다. 크롬 · 사파리 등 다른 브라우저로 여세요.</td></tr>
+        </tbody>
+      </table></div>
+      <p>해결되지 않으면 <a href="https://blog.naver.com/jeno7304">야근의 서식저장소 블로그</a>, 메일(<a href="mailto:jeno7304@naver.com">jeno7304@naver.com</a>) 또는 <a href="https://open.kakao.com/o/sSGli6jg" target="_blank" rel="noopener">오픈카톡</a>으로 문의해 주세요.</p>
+    </section>
+
+    <section id="m7" class="card" aria-labelledby="m7h">
+      <h2 id="m7h"><span class="no">7</span>버전별 달라진 점</h2>
+      <h3>7.1 웹 계산기 (26.12.24)</h3>
+      <ul>
+        <li><b>엑셀 배포본 ver.2.0.0과 같은 식</b>으로 계산합니다.</li>
+        <li><b>웹에만 있는 것:</b> 60회차까지 추가, 날짜 이어 채우기, 최근 회차 계산 과정.</li>
+      </ul>
+      <h3>7.2 엑셀 배포본 ver.2.0.0 (26.12.24)</h3>
+      <ul>
+        <li>12개월을 다 채우지 않으면 이율이 크게 낮게 나오던 오류를 고쳤습니다. 1년을 입력한 일수 합계가 아니라 365일(윤년 366일)로 봅니다.</li>
+        <li>일할과 월할로 함께 역산하고 이자 계산 방식을 추정합니다.</li>
+        <li>최근 회차 이율과 기간 평균 이율을 나눠 보여 줍니다. 평균은 단순평균 대신 잔액 · 기간을 반영합니다.</li>
+        <li>날짜 · 잔액 확인 표시를 넣고, 24회차로 늘리고, 꺼져 있던 시트 보호를 켰습니다. 예시 금액은 가상의 값입니다.</li>
+      </ul>
+    </section>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 12px">
+      <a href="interest-rate-calc.html" style="min-height: 48px; padding: 0 22px; display: flex; align-items: center; border-radius: 10px; background: #1B2230; color: #F6F4EF; font-size: 15px; font-weight: 700; text-decoration: none">계산기 열기 →</a>
+      <a href="interest-rate.html" style="min-height: 48px; padding: 0 22px; display: flex; align-items: center; border: 1px solid #1B2230; border-radius: 10px; background: #FFFFFF; color: #1B2230; font-size: 15px; font-weight: 700; text-decoration: none">안내 보기</a>
+    </div>
+  </div>
+</div>
+
+<div style="border-top: 1px solid #E3DED3">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #4B5563">
+    <span>야근의 서식저장소</span>
+    <span style="display: flex; flex-wrap: wrap; gap: 6px 18px"><a href="https://blog.naver.com/jeno7304">blog.naver.com/jeno7304</a><a href="mailto:jeno7304@naver.com">메일 jeno7304@naver.com</a><a href="https://open.kakao.com/o/sSGli6jg" target="_blank" rel="noopener">오픈카톡 문의</a></span>
+  </div>
+</div>
+
+</div>
+</template>
+<noscript><p style="padding:24px">이 페이지는 자바스크립트가 필요합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</p></noscript>
+<script>
+/* 야근의 서식저장소 · 독립 실행기 (Claude 없이 일반 브라우저에서 계산기 화면을 그립니다)
+   - <template id="dc-tpl"> 안의 화면 정의를 읽어 {{값}}을 채우고, <sc-for>(반복) · <sc-if>(조건)을 처리합니다.
+   - 상태가 바뀌면 화면을 다시 만들되, 기존 요소를 최대한 재사용해 입력 중인 칸의 커서가 튀지 않게 합니다. */
+(function () {
+  'use strict';
+  var HOLE = /\{\{\s*([\w.$]+)\s*\}\}/g;
+  var PURE = /^\{\{\s*([\w.$]+)\s*\}\}$/;
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var comp = null, root = null, tpl = null, pending = false;
+
+  function lookup(path, scope) {
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    var ks = path.split('.'), v = scope[ks[0]];
+    for (var i = 1; i < ks.length; i++) { if (v == null) return undefined; v = v[ks[i]]; }
+    return v;
+  }
+  function fill(str, scope) {
+    return str.replace(HOLE, function (_, p) { var v = lookup(p, scope); return v == null || typeof v === 'function' ? '' : String(v); });
+  }
+  function child(scope, name, val) { var s = Object.create(scope); s[name] = val; return s; }
+
+  function buildList(nodes, scope, svg, out) {
+    for (var i = 0; i < nodes.length; i++) build(nodes[i], scope, svg, out);
+    return out;
+  }
+  function build(node, scope, svg, out) {
+    if (node.nodeType === 3) { out.push(document.createTextNode(fill(node.data, scope))); return; }
+    if (node.nodeType !== 1) return;
+    var tag = node.localName;
+    if (tag === 'sc-for') {
+      var m = PURE.exec(node.getAttribute('list') || ''); var list = m ? lookup(m[1], scope) : null; var as = node.getAttribute('as') || 'item';
+      (list || []).forEach(function (it, idx) { var s = child(scope, as, it); s.$index = idx; buildList(node.childNodes, s, svg, out); });
+      return;
+    }
+    if (tag === 'sc-if') {
+      var mv = PURE.exec(node.getAttribute('value') || '');
+      if (mv && lookup(mv[1], scope)) buildList(node.childNodes, scope, svg, out);
+      return;
+    }
+    var isSvg = svg || tag === 'svg';
+    var el = isSvg ? document.createElementNS(SVG_NS, node.nodeName.toLowerCase() === node.localName ? node.localName : node.nodeName) : document.createElement(tag);
+    var h = {}, val, hasVal = false;
+    for (var a = 0; a < node.attributes.length; a++) {
+      var at = node.attributes[a], name = at.name, raw = at.value;
+      if (name.indexOf('hint-') === 0) continue;
+      var pm = PURE.exec(raw);
+      if (/^on(click|change|input)$/.test(name)) {
+        var fn = pm ? lookup(pm[1], scope) : null; if (typeof fn !== 'function') continue;
+        var ev = name.slice(2);
+        if (ev === 'change' && (tag === 'textarea' || (tag === 'input' && !/^(checkbox|radio|file)$/i.test(node.getAttribute('type') || '')))) ev = 'input';
+        h[ev] = fn; continue;
+      }
+      if (name === 'value' && (tag === 'input' || tag === 'select' || tag === 'textarea')) { val = pm ? lookup(pm[1], scope) : fill(raw, scope); hasVal = true; continue; }
+      if (pm && (name === 'disabled' || name === 'checked' || name === 'selected' || name === 'readonly' || name === 'hidden')) {
+        if (lookup(pm[1], scope)) el.setAttribute(name, ''); continue;
+      }
+      el.setAttribute(name, pm ? (function (v) { return v == null ? '' : String(v); })(lookup(pm[1], scope)) : fill(raw, scope));
+    }
+    el.__h = h;
+    var kids = buildList((tag === 'template' ? node.content : node).childNodes, scope, isSvg && tag !== 'foreignObject', []);
+    for (var k = 0; k < kids.length; k++) el.appendChild(kids[k]);
+    if (hasVal) { el.__v = val; setVal(el, val); }
+    out.push(el);
+  }
+  function setVal(el, v) {
+    if (el.type === 'file') return;
+    var s = v == null ? '' : String(v);
+    if (el.value !== s) el.value = s;
+  }
+
+  function same(o, n) {
+    if (o.nodeType !== n.nodeType) return false;
+    if (o.nodeType !== 1) return true;
+    return o.nodeName === n.nodeName && (o.getAttribute('type') || '') === (n.getAttribute('type') || '');
+  }
+  function patch(o, n) {
+    if (o.nodeType === 3) { if (o.data !== n.data) o.data = n.data; return; }
+    var i, at;
+    for (i = o.attributes.length - 1; i >= 0; i--) { at = o.attributes[i]; if (!n.hasAttribute(at.name)) o.removeAttribute(at.name); }
+    for (i = 0; i < n.attributes.length; i++) { at = n.attributes[i]; if (o.getAttribute(at.name) !== at.value) o.setAttribute(at.name, at.value); }
+    o.__h = n.__h;
+    morph(o, Array.prototype.slice.call(n.childNodes));
+    if ('__v' in n) { o.__v = n.__v; setVal(o, n.__v); }
+  }
+  function morph(parent, kids) {
+    for (var i = 0; i < kids.length; i++) {
+      var o = parent.childNodes[i], n = kids[i];
+      if (!o) parent.appendChild(n);
+      else if (same(o, n)) patch(o, n);
+      else parent.replaceChild(n, o);
+    }
+    while (parent.childNodes.length > kids.length) parent.removeChild(parent.lastChild);
+  }
+
+  function render() {
+    pending = false;
+    var vals = comp.renderVals();
+    morph(root, buildList(tpl.content.childNodes, vals, false, []));
+  }
+  function schedule() { if (!pending) { pending = true; Promise.resolve().then(render); } }
+
+  window.DCLogic = function DCLogic(props) { this.props = props || {}; this.state = {}; };
+  window.DCLogic.prototype.setState = function (p) {
+    var next = typeof p === 'function' ? p(this.state) : p;
+    this.state = Object.assign({}, this.state, next);
+    if (comp === this) schedule();
+  };
+
+  function dispatch(type) {
+    return function (e) {
+      for (var el = e.target; el && el !== root.parentNode; el = el.parentNode) {
+        if (el.__h && el.__h[type]) { el.__h[type].call(null, e); return; }
+      }
+    };
+  }
+
+  window.DCStart = function (Component, props) {
+    tpl = document.getElementById('dc-tpl');
+    root = document.getElementById('dc-root');
+    comp = new Component(props || {}); window.__dc = comp;
+    ['click', 'change', 'input'].forEach(function (t) { root.addEventListener(t, dispatch(t)); });
+    render();
+  };
+})();
+
+</script>
+<script>
+
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+
+</script>
+<script>DCStart(Component, {});</script>
+</body>
+</html>

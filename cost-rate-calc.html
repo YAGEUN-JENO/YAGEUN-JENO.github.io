@@ -724,24 +724,25 @@ function njCalc(inp) {
   const check = { cur, prev, diff: cur !== null && prev && prev.rate !== null ? cur - prev.rate : null };
   return { opening, label, rows, tot, check };
 }
-// ===== 도소매 상품 누진원가율 · 엑셀 내려받기: 배포본 ver.2.0.0과 같은 모양 한 장(수식 · 연노랑 입력칸, 시트 보호 없음) =====
-// 쓰는 부품: core/file-io(XE · zipStore · colName), core/xlsx-writer(XSheet · buildBook), costrate/engine(NJ_VER · njNum)
-// 행은 웹에서 고른 연도 수만큼 만듭니다(배포본은 7행). 수식은 배포본과 같고 마지막 행 번호만 다릅니다.
+// ===== 도소매 상품 누진원가율 · 엑셀 내려받기: 화면의 입력과 결과를 값으로만 담은 한 장(수식 없음 · 비밀번호 없는 시트 보호) =====
+// 쓰는 부품: core/file-io(XE · zipStore · colName), core/xlsx-writer(XSheet · buildBook), costrate/engine(NJ_VER · njNum · njCalc)
+// 모양은 배포본 ver.2.0.0과 같고 노란 칸은 없습니다. 행은 웹에서 고른 연도 수만큼 만듭니다(배포본은 7행).
 function njStyles() {
   const font = (o) => `<font>${o.b ? '<b/>' : ''}<sz val="${o.sz || 11}"/><name val="돋움"/><family val="3"/><charset val="129"/></font>`;
   const fill = (rgb) => `<fill><patternFill patternType="solid"><fgColor rgb="FF${rgb}"/><bgColor indexed="64"/></patternFill></fill>`;
   const side = (n, s) => (s ? `<${n} style="${s}"><color rgb="FF000000"/></${n}>` : `<${n}/>`);
   const bd = (l, r, t, b) => `<border>${side('left', l)}${side('right', r)}${side('top', t)}${side('bottom', b)}<diagonal/></border>`;
   const al = (h, wrap) => `<alignment horizontal="${h}" vertical="center"${wrap ? ' wrapText="1"' : ''}/>`;
-  const ACC = '_-* #,##0_-;\\-* #,##0_-;_-* "-"_-;_-@_-', GR = 'F2F2F2', YL = 'FFFFCC';
+  const ACC = '_-* #,##0_-;\\-* #,##0_-;_-* "-"_-;_-@_-', GR = 'F2F2F2';
   const T = 'thin', M = 'medium';
-  const mk = (k, o) => ({ k: 'nj_' + k, font: font(o.f || {}), fill: o.fill ? fill(o.fill) : '', border: o.bd || '', nf: o.nf || '', al: al(o.h || 'center', o.wrap), un: o.un ? 1 : 0 });
+  const mk = (k, o) => ({ k: 'nj_' + k, font: font(o.f || {}), fill: o.fill ? fill(o.fill) : '', border: o.bd || '', nf: o.nf || '', al: al(o.h || 'center', o.wrap), un: 0 });
   return {
     title: mk('title', { f: { b: 1, sz: 20 } }),
     ver: mk('ver', { h: 'right' }),
     plain: mk('plain', { h: 'left' }),
+    stamp: mk('stamp', { f: { b: 1, sz: 10 }, h: 'left' }),
     openLab: mk('openLab', { f: { b: 1 }, fill: GR, bd: bd(M, T, M, M) }),
-    openIn: mk('openIn', { fill: YL, nf: ACC, bd: bd(T, M, M, M), un: 1 }),
+    openIn: mk('openIn', { nf: ACC, bd: bd(T, M, M, M) }),
     sumLab: mk('sumLab', { f: { b: 1, sz: 12 }, fill: GR, bd: bd(M, T, M, M) }),
     sumHd: mk('sumHd', { f: { b: 1, sz: 12 }, fill: GR, bd: bd(T, T, M, T) }),
     sumHdR: mk('sumHdR', { f: { b: 1, sz: 12 }, fill: GR, bd: bd(T, M, M, T) }),
@@ -750,47 +751,46 @@ function njStyles() {
     sumBuy: mk('sumBuy', { f: { b: 1 }, nf: '0.00%', h: 'left', bd: bd('', T, T, M) }),
     sumRate: mk('sumRate', { f: { b: 1, sz: 12 }, nf: '0.00%', bd: bd(T, M, T, M) }),
     th: mk('th', { f: { b: 1, sz: 12 }, bd: bd(T, T, T, T) }),
-    year: mk('year', { f: { b: 1, sz: 12 }, fill: YL, bd: bd(T, T, T, T), un: 1 }),
-    inN: mk('inN', { fill: YL, nf: ACC, bd: bd(T, T, T, T), un: 1 }),
-    inNL: mk('inNL', { fill: YL, nf: ACC, h: 'right', bd: bd(T, '', T, T), un: 1 }),
+    year: mk('year', { f: { b: 1, sz: 12 }, bd: bd(T, T, T, T) }),
+    inN: mk('inN', { nf: ACC, bd: bd(T, T, T, T) }),
+    inNL: mk('inNL', { nf: ACC, h: 'right', bd: bd(T, '', T, T) }),
     buy: mk('buy', { nf: '0.00%', h: 'left', bd: bd('', T, T, T) }),
     rate: mk('rate', { nf: '0.00%', bd: bd(T, T, T, T) }),
     note: mk('note', { f: { sz: 10 }, h: 'left', wrap: 1 })
   };
 }
-function njNotes(n) {
+function njNotes() {
   return [
     ['※ 도소매 상품 기준 서식입니다. 제품 · 원재료 · 재공품(제조업)은 이 서식으로 계산하지 않습니다.', 1],
-    ['※ 노란색 칸만 고칩니다. 결과는 참고용입니다.', 1],
-    ['※ 상품매출 · 상품매입은 장부상 상품 금액(공급가액)을 넣습니다. 부가세 신고 매입 전체를 넣으면 비품 · 경비 매입이 섞여 원가율이 높게 나옵니다.', 2],
-    ['※ 맨 위 연도는 지금 결산하는 연도입니다. 그 연도의 기말재고는 실사 · 수불부로 확인한 금액을 직접 넣습니다.', 1],
-    ['※ 기초재고 칸에는 표 첫 연도의 기초재고(그 전 연도 기말재고)를 넣습니다. 개업연도부터 넣으면 0입니다. 연도가 ' + n + '개보다 적으면 위에서부터 채우고 아래 행은 비워 둡니다.', 2]
+    ['※ 결과는 참고용입니다. 상품원가율 = (기초재고 + 상품매입 − 기말재고) ÷ 상품매출이고, 매출이 0인 해는 비워 둡니다.', 1],
+    ['※ 상품매출 · 상품매입은 장부상 상품 금액(공급가액) 기준입니다. 부가세 신고 매입 전체를 넣었으면 비품 · 경비 매입이 섞여 원가율이 높게 나옵니다.', 2],
+    ['※ 맨 위 연도는 지금 결산하는 연도입니다. 그 연도의 기말재고는 실사 · 수불부로 확인한 금액인지 확인하세요.', 1]
   ];
 }
-// S: { name, openDate, opening, rows: [{ year, sales, purch, inv }] } (rows는 결산연도부터). 빈칸은 빈칸으로 둡니다.
-function njBook(S) {
+// S: { name, openDate, opening, rows: [{ year, sales, purch, inv }] } (rows는 결산연도부터), day: 작성일. 빈칸은 빈칸으로, 결산연도 재고가 비면 화면처럼 '재고 입력 전'으로 둡니다.
+function njBook(S, day) {
   const T = njStyles(), rows = S.rows || [], n = Math.max(1, rows.length), TOP = 10, LAST = TOP + n - 1;
   const v = (s) => { const t = String(s == null ? '' : s).trim(); return t ? njNum(t) : ''; };
-  const sh = new XSheet('누진원가율', { portrait: true, footer: '도소매 상품 누진원가율 ' + NJ_VER });
+  const R = njCalc(S), t = R.tot, pend = !!R.rows[0] && R.rows[0].invBlank, E = (x) => (x === null || x === undefined ? '' : x), WAIT = '재고 입력 전';
+  const sh = new XSheet('누진원가율', { portrait: true, protect: true, footer: '도소매 상품 누진원가율 ' + NJ_VER + ' 웹 결과(값)' });
   [10.9921875, 18.59375, 18.59375, 9.12109375, 18.828125, 17.421875].forEach((w, i) => sh.w(i + 1, w));
   [[1, 24], [2, 24], [3, 6], [4, 18.75], [5, 20.1], [6, 30], [7, 30], [9, 50.1]].forEach(([r, h]) => sh.h(r, h));
   const title = String(S.name || '').trim();
-  sh.box(1, 1, 1, 6, (title ? title + ' ' : '') + '원가율', T.title).put(2, 6, NJ_VER, T.ver);
-  sh.put(4, 1, '개업일 : ' + String(S.openDate || '').trim(), T.plain).put(4, 6, { f: '"작성일 : "&TEXT(TODAY(),"yy.mm.dd")' }, T.plain);
-  sh.box(5, 3, 5, 4, { f: `IF(COUNT(A${TOP}:A${LAST})=0,"기초재고",MIN(A${TOP}:A${LAST})&"년 기초재고")` }, T.openLab).put(5, 5, v(S.opening), T.openIn);
+  sh.box(1, 1, 1, 6, (title ? title + ' ' : '') + '원가율', T.title).box(2, 1, 2, 5, '웹 계산 결과(값) · 고쳐도 다시 계산되지 않습니다', T.stamp).put(2, 6, NJ_VER, T.ver);
+  sh.put(4, 1, '개업일 : ' + String(S.openDate || '').trim(), T.plain).put(4, 6, '작성일 : ' + day, T.plain);
+  sh.box(5, 3, 5, 4, R.label, T.openLab).put(5, 5, v(S.opening), T.openIn);
   sh.box(6, 1, 7, 1, '누진합계', T.sumLab).put(6, 2, '총매출', T.sumHd).box(6, 3, 6, 4, '총매입(매입률)', T.sumHd).put(6, 5, '재고', T.sumHd).put(6, 6, '누진원가율', T.sumHdR);
-  sh.put(7, 2, { f: `SUM(B9:B${LAST})` }, T.sumN).put(7, 3, { f: `SUM(C9:C${LAST})` }, T.sumNL)
-    .put(7, 4, { f: 'IF(N(B7)=0,"","("&TEXT(ROUND(C7/B7*100,2),"0.00")&"%)")' }, T.sumBuy)
-    .put(7, 5, { f: 'E' + TOP }, T.sumN).put(7, 6, { f: 'IF(N(B7)=0,"",(C7+E5-E7)/B7)' }, T.sumRate);
+  sh.put(7, 2, t.sales, T.sumN).put(7, 3, t.purch, T.sumNL)
+    .put(7, 4, E(t.buy), T.sumBuy)
+    .put(7, 5, pend ? '' : t.inv, T.sumN).put(7, 6, t.rate === null ? '' : pend ? WAIT : t.rate, T.sumRate);
   sh.put(9, 1, '년도', T.th).put(9, 2, '상품매출', T.th).box(9, 3, 9, 4, '상품매입 (매입률)', T.th).put(9, 5, '재고', T.th).put(9, 6, '상품원가율', T.th);
   for (let i = 0; i < n; i++) {
-    const r = TOP + i, d = rows[i] || {};
-    const prev = r < LAST ? `IF(N(A${r + 1})=0,$E$5,E${r + 1})` : '$E$5';
+    const r = TOP + i, d = rows[i] || {}, w = R.rows[i] || {};
     sh.h(r, 50.1).put(r, 1, v(d.year), T.year).put(r, 2, v(d.sales), T.inN).put(r, 3, v(d.purch), T.inNL)
-      .put(r, 4, { f: `IF(N(B${r})=0,"","("&TEXT(ROUND(C${r}/B${r}*100,2),"0.00")&"%)")` }, T.buy)
-      .put(r, 5, v(d.inv), T.inN).put(r, 6, { f: `IF(N(B${r})=0,"",(${prev}+C${r}-E${r})/B${r})` }, T.rate);
+      .put(r, 4, E(w.buy), T.buy)
+      .put(r, 5, v(d.inv), T.inN).put(r, 6, E(w.rate) === '' ? '' : i === 0 && pend ? WAIT : w.rate, T.rate);
   }
-  njNotes(n).forEach(([t, lines], i) => { const r = LAST + 2 + i; sh.box(r, 1, r, 6, t, T.note).h(r, lines === 1 ? 16.5 : 28.5); });
+  njNotes().forEach(([t, lines], i) => { const r = LAST + 2 + i; sh.box(r, 1, r, 6, t, T.note).h(r, lines === 1 ? 16.5 : 28.5); });
   return [sh];
 }
 const NJ_PUBLIC = 'https://yageun-jeno.github.io/cost-rate-calc.html';
@@ -831,10 +831,11 @@ class Component extends DCLogic {
   }
   async download() {
     const S = this.state;
-    const fname = '도소매_상품_누진원가율_' + NJ_VER + (S.name.trim() ? '_' + safeName(S.name) : '') + '.xlsx';
+    const now = new Date(), day = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((x) => String(x).padStart(2, '0')).join('-');
+    const fname = '도소매_상품_누진원가율_결과' + (S.name.trim() ? '_' + safeName(S.name) : '') + '_' + day + '.xlsx';
     try {
-      const how = await saveFile(fname, buildBook(njBook({ name: S.name, openDate: S.openDate, opening: S.opening, rows: this.rowsIn() })));
-      this.setState({ dl: how === 'browser' ? fname + ' 을(를) 내려받았습니다. 브라우저의 다운로드 폴더를 확인하세요. 엑셀에서 노란 칸을 고치면 다시 계산됩니다.' : fname + ' 내려받기를 요청했습니다. 저장 확인 창이 뜨면 [Save file]을 눌러 주세요.' });
+      const how = await saveFile(fname, buildBook(njBook({ name: S.name, openDate: S.openDate, opening: S.opening, rows: this.rowsIn() }, day)));
+      this.setState({ dl: how === 'browser' ? fname + ' 을(를) 내려받았습니다. 브라우저의 다운로드 폴더를 확인하세요. 값만 담은 파일이라 고쳐도 다시 계산되지 않습니다.' : fname + ' 내려받기를 요청했습니다. 저장 확인 창이 뜨면 [Save file]을 눌러 주세요.' });
     } catch (e) {
       const c = e && e.code;
       this.setState({ dl: c === 'unavailable' ? '이 화면에서는 내려받을 수 없습니다. Claude 공유 링크는 Claude에 로그인한 사람만 내려받을 수 있습니다. 로그인 없이 받으려면 ' + NJ_PUBLIC + ' 에서 여세요.' : c === 'declined' ? '내려받기를 취소했습니다.' : '파일을 만들지 못했습니다' + (e && e.message ? ': ' + e.message : '.') });
