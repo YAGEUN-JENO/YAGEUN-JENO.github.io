@@ -390,7 +390,7 @@ class Component extends DCLogic {
   renderVals() {
     const accent = this.props.accent ?? '#E3A04A';
     // 베타 공개 서식: 여기에 id를 추가하면 목록·상황별 찾기에 나타납니다.
-    const BETA = ['employment-credit', 'bookkeeping', 'tax-estimate', 'trip-fx', 'car-mileage', 'cost-rate', 'startup-exemption', 'construction-split', 'filing-list'];
+    const BETA = ['employment-credit', 'bookkeeping', 'tax-estimate', 'trip-fx', 'car-mileage', 'cost-rate', 'startup-exemption', 'construction-split', 'filing-list', 'interest-rate'];
     const all = [
       { id: 'income-corp-tax', name: '소득세·법인세 간이계산기', cat: '세무', sits: ['신고기간', '가결산기간'], desc: '과세표준을 넣으면 예상 세액을 빠르게 확인합니다.' },
       { id: 'employment-credit', name: '통합고용 세액공제 계산기', cat: '세무', sits: ['신고기간', '가결산기간', '공제감면 검토'], desc: '상시근로자 수 변동을 기준으로 공제 가능 여부와 금액을 검토합니다.',
@@ -453,6 +453,16 @@ class Component extends DCLogic {
           ['주의사항 · 판단 제외 범위', '도소매 상품 기준입니다(제품 · 원재료 · 재공품 제외). 차이가 적정한지 판정하지 않고, 누진원가율로 기말재고를 거꾸로 계산하지 않습니다. 결산연도 기말재고는 실사 · 수불부로 확인한 금액을 넣습니다.'],
           ['자주 하는 실수', '부가세 신고 매입 전체(비품 · 경비 포함)를 상품매입으로 넣음, 매입에 부가세를 포함, 상품 외 매출(용역 · 임대 등)을 섞음, 시작연도가 개업연도가 아닌데 기초재고를 비워 둠, 결산연도 재고를 원가율에 맞춰 정함.']
         ] },
+      { id: 'interest-rate', name: '이자율 간이계산', cat: '회계', sits: ['가결산기간', '신고기간'], desc: '약정이율을 모를 때 대출 잔액과 낸 이자, 이자 기간으로 연이율을 역산하고, 일할과 월할 가운데 약정이율에 가까운 값을 추정합니다.',
+        ver: '배포본 ver.2.0.0', asOf: '2026.12.24', manual: 'interest-rate-manual.html',
+        guide: [
+          ['이런 경우에 사용', '결산이나 차입금 정리 때 거래처에서 이자율이 적힌 자료를 받지 못해 이자 납부 내역만 있을 때 씁니다. 약정서나 금융거래확인서에 이자율이 있으면 쓸 필요가 없습니다.'],
+          ['준비자료', '대출 원금 상환과 이자 납부 내역(여섯 회차 이상 권장), 회차별 이자 계산 기간, 첫 기간 시작일의 대출 잔액.'],
+          ['입력 순서', '1) 전기이월 입력 → 2) 첫 회차 원금상환 · 이자 · 이자시작 · 이자종료 입력 → 3) 날짜 이어 채우기 → 4) 나머지 회차 원금상환 · 이자 입력 → 5) 확인 칸의 표시 고치기 → 6) 추정 결과 확인, 필요하면 엑셀 내려받기.'],
+          ['결과 확인', '일할과 월할 가운데 앞 회차와 이율이 같은 횟수가 많은 쪽을 고릅니다. 결산일 이율은 기간 평균보다 최근 회차 이율을 보고, 이율 변동 표시가 실제 금리 변동과 맞는지 확인하세요.'],
+          ['주의사항 · 판단 제외 범위', '추정치입니다. 가지급금 인정이자의 가중평균차입이자율(법인세법 시행규칙 제43조)로 쓰지 않습니다. 선이자 · 수수료 · 보증료를 포함한 실질 이자율은 계산하지 않습니다.'],
+          ['자주 하는 실수', '종료일과 다음 시작일을 같은 날로 넣어 하루를 두 번 셈, 연체이자 · 수수료를 이자에 섞음, 기간 중간에 갚은 원금을 나누지 않음, 변동금리인데 기간 평균을 결산일 이율로 씀.']
+        ] },
       { id: 'construction-split', name: '건설공사대금 과세·면세 안분 계산기', cat: '세무', sits: ['일상업무'], desc: '국민주택과 상가를 함께 짓는 공사대금을 층별 면적 비율로 과세 공급가액 · 면세 공급가액 · 부가세로 나누고, 기성 회차별 청구 금액도 같은 기준으로 나눕니다.',
         ver: '배포본 ver.2.0.0', asOf: '2026.12.20', manual: 'construction-split-manual.html',
         guide: [
@@ -500,7 +510,7 @@ class Component extends DCLogic {
       (!sit || d.sits.indexOf(sit) >= 0) &&
       (!qq || d.name.indexOf(qq) >= 0 || d.desc.indexOf(qq) >= 0)
     );
-    const PAGE_OF = { 'employment-credit': 'employment-credit.html', 'bookkeeping': 'bookkeeping.html', 'tax-estimate': 'tax-estimate.html', 'trip-fx': 'trip-fx.html', 'car-mileage': 'car-mileage.html', 'cost-rate': 'cost-rate.html', 'startup-exemption': 'startup-exemption.html', 'construction-split': 'construction-split.html', 'filing-list': 'filing-list.html' };
+    const PAGE_OF = { 'employment-credit': 'employment-credit.html', 'bookkeeping': 'bookkeeping.html', 'tax-estimate': 'tax-estimate.html', 'trip-fx': 'trip-fx.html', 'car-mileage': 'car-mileage.html', 'cost-rate': 'cost-rate.html', 'startup-exemption': 'startup-exemption.html', 'construction-split': 'construction-split.html', 'filing-list': 'filing-list.html', 'interest-rate': 'interest-rate.html' };
     const hrefOf = (id) => PAGE_OF[id] || './tools/' + id + '.html';
     const open = (id) => { this.setState({ view: id }); try { window.scrollTo(0, 0); } catch (e) {} };
     const verOf = (d) => (d.ver ? d.ver + (d.asOf ? ' · ' + d.asOf + ' 기준' : '') : '준비 중');
