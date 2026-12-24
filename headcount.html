@@ -207,7 +207,7 @@ button,select,input,textarea{font-family:inherit}
     </div>
     <sc-if value="{{showPaste}}" hint-placeholder-val="{{false}}">
       <div style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 10px; background: #F6F4EF">
-        <label for="ps" style="font-size: 13px; line-height: 1.6">엑셀에서 아래 순서의 열을 복사해 붙여넣으세요: <b>번호(사번) · 성명 · 주민등록번호 · 입사일 · 퇴사일 · 근로자구분 · 복무월수 · 장애인/경력단절 등 · 휴직시작일 · 휴직종료일 · 제외 사유</b> (번호가 비어 있으면 자동으로 매깁니다)</label>
+        <label for="ps" style="font-size: 13px; line-height: 1.6">엑셀에서 아래 순서의 열을 복사해 붙여넣으세요: <b>번호(사번) · 성명 · 주민등록번호 · 입사일 · 퇴사일 · 근로자구분 · 입대일 · 제대일 · 장애인/경력단절 등 · 휴직시작일 · 휴직종료일 · 제외 사유</b> (번호가 비어 있으면 자동으로 매깁니다)</label>
         <textarea id="ps" value="{{paste}}" onChange="{{onPaste}}" rows="5" style="box-sizing: border-box; width: 100%; padding: 10px; border: 1px solid #C9C2B4; border-radius: 8px; background: #FFFFCC; font-size: 13px; font-family: inherit"></textarea>
         <div style="display: flex; gap: 8px">
           <button type="button" onClick="{{applyPasteAdd}}" style="min-height: 40px; padding: 0 14px; border: 0; border-radius: 8px; background: #1B2230; color: #F6F4EF; font-size: 13px; font-weight: 500; cursor: pointer">아래에 추가</button>
@@ -216,10 +216,10 @@ button,select,input,textarea{font-family:inherit}
       </div>
     </sc-if>
     <div style="overflow-x: auto">
-      <div style="min-width: 1600px; font-size: 13px">
-        <div style="display: grid; grid-template-columns: 56px minmax(90px,1fr) 112px 100px 100px 132px 168px 64px 120px 100px 100px 64px 92px 84px 92px 44px; gap: 6px; background: #F6F4EF; border-bottom: 1px solid #E3DED3"><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center" title="계산에서 근로자를 구분하는 고유 번호(회사 사번 권장). 근로자마다 달라야 합니다.">번호<br>(사번) ⓘ</div><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center">성명</div><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center">주민등록번호</div><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center">입사일</div><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center">퇴사일</div><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center">근로자구분</div><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center">제외 사유</div><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center">복무월수</div><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center">장애인/경력단절 등</div><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center">휴직 시작일</div><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center">휴직 종료일</div><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center">나이</div><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center">청년 마지막일</div><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center">청년등 여부</div><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center">1년 근속일</div><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center">삭제</div></div>
+      <div style="min-width: 1864px; font-size: 13px">
+        <div style="display: grid; grid-template-columns: 56px minmax(90px,1fr) 112px 100px 100px 132px 168px 100px 100px 116px 120px 100px 100px 64px 92px 84px 92px 44px; gap: 6px; background: #F6F4EF; border-bottom: 1px solid #E3DED3"><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center" title="계산에서 근로자를 구분하는 고유 번호(회사 사번 권장). 근로자마다 달라야 합니다.">번호<br>(사번) ⓘ</div><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center">성명</div><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center">주민등록번호</div><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center">입사일</div><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center">퇴사일</div><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center">근로자구분</div><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center">제외 사유</div><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center">입대일</div><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center">제대일</div><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center" title="입대일부터 제대일까지(두 날 모두 넣음). 6년까지만 나이에서 뺍니다.">복무기간</div><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center">장애인/경력단절 등</div><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center">휴직 시작일</div><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center">휴직 종료일</div><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center">나이</div><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center">청년 마지막일</div><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center">청년등 여부</div><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center">1년 근속일</div><div style="padding: 8px 4px; font-size: 12px; font-weight: 500; color: #4B5563; text-align: center">삭제</div></div>
         <sc-for list="{{inRows}}" as="r" hint-placeholder-count="5">
-          <div style="display: grid; grid-template-columns: 56px minmax(90px,1fr) 112px 100px 100px 132px 168px 64px 120px 100px 100px 64px 92px 84px 92px 44px; gap: 6px; align-items: center; padding: 6px 0; border-bottom: 1px solid #E3DED3"><div style="min-width: 0; text-align: center"><input class="inp" aria-label="번호(사번)" value="{{r.no}}" onChange="{{r.onNo}}" inputmode="numeric" style="text-align: center; border-color: {{r.noBorder}}"></div><div style="min-width: 0; text-align: center"><input class="inp" aria-label="성명" value="{{r.name}}" onChange="{{r.onName}}" style="border-color: {{r.nameBorder}}"></div><div style="min-width: 0; text-align: center"><input class="inp" aria-label="주민등록번호 앞 7자리" data-date="rrn" data-date-label="주민등록번호 앞자리(생년월일)" value="{{r.rrn}}" onChange="{{r.onRrn}}" onInput="{{r.onRrn}}" maxlength="8" inputmode="numeric" placeholder="900101-1" style="border-color: {{r.rrnBorder}}"></div><div style="min-width: 0; text-align: center"><input class="inp" aria-label="입사일" data-date="ymd8" value="{{r.hire}}" onChange="{{r.onHire}}" placeholder="20250101" style="border-color: {{r.hireBorder}}"></div><div style="min-width: 0; text-align: center"><input class="inp" aria-label="퇴사일" data-date="ymd8" value="{{r.leave}}" onChange="{{r.onLeave}}" placeholder="YYYYMMDD" style="border-color: {{r.leaveBorder}}"></div><div style="min-width: 0; text-align: center"><select class="inp" aria-label="근로자구분" value="{{r.cat}}" onChange="{{r.onCat}}"><option value="상시근로자">상시근로자</option><option value="계약직">계약직</option><option value="단시간예외0.5">단시간예외0.5</option><option value="단시간예외0.75">단시간예외0.75</option><option value="대표자">대표자</option><option value="제외">제외</option></select></div><div style="min-width: 0; text-align: center"><select class="inp" aria-label="제외 사유" value="{{r.exclV}}" onChange="{{r.onExcl}}" disabled="{{r.exclDis}}" style="background: {{r.exclBg}}; border-color: {{r.exclBorder}}"><option value="">{{r.exclPh}}</option><option value="a">ⓐ 근로계약기간 1년 미만</option><option value="b">ⓑ 단시간 근로자(60시간 미만)</option><option value="c">ⓒ 법인의 임원</option><option value="d">ⓓ 최대주주(출자자) 및 그 친족</option><option value="e">ⓔ 원천징수사실 미확인 근로자 등</option><option value="f">ⓕ 기타</option></select><div style="font-size: 10px; line-height: 1.3; color: #B45309; text-align: left; margin-top: 2px">{{r.exclHint}}{{r.exclBad}}</div></div><div style="min-width: 0; text-align: center"><input class="inp" aria-label="복무월수 (최대 72개월)" title="병역 복무월수 — 6년(72개월)을 넘는 기간은 빼지 않습니다" value="{{r.svc}}" onChange="{{r.onSvc}}" inputmode="numeric" style="text-align: right; {{r.svcBad}}"></div><div style="min-width: 0; text-align: center"><select class="inp" aria-label="장애인/경력단절 등" value="{{r.spec}}" onChange="{{r.onSpec}}"><option value="">해당 없음</option><option value="경력단절">경력단절</option><option value="장애인">장애인</option><option value="탈북민">탈북민</option></select></div><div style="min-width: 0; text-align: center"><input class="inp" aria-label="휴직 시작일" data-date="ymd8" value="{{r.lvS}}" onChange="{{r.onLvS}}" placeholder="YYYYMMDD" style="border-color: {{r.lvSBorder}}"></div><div style="min-width: 0; text-align: center"><input class="inp" aria-label="휴직 종료일" data-date="ymd8" value="{{r.lvE}}" onChange="{{r.onLvE}}" placeholder="YYYYMMDD" style="border-color: {{r.lvEBorder}}"></div><div style="min-width: 0; text-align: center">{{r.age}}</div><div style="min-width: 0; text-align: center">{{r.yend}}</div><div style="min-width: 0; text-align: center">{{r.ycls}}</div><div style="min-width: 0; text-align: center">{{r.y1}}</div><div style="min-width: 0; text-align: center"><button type="button" onClick="{{r.onDel}}" aria-label="이 행 삭제" style="width: 32px; height: 32px; border: 1px solid #C9C2B4; border-radius: 6px; background: #FFFFFF; color: #9A1B1B; cursor: pointer">×</button></div></div>
+          <div style="display: grid; grid-template-columns: 56px minmax(90px,1fr) 112px 100px 100px 132px 168px 100px 100px 116px 120px 100px 100px 64px 92px 84px 92px 44px; gap: 6px; align-items: center; padding: 6px 0; border-bottom: 1px solid #E3DED3"><div style="min-width: 0; text-align: center"><input class="inp" aria-label="번호(사번)" value="{{r.no}}" onChange="{{r.onNo}}" inputmode="numeric" style="text-align: center; border-color: {{r.noBorder}}"></div><div style="min-width: 0; text-align: center"><input class="inp" aria-label="성명" value="{{r.name}}" onChange="{{r.onName}}" style="border-color: {{r.nameBorder}}"></div><div style="min-width: 0; text-align: center"><input class="inp" aria-label="주민등록번호 앞 7자리" data-date="rrn" data-date-label="주민등록번호 앞자리(생년월일)" value="{{r.rrn}}" onChange="{{r.onRrn}}" onInput="{{r.onRrn}}" maxlength="8" inputmode="numeric" placeholder="900101-1" style="border-color: {{r.rrnBorder}}"></div><div style="min-width: 0; text-align: center"><input class="inp" aria-label="입사일" data-date="ymd8" value="{{r.hire}}" onChange="{{r.onHire}}" placeholder="20250101" style="border-color: {{r.hireBorder}}"></div><div style="min-width: 0; text-align: center"><input class="inp" aria-label="퇴사일" data-date="ymd8" value="{{r.leave}}" onChange="{{r.onLeave}}" placeholder="YYYYMMDD" style="border-color: {{r.leaveBorder}}"></div><div style="min-width: 0; text-align: center"><select class="inp" aria-label="근로자구분" value="{{r.cat}}" onChange="{{r.onCat}}"><option value="상시근로자">상시근로자</option><option value="계약직">계약직</option><option value="단시간예외0.5">단시간예외0.5</option><option value="단시간예외0.75">단시간예외0.75</option><option value="대표자">대표자</option><option value="제외">제외</option></select></div><div style="min-width: 0; text-align: center"><select class="inp" aria-label="제외 사유" value="{{r.exclV}}" onChange="{{r.onExcl}}" disabled="{{r.exclDis}}" style="background: {{r.exclBg}}; border-color: {{r.exclBorder}}"><option value="">{{r.exclPh}}</option><option value="a">ⓐ 근로계약기간 1년 미만</option><option value="b">ⓑ 단시간 근로자(60시간 미만)</option><option value="c">ⓒ 법인의 임원</option><option value="d">ⓓ 최대주주(출자자) 및 그 친족</option><option value="e">ⓔ 원천징수사실 미확인 근로자 등</option><option value="f">ⓕ 기타</option></select><div style="font-size: 10px; line-height: 1.3; color: #B45309; text-align: left; margin-top: 2px">{{r.exclHint}}{{r.exclBad}}</div></div><div style="min-width: 0; text-align: center"><input class="inp" aria-label="입대일" data-date="ymd8" value="{{r.milIn}}" onChange="{{r.onMilIn}}" placeholder="YYYYMMDD" style="border-color: {{r.milInBorder}}"></div><div style="min-width: 0; text-align: center"><input class="inp" aria-label="제대일(전역일)" data-date="ymd8" value="{{r.milOut}}" onChange="{{r.onMilOut}}" placeholder="YYYYMMDD" style="border-color: {{r.milOutBorder}}"></div><div style="min-width: 0; text-align: center; font-size: 12px; line-height: 1.4; color: {{r.milColor}}" title="{{r.milTitle}}">{{r.milTxt}}<sc-if value="{{r.milOld}}" hint-placeholder-val="{{false}}"><br><button type="button" onClick="{{r.onSvcClear}}" aria-label="기존 복무월수 지우기" style="padding: 0 6px; border: 1px solid #C9C2B4; border-radius: 6px; background: #FFFFFF; color: #9A1B1B; font-size: 11px; cursor: pointer">지우기</button></sc-if></div><div style="min-width: 0; text-align: center"><select class="inp" aria-label="장애인/경력단절 등" value="{{r.spec}}" onChange="{{r.onSpec}}"><option value="">해당 없음</option><option value="경력단절">경력단절</option><option value="장애인">장애인</option><option value="탈북민">탈북민</option></select></div><div style="min-width: 0; text-align: center"><input class="inp" aria-label="휴직 시작일" data-date="ymd8" value="{{r.lvS}}" onChange="{{r.onLvS}}" placeholder="YYYYMMDD" style="border-color: {{r.lvSBorder}}"></div><div style="min-width: 0; text-align: center"><input class="inp" aria-label="휴직 종료일" data-date="ymd8" value="{{r.lvE}}" onChange="{{r.onLvE}}" placeholder="YYYYMMDD" style="border-color: {{r.lvEBorder}}"></div><div style="min-width: 0; text-align: center">{{r.age}}</div><div style="min-width: 0; text-align: center">{{r.yend}}</div><div style="min-width: 0; text-align: center">{{r.ycls}}</div><div style="min-width: 0; text-align: center">{{r.y1}}</div><div style="min-width: 0; text-align: center"><button type="button" onClick="{{r.onDel}}" aria-label="이 행 삭제" style="width: 32px; height: 32px; border: 1px solid #C9C2B4; border-radius: 6px; background: #FFFFFF; color: #9A1B1B; cursor: pointer">×</button></div></div>
         </sc-for>
       </div>
     </div>
@@ -227,6 +227,7 @@ button,select,input,textarea{font-family:inherit}
       <p style="margin: 0">※ 근로자구분: 상시근로자(기간 정함 없는 정규직) · 계약직(총 계약기간 1년 이상) · 단시간예외0.5(월 소정근로 60시간 이상) · 단시간예외0.75(시간제 요건 충족) · 대표자/제외(옆 칸에서 제외 사유 선택: 대표자는 ⓒ 법인의 임원이 자동 선택되며 바꿀 수 있습니다)</p>
       <p style="margin: 0; color: #B45309; font-weight: 500">※ 상시근로자인데 실제 근로기간이 1년 미만(1년 근속일 전 퇴사, 또는 기준연도 말 현재 1년 미만 재직)이면 제외 사유 칸이 열립니다. 처음 근로계약기간이 1년 미만이었다면 ⓐ 근로계약기간 1년 미만을 선택하세요. 고용증대~통합고용(2025)에서만 빠지고, 현행은 실제 근로기간으로 자동 판정합니다.</p>
       <p style="margin: 0">※ 60세 이상은 입사일(근로계약 체결일) 현재 만 60세 이상이면 자동 판정합니다. 2020년 이전에 근로계약을 맺은 사람은 60세 이상이어도 청년외로 계산합니다(규정 신설 취지와 주요 세무 프로그램의 처리 기준). 정년 후 재고용은 새 근로계약일을 입사일로 입력하세요. 탈북민은 2025년 이후 입사자부터 반영합니다.</p>
+      <p style="margin: 0">※ 입대일 · 제대일: 병역을 마친 사람만 둘 다 넣으세요. 두 날을 모두 넣어 센 복무기간을 나이에서 빼고 청년 여부를 봅니다(6년 한도, 제대일부터 적용). 한쪽만 넣으면 그 근로자는 계산에서 빠집니다. 나이는 달력으로 세며 생일 당일부터 한 살이 늘어납니다.</p>
       <p style="margin: 0">※ 휴직 기간은 상시근로자 수에서 빼야 하는 경우에만 입력하세요. 한 달 전체가 휴직 기간이면 그 달이 빠집니다.</p>
       <p style="margin: 0; color: #9A5512; font-weight: 700">※ 번호(사번): 계산에서 근로자를 구분하는 고유 번호입니다. 회사 사번을 그대로 쓰는 것을 권합니다.</p>
       <p style="margin: 0; padding-left: 14px">· 근로자마다 달라야 하며, 비어 있거나 겹치면 빨간 테두리로 표시됩니다. 행 추가 시에는 가장 큰 번호 + 1이 자동으로 들어갑니다.</p>
@@ -920,9 +921,31 @@ function birthOf(rrn) {
   const cent = ['1', '2', '5', '6'].includes(g) ? 1900 : 2000;
   return realD(cent + +t.slice(0, 2), +t.slice(2, 4), +t.slice(4, 6));
 }
-// 엑셀: ROUNDDOWN((DAYS(date, birth + 복무월수*30.436875))/365.2425, 0)
-function ageAt(w, date) { return Math.floor(((date - w.birth) / DAY - (w.svc || 0) * 30.436875) / 365.2425); }
-function ageRaw(w, date) { return ((date - w.birth) / DAY - (w.svc || 0) * 30.436875) / 365.2425; }
+// ---- 나이: 달력으로 셉니다(2026-12-24). 생일 당일에 한 살이 늘고(민법 §158), 일수를 365.2425로 나누지 않습니다.
+// 연 · 월을 더함. 그 달에 해당하는 날이 없으면 다음 달 1일(민법 §160③: 기간은 그 달 말일로 끝남)
+function addYM(d, y, m) { const t = d.getUTCMonth() + m, yy = d.getUTCFullYear() + y + Math.floor(t / 12), mm = ((t % 12) + 12) % 12 + 1; return realD(yy, mm, d.getUTCDate()) || new Date(D(yy, mm + 1, 1).getTime()); }
+// 기간(시작일 · 끝나는 날 모두 넣음) → 연 · 월 · 일
+function periodYMD(s, e) {
+  const end = new Date(e.getTime() + DAY);
+  let n = (end.getUTCFullYear() - s.getUTCFullYear()) * 12 + end.getUTCMonth() - s.getUTCMonth();
+  while (n > 0 && addYM(s, 0, n) > end) n--;
+  return { y: Math.floor(n / 12), m: n % 12, d: Math.round((end - addYM(s, 0, n)) / DAY) };
+}
+const pad2 = (n) => String(n).padStart(2, '0');
+const ymdText = (p) => (p ? pad2(p.y) + '년 ' + pad2(p.m) + '월 ' + pad2(p.d) + '일' : '');
+// 병역기간은 6년을 한도로 뺍니다(시행령 §26의7③1호 · §26의8④1호)
+const milCap = (p) => (p && p.y >= 6 ? { y: 6, m: 0, d: 0 } : p);
+// 병역기간을 뺀 나이가 만 n세가 되는 날 = 생일 + n년 + 복무기간
+function turnDate(w, n, mil) { const p = mil || { y: 0, m: 0, d: 0 }; return new Date(addYM(w.birth, n + p.y, p.m).getTime() + p.d * DAY); }
+// 병역기간을 뺀 만 나이. 제대일 전 날짜에는 아직 병역을 마치지 않았으므로 빼지 않습니다. w에 생일만 있으면 실제 만 나이
+function ageAt(w, date) {
+  const mil = w.mil && !(w.milOutD && date < w.milOutD) ? w.mil : null;
+  let n = date.getUTCFullYear() - w.birth.getUTCFullYear();
+  while (turnDate(w, n, mil) > date) n--;
+  return n;
+}
+// 화면 · 엑셀 표시용: 실제 만 나이(병역기간을 뺀 나이)
+const ageText = (w, date) => (w.birth ? ageAt({ birth: w.birth }, date) + '(' + ageAt(w, date) + ')' : '');
 const WEIGHT = { '상시근로자': 1, '계약직': 1, '단시간예외0.5': 0.5, '단시간예외0.75': 0.75, '대표자': 0, '제외': 0 };
 
 function prepare(raw, ctx) {
@@ -931,39 +954,49 @@ function prepare(raw, ctx) {
   w.birth = birthOf(raw.rrn);
   w.hireD = ymd(raw.hire); w.leaveD = ymd(raw.leave);
   w.lvS = ymd(raw.lvS); w.lvE = ymd(raw.lvE);
-  // 병역기간은 6년(72개월)을 한도로 뺍니다(시행령 §26의7③1호·§26의8④1호)
-  w.svc = Math.min(Math.max(+raw.svc || 0, 0), 72);
   w.cat = raw.cat || '상시근로자';
   w.weight = WEIGHT[w.cat] ?? 1;
   // 퇴사일 · 휴직일을 잘못 넣었으면 빈칸(재직 중 · 휴직 없음)으로 보지 않고 그 사람을 계산에서 뺍니다.
-  w.dateBad = ['hire', 'leave', 'lvS', 'lvE'].filter((k) => badYmd(raw[k]));
+  w.dateBad = ['hire', 'leave', 'lvS', 'lvE', 'milIn', 'milOut'].filter((k) => badYmd(raw[k]));
+  // 병역: 입대일 ~ 제대일(둘 다 넣음)을 연 · 월 · 일로 세어 나이에서 뺍니다. 한쪽만 있거나 순서가 틀리면 '입력 확인'
+  w.milInD = ymd(raw.milIn); w.milOutD = ymd(raw.milOut); w.milBad = ''; w.milFull = null;
+  const hasIn = String(raw.milIn || '').trim() !== '', hasOut = String(raw.milOut || '').trim() !== '';
+  if (hasIn || hasOut) {
+    if (badYmd(raw.milIn) || badYmd(raw.milOut)) w.milBad = '날짜 확인';
+    else if (!hasOut) w.milBad = '제대일 없음';
+    else if (!hasIn) w.milBad = '입대일 없음';
+    else if (w.milOutD < w.milInD) w.milBad = '제대일이 입대일보다 빠름';
+    else if (w.birth && w.milInD <= w.birth) w.milBad = '입대일이 생일보다 빠름';
+    else w.milFull = periodYMD(w.milInD, w.milOutD);
+    if (w.milBad && w.milBad !== '날짜 확인') w.dateBad.push('mil');
+  } else { const n = Math.floor(Math.max(+raw.svc || 0, 0)); if (n) w.milFull = { y: Math.floor(n / 12), m: n % 12, d: 0 }; } // 2026-12-24 전 저장본의 복무월수
+  w.mil = milCap(w.milFull);
   w.valid = !!(w.birth && w.hireD) && !w.dateBad.length;
   if (!w.valid) return w;
   const hy = w.hireD.getUTCFullYear();
   // 1년 근속일 = 입사일 + 1년 - 1일
   w.y1D = new Date(D(hy + 1, w.hireD.getUTCMonth() + 1, w.hireD.getUTCDate()).getTime() - DAY);
   // 60세 이상: 2021년 이후 입사 + 입사일 현재 만 60세 이상(2020년 이전 계약자는 청년외 — 규정 신설 취지 · 주요 세무 프로그램과 같은 처리)
-  w.is60 = hy > 2020 && Math.floor((w.hireD - w.birth) / DAY / 365.2425) >= 60;
+  w.is60 = hy > 2020 && ageAt({ birth: w.birth }, w.hireD) >= 60;
   w.isNK = raw.spec === '탈북민' && hy >= 2025;
   w.isDis = raw.spec === '장애인';
   w.isCB = raw.spec === '경력단절';
   // 청년 마지막일 (통합고용 2025·2026: 34세 이하 입사자 청년 간주 연장)
-  w.yendD = null;
+  w.yendD = null; w.extD = null;
   const special = w.isDis || w.isCB || w.isNK;
-  if (!special && w.cat === '상시근로자' && ageRaw(w, w.hireD) < 35 && ageRaw(w, ctx.baseEnd) >= 35) {
-    const by = w.birth.getUTCFullYear();
-    const b35 = new Date(D(by + 35, w.birth.getUTCMonth() + 1, w.birth.getUTCDate()).getTime() - DAY + w.svc * 30.436875 * DAY);
+  if (!special && w.cat === '상시근로자' && ageAt(w, w.hireD) < 35 && ageAt(w, ctx.baseEnd) >= 35) {
+    const b35 = new Date(turnDate(w, 35, w.mil).getTime() - DAY);
     let ext = 0;
     if (hy >= 2025) {
       const n = ctx.size === '대기업' ? (hy === 2025 ? 2 : 3) : (hy === 2025 ? 3 : 4);
       const e = D(hy + n, w.hireD.getUTCMonth() + 1, w.hireD.getUTCDate());
       // 기준연도와 관계없이 실제 연장 마지막일을 둡니다(과거 연도 계산에도 같은 날을 씀)
-      ext = e.getTime() - DAY;
+      ext = e.getTime() - DAY; w.extD = new Date(ext);
     }
     w.yendD = new Date(Math.max(b35.getTime(), ext));
   }
   // 청년등 여부(표시용)
-  const youthNow = w.cat === '상시근로자' && (ageAt(w, ctx.baseEnd) <= 34 || (w.yendD && w.yendD >= ctx.baseEnd));
+  const youthNow = w.cat === '상시근로자' && (ageAt(w, ctx.baseEnd) <= 34 || (w.extD && w.extD >= ctx.baseEnd));
   w.ycls = w.isCB ? '경력단절' : w.isDis ? '장애인' : w.isNK ? '탈북민' : youthNow ? '청년' : w.is60 ? '60세 이상' : '부';
   return w;
 }
@@ -997,7 +1030,7 @@ function monthStatus(w, reg, y, m) {
   }
   let youth = (w.cat === '상시근로자' && ageAt(w, me) < R.age + 1) || R.cats(w);
   // 연장 마지막일(근로계약 체결일부터 n년이 되는 날의 전날)이 월말이면 그달까지 청년등
-  if ((R.method === 'newA' || R.method === 'newB') && w.yendD && me <= w.yendD) youth = true;
+  if ((R.method === 'newA' || R.method === 'newB') && w.extD && me <= w.extD) youth = true;
   return youth ? 'Y' : 'G';
 }
 
@@ -1028,15 +1061,16 @@ function calcYear(workers, reg, y, ov) {
 
 
 // 이 서식의 예시 근로자 (처음 열 때 보이는 값)
-const SAMPLE = [{"name": "test1", "rrn": "910215-1", "hire": "20250331", "leave": "", "cat": "상시근로자", "svc": "", "spec": "", "lvS": "", "lvE": ""}, {"name": "test2", "rrn": "510517-2", "hire": "20211013", "leave": "", "cat": "상시근로자", "svc": "", "spec": "", "lvS": "", "lvE": ""}, {"name": "test3", "rrn": "890912-1", "hire": "20251010", "leave": "", "cat": "상시근로자", "svc": "", "spec": "", "lvS": "", "lvE": ""}, {"name": "test4", "rrn": "890912-1", "hire": "20251010", "leave": "", "cat": "상시근로자", "svc": "", "spec": "", "lvS": "", "lvE": ""}, {"name": "test5", "rrn": "890912-1", "hire": "20251010", "leave": "", "cat": "상시근로자", "svc": "", "spec": "", "lvS": "", "lvE": ""}, {"name": "test6", "rrn": "890912-1", "hire": "20251010", "leave": "", "cat": "상시근로자", "svc": "", "spec": "", "lvS": "", "lvE": ""}, {"name": "test7", "rrn": "890912-1", "hire": "20251010", "leave": "", "cat": "상시근로자", "svc": "", "spec": "", "lvS": "", "lvE": ""}, {"name": "test8", "rrn": "890912-1", "hire": "20251016", "leave": "", "cat": "상시근로자", "svc": "", "spec": "", "lvS": "", "lvE": ""}, {"name": "test9", "rrn": "960101-1", "hire": "20251020", "leave": "", "cat": "상시근로자", "svc": "", "spec": "", "lvS": "", "lvE": ""}, {"name": "test10", "rrn": "890912-1", "hire": "20260121", "leave": "", "cat": "상시근로자", "svc": "", "spec": "", "lvS": "", "lvE": ""}];
+const SAMPLE = [{"name": "test1", "rrn": "910215-1", "hire": "20250331", "leave": "", "cat": "상시근로자", "milIn": "", "milOut": "", "svc": "", "spec": "", "lvS": "", "lvE": ""}, {"name": "test2", "rrn": "510517-2", "hire": "20211013", "leave": "", "cat": "상시근로자", "milIn": "", "milOut": "", "svc": "", "spec": "", "lvS": "", "lvE": ""}, {"name": "test3", "rrn": "890912-1", "hire": "20251010", "leave": "", "cat": "상시근로자", "milIn": "", "milOut": "", "svc": "", "spec": "", "lvS": "", "lvE": ""}, {"name": "test4", "rrn": "890912-1", "hire": "20251010", "leave": "", "cat": "상시근로자", "milIn": "", "milOut": "", "svc": "", "spec": "", "lvS": "", "lvE": ""}, {"name": "test5", "rrn": "890912-1", "hire": "20251010", "leave": "", "cat": "상시근로자", "milIn": "", "milOut": "", "svc": "", "spec": "", "lvS": "", "lvE": ""}, {"name": "test6", "rrn": "890912-1", "hire": "20251010", "leave": "", "cat": "상시근로자", "milIn": "", "milOut": "", "svc": "", "spec": "", "lvS": "", "lvE": ""}, {"name": "test7", "rrn": "890912-1", "hire": "20251010", "leave": "", "cat": "상시근로자", "milIn": "", "milOut": "", "svc": "", "spec": "", "lvS": "", "lvE": ""}, {"name": "test8", "rrn": "890912-1", "hire": "20251016", "leave": "", "cat": "상시근로자", "milIn": "", "milOut": "", "svc": "", "spec": "", "lvS": "", "lvE": ""}, {"name": "test9", "rrn": "960101-1", "hire": "20251020", "leave": "", "cat": "상시근로자", "milIn": "", "milOut": "", "svc": "", "spec": "", "lvS": "", "lvE": ""}, {"name": "test10", "rrn": "890912-1", "hire": "20260121", "leave": "", "cat": "상시근로자", "milIn": "", "milOut": "", "svc": "", "spec": "", "lvS": "", "lvE": ""}];
 // 이 서식(모듈)의 메뉴와 저장 파일 표시
 const SECTIONS = [['input', '1. 근로자 정보 입력'], ['calc', '2. 상시근로자 계산내역'], ['stmt', '3. 상시근로자 명세서'], ['credit', '4. 통합고용(고용증대) 세액공제'], ['crcalc', '5. 통합고용(고용증대) 계산내역']];
 const YGD_APP = 'yageun-headcount';
 // 붙여넣기 · 불러오기는 칸마다 멈출 수 없으므로, 날짜로 읽을 수 없는 칸을 모아 한 번에 알립니다(빨간 칸 · 계산에서 빠짐).
 function hcDateReport(rows, title) {
-  const F = [['rrn', '주민번호 앞자리', 'rrn'], ['hire', '입사일'], ['leave', '퇴사일'], ['lvS', '휴직 시작일'], ['lvE', '휴직 종료일']];
+  const F = [['rrn', '주민번호 앞자리', 'rrn'], ['hire', '입사일'], ['leave', '퇴사일'], ['milIn', '입대일'], ['milOut', '제대일'], ['lvS', '휴직 시작일'], ['lvE', '휴직 종료일']];
   const out = [];
   (rows || []).forEach((r) => F.forEach(([k, lb, kind]) => { const why = dgWhy(kind || 'ymd8', r[k]); if (why) out.push((r.name || '(이름 없음)') + '(번호 ' + r.no + ') ' + lb + ' ' + r[k] + ' — ' + why); }));
+  (rows || []).forEach((r) => { const w = prepare(r, { baseEnd: D(2026, 12, 31), size: '중소기업' }); if (w.milBad && w.milBad !== '날짜 확인') out.push((r.name || '(이름 없음)') + '(번호 ' + r.no + ') 병역 — ' + w.milBad); });
   dgReport(title, out);
   return out;
 }
@@ -1056,7 +1090,10 @@ const exclOf = (cat, ex) => { if (ex === 'a2' || ex === 'a1') ex = 'a'; return c
 // 상시근로자 중 실제 근로기간이 1년 미만인 사람(퇴사일 < 1년 근속일, 또는 재직 중이고 기준연도 말에 1년 미만)
 const shortOf = (w, baseEnd) => !!(w.valid && w.y1D && (w.leaveD ? w.leaveD < w.y1D : baseEnd < w.y1D));
 const nextNo = (rows) => String(rows.reduce((m, r) => Math.max(m, parseInt(r.no, 10) || 0), 0) + 1);
-const blank = (no) => ({ id: 'r' + (UID++), no: String(no || ''), excl: '', name: '', rrn: '', hire: '', leave: '', cat: '상시근로자', svc: '', spec: '', lvS: '', lvE: '' });
+const blank = (no) => ({ id: 'r' + (UID++), no: String(no || ''), excl: '', name: '', rrn: '', hire: '', leave: '', cat: '상시근로자', milIn: '', milOut: '', svc: '', spec: '', lvS: '', lvE: '' });
+// 병역: 6년을 넘었는지, 옛 복무월수만 있는 행인지
+const milOver = (w) => !!(w.milFull && w.milFull.y >= 6 && (w.milFull.y > 6 || w.milFull.m || w.milFull.d));
+const milOldOf = (r) => !!(+r.svc && !String(r.milIn || '').trim() && !String(r.milOut || '').trim());
 const fmtD = (d) => (d ? d.toISOString().slice(0, 10).replace(/-/g, '.') : '');
 const ymdS = (d) => (d ? d.toISOString().slice(0, 10).replace(/-/g, '') : '');
 const f2 = (x) => (Math.round(x * 100) / 100).toFixed(2);
@@ -2681,23 +2718,23 @@ class Component extends DCLogic {
   xInput(full) {
     const S = this.state; const v = this.viewWith({ section: 'input', inTab: 'form' });
     const sh = new XSheet('근로자 정보', { protect: true, titles: [5, 5], freeze: 6, tab: 'FFD966' });
-    [6, 10, 12, 13, 13, 14, 27, 7, 10, 12, 11, 10, 11, 13, 13].forEach((w, i) => sh.w(i + 1, w));
-    sh.box(1, 1, 1, 4, '※ CREATED BY 야근 · 네이버 블로그 야근의 서식저장소', 'brand').box(1, 5, 1, 11, '근로자 정보', 'title').box(1, 12, 1, 15, '노란 칸만 입력', 'noteBox').h(1, 26);
-    sh.box(2, 1, 2, 15, full ? '저장용 파일입니다. 노란 칸을 고친 뒤 계산기 [파일 불러오기]로 올리면 그대로 반영됩니다. 날짜는 20250331 형식, 목록이 있는 칸은 목록에서 고르세요. 월별 청년/일반 수동 변경은 계산기 화면에서만 바꿀 수 있습니다.' : '제출용(현재 화면) 파일입니다. 계산기에 다시 올려 불러올 수 없습니다. 이어서 작업하려면 [전체(저장용)]로 받으세요.', 'note').h(2, 30);
+    [6, 10, 12, 13, 13, 14, 27, 13, 13, 15, 10, 12, 11, 10, 11, 13, 13].forEach((w, i) => sh.w(i + 1, w));
+    sh.box(1, 1, 1, 4, '※ CREATED BY 야근 · 네이버 블로그 야근의 서식저장소', 'brand').box(1, 5, 1, 13, '근로자 정보', 'title').box(1, 14, 1, 17, '노란 칸만 입력', 'noteBox').h(1, 26);
+    sh.box(2, 1, 2, 17, full ? '저장용 파일입니다. 노란 칸을 고친 뒤 계산기 [파일 불러오기]로 올리면 그대로 반영됩니다. 날짜는 20250331 형식, 목록이 있는 칸은 목록에서 고르세요. 월별 청년/일반 수동 변경은 계산기 화면에서만 바꿀 수 있습니다.' : '제출용(현재 화면) 파일입니다. 계산기에 다시 올려 불러올 수 없습니다. 이어서 작업하려면 [전체(저장용)]로 받으세요.', 'note').h(2, 30);
     sh.put(3, 1, '상호', 'th').box(3, 2, 3, 3, S.company || '', 'inp').put(3, 4, '과세연도 말', 'th').put(3, 5, S.baseYear + '.12.31', 'inp').put(3, 6, '사업자등록번호', 'th').box(3, 7, 3, 8, S.bizNo || '', 'inp')
-      .put(3, 9, '외형', 'th').put(3, 10, S.size, 'inp').put(3, 11, '수도권 근무지', 'th').put(3, 12, S.metro === 'Y' ? 'Y' : 'N', 'inp').put(3, 13, '지분율', 'th').box(3, 14, 3, 15, crRate(S.crShare) === '' ? '단독' : crPctOf(crRate(S.crShare)) + ' (세액공제 계산에만 반영)', 'td');
+      .put(3, 9, '외형', 'th').put(3, 10, S.size, 'inp').put(3, 11, '수도권 근무지', 'th').put(3, 12, S.metro === 'Y' ? 'Y' : 'N', 'inp').put(3, 13, '지분율', 'th').box(3, 14, 3, 17, crRate(S.crShare) === '' ? '단독' : crPctOf(crRate(S.crShare)) + ' (세액공제 계산에만 반영)', 'td');
     sh.list(3, 10, 3, 10, SIZES).list(3, 12, 3, 12, ['Y', 'N']);
-    ['사번', '성명', '주민등록번호\n(앞 7자리)', '입사일\n(YYYYMMDD)', '퇴사일\n(YYYYMMDD)', '근로자구분', '제외 사유', '복무\n월수', '과세연도 말\n나이( )', '장애인\n/경력단절 등', '청년\n마지막일', '청년등\n여부', '1년 근속일', '휴직 시작일\n(YYYYMMDD)', '휴직 종료일\n(YYYYMMDD)'].forEach((t, i) => sh.put(5, i + 1, t, 'th'));
+    ['사번', '성명', '주민등록번호\n(앞 7자리)', '입사일\n(YYYYMMDD)', '퇴사일\n(YYYYMMDD)', '근로자구분', '제외 사유', '입대일\n(YYYYMMDD)', '제대일\n(YYYYMMDD)', '복무기간\n(6년까지 차감)', '과세연도 말\n나이( )', '장애인\n/경력단절 등', '청년\n마지막일', '청년등\n여부', '1년 근속일', '휴직 시작일\n(YYYYMMDD)', '휴직 종료일\n(YYYYMMDD)'].forEach((t, i) => sh.put(5, i + 1, t, 'th'));
     sh.h(5, 36);
     const exL = (k) => (EXCL[k] && k !== 'a1' ? EXCL[k][0] + ' ' + EXCL[k][1] : '');
     const n = v.inRows.length, last = 5 + n + (full ? XBLANK : 0);
     v.inRows.forEach((r, i) => {
       const R = 6 + i; const row = S.rows[i];
-      [row.no, row.name, rrn7(row.rrn), row.hire, row.leave, row.cat, exL(r.exclV || ''), row.svc].forEach((x, c) => sh.put(R, c + 1, x == null ? '' : String(x), c === 6 ? 'inpL' : 'inp'));
-      sh.put(R, 9, r.age || '', 'td').put(R, 10, row.spec || '', 'inp').put(R, 11, r.yend || '', 'td').put(R, 12, r.ycls || '', 'td').put(R, 13, r.y1 || '', 'td').put(R, 14, row.lvS || '', 'inp').put(R, 15, row.lvE || '', 'inp');
+      [row.no, row.name, rrn7(row.rrn), row.hire, row.leave, row.cat, exL(r.exclV || ''), row.milIn, row.milOut].forEach((x, c) => sh.put(R, c + 1, x == null ? '' : String(x), c === 6 ? 'inpL' : 'inp'));
+      sh.put(R, 10, r.milTxt || '', 'td').put(R, 11, r.age || '', 'td').put(R, 12, row.spec || '', 'inp').put(R, 13, r.yend || '', 'td').put(R, 14, r.ycls || '', 'td').put(R, 15, r.y1 || '', 'td').put(R, 16, row.lvS || '', 'inp').put(R, 17, row.lvE || '', 'inp');
     });
-    for (let R = 6 + n; R <= last; R++) { for (let c = 1; c <= 15; c++) sh.put(R, c, '', [9, 11, 12, 13].indexOf(c) >= 0 ? 'td' : c === 7 ? 'inpL' : 'inp'); }
-    if (last >= 6) { sh.list(6, 6, last, 6, CATS).list(6, 7, last, 7, EXCL_LIST).list(6, 10, last, 10, SPECS); }
+    for (let R = 6 + n; R <= last; R++) { for (let c = 1; c <= 17; c++) sh.put(R, c, '', [10, 11, 13, 14, 15].indexOf(c) >= 0 ? 'td' : c === 7 ? 'inpL' : 'inp'); }
+    if (last >= 6) { sh.list(6, 6, last, 6, CATS).list(6, 7, last, 7, EXCL_LIST).list(6, 12, last, 12, SPECS); }
     sh.lastRow = Math.max(last, 6);
     return sh;
   }
@@ -2706,10 +2743,10 @@ class Component extends DCLogic {
     const g = (r, c) => { const x = sh.cells[r + ',' + c]; return x && typeof x.v === 'string' ? x.v : x && typeof x.v === 'number' ? String(x.v) : ''; };
     let len = 0, num = 0, bad = false; const e = sh.lastRow;
     const L = (s) => { len += s.length; };
-    const N = (s, strip) => { let t = s; if (strip) t = t.replace(/[-./]/g, ''); const x = Number('0' + t); if (!/^\d*$/.test(t) || !isFinite(x)) bad = true; else num += x; };
+    const N = (s) => { const t = s.replace(/[-./]/g, ''); const x = Number('0' + t); if (!/^\d*$/.test(t) || !isFinite(x)) bad = true; else num += x; };
     for (let r = 6; r <= e; r++) {
-      for (let c = 1; c <= 8; c++) L(g(r, c)); L(g(r, 10)); L(g(r, 14)); L(g(r, 15));
-      [3, 4, 5, 14, 15].forEach((c) => N(g(r, c), true)); N(g(r, 8), false);
+      for (let c = 1; c <= 9; c++) L(g(r, c)); L(g(r, 12)); L(g(r, 16)); L(g(r, 17));
+      [3, 4, 5, 8, 9, 16, 17].forEach((c) => N(g(r, c)));
     }
     [[3, 2], [3, 5], [3, 7], [3, 10], [3, 12]].forEach(([r, c]) => L(g(r, c)));
     return bad ? -1 : len + num;
@@ -2717,7 +2754,7 @@ class Component extends DCLogic {
   xFingerprintFormula(e) {
     const s = "'근로자 정보'!";
     const strip = (rg) => `SUMPRODUCT(--("0"&SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(${s}${rg},"-",""),".",""),"/","")))`;
-    return `SUMPRODUCT(LEN(${s}A6:H${e}))+SUMPRODUCT(LEN(${s}J6:J${e}))+SUMPRODUCT(LEN(${s}N6:O${e}))+LEN(${s}B3)+LEN(${s}E3)+LEN(${s}G3)+LEN(${s}J3)+LEN(${s}L3)+${strip('C6:E' + e)}+${strip('N6:O' + e)}+SUMPRODUCT(--("0"&${s}H6:H${e}))`;
+    return `SUMPRODUCT(LEN(${s}A6:I${e}))+SUMPRODUCT(LEN(${s}L6:L${e}))+SUMPRODUCT(LEN(${s}P6:Q${e}))+LEN(${s}B3)+LEN(${s}E3)+LEN(${s}G3)+LEN(${s}J3)+LEN(${s}L3)+${strip('C6:E' + e)}+${strip('H6:I' + e)}+${strip('P6:Q' + e)}`;
   }
   xWarn(sh, r, c2, fp) {
     if (!fp) return;
@@ -2742,21 +2779,21 @@ class Component extends DCLogic {
     const byKey = {}; disp.forEach((w) => { byKey[w.key] = w; });
     const label = REGS.find(([k]) => k === reg)[1];
     const sh = new XSheet('계산 ' + REG_SHORT[reg] + ' ' + y, { protect: true, titles: [6, 7], tab: 'A9D08E' });
-    [5, 9, 11, 10, 10, 8, 9, 10, 8, 11, 10, 6, 7, 7, 7, 7, 7].forEach((w, i) => sh.w(i + 1, w));
+    [5, 9, 11, 10, 10, 15, 9, 10, 8, 11, 10, 6, 7, 7, 7, 7, 7].forEach((w, i) => sh.w(i + 1, w));
     sh.box(1, 1, 1, 17, '상시근로자 수 계산 · ' + label + ' · ' + y + '년', 'title').h(1, 26); this.xWarn(sh, 2, 17, fp);
     sh.put(3, 1, '상호', 'th').box(3, 2, 3, 4, S.company || '', 'td').put(4, 1, '년도', 'th').put(4, 2, y, 'tdB').put(4, 3, '지분율', 'th').put(4, 4, crRate(S.crShare) === '' ? '단독' : crPctOf(crRate(S.crShare)), 'td');
     ['과세기간', '청년등', '청년외', '합계'].forEach((t, i) => sh.put(3, 6 + i, t, 'th')); sh.box(3, 10, 3, 12, '비고', 'th');
     sh.put(4, 6, 12, 'yel').put(4, 7, rd2v(r.youth), 'tdN').put(4, 8, rd2v(r.other), 'tdN').put(4, 9, rd2v(r.total), 'sumN').box(4, 10, 4, 12, label + (crRate(S.crShare) === '' ? '' : ' · 인원은 지분율 반영 전'), 'td');
     sh.box(3, 13, 4, 17, '※ CREATED BY 야근\n※ 네이버 블로그 - 야근의 서식저장소', 'brand');
-    const H1 = ['번호', '성명', '주민등록번호\n(앞 7자리)', '입사일', '퇴사일', '군복무\n개월', '과세연도 말\n나이', '청년\n마지막일', '청년등\n여부', '근로자\n구분', '1년 근속일', '반영\n인원'];
+    const H1 = ['번호', '성명', '주민등록번호\n(앞 7자리)', '입사일', '퇴사일', '군복무\n기간', '과세연도 말\n나이', '청년\n마지막일', '청년등\n여부', '근로자\n구분', '1년 근속일', '반영\n인원'];
     H1.forEach((t, i) => sh.box(6, i + 1, 7, i + 1, t, 'thG'));
     sh.box(6, 13, 6, 14, '근로개월', 'thG').box(6, 15, 6, 17, '상시근로자 수', 'thG');
     ['청년등', '일반', '청년', '일반', '합계'].forEach((t, i) => sh.put(7, 13 + i, t, 'thG')); sh.h(6, 22).h(7, 22);
     let R = 8, ym = 0, gm = 0; const end = D(y, 12, 31);
     r.rows.forEach((x, i) => {
       const w = x.w, dw = byKey[w.key] || w; ym += x.ym; gm += x.gm;
-      const age = w.birth ? Math.floor((end - w.birth) / 86400000 / 365.2425) + '(' + ageAt(w, end) + ')' : '';
-      [w.no || String(i + 1), w.name || '', rrn7(w.rrn), pDate(w.hireD), pDate(w.leaveD), w.svc ? Number(w.svc) : '', age, pDate(dw.yendD), dw.valid ? dw.ycls : '', w.cat, pDate(w.y1D)].forEach((val, c) => sh.put(R, c + 1, val, 'td'));
+      const age = ageText(w, end);
+      [w.no || String(i + 1), w.name || '', rrn7(w.rrn), pDate(w.hireD), pDate(w.leaveD), ymdText(w.milFull), age, pDate(dw.yendD), dw.valid ? dw.ycls : '', w.cat, pDate(w.y1D)].forEach((val, c) => sh.put(R, c + 1, val, 'td'));
       sh.put(R, 12, Number(w.weight), 'tdN').put(R, 13, x.ym, 'tdD').put(R, 14, x.gm, 'tdD').put(R, 15, x.py, 'tdD').put(R, 16, x.pg, 'tdD').put(R, 17, x.pt, 'tdD'); R++;
     });
     sh.box(R, 1, R, 12, '합계 (상시근로자 수 = 근로개월 가중합 ÷ 12, 100분의 1 미만 절사)', 'sum').put(R, 13, ym, 'sumD').put(R, 14, gm, 'sumD').put(R, 15, rd2v(r.youth), 'sumD').put(R, 16, rd2v(r.other), 'sumD').put(R, 17, rd2v(r.total), 'sumD');
@@ -2874,17 +2911,20 @@ class Component extends DCLogic {
         const maxR = Object.keys(cells).reduce((mx, k) => Math.max(mx, parseInt(k.replace(/^[A-Z]+/, ''), 10) || 0), 0);
         const oldByNo = {}; old.forEach((r) => { oldByNo[String(r.no)] = r; });
         const got = [];
+        // 2026-12-24 전에 받은 파일은 H열이 '복무월수' 한 칸이라 열 자리가 다릅니다.
+        const oldCols = T('H5').indexOf('복무') === 0; const Lx = oldCols ? { spec: 'J', lvS: 'N', lvE: 'O' } : { spec: 'L', lvS: 'P', lvE: 'Q' };
         for (let R = 6; R <= maxR; R++) {
           const c = (L) => cells[L + R];
-          const vals = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'J', 'N', 'O'].map((L) => cellText(c(L)));
+          const vals = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', oldCols ? 'H' : 'I', Lx.spec, Lx.lvS, Lx.lvE].map((L) => cellText(c(L)));
           if (!vals.some((x) => x)) continue;
           const no = cellText(c('A')).replace(/\.0+$/, ''); const prev = oldByNo[no];
           let cat = cellText(c('F')); if (cat && CATS.indexOf(cat) < 0) { warn.push((cellText(c('B')) || no) + ' 근로자구분 "' + cat + '" 인식 불가'); cat = prev ? prev.cat : '상시근로자'; } if (!cat) cat = '상시근로자';
-          let spec = cellText(c('J')); if (spec && SPECS.indexOf(spec) < 0) { warn.push((cellText(c('B')) || no) + ' 장애인 등 "' + spec + '" 인식 불가'); spec = prev ? prev.spec : ''; }
-          const r = { ...blank(no), no, name: cellText(c('B')), rrn: rrn7(cellText(c('C'))), hire: normDate(c('D')), leave: normDate(c('E')), cat, excl: exclFromText(cellText(c('G'))), svc: cellText(c('H')).replace(/[^0-9]/g, ''), spec, lvS: normDate(c('N')), lvE: normDate(c('O')) };
+          let spec = cellText(c(Lx.spec)); if (spec && SPECS.indexOf(spec) < 0) { warn.push((cellText(c('B')) || no) + ' 장애인 등 "' + spec + '" 인식 불가'); spec = prev ? prev.spec : ''; }
+          const r = { ...blank(no), no, name: cellText(c('B')), rrn: rrn7(cellText(c('C'))), hire: normDate(c('D')), leave: normDate(c('E')), cat, excl: exclFromText(cellText(c('G'))), milIn: oldCols ? '' : normDate(c('H')), milOut: oldCols ? '' : normDate(c('I')), svc: oldCols ? cellText(c('H')).replace(/[^0-9]/g, '') : '', spec, lvS: normDate(c(Lx.lvS)), lvE: normDate(c(Lx.lvE)) };
+          if (!oldCols && prev && prev.svc && !r.milIn && !r.milOut) r.svc = prev.svc; // 옛 복무월수는 날짜를 넣기 전까지 유지
           got.push(r);
           if (!prev) added++;
-          else { const keys = [['name', '성명'], ['rrn', '주민번호'], ['hire', '입사일'], ['leave', '퇴사일'], ['cat', '근로자구분'], ['excl', '제외 사유'], ['svc', '복무월수'], ['spec', '장애인 등'], ['lvS', '휴직 시작일'], ['lvE', '휴직 종료일']];
+          else { const keys = [['name', '성명'], ['rrn', '주민번호'], ['hire', '입사일'], ['leave', '퇴사일'], ['cat', '근로자구분'], ['excl', '제외 사유'], ['milIn', '입대일'], ['milOut', '제대일'], ['svc', '복무월수'], ['spec', '장애인 등'], ['lvS', '휴직 시작일'], ['lvE', '휴직 종료일']];
             keys.forEach(([k, lb]) => { if (String(prev[k] || '') !== String(r[k] || '')) changes.push((r.name || no) + ' ' + lb); }); }
         }
         const gotNos = {}; got.forEach((r) => { gotNos[String(r.no)] = 1; }); removed = old.filter((r) => !gotNos[String(r.no)]).length;
@@ -2902,7 +2942,7 @@ class Component extends DCLogic {
       if (base.baseYear && base.baseYear !== st.baseYear) { patch.selYear = base.baseYear; patch.stYear = base.baseYear; }
       const nOv = Object.keys(patch.ov).length;
       const edits = changes.length || added || removed ? ' · 엑셀에서 바뀐 내용 반영: ' + [changes.length ? '수정 ' + changes.length + '건(' + changes.slice(0, 3).join(', ') + (changes.length > 3 ? ' 외' : '') + ')' : '', added ? '추가 ' + added + '명' : '', removed ? '삭제 ' + removed + '명' : ''].filter(Boolean).join(', ') : ' · 엑셀에서 바뀐 내용 없음';
-      const badDates = rows.reduce((n, r) => n + ['hire', 'leave', 'lvS', 'lvE'].filter((k) => badYmd(r[k])).length + (dgWhy('rrn', r.rrn) ? 1 : 0), 0);
+      const badDates = rows.reduce((n, r) => n + ['hire', 'leave', 'milIn', 'milOut', 'lvS', 'lvE'].filter((k) => badYmd(r[k])).length + (dgWhy('rrn', r.rrn) ? 1 : 0), 0);
       if (badDates) warn.unshift('없는 날짜 ' + badDates + '칸(빨간 칸)');
       patch.expMsg = f.name + ' 불러옴 · 근로자 ' + rows.length + '명' + edits + (nOv ? ' · 수동 변경 ' + nOv + '건' : '') + (warn.length ? ' · 확인 필요: ' + warn.slice(0, 3).join(', ') : '');
       this.setState(patch);
@@ -3203,7 +3243,11 @@ class Component extends DCLogic {
     return lines.map((c0) => {
       const no = norm(c0[0]) || String(next++); const c = c0.slice(1);
       const cat = norm(c[4]) || '상시근로자';
-      return { id: 'r' + (UID++), no, name: norm(c[0]), rrn: rrn7(norm(c[1])), hire: norm(c[2]).replace(/[^0-9]/g, ''), leave: norm(c[3]).replace(/[^0-9]/g, ''), cat: ['상시근로자', '계약직', '단시간예외0.5', '단시간예외0.75', '대표자', '제외'].indexOf(cat) >= 0 ? cat : '상시근로자', svc: norm(c[5]).replace(/[^0-9]/g, ''), spec: ['경력단절', '장애인', '탈북민'].indexOf(norm(c[6])) >= 0 ? norm(c[6]) : '', lvS: norm(c[7]).replace(/[^0-9]/g, ''), lvE: norm(c[8]).replace(/[^0-9]/g, ''), excl: (() => { const t = norm(c[9]); const hit = Object.keys(EXCL).find((k) => t && (t.indexOf(EXCL[k][0]) === 0 || t === k || t.indexOf(EXCL[k][1]) >= 0)); return hit || ''; })() };
+      // 2026-12-24 전 순서(복무월수 한 칸)로 붙여넣은 줄이면 빈 칸을 끼워 지금 순서(입대일 · 제대일)에 맞춥니다.
+      const dg = (v) => norm(v).replace(/[^0-9]/g, ''); let svc = '';
+      const isSpec = (v) => ['경력단절', '장애인', '탈북민', '해당 없음'].indexOf(norm(v)) >= 0;
+      if ((dg(c[5]) && dg(c[5]).length <= 3) || isSpec(c[6]) || dg(c[7]).length === 8 || (norm(c[9]) && !dg(c[9]))) { svc = dg(c[5]); c.splice(5, 1, '', ''); }
+      return { id: 'r' + (UID++), no, name: norm(c[0]), rrn: rrn7(norm(c[1])), hire: norm(c[2]).replace(/[^0-9]/g, ''), leave: norm(c[3]).replace(/[^0-9]/g, ''), cat: ['상시근로자', '계약직', '단시간예외0.5', '단시간예외0.75', '대표자', '제외'].indexOf(cat) >= 0 ? cat : '상시근로자', milIn: dg(c[5]), milOut: dg(c[6]), svc, spec: ['경력단절', '장애인', '탈북민'].indexOf(norm(c[7])) >= 0 ? norm(c[7]) : '', lvS: dg(c[8]), lvE: dg(c[9]), excl: (() => { const t = norm(c[10]); const hit = Object.keys(EXCL).find((k) => t && (t.indexOf(EXCL[k][0]) === 0 || t === k || t.indexOf(EXCL[k][1]) >= 0)); return hit || ''; })() };
     });
   }
   sumRowsOf(res, sel, pickable) {
@@ -3242,11 +3286,13 @@ class Component extends DCLogic {
     out.inRows = S.rows.map((r, i) => {
       const w = prepared[i];
       const shortReg = r.cat === '상시근로자' && shortOf(w, ctx.baseEnd);
-      const age = w.birth ? Math.floor((ctx.baseEnd - w.birth) / 86400000 / 365.2425) + '(' + ageAt(w, ctx.baseEnd) + ')' : '';
+      const age = w.birth ? ageText(w, ctx.baseEnd) : '';
       return { ...r, age, yend: fmtD(w.yendD), ycls: w.valid ? w.ycls : '입력 확인', y1: fmtD(w.y1D),
         rrnBorder: r.rrn && !w.birth ? '#C0261D' : keyed[i].dup ? '#D97706' : '#C9C2B4', nameBorder: keyed[i].dup ? '#D97706' : '#C9C2B4', exclV: exclOf(r.cat, r.excl), exclDis: !(r.cat === '대표자' || r.cat === '제외' || shortReg), exclBg: (r.cat === '대표자' || r.cat === '제외' || shortReg) ? '#FFFFCC' : '#F1EEE8', exclPh: r.cat === '대표자' || r.cat === '제외' ? '선택하세요' : shortReg ? '계약기간 1년 이상' : '해당 없음', exclBorder: r.cat === '제외' && !r.excl ? '#C0261D' : shortReg && exclOf(r.cat, r.excl) !== 'a' ? '#D97706' : '#C9C2B4', exclHint: shortReg ? '근로기간 1년 미만 · 근로계약기간도 1년 미만이었다면 ⓐ 선택' : '', exclBad: r.cat === '상시근로자' && r.excl && r.excl !== 'a' && r.excl !== 'a1' && r.excl !== 'a2' ? '상시근로자는 ⓐ만 선택할 수 있습니다' : '', onExcl: h(i, 'excl'), noBorder: keyed[i].noDup || !String(r.no || '').trim() ? '#C0261D' : '#C9C2B4', onNo: h(i, 'no'), hireBorder: r.hire && !w.hireD ? '#C0261D' : '#C9C2B4', leaveBorder: badYmd(r.leave) ? '#C0261D' : '#C9C2B4', lvSBorder: badYmd(r.lvS) ? '#C0261D' : '#C9C2B4', lvEBorder: badYmd(r.lvE) ? '#C0261D' : '#C9C2B4',
-        svcBad: (+r.svc || 0) > 72 ? 'border-color: #C0261D; background: #FDECEC' : '',
-        onName: h(i, 'name'), onRrn: h(i, 'rrn'), onHire: h(i, 'hire'), onLeave: h(i, 'leave'), onCat: h(i, 'cat'), onSvc: h(i, 'svc'), onSpec: h(i, 'spec'), onLvS: h(i, 'lvS'), onLvE: h(i, 'lvE'),
+        milInBorder: badYmd(r.milIn) || (w.milBad && w.milBad !== '날짜 확인' && w.milBad !== '제대일 없음') ? '#C0261D' : '#C9C2B4', milOutBorder: badYmd(r.milOut) || (w.milBad && w.milBad !== '날짜 확인' && w.milBad !== '입대일 없음' && w.milBad !== '입대일이 생일보다 빠름') ? '#C0261D' : '#C9C2B4',
+        milTxt: w.milBad || (ymdText(w.milFull) + (milOver(w) ? ' (6년만 차감)' : '')), milOld: milOldOf(r), milColor: w.milBad ? '#C0261D' : milOver(w) ? '#B45309' : '#1B2230',
+        milTitle: milOldOf(r) ? '전에 넣은 복무월수 ' + r.svc + '개월입니다. 입대일 · 제대일을 넣으면 그 날짜로 다시 셉니다.' : '입대일부터 제대일까지(두 날 모두 넣음). 6년까지만 나이에서 뺍니다.', onSvcClear: () => this.setRow(i, 'svc', ''),
+        onName: h(i, 'name'), onRrn: h(i, 'rrn'), onHire: h(i, 'hire'), onLeave: h(i, 'leave'), onCat: h(i, 'cat'), onMilIn: h(i, 'milIn'), onMilOut: h(i, 'milOut'), onSpec: h(i, 'spec'), onLvS: h(i, 'lvS'), onLvE: h(i, 'lvE'),
         onDel: () => this.setState({ rows: S.rows.filter((_, j) => j !== i) }) };
     });
     if (S.section === 'input' && S.inTab === 'grid') {
@@ -3364,7 +3410,7 @@ class Component extends DCLogic {
       baseYearStr: String(by), onBaseYear: (e) => { const v = parseInt(e.target.value, 10); this.setState({ baseYear: v, selYear: v, stYear: v }); },
       bizNo: S.bizNo || '', onBiz: (e) => { const t = String(e.target.value || '').replace(/[^0-9]/g, '').slice(0, 10); this.setState({ bizNo: t.length > 5 ? t.slice(0, 3) + '-' + t.slice(3, 5) + '-' + t.slice(5) : t.length > 3 ? t.slice(0, 3) + '-' + t.slice(3) : t }); },
       size: S.size, onSize: (e) => this.setState({ size: e.target.value }),
-      rowCountText: '입력 ' + S.rows.length + '명' + (S.rows.filter((r) => (+r.svc || 0) > 72).length ? ' · 복무월수 72개월 초과 ' + S.rows.filter((r) => (+r.svc || 0) > 72).length + '명(72개월까지만 반영, 빨간 칸)' : '') + (noDupCount ? ' · 번호(사번) 중복 ' + noDupCount + '명(빨간 테두리)' : '') + (dupCount ? ' · 성명·생년월일이 같은 근로자 ' + dupCount + '명(주황 테두리) — 성명에 구분 표시를 넣어 주세요' : ''),
+      rowCountText: '입력 ' + S.rows.length + '명' + (prepared.some(milOver) ? ' · 복무기간 6년 초과 ' + prepared.filter(milOver).length + '명(6년까지만 차감)' : '') + (prepared.some((w) => w.milBad) ? ' · 입대일 · 제대일 확인 ' + prepared.filter((w) => w.milBad).length + '명(고치기 전까지 계산에서 빠짐)' : '') + (noDupCount ? ' · 번호(사번) 중복 ' + noDupCount + '명(빨간 테두리)' : '') + (dupCount ? ' · 성명·생년월일이 같은 근로자 ' + dupCount + '명(주황 테두리) — 성명에 구분 표시를 넣어 주세요' : ''),
       addRow: () => this.setState({ rows: S.rows.concat([blank(nextNo(S.rows))]) }),
       loadSample: () => this.setState({ ov: {}, rows: SAMPLE.map((r, i) => ({ ...r, id: 's' + i, no: String(i + 1) })), baseYear: 2026, selYear: 2026, stYear: 2026, size: '중소기업' }),
       clearAll: () => this.setState({ rows: [blank(1)], ov: {} }),
