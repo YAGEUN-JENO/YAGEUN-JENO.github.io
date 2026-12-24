@@ -7,7 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%231B2230%22/%3E%3Cpath d=%22M9 6h10l5 5v15H9z%22 fill=%22none%22 stroke=%22%23E3A04A%22 stroke-width=%222%22/%3E%3C/svg%3E">
 <title>야근의 서식저장소 (BETA)</title>
 <meta name="claude:search" content="세무·회계 실무 서식 허브의 베타판입니다. 상황별 칩과 검색으로 서식을 고르고, 사용법을 본 뒤 사용하기로 계산기를 엽니다. 남색 머리글과 미색 바탕의 카드 목록 화면입니다.">
-<meta name="description" content="야근의 서식저장소 — 세무·회계 실무 서식과 사용법을 한 곳에서. (베타)">
+<meta name="description" content="야근의 서식저장소 — 세무실무자를 위한 세무 서식과 사용법을 한 곳에서. (베타)">
 <script>
 /* 방문자 수(TODAY · TOTAL) — 공개 주소(yageun-jeno.github.io)에서만 셉니다.
    - GitHub Pages는 숫자를 저장할 곳이 없어 무료 카운터 Abacus(abacus.jasoncameron.dev)를 씁니다.
@@ -92,6 +92,7 @@ button{font-family:inherit}
     <nav style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px">
       <a href="#list" style="color: #F6F4EF; text-decoration: none">전체 서식</a>
       <a href="#situation" style="color: #F6F4EF; text-decoration: none">상황별 찾기</a>
+      <a href="versions.html" style="color: #F6F4EF; text-decoration: none">수정 이력</a>
       <a href="#notice" style="color: #F6F4EF; text-decoration: none">이용 안내</a>
       <a href="https://blog.naver.com/jeno7304" style="color: #F6F4EF; text-decoration: none">블로그 바로가기</a>
     </nav>
@@ -100,7 +101,7 @@ button{font-family:inherit}
   <sc-if value="{{isHome}}" hint-placeholder-val="{{true}}">
   <div style="max-width: 1200px; margin: 0 auto; padding: 48px 32px 72px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end">
     <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-      <p style="margin: 0; font-size: 14px; font-weight: 500; letter-spacing: 0.04em; color: {{accent}}">세무·회계 실무 서식 모음</p>
+      <p style="margin: 0; font-size: 14px; font-weight: 500; letter-spacing: 0.04em; color: {{accent}}">세무실무자를 위한 세무 서식</p>
       <h1 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 48px; line-height: 1.3">필요한 서식을,<br>쓰는 방법까지 한 번에</h1>
       <p style="margin: 0; max-width: 560px; font-size: 17px; line-height: 1.7; color: #D5D9E0">서식마다 준비자료, 입력 순서, 주의사항을 함께 정리했습니다. 지금 하려는 업무를 고르거나 서식 이름으로 찾아보세요.</p>
       <div style="max-width: 560px; margin-top: 8px">
@@ -145,7 +146,7 @@ button{font-family:inherit}
     <div>
       <h2 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 24px">서식 목록</h2>
       <p style="margin: 6px 0 0; font-size: 15px; color: #4B5563">{{countText}}</p>
-      <p style="margin: 6px 0 0; font-size: 13px; color: #9A5512">베타 버전입니다. 통합고용 세액공제부터 먼저 공개하고, 다른 서식은 순서대로 열 예정입니다.</p>
+      <p style="margin: 6px 0 0; font-size: 13px; color: #9A5512">베타 버전이라 서식을 계속 고치고 있습니다. 엑셀을 받아 두셨다면 <a href="versions.html" style="color: #9A5512; font-weight: 700">수정 이력과 오류 안내</a>에서 버전을 확인하세요.</p>
     </div>
     <div style="display: flex; gap: 4px; padding: 4px; background: #FFFFFF; border: 1px solid #E3DED3; border-radius: 10px">
       <sc-for list="{{cats}}" as="c" hint-placeholder-count="3">
@@ -213,6 +214,16 @@ button{font-family:inherit}
   </div>
   <sc-if value="{{hasManual}}" hint-placeholder-val="{{true}}">
   <a href="{{manualHref}}" style="margin-top: 16px; min-height: 48px; padding: 0 22px; display: inline-flex; align-items: center; border: 1px solid #1B2230; border-radius: 10px; background: #FFFFFF; color: #1B2230; font-size: 15px; font-weight: 700; text-decoration: none">화면별 사용방법 자세히 보기 →</a>
+  </sc-if>
+  <p style="margin: 16px 0 0; font-size: 15px; color: #4B5563">엑셀을 받아 두셨나요? <a href="{{versionHref}}" style="font-weight: 700">내 엑셀 버전 확인하기 →</a><span aria-hidden="true" style="margin: 0 10px; color: #C9C2B4">|</span><a href="versions.html#ask" style="font-weight: 700">오류 제보하기 →</a></p>
+  <sc-if value="{{hasPost}}" hint-placeholder-val="{{true}}">
+  <div id="comments" style="margin-top: 24px; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; background: #FFFFFF; border: 1px solid #E3DED3; border-radius: 14px">
+    <div style="flex: 1 1 300px; min-width: 0">
+      <h2 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 18px">궁금한 점이나 의견이 있으신가요?</h2>
+      <p style="margin: 6px 0 0; font-size: 14px; line-height: 1.7; color: #4B5563">이 서식을 소개한 블로그 글의 댓글로 이어집니다. 댓글은 누구나 볼 수 있으니 <b>개인정보와 거래처 자료는 적지 마세요.</b></p>
+    </div>
+    <a href="{{postHref}}" target="_blank" rel="noopener" style="flex: none; min-height: 48px; padding: 0 22px; display: inline-flex; align-items: center; border: 1px solid #1B2230; border-radius: 10px; background: #FFFFFF; color: #1B2230; font-size: 15px; font-weight: 700; text-decoration: none">댓글 보기 · 쓰기 →</a>
+  </div>
   </sc-if>
 </div>
 </sc-if>
@@ -510,6 +521,8 @@ class Component extends DCLogic {
       (!qq || d.name.indexOf(qq) >= 0 || d.desc.indexOf(qq) >= 0)
     );
     const PAGE_OF = { 'employment-credit': 'employment-credit.html', 'bookkeeping': 'bookkeeping.html', 'tax-estimate': 'tax-estimate.html', 'trip-fx': 'trip-fx.html', 'car-mileage': 'car-mileage.html', 'cost-rate': 'cost-rate.html', 'startup-exemption': 'startup-exemption.html', 'construction-split': 'construction-split.html', 'filing-list': 'filing-list.html', 'interest-rate': 'interest-rate.html' };
+    // 서식을 소개한 블로그 글 번호('댓글 보기 · 쓰기' 단추). 글이 없는 서식은 적지 않으면 단추가 나오지 않습니다.
+    const POST_OF = { 'employment-credit': '224151137290', 'bookkeeping': '224040594393', 'tax-estimate': '223767391403', 'trip-fx': '223661948555', 'car-mileage': '223787119248', 'cost-rate': '224523688440', 'interest-rate': '223796070434', 'filing-list': '223770546301', 'startup-exemption': '223665197711' };
     const hrefOf = (id) => PAGE_OF[id] || './tools/' + id + '.html';
     const open = (id) => { this.setState({ view: id }); try { window.scrollTo(0, 0); } catch (e) {} };
     const verOf = (d) => (d.ver ? d.ver + (d.asOf ? ' · ' + d.asOf + ' 기준' : '') : '준비 중');
@@ -546,6 +559,9 @@ class Component extends DCLogic {
       guide,
       hasManual: !!(found && found.manual),
       manualHref: (found && found.manual) || '#',
+      versionHref: 'versions.html#' + (found ? found.id : ''),
+      hasPost: !!(found && POST_OF[found.id]),
+      postHref: found && POST_OF[found.id] ? 'https://blog.naver.com/jeno7304/' + POST_OF[found.id] : '#',
       isHome: !found,
       isDetail: !!found,
       goList: () => { this.setState({ view: '' }); setTimeout(() => { try { const el = document.getElementById('list'); if (el) el.scrollIntoView({ behavior: 'smooth' }); } catch (e) {} }, 60); },
