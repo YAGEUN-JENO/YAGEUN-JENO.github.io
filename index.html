@@ -390,7 +390,7 @@ class Component extends DCLogic {
   renderVals() {
     const accent = this.props.accent ?? '#E3A04A';
     // 베타 공개 서식: 여기에 id를 추가하면 목록·상황별 찾기에 나타납니다.
-    const BETA = ['employment-credit', 'bookkeeping', 'tax-estimate', 'trip-fx', 'car-mileage', 'cost-rate', 'startup-exemption', 'construction-split'];
+    const BETA = ['employment-credit', 'bookkeeping', 'tax-estimate', 'trip-fx', 'car-mileage', 'cost-rate', 'startup-exemption', 'construction-split', 'filing-list'];
     const all = [
       { id: 'income-corp-tax', name: '소득세·법인세 간이계산기', cat: '세무', sits: ['신고기간', '가결산기간'], desc: '과세표준을 넣으면 예상 세액을 빠르게 확인합니다.' },
       { id: 'employment-credit', name: '통합고용 세액공제 계산기', cat: '세무', sits: ['신고기간', '가결산기간', '공제감면 검토'], desc: '상시근로자 수 변동을 기준으로 공제 가능 여부와 금액을 검토합니다.',
@@ -463,6 +463,16 @@ class Component extends DCLogic {
           ['주의사항 · 판단 제외 범위', '면세 여부(국민주택규모 · 공급자 등록)는 판정하지 않습니다. 규모를 넘는 주택은 과세로 넣습니다. VAT 미확인이면 확정 결과를 내지 않습니다. 기발행 누계가 계약금액보다 크면 수정세금계산서 대상으로 안내만 합니다.'],
           ['자주 하는 실수', '층 면적을 세대수로 나눈 평균으로 국민주택규모를 판단함, 상가 전용 계단 · 주차장을 공용으로 넣음, VAT 포함 계약을 별도로 넣음, 기성금액을 계약과 다른 기준(포함 · 별도)으로 넣음, 수정계약 뒤 기발행 금액을 빼지 않음.']
         ] },
+      { id: 'filing-list', name: '신고리스트', cat: '세무', sits: ['신고기간'], desc: '원천세 · 부가세 · 면세현황 · 종합소득세 · 법인세 신고 때 거래처별 진행 단계를 표시하고, 법정기한과 내부마감일까지 남은 날을 함께 봅니다.',
+        ver: '배포본 ver.2.0.0', asOf: '2026.12.24', manual: 'filing-list-manual.html',
+        guide: [
+          ['이런 경우에 사용', '신고 기간에 여러 거래처의 자료 요청부터 전송 · 납부서 전달까지 어디까지 끝났는지 한눈에 볼 때 씁니다. 세목마다 기장 거래처와 신고대리 거래처를 나누어 관리합니다.'],
+          ['준비자료', '세목별 거래처 목록(상호 · 대표자), 원천세 반기별 납부 여부, 부가세 예정신고 여부, 성실신고확인 대상 여부, 법인의 사업연도 종료월.'],
+          ['입력 순서', '1) 세목 탭 고르기 → 2) 기장 또는 신고대리 고르기 → 3) 신고 기간과 내부마감일 확인 → 4) 거래처 등록 탭에 한 번 등록(엑셀에서 붙여넣기 가능)하거나 목록에 직접 넣기 → 5) 끝난 단계 칸 누르기 → 6) PDF나 엑셀로 내려받아 보관.'],
+          ['결과 확인', '머리글의 남음은 단계별로 아직 끝나지 않은 거래처 수입니다. 전송 남음이 0인지 먼저 보고, 번호 칸이 주황색(내부마감 지남)이거나 빨간색(법정기한 지남)인 거래처를 확인하세요.'],
+          ['주의사항 · 판단 제외 범위', '홈택스 전송 여부를 자동으로 확인하지 않습니다. 기한 연장, 새 임시공휴일, 폐업 · 사망에 따른 기한은 반영하지 않습니다. 목록은 이 브라우저에만 저장되고 여러 사람이 함께 고칠 수 없습니다.'],
+          ['자주 하는 실수', '내려받지 않고 인터넷 사용 기록을 지움, 같이 쓰는 PC에서 저장을 켜 둠, 예정신고를 해야 하는 법인을 제외로 둠, 보류한 단계를 해당없음으로 표시함.']
+        ] },
       { id: 'incorporation', name: '법인전환 세금 비교 시뮬레이션', cat: '세무', sits: ['법인전환·급여설계'], desc: '개인사업자를 유지할 때와 법인으로 전환할 때의 세 부담을 비교합니다.' },
       { id: 'salary-dividend', name: '주주 급여·배당 분산 세금 시뮬레이션', cat: '세무', sits: ['법인전환·급여설계', '가결산기간'], desc: '급여와 배당 비율에 따라 달라지는 총 세 부담을 비교합니다.' },
       { id: 'income-tax-report', name: '종소세 신고 결과서', cat: '세무', sits: ['신고기간'], desc: '종합소득세 신고 결과를 안내용 문서로 정리합니다.' },
@@ -490,7 +500,7 @@ class Component extends DCLogic {
       (!sit || d.sits.indexOf(sit) >= 0) &&
       (!qq || d.name.indexOf(qq) >= 0 || d.desc.indexOf(qq) >= 0)
     );
-    const PAGE_OF = { 'employment-credit': 'employment-credit.html', 'bookkeeping': 'bookkeeping.html', 'tax-estimate': 'tax-estimate.html', 'trip-fx': 'trip-fx.html', 'car-mileage': 'car-mileage.html', 'cost-rate': 'cost-rate.html', 'startup-exemption': 'startup-exemption.html', 'construction-split': 'construction-split.html' };
+    const PAGE_OF = { 'employment-credit': 'employment-credit.html', 'bookkeeping': 'bookkeeping.html', 'tax-estimate': 'tax-estimate.html', 'trip-fx': 'trip-fx.html', 'car-mileage': 'car-mileage.html', 'cost-rate': 'cost-rate.html', 'startup-exemption': 'startup-exemption.html', 'construction-split': 'construction-split.html', 'filing-list': 'filing-list.html' };
     const hrefOf = (id) => PAGE_OF[id] || './tools/' + id + '.html';
     const open = (id) => { this.setState({ view: id }); try { window.scrollTo(0, 0); } catch (e) {} };
     const verOf = (d) => (d.ver ? d.ver + (d.asOf ? ' · ' + d.asOf + ' 기준' : '') : '준비 중');

@@ -1,0 +1,1459 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="yageun-templates beta">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%231B2230%22/%3E%3Cpath d=%22M9 6h10l5 5v15H9z%22 fill=%22none%22 stroke=%22%23E3A04A%22 stroke-width=%222%22/%3E%3C/svg%3E">
+<title>신고리스트 · 야근의 서식저장소 (BETA)</title>
+<meta name="claude:search" content="세무 신고 진행 점검표입니다. 세목 탭 다섯 개와 기장 · 신고대리 버튼, 법정기한과 내부마감일, 거래처별 단계 표가 있고 PDF · 엑셀로 내려받아 이어서 씁니다.">
+<meta name="description" content="신고리스트: 세목별 기장 · 신고대리 거래처의 진행 단계를 표시하고 법정기한과 내부마감일까지 남은 날을 봅니다. PDF · 엑셀 내려받기와 이어쓰기. 입력 정보는 서버로 전송되지 않습니다. (베타)">
+<script>
+/* 방문자 수(TODAY · TOTAL) — 공개 주소(yageun-jeno.github.io)에서만 셉니다.
+   - GitHub Pages는 숫자를 저장할 곳이 없어 무료 카운터 Abacus(abacus.jasoncameron.dev)를 씁니다.
+   - 같은 브라우저는 한국 시간 하루 한 번만 셉니다(그 날 처음 연 페이지에서 +1, 그다음은 읽기만).
+   - TOTAL = 하루 방문자 수의 누적, TODAY = 오늘(한국 시간 0시부터) 방문자 수. 키는 total, d20261218 처럼 날짜별.
+   - 주소 뒤 ?nocount 로 한 번 열면 그 브라우저는 이후 세지 않습니다(관리자 본인용). ?count 로 되돌립니다.
+   - 계산 입력값은 보내지 않습니다. 실패하면 null(허브는 칸을 숨김).
+   결과: window.YG_VISITS = Promise<{ today, total } | null> */
+(function () {
+  var HOST = 'yageun-jeno.github.io';
+  var API = 'https://abacus.jasoncameron.dev';
+  var NS = 'yageunjenohub';
+  function done(v) { window.YG_VISITS = Promise.resolve(v); }
+  try {
+    if (location.hostname !== HOST || typeof fetch !== 'function' || typeof Promise !== 'function') return done(null);
+  } catch (e) { return done(null); }
+
+  var day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, '');
+  function getMark(k) {
+    try { return window.localStorage.getItem(k); } catch (e) {}
+    var m = document.cookie.match(new RegExp('(?:^|; )' + k + '=([^;]*)'));
+    return m ? m[1] : null;
+  }
+  function setMark(k, v) {
+    try { if (v === null) window.localStorage.removeItem(k); else window.localStorage.setItem(k, v); return; } catch (e) {}
+    try { document.cookie = k + '=' + (v === null ? '' : v) + '; path=/; max-age=' + (v === null ? 0 : 400 * 86400) + '; SameSite=Lax'; } catch (e) {}
+  }
+  try {
+    var q = location.search || '';
+    if (/[?&]nocount(?:[=&]|$)/.test(q)) setMark('yg-nocount', '1');
+    else if (/[?&]count(?:[=&]|$)/.test(q)) setMark('yg-nocount', null);
+  } catch (e) {}
+
+  var hit = getMark('yg-nocount') !== '1' && getMark('yg-visit-day') !== day;
+  if (hit) setMark('yg-visit-day', day);   // 보내기 전에 표시: 다시 열어도 두 번 세지 않음
+  function call(key) {
+    var ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, 6000) : 0;
+    return fetch(API + '/' + (hit ? 'hit' : 'get') + '/' + NS + '/' + key, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', signal: ctl ? ctl.signal : undefined })
+      .then(function (r) {
+        clearTimeout(timer);
+        if (r.status === 404) return 0;               // 아직 아무도 안 센 날
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json().then(function (j) { var n = Number(j && j.value); if (!isFinite(n) || n < 0) throw new Error('bad'); return n; });
+      });
+  }
+  window.YG_VISITS = Promise.all([call('d' + day), call('total')])
+    .then(function (v) { return { today: v[0], total: v[1] }; })
+    .catch(function () { return null; });
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F4EF;word-break:keep-all}
+a{color:#1B2230}a:hover{color:#9A5512}
+button,select,input,textarea{font-family:inherit}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #9A5512;outline-offset:1px}
+.card{min-width:0;background:#FFFFFF;border:1px solid #E3DED3;border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:14px}
+.card h2{margin:0;font-family:'IBM Plex Sans KR',sans-serif;font-size:20px}
+.card p{margin:0;font-size:14px;line-height:1.7;color:#3F4654}
+.card p.hint,.hint{font-size:13px;line-height:1.6;color:#4B5563}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-end;min-width:0}
+.btn{min-height:44px;padding:0 14px;border:1px solid #C9C2B4;border-radius:8px;background:#FFFFFF;color:#1B2230;font-size:14px;cursor:pointer}
+.btn.dk{border-color:#1B2230;background:#1B2230;color:#FFFFFF;font-weight:700}
+.btn.sm{min-height:36px;font-size:13px}
+.btn[disabled]{opacity:.45;cursor:default}
+.f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:#3F4654}
+.f input,.f select,.box select,.box textarea{box-sizing:border-box;min-height:44px;max-width:100%;padding:0 10px;border:1px solid #1B2230;border-radius:4px;background:#FFFFCC;color:#1B2230;font-size:15px}
+.f select.pl,#fl-filter,#fl-sort,#fl-q,#fl-rq{background:#FFFFFF}
+.box textarea{width:100%;padding:10px;resize:vertical}
+.box{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:10px;background:#F6F4EF}
+.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.tab,.side{min-width:0;padding:10px 12px;display:flex;flex-direction:column;gap:2px;text-align:left;border:1px solid #C9C2B4;border-radius:10px;background:#FFFFFF;color:#1B2230;cursor:pointer}
+.tab b{font-family:'IBM Plex Sans KR',sans-serif;font-size:17px}
+.tab small{font-size:13px;color:#4B5563;word-break:keep-all}
+.tab[aria-pressed=true]{background:#1B2230;border-color:#1B2230;color:#F6F4EF}.tab[aria-pressed=true] small{color:#D5D9E0}
+.sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.side b{font-size:17px}.side span{font-size:13px;color:#4B5563}
+.side[aria-pressed=true]{border:2px solid #9A5512;padding:9px 11px;background:#FBEBD3}
+.dues{display:flex;flex-direction:column;border-top:1px solid #E3DED3}
+.due{padding:12px 0;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:flex-end;border-bottom:1px solid #E3DED3}
+.due .k{min-width:92px;padding-bottom:11px;font-size:15px}
+.due .row{align-items:center}.due strong{min-width:72px;font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.due>.hint{padding-bottom:12px}
+.ok{color:#1B2230}.soon{color:#9A5512}.over{color:#A31515}
+.rt{display:flex;flex-wrap:wrap;gap:4px 18px;color:#1B2230;font-variant-numeric:tabular-nums}.rt span:first-child{color:#4B5563}
+.rates{display:flex;flex-direction:column;gap:12px}.rate{display:grid;grid-template-columns:64px minmax(0,1fr) 150px;gap:14px;align-items:center;font-size:15px;color:#1B2230;font-variant-numeric:tabular-nums}.rate small{font-size:13px;color:#4B5563}
+.bar{display:block;height:18px;border-radius:4px;background:#E3DED3;overflow:hidden}.bar i{display:block;height:100%;background:#9A5512}
+.tw{overflow-x:auto;max-width:100%;min-width:0}
+.g{border-top:1px solid #1B2230;border-left:1px solid #1B2230;font-size:14px;font-variant-numeric:tabular-nums}
+.gr{display:grid}
+.gr>*{box-sizing:border-box;min-width:0;min-height:46px;display:flex;align-items:center;justify-content:center;border-right:1px solid #1B2230;border-bottom:1px solid #1B2230;text-align:center;background:#FFFFFF}
+.gr.h>*{background:#F2F2F2;font-weight:700}
+.gr .hd{flex-direction:column;font-size:13px;word-break:break-all;text-align:center;line-height:1.3}.hd b{font-size:13px;color:#9A5512}
+.gr .st{position:sticky;left:0;z-index:1}
+.gr .no{flex-direction:column}.no small{font-size:11px;font-weight:700}
+.gr .in{background:#FFFFCC}
+.gr .rd{background:#FFFFFF}.rd select{appearance:none;opacity:1}.in input,.in select,.rd input,.rd select{box-sizing:border-box;width:100%;height:45px;padding:0 8px;border:0;background:transparent;color:#1B2230;font-size:14px}
+.c{width:100%;height:100%;min-height:45px;padding:0 2px;border:0;background:#FFFFFF;color:#1B2230;font-size:14px;cursor:pointer}
+.c.inc{font-weight:700}.gr .c.ex{background:#E3DED3;color:#1B2230}.c.y{background:#FFFF66}.c.n{color:#4B5563;font-size:12px}
+.off .c{background:#F2F2F2;color:#6B7280}
+.late .no{background:#FCE8E6;color:#A31515}.inl .no{background:#FBEBD3;color:#7A4208}
+.gr .chips{justify-content:flex-start;flex-wrap:wrap;gap:4px;padding:4px 6px}.chip{min-height:32px;padding:0 8px;border:1px solid #C9C3B5;border-radius:999px;background:#FFFFFF;color:#4B5563;font-size:13px;text-decoration:line-through;cursor:pointer}.chip[aria-pressed=true]{border-color:#1B2230;color:#1B2230;background:#EEF1F5;text-decoration:none;font-weight:700}
+.x{min-width:40px;min-height:40px;border:0;background:transparent;color:#4B5563;font-size:18px;cursor:pointer}
+.lg{display:inline-block;padding:0 8px;border:1px solid #1B2230;font-size:13px;color:#1B2230}.lg.y{background:#FFFF66}.lg.n{color:#4B5563}
+.note{margin:0;padding:10px 14px;border-radius:8px;background:#FBEBD3;color:#5B3A0C !important;font-size:14px;line-height:1.7}
+.warn{margin:0;padding:10px 14px;border-radius:8px;background:#FCE8E6;color:#8A1C1C !important;font-size:14px;font-weight:700;line-height:1.7}
+.info{margin:0;padding:10px 14px;border-radius:8px;background:#EEF1F5;color:#262F40 !important;font-size:14px;line-height:1.7}
+.ask{padding:14px 18px;border:2px solid #9A5512;border-radius:10px;background:#FFFFFF;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}.ask p{margin:0;flex:1 1 320px;font-size:15px;line-height:1.6}
+.ck{min-height:44px;display:flex;align-items:center;gap:6px;font-size:14px}.ck input{width:20px;height:20px}.sts{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px 14px}.ck .nm{width:100%;min-width:0;height:44px;box-sizing:border-box;padding:0 10px;border:1px solid #1B2230;border-radius:4px;background:#FFFFCC;color:#1B2230;font-size:15px}
+.top{display:flex;flex-wrap:wrap;gap:8px}.top button,.top label{position:relative;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;border:1px solid #AEB6C2;border-radius:8px;background:transparent;color:#F6F4EF;font:700 14px 'Noto Sans KR',sans-serif;cursor:pointer;overflow:hidden}.top label{background:#F6F4EF;color:#1B2230;border-color:#F6F4EF}.top input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}.top button:focus-visible,.top label:focus-within{outline:3px solid #E3A04A;outline-offset:2px}
+.ck .nm::placeholder{color:#4B5563;opacity:1}
+.mv{flex:none;width:32px;height:44px;border:1px solid #C9C3B5;border-radius:4px;background:#FFFFFF;color:#1B2230;font-size:13px;cursor:pointer}.mv:disabled{color:#9AA0AB;cursor:default}
+.file{position:relative;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;border:1px solid #1B2230;border-radius:8px;background:#FFFFFF;color:#1B2230;font-size:14px;font-weight:700;cursor:pointer;overflow:hidden}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+@media (max-width:760px){.rate{grid-template-columns:52px minmax(0,1fr) 118px;gap:8px}.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.tab{padding:8px 10px}.tab b{font-size:15px}.tab small{font-size:12px}.card{padding:16px 14px}.due .k{width:100%;padding:0}}
+</style>
+
+</head>
+<body>
+
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div style="min-height: 100vh; background: #F6F4EF; color: #1B2230; font-family: 'Noto Sans KR', system-ui, sans-serif">
+
+<div style="background: #1B2230; color: #F6F4EF">
+  <div style="max-width: 1240px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+    <a href="index.html#list" aria-label="야근의 서식저장소 · 서식 목록으로" style="display: flex; align-items: center; gap: 12px; color: #F6F4EF; text-decoration: none">
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="#E3A04A" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h11l5 5v19H8z"></path><path d="M19 4v5h5"></path><path d="M12 15h8M12 19h8M12 23h5"></path></svg>
+      <span style="font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 17px">야근의 서식저장소</span>
+      <span style="flex: none; padding: 2px 8px; border-radius: 999px; border: 1px solid #E3A04A; color: #E3A04A; font-size: 11px; font-weight: 700; letter-spacing: 0.06em">BETA</span>
+    </a>
+    <span style="display: flex; flex-wrap: wrap; gap: 18px"><a href="filing-list-manual.html" style="color: #F6F4EF; font-size: 14px; text-decoration: none">사용방법</a><a href="filing-list.html" style="color: #F6F4EF; font-size: 14px; text-decoration: none">신고리스트 안내로</a></span>
+  </div>
+  <div style="max-width: 1240px; margin: 0 auto; padding: 16px 24px 32px; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px 24px">
+   <div style="min-width: 0; flex: 1 1 420px; display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 13px; color: #AEB6C2">원천세 · 부가세 · 면세현황 · 종합소득세 · 법인세</span>
+    <h1 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 34px; line-height: 1.3">신고리스트</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #D5D9E0">거래처마다 어느 단계까지 끝났는지 표시하고, 법정기한과 내부마감일까지 남은 날을 함께 봅니다.</p>
+   </div>
+   <div class="top" role="group" aria-label="모든 목록 파일">
+    <button type="button" id="fl-pdfall" onClick="{{dlPdfAll}}">모두 내려받기(PDF)</button>
+    <button type="button" id="fl-xlsall" onClick="{{dlXlsxAll}}">모두 내려받기(엑셀)</button>
+    <label>파일 올리기<input type="file" accept=".pdf,.xlsx,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" onChange="{{onFile}}" aria-label="PDF나 엑셀을 올려 이어쓰기"></label>
+   </div>
+  </div>
+</div>
+
+<div class="noprint" style="max-width: 1240px; margin: 0 auto; padding: 20px 24px 0; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between">
+  <label style="min-height: 44px; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700"><input id="fl-save" type="checkbox" checked="{{saveOn}}" onChange="{{onSave}}" style="width: 20px; height: 20px">이 브라우저에 저장해 두고 이어서 쓰기</label>
+  <p id="fl-savemsg" role="status" class="{{saveCls}}" style="flex: 1 1 380px">{{saveMsg}}</p>
+</div>
+
+<div style="max-width: 1240px; margin: 0 auto; padding: 16px 24px 56px; display: flex; flex-direction: column; gap: 16px">
+
+  <div style="display: contents"><sc-if value="{{hasFmsg}}" hint-placeholder-val="{{false}}"><p role="status" class="info" id="fl-fmsg">{{fmsg}}</p></sc-if></div>
+  <div class="tabs" role="group" aria-label="세목 고르기">
+    <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><button type="button" class="tab" aria-pressed="{{t.on}}" onClick="{{t.pick}}"><b>{{t.name}}</b><small>{{t.sub}}</small></button></sc-for>
+  </div>
+
+  <div class="sides" role="group" aria-label="업무 구분 고르기">
+    <sc-for list="{{sides}}" as="s" hint-placeholder-count="2"><button type="button" class="side" aria-pressed="{{s.on}}" onClick="{{s.pick}}"><b>{{s.name}}</b><span>{{s.sub}}</span></button></sc-for>
+  </div>
+
+  <sc-if value="{{isList}}" hint-placeholder-val="{{true}}"><section class="card" aria-labelledby="fl-h1">
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between">
+      <h2 id="fl-h1">{{title}}</h2>
+      <span class="row"><button type="button" class="btn" onClick="{{undo}}" disabled="{{noUndo}}">되돌리기</button><button type="button" class="btn dk" onClick="{{askNext}}">다음 신고 시작</button></span>
+    </div>
+    <div class="row">
+      <label class="f">{{perLabel}}
+        <sc-if value="{{isMonth}}" hint-placeholder-val="{{false}}"><span class="row"><select id="fl-y" aria-label="{{perLabel}} 연도" value="{{perY}}" onChange="{{onPerY}}"><sc-for list="{{years}}" as="y"><option value="{{y.v}}">{{y.t}}</option></sc-for></select><select id="fl-m" aria-label="{{perLabel}} 월" value="{{perN}}" onChange="{{onPerN}}"><sc-for list="{{months}}" as="m"><option value="{{m.v}}">{{m.t}}</option></sc-for></select></span></sc-if>
+        <sc-if value="{{isVat}}" hint-placeholder-val="{{true}}"><span class="row"><select id="fl-vy" aria-label="부가세 연도" value="{{perY}}" onChange="{{onPerY}}"><sc-for list="{{years}}" as="y"><option value="{{y.v}}">{{y.t}}</option></sc-for></select><select id="fl-vq" aria-label="부가세 기" value="{{perN}}" onChange="{{onPerN}}"><option value="1">1기 예정</option><option value="2">1기 확정</option><option value="3">2기 예정</option><option value="4">2기 확정</option></select></span></sc-if>
+        <sc-if value="{{isYear}}" hint-placeholder-val="{{false}}"><select id="fl-yy" aria-label="귀속연도" value="{{perY}}" onChange="{{onPerY}}"><sc-for list="{{years}}" as="y"><option value="{{y.v}}">{{y.t}}</option></sc-for></select></sc-if>
+      </label>
+      <label class="f">담당<input id="fl-who" value="{{who}}" onChange="{{onWho}}" autocomplete="off" style="width: 130px"></label>
+    </div>
+    <div class="dues">
+      <sc-for list="{{dues}}" as="d" hint-placeholder-count="1">
+        <div class="due">
+          <b class="k">{{d.name}}</b>
+          <sc-if value="{{d.has}}" hint-placeholder-val="{{true}}">
+            <label class="f">법정기한<span class="row"><input type="date" max="9999-12-31" data-date="iso" data-date-label="{{d.name}} 법정기한" aria-label="{{d.name}} 법정기한" value="{{d.legal}}" onChange="{{d.onLegal}}"><strong class="{{d.legalCls}}">{{d.legalD}}</strong></span></label>
+            <label class="f">내부마감일<span class="row"><input type="date" max="9999-12-31" data-date="iso" data-date-label="{{d.name}} 내부마감일" aria-label="{{d.name}} 내부마감일" value="{{d.inner}}" onChange="{{d.onInner}}"><strong class="{{d.innerCls}}">{{d.innerD}}</strong></span></label>
+            <sc-if value="{{d.ov}}" hint-placeholder-val="{{false}}"><button type="button" class="btn sm" onClick="{{d.reset}}">자동 날짜로</button></sc-if>
+            <span class="hint">{{d.hint}}</span>
+          </sc-if>
+          <sc-if value="{{d.none}}" hint-placeholder-val="{{false}}"><span class="hint">이번 기간에는 신고가 없어 개수에서 뺍니다.</span></sc-if>
+        </div>
+      </sc-for>
+    </div>
+    <p class="hint">{{law}}. 기한이 토 · 일요일이나 공휴일이면 다음 날입니다(국세기본법 제5조). 기한 연장이나 임시공휴일이 있으면 날짜를 직접 고치세요.</p>
+    <sc-if value="{{hasAlert}}" hint-placeholder-val="{{false}}"><p role="status" class="warn" id="fl-alert">{{alert}}</p></sc-if>
+  </section>
+
+  <section class="card" aria-labelledby="fl-h3">
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between">
+      <h2 id="fl-h3">현재 화면 내려받기</h2>
+      <span class="row"><button type="button" class="btn dk" id="fl-pdf1" onClick="{{dlPdf}}">PDF 내려받기</button><button type="button" class="btn dk" id="fl-xls1" onClick="{{dlXlsx}}">엑셀 내려받기</button></span>
+    </div>
+    <p class="hint"><b>{{title}}</b>만 담습니다. 이어서 쓰려면 맨 위의 [파일 올리기]로 이 파일을 올리세요. 파일에는 거래처 이름이 들어 있고, PDF를 다른 프로그램에서 다시 저장하면 이어쓰기용 자료가 빠질 수 있습니다.</p>
+    <sc-if value="{{hasFmsg1}}" hint-placeholder-val="{{false}}"><p role="status" class="info" id="fl-fmsg1">{{fmsg}}</p></sc-if>
+  </section></sc-if>
+
+  <div style="display: contents"><sc-if value="{{hasAsk}}" hint-placeholder-val="{{false}}"><div class="ask" role="alertdialog" aria-label="확인" id="fl-ask"><p>{{ask}}</p><span class="row"><button type="button" class="btn dk" onClick="{{askYes}}">{{askLabel}}</button><button type="button" class="btn" onClick="{{askNo}}">취소</button></span></div></sc-if></div>
+  <div style="display: contents"><sc-if value="{{hasMsg}}" hint-placeholder-val="{{false}}"><p role="status" class="info" id="fl-msg">{{msg}}</p></sc-if></div>
+
+  <sc-if value="{{isReg}}" hint-placeholder-val="{{false}}"><section class="card" aria-labelledby="fl-h5" id="fl-reg">
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between">
+      <h2 id="fl-h5">거래처 등록 · {{regSide}}</h2>
+      <span class="row"><b id="fl-regsum">{{regSum}}</b><button type="button" class="btn" onClick="{{undo}}" disabled="{{noUndo}}">되돌리기</button></span>
+    </div>
+    <p>여기에 한 번 등록하면 세목별 {{regSide}} 목록에 자동으로 들어갑니다. 상호를 적고 <b>부가세 구분</b>을 고르면 바로 반영됩니다.</p>
+    <p class="warn" id="fl-need" style="display: {{needD}}">{{need}}</p>
+    <div class="row"><label class="f">찾기<input id="fl-rq" value="{{rq}}" onChange="{{onRq}}" placeholder="상호 · 대표자" autocomplete="off"></label></div>
+    <div class="tw"><div role="table" aria-label="등록 거래처" class="g" style="min-width: 1080px">
+      <div class="gr h" role="row" style="grid-template-columns: {{rcols}}"><span role="columnheader">번호</span><span role="columnheader" class="st">상호</span><span role="columnheader">대표자</span><span role="columnheader">부가세 구분</span><span role="columnheader">원천세</span><span role="columnheader">소득 · 법인세</span><span role="columnheader">보내는 곳</span><span role="columnheader">거래종료</span><span role="columnheader">삭제</span></div>
+      <sc-for list="{{regRows}}" as="r" hint-placeholder-count="3">
+        <div class="gr {{r.cls}}" role="row" style="grid-template-columns: {{rcols}}">
+          <span role="cell" class="no">{{r.no}}</span>
+          <span role="cell" class="in st"><input aria-label="{{r.no}}번 등록 상호" value="{{r.name}}" onChange="{{r.onName}}" autocomplete="off"></span>
+          <span role="cell" class="in"><input aria-label="{{r.no}}번 등록 대표자" value="{{r.rep}}" onChange="{{r.onRep}}" autocomplete="off"></span>
+          <span role="cell" class="in"><select aria-label="{{r.no}}번 부가세 구분" value="{{r.vat}}" disabled="{{r.noName}}" onChange="{{r.onVat}}"><option value="">{{r.ask}}</option><sc-for list="{{rvat}}" as="k"><option value="{{k.v}}">{{k.v}}</option></sc-for></select></span>
+          <span role="cell" class="in"><select aria-label="{{r.no}}번 원천세" value="{{r.wht}}" onChange="{{r.onWht}}"><sc-for list="{{rwht}}" as="k"><option value="{{k.v}}">{{k.v}}</option></sc-for></select></span>
+          <span role="cell" class="in"><select aria-label="{{r.no}}번 소득 · 법인세" value="{{r.it}}" onChange="{{r.onIt}}"><sc-for list="{{rit}}" as="k"><option value="{{k.v}}">{{k.v}}</option></sc-for></select></span>
+          <span role="cell" class="chips"><sc-for list="{{r.to}}" as="t"><button type="button" class="chip" aria-pressed="{{t.on}}" aria-label="{{r.no}}번 {{t.name}} 보내기" onClick="{{t.hit}}">{{t.name}}</button></sc-for></span>
+          <span role="cell"><input type="checkbox" aria-label="{{r.no}}번 거래종료" checked="{{r.end}}" onChange="{{r.onEnd}}" style="width: 20px; height: 20px"></span>
+          <span role="cell"><button type="button" class="x" aria-label="{{r.no}}번 등록 지우기" onClick="{{r.del}}">×</button></span>
+        </div>
+      </sc-for>
+    </div></div>
+    <sc-if value="{{regNone}}" hint-placeholder-val="{{false}}"><p class="hint" id="fl-regnone">{{regNoneMsg}}</p></sc-if>
+    <div class="row"><button type="button" class="btn dk" onClick="{{regAdd}}">+ 거래처 등록</button><button type="button" class="btn" onClick="{{toggleReg}}" aria-expanded="{{regOpen}}">엑셀에서 붙여넣기</button><sc-if value="{{canCollect}}" hint-placeholder-val="{{false}}"><button type="button" class="btn" onClick="{{regCollect}}">이미 넣은 거래처 {{collectN}}곳 모으기</button></sc-if></div>
+    <sc-if value="{{regOpen}}" hint-placeholder-val="{{false}}">
+      <div class="box">
+        <label class="f" for="fl-regpaste">엑셀에서 상호 · 대표자 · 부가세 구분 · 원천세 · 소득/법인세 순서로 복사해 붙여넣으세요(한 줄에 하나).</label>
+        <textarea id="fl-regpaste" rows="5" value="{{regPaste}}" onChange="{{onRegPaste}}" placeholder="가상상사	홍길동	법인	매월	일반"></textarea>
+        <div class="row"><button type="button" class="btn dk" onClick="{{addRegPaste}}">등록하기</button></div>
+        <p class="hint">부가세 구분은 법인 · 개인 · 간이 · 면세(개인) · 면세(법인)로 적습니다. 비우거나 '면세'만 적으면 화면에서 골라야 합니다. 원천세와 소득/법인세를 비우면 매월 · 일반입니다. 상호와 대표자가 모두 같으면 건너뜁니다.</p>
+      </div>
+    </sc-if>
+    <ul class="hint" style="margin: 0; padding-left: 18px">
+      <li>법인은 부가세 · 법인세, 개인은 부가세 · 종합소득세, 면세(개인)은 면세현황 · 종합소득세, 면세(법인)은 법인세로 갑니다. 원천세는 '없음'이 아니면 갑니다.</li>
+      <li>맡지 않는 세목은 '보내는 곳'에서 눌러 끕니다. 예: 종합소득세만 맡는 거래처.</li>
+      <li>거래종료를 표시하면 지금 목록에는 남고, 다음 신고부터 빠집니다.</li>
+      <li>등록 거래처는 맨 위의 [모두 내려받기] 파일에 함께 담깁니다.</li>
+    </ul>
+  </section></sc-if>
+
+  <sc-if value="{{isList}}" hint-placeholder-val="{{true}}"><section class="card" aria-labelledby="fl-h2">
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between">
+      <h2 id="fl-h2">거래처</h2>
+      <p id="fl-sum" style="font-weight: 700; color: #1B2230">{{sum}}</p>
+    </div>
+    <p class="rt" id="fl-rate"><span>진행률</span><sc-for list="{{rates}}" as="g" hint-placeholder-count="4"><span data-rate="{{g.id}}">{{g.name}} <b>{{g.pct}}</b></span></sc-for></p>
+    <div class="row">
+      <label class="f">보기<select id="fl-filter" value="{{filter}}" onChange="{{onFilter}}"><option value="all">모두</option><option value="todo">전송 안 한 거래처</option><option value="open">안 끝난 단계가 있는 거래처</option></select></label>
+      <label class="f">순서<select id="fl-sort" value="{{sort}}" onChange="{{onSort}}"><option value="in">넣은 순서</option><option value="name">상호 순</option><option value="due">기한 급한 순</option></select></label>
+      <label class="f">찾기<input id="fl-q" value="{{q}}" onChange="{{onQ}}" placeholder="상호 · 대표자 · 비고" autocomplete="off"></label>
+      <label class="f">완료 반영일<input aria-describedby="fl-stamph" id="fl-stamp" type="date" max="9999-12-31" data-date="iso" data-date-label="완료 반영일" value="{{stamp}}" onChange="{{onStamp}}"></label>
+      <span class="hint" id="fl-stamph" style="flex: 1 1 240px; align-self: center">자료수거 · 입력 등 단계 칸을 누르면 이 날짜에 완료한 것으로 적힙니다.</span>
+    </div>
+    <p>단계 칸을 누르면 <span class="lg y">미완료</span> → <span class="lg">완료(날짜)</span> → <span class="lg n">해당없음</span> 순서로 바뀝니다. 보류 사유는 비고에 적으세요. 비고에 적은 것은 완료로 세지 않습니다.</p>
+    <p id="fl-tip">{{tip}}</p>
+    <div class="tw"><div role="table" aria-label="거래처 진행 상황" class="g" style="min-width: {{minW}}px">
+      <div class="gr h" role="row" style="grid-template-columns: {{cols}}"><span role="columnheader">번호</span><span role="columnheader" class="st">상호</span><span role="columnheader">대표자</span><sc-if value="{{hasKind}}" hint-placeholder-val="{{true}}"><span role="columnheader">구분</span></sc-if><sc-for list="{{heads}}" as="h" hint-placeholder-count="7"><span role="columnheader" class="hd">{{h.name}}<b data-left="{{h.id}}">남음 {{h.left}}</b></span></sc-for><span role="columnheader">비고</span><span role="columnheader">이번 신고</span><span role="columnheader">삭제</span></div>
+      <sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+        <div class="gr {{r.cls}}" role="row" style="grid-template-columns: {{cols}}">
+          <span role="cell" class="no" title="{{r.why}}">{{r.no}}<small>{{r.tag}}</small></span>
+          <span role="cell" class="{{r.incls}} st"><input aria-label="{{r.no}}번 상호" value="{{r.name}}" readonly="{{r.reg}}" onChange="{{r.onName}}" autocomplete="off"></span>
+          <span role="cell" class="{{r.incls}}"><input aria-label="{{r.no}}번 대표자" value="{{r.rep}}" readonly="{{r.reg}}" onChange="{{r.onRep}}" autocomplete="off"></span>
+          <sc-if value="{{hasKind}}" hint-placeholder-val="{{true}}"><span role="cell" class="{{r.incls}}"><select aria-label="{{r.no}}번 구분" value="{{r.kind}}" disabled="{{r.reg}}" onChange="{{r.onKind}}"><sc-for list="{{kinds}}" as="k"><option value="{{k.v}}">{{k.v}}</option></sc-for></select></span></sc-if>
+          <sc-for list="{{r.st}}" as="c" hint-placeholder-count="7"><span role="cell"><button type="button" class="c {{c.cls}}" aria-label="{{r.no}}번 {{c.name}}: {{c.say}}" onClick="{{c.hit}}">{{c.t}}</button></span></sc-for>
+          <span role="cell" class="in"><input aria-label="{{r.no}}번 비고" value="{{r.note}}" onChange="{{r.onNote}}" autocomplete="off"></span>
+          <span role="cell"><button type="button" class="c {{r.incC}}" aria-label="{{r.no}}번 이번 신고: {{r.incT}}" title="누르면 {{r.incN}}(으)로 바뀝니다" onClick="{{r.onInc}}">{{r.incT}}</button></span>
+          <span role="cell"><button type="button" class="x" aria-label="{{r.no}}번 지우기" onClick="{{r.del}}">×</button></span>
+        </div>
+      </sc-for>
+    </div></div>
+    <sc-if value="{{none}}" hint-placeholder-val="{{false}}"><p class="hint" id="fl-none">{{noneMsg}}</p></sc-if>
+    <div class="row"><button type="button" class="btn" onClick="{{addRow}}">+ 거래처 추가</button><button type="button" class="btn" onClick="{{toggleIn}}" aria-expanded="{{inOpen}}">한꺼번에 넣기</button><button type="button" class="btn" onClick="{{toggleSt}}" aria-expanded="{{stOpen}}">단계 추가 · 이름 바꾸기</button><sc-if value="{{canSample}}" hint-placeholder-val="{{false}}"><button type="button" class="btn" onClick="{{sample}}">예시 보기</button></sc-if></div>
+    <sc-if value="{{inOpen}}" hint-placeholder-val="{{false}}">
+      <div class="box">
+        <label class="f" for="fl-paste">엑셀에서 상호 · 대표자 · 비고 순서로 복사해 붙여넣으세요(한 줄에 하나).</label>
+        <textarea id="fl-paste" rows="5" value="{{paste}}" onChange="{{onPaste}}" placeholder="가상상사	홍길동	통장 요청"></textarea>
+        <div class="row"><button type="button" class="btn dk" onClick="{{addPaste}}">목록에 넣기</button>
+        <sc-if value="{{hasOther}}" hint-placeholder-val="{{false}}"><span class="row"><select id="fl-from" aria-label="가져올 목록" value="{{from}}" onChange="{{onFrom}}"><option value="">다른 목록 고르기</option><sc-for list="{{others}}" as="o"><option value="{{o.v}}">{{o.t}}</option></sc-for></select><button type="button" class="btn" onClick="{{addFrom}}">거래처 가져오기</button></span></sc-if></div>
+        <p class="hint">상호와 대표자가 모두 같은 거래처는 건너뜁니다. 진행 상황은 가져오지 않습니다.</p>
+      </div>
+    </sc-if>
+    <sc-if value="{{stOpen}}" hint-placeholder-val="{{false}}">
+      <div class="box" id="fl-stbox"><p>쓰지 않는 단계는 끄고, 이름은 칸에 직접 고치세요(8자까지). ◀ ▶로 순서를 바꿉니다. 단계는 5개까지 더 넣을 수 있습니다.</p>
+        <div class="sts"><sc-for list="{{stSet}}" as="s"><span class="ck"><input type="checkbox" aria-label="{{s.base}} 쓰기" checked="{{s.on}}" disabled="{{s.lock}}" onChange="{{s.hit}}"><input type="text" class="nm" maxlength="8" aria-label="{{s.base}} 이름" placeholder="{{s.base}}" value="{{s.val}}" onChange="{{s.ren}}" autocomplete="off"><button type="button" class="mv" aria-label="{{s.base}} 앞으로" disabled="{{s.first}}" onClick="{{s.up}}">◀</button><button type="button" class="mv" aria-label="{{s.base}} 뒤로" disabled="{{s.last}}" onClick="{{s.down}}">▶</button><sc-if value="{{s.x}}" hint-placeholder-val="{{false}}"><button type="button" class="mv" aria-label="{{s.base}} 지우기" onClick="{{s.del}}">✕</button></sc-if></span></sc-for></div>
+        <p class="hint">'전송' 칸은 이름을 바꿔도 신고가 끝났는지 정하는 칸이라 끌 수 없습니다. 켜고 끄기는 목록마다 따로입니다.</p>
+        <div class="row"><button type="button" class="btn dk" disabled="{{stFull}}" onClick="{{addStage}}">+ 단계 추가</button><button type="button" class="btn" onClick="{{allNames}}">이름 · 추가 · 순서를 모든 목록에 쓰기</button><button type="button" class="btn" onClick="{{resetNames}}">원래 이름으로</button></div>
+      </div>
+    </sc-if>
+    <div class="row"><button type="button" class="btn" onClick="{{askClear}}">이 목록 비우기</button><button type="button" class="btn" onClick="{{askWipe}}">모든 목록 지우기</button></div>
+  </section>
+
+  <section class="card" aria-labelledby="fl-h4">
+    <h2 id="fl-h4">진행률 그래프</h2>
+    <div class="rates" id="fl-graph">
+      <sc-for list="{{rates}}" as="g" hint-placeholder-count="4"><div class="rate"><b>{{g.name}}</b><span class="bar" role="progressbar" aria-label="{{g.name}} 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{g.now}}"><i style="width: {{g.w}}"></i></span><span>{{g.pct}} <small>{{g.cnt}}</small></span></div></sc-for>
+    </div>
+    <p class="hint">끝난 거래처(완료 · 해당없음) ÷ 이번 신고 거래처입니다. 제외한 거래처는 세지 않습니다.</p>
+  </section></sc-if>
+</div>
+
+<div style="border-top: 1px solid #E3DED3">
+  <div style="max-width: 1240px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #4B5563">
+    <span>야근의 서식저장소 · 신고리스트</span>
+    <span style="display: flex; flex-wrap: wrap; gap: 6px 18px"><a href="https://blog.naver.com/jeno7304">blog.naver.com/jeno7304</a><a href="mailto:jeno7304@naver.com">메일 jeno7304@naver.com</a><a href="https://open.kakao.com/o/sSGli6jg" target="_blank" rel="noopener">오픈카톡 문의</a></span>
+  </div>
+</div>
+
+</div>
+</template>
+<noscript><p style="padding:24px">이 페이지는 자바스크립트가 필요합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</p></noscript>
+<script>
+/* 야근의 서식저장소 · 독립 실행기 (Claude 없이 일반 브라우저에서 계산기 화면을 그립니다)
+   - <template id="dc-tpl"> 안의 화면 정의를 읽어 {{값}}을 채우고, <sc-for>(반복) · <sc-if>(조건)을 처리합니다.
+   - 상태가 바뀌면 화면을 다시 만들되, 기존 요소를 최대한 재사용해 입력 중인 칸의 커서가 튀지 않게 합니다. */
+(function () {
+  'use strict';
+  var HOLE = /\{\{\s*([\w.$]+)\s*\}\}/g;
+  var PURE = /^\{\{\s*([\w.$]+)\s*\}\}$/;
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var comp = null, root = null, tpl = null, pending = false;
+
+  function lookup(path, scope) {
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    var ks = path.split('.'), v = scope[ks[0]];
+    for (var i = 1; i < ks.length; i++) { if (v == null) return undefined; v = v[ks[i]]; }
+    return v;
+  }
+  function fill(str, scope) {
+    return str.replace(HOLE, function (_, p) { var v = lookup(p, scope); return v == null || typeof v === 'function' ? '' : String(v); });
+  }
+  function child(scope, name, val) { var s = Object.create(scope); s[name] = val; return s; }
+
+  function buildList(nodes, scope, svg, out) {
+    for (var i = 0; i < nodes.length; i++) build(nodes[i], scope, svg, out);
+    return out;
+  }
+  function build(node, scope, svg, out) {
+    if (node.nodeType === 3) { out.push(document.createTextNode(fill(node.data, scope))); return; }
+    if (node.nodeType !== 1) return;
+    var tag = node.localName;
+    if (tag === 'sc-for') {
+      var m = PURE.exec(node.getAttribute('list') || ''); var list = m ? lookup(m[1], scope) : null; var as = node.getAttribute('as') || 'item';
+      (list || []).forEach(function (it, idx) { var s = child(scope, as, it); s.$index = idx; buildList(node.childNodes, s, svg, out); });
+      return;
+    }
+    if (tag === 'sc-if') {
+      var mv = PURE.exec(node.getAttribute('value') || '');
+      if (mv && lookup(mv[1], scope)) buildList(node.childNodes, scope, svg, out);
+      return;
+    }
+    var isSvg = svg || tag === 'svg';
+    var el = isSvg ? document.createElementNS(SVG_NS, node.nodeName.toLowerCase() === node.localName ? node.localName : node.nodeName) : document.createElement(tag);
+    var h = {}, val, hasVal = false;
+    for (var a = 0; a < node.attributes.length; a++) {
+      var at = node.attributes[a], name = at.name, raw = at.value;
+      if (name.indexOf('hint-') === 0) continue;
+      var pm = PURE.exec(raw);
+      if (/^on(click|change|input)$/.test(name)) {
+        var fn = pm ? lookup(pm[1], scope) : null; if (typeof fn !== 'function') continue;
+        var ev = name.slice(2);
+        if (ev === 'change' && (tag === 'textarea' || (tag === 'input' && !/^(checkbox|radio|file)$/i.test(node.getAttribute('type') || '')))) ev = 'input';
+        h[ev] = fn; continue;
+      }
+      if (name === 'value' && (tag === 'input' || tag === 'select' || tag === 'textarea')) { val = pm ? lookup(pm[1], scope) : fill(raw, scope); hasVal = true; continue; }
+      if (pm && (name === 'disabled' || name === 'checked' || name === 'selected' || name === 'readonly' || name === 'hidden')) {
+        if (lookup(pm[1], scope)) el.setAttribute(name, ''); continue;
+      }
+      el.setAttribute(name, pm ? (function (v) { return v == null ? '' : String(v); })(lookup(pm[1], scope)) : fill(raw, scope));
+    }
+    el.__h = h;
+    var kids = buildList((tag === 'template' ? node.content : node).childNodes, scope, isSvg && tag !== 'foreignObject', []);
+    for (var k = 0; k < kids.length; k++) el.appendChild(kids[k]);
+    if (hasVal) { el.__v = val; setVal(el, val); }
+    out.push(el);
+  }
+  function setVal(el, v) {
+    if (el.type === 'file') return;
+    var s = v == null ? '' : String(v);
+    if (el.value !== s) el.value = s;
+  }
+
+  function same(o, n) {
+    if (o.nodeType !== n.nodeType) return false;
+    if (o.nodeType !== 1) return true;
+    return o.nodeName === n.nodeName && (o.getAttribute('type') || '') === (n.getAttribute('type') || '');
+  }
+  function patch(o, n) {
+    if (o.nodeType === 3) { if (o.data !== n.data) o.data = n.data; return; }
+    var i, at;
+    for (i = o.attributes.length - 1; i >= 0; i--) { at = o.attributes[i]; if (!n.hasAttribute(at.name)) o.removeAttribute(at.name); }
+    for (i = 0; i < n.attributes.length; i++) { at = n.attributes[i]; if (o.getAttribute(at.name) !== at.value) o.setAttribute(at.name, at.value); }
+    o.__h = n.__h;
+    morph(o, Array.prototype.slice.call(n.childNodes));
+    if ('__v' in n) { o.__v = n.__v; setVal(o, n.__v); }
+  }
+  function morph(parent, kids) {
+    for (var i = 0; i < kids.length; i++) {
+      var o = parent.childNodes[i], n = kids[i];
+      if (!o) parent.appendChild(n);
+      else if (same(o, n)) patch(o, n);
+      else parent.replaceChild(n, o);
+    }
+    while (parent.childNodes.length > kids.length) parent.removeChild(parent.lastChild);
+  }
+
+  function render() {
+    pending = false;
+    var vals = comp.renderVals();
+    morph(root, buildList(tpl.content.childNodes, vals, false, []));
+  }
+  function schedule() { if (!pending) { pending = true; Promise.resolve().then(render); } }
+
+  window.DCLogic = function DCLogic(props) { this.props = props || {}; this.state = {}; };
+  window.DCLogic.prototype.setState = function (p) {
+    var next = typeof p === 'function' ? p(this.state) : p;
+    this.state = Object.assign({}, this.state, next);
+    if (comp === this) schedule();
+  };
+
+  function dispatch(type) {
+    return function (e) {
+      for (var el = e.target; el && el !== root.parentNode; el = el.parentNode) {
+        if (el.__h && el.__h[type]) { el.__h[type].call(null, e); return; }
+      }
+    };
+  }
+
+  window.DCStart = function (Component, props) {
+    tpl = document.getElementById('dc-tpl');
+    root = document.getElementById('dc-root');
+    comp = new Component(props || {}); window.__dc = comp;
+    ['click', 'change', 'input'].forEach(function (t) { root.addEventListener(t, dispatch(t)); });
+    render();
+  };
+})();
+
+</script>
+<script>
+
+// ---- 부품: 날짜 입력 검사 · 입력중지 경고 (모든 서식 공통) ----
+// 칸에 data-date="ymd8|rrn|iso|text"를 달면, 칸을 벗어날 때 없는 날짜(2026-02-30, 2025-04-31, 13월 등)이면
+// 엑셀 데이터 유효성 검사의 '중지'처럼 경고창을 띄우고 값을 받지 않습니다.
+//   [다시 입력] → 그 칸으로 돌아가 고칩니다. [취소] → 칸에 들어오기 전 값으로 되돌립니다.
+//   ymd8 : YYYYMMDD 8자리(통합고용 입사일 등). 2026-02-28처럼 써도 숫자만 봅니다.
+//   rrn  : 주민등록번호 앞 7자리(앞 6자리 생년월일 + 성별 숫자). 6자리부터 생년월일을 봅니다.
+//   iso  : 달력 칸(<input type="date">). 브라우저가 받지 못한 날짜(validity.badInput)를 잡습니다.
+//   text : 2016.04.01 · 2016-04-01 · 2016/4/1 · 20160401 · 2016년 4월 1일
+//   그 밖 : 서식이 DG_KINDS[이름] = (값, 칸) => 이유 문장 으로 직접 정한 검사(예: 해외출장비 'trip')
+// 붙여넣기 · 파일 불러오기는 칸마다 멈출 수 없으므로 dgReport로 모아서 알립니다(값은 빨간 칸으로 남고 계산에서 빠짐).
+// data-date-label="입사일"을 달면 경고 문장에 그 이름을, data-date-fmt를 달면 '다시 넣으세요' 앞의 모양 안내를 씁니다.
+const DG_KINDS = {};
+const DG_MIN_Y = 1900;
+function dgReal(y, m, d) {
+  if (!(y >= DG_MIN_Y && y <= 9999 && m >= 1 && m <= 12 && d >= 1)) return false;
+  const t = new Date(Date.UTC(y, m - 1, d));
+  return t.getUTCFullYear() === y && t.getUTCMonth() === m - 1 && t.getUTCDate() === d;
+}
+// 칸 값 → 잘못이면 이유 문장, 맞거나 비었으면 ''
+function dgWhy(kind, v, el) {
+  const s = String(v == null ? '' : v).trim();
+  if (kind === 'iso') {
+    if (el && el.validity && el.validity.badInput) return '없는 날짜이거나 연 · 월 · 일을 끝까지 넣지 않았습니다.';
+    if (!s) return '';
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+    return m && dgReal(+m[1], +m[2], +m[3]) ? '' : '없는 날짜입니다.';
+  }
+  if (!s) return '';
+  if (DG_KINDS[kind]) return DG_KINDS[kind](s, el) || '';
+  if (kind === 'ymd8') {
+    const t = s.replace(/[^0-9]/g, '');
+    if (t.length !== 8) return 'YYYYMMDD 8자리로 넣어야 합니다(지금 ' + t.length + '자리).';
+    return dgReal(+t.slice(0, 4), +t.slice(4, 6), +t.slice(6, 8)) ? '' : '없는 날짜입니다(' + t.slice(0, 4) + '년 ' + (+t.slice(4, 6)) + '월 ' + (+t.slice(6, 8)) + '일).';
+  }
+  if (kind === 'rrn') {
+    const t = s.replace(/[^0-9]/g, '');
+    if (t.length < 6) return '';
+    const yy = +t.slice(0, 2), mo = +t.slice(2, 4), dd = +t.slice(4, 6), g = t[6];
+    const ok = g ? dgReal((['1', '2', '5', '6'].indexOf(g) >= 0 ? 1900 : 2000) + yy, mo, dd) : dgReal(1900 + yy, mo, dd) || dgReal(2000 + yy, mo, dd);
+    return ok ? '' : '앞 6자리 생년월일이 없는 날짜입니다(' + mo + '월 ' + dd + '일).';
+  }
+  // text
+  const p = dgParts(s);
+  if (!p) return '날짜 모양을 읽을 수 없습니다. 2016.04.01처럼 연 · 월 · 일을 모두 넣으세요.';
+  return dgReal(p.y, p.m, p.d) ? '' : '없는 날짜입니다(' + p.y + '년 ' + p.m + '월 ' + p.d + '일).';
+}
+function dgParts(s) {
+  const t = String(s || '').replace(/\s+/g, '');
+  let m = /^(\d{4})(\d{2})(\d{2})$/.exec(t) || /^(\d{4})[.\-/년](\d{1,2})[.\-/월](\d{1,2})[.일]?$/.exec(t);
+  return m ? { y: +m[1], m: +m[2], d: +m[3] } : null;
+}
+// 맞는 날짜만 {y, m, d}, 아니면 null (text 모양)
+function dgDate(s) { const p = dgParts(s); return p && dgReal(p.y, p.m, p.d) ? p : null; }
+
+// ---- 경고창
+let DG_OPEN = null, DG_PENDING = false;
+function dgEsc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function dgBox(title, html, buttons) {
+  const doc = document;
+  if (DG_OPEN) DG_OPEN.close();
+  const back = doc.createElement('div');
+  back.setAttribute('data-dg', 'stop');
+  back.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:rgba(27,34,48,.45);display:flex;align-items:center;justify-content:center;padding:16px;font-family:"Noto Sans KR",system-ui,sans-serif';
+  const id = 'dg-t-' + Date.now();
+  back.innerHTML = '<div role="alertdialog" aria-modal="true" aria-labelledby="' + id + '" style="box-sizing:border-box;width:100%;max-width:440px;background:#FFFFFF;border-radius:12px;border-top:6px solid #C0261D;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:20px 22px;color:#1B2230">'
+    + '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><span aria-hidden="true" style="flex:none;width:28px;height:28px;border-radius:50%;background:#C0261D;color:#FFFFFF;font-weight:700;display:flex;align-items:center;justify-content:center">✕</span>'
+    + '<h2 id="' + id + '" style="margin:0;font-size:17px;font-weight:700">' + dgEsc(title) + '</h2></div>'
+    + '<div style="font-size:14px;line-height:1.65">' + html + '</div>'
+    + '<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px">' + buttons.map((b, i) => '<button type="button" data-i="' + i + '" style="min-width:88px;height:38px;padding:0 14px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;'
+      + (b.main ? 'border:1px solid #1B2230;background:#1B2230;color:#F6F4EF' : 'border:1px solid #C9C2B4;background:#FFFFFF;color:#1B2230') + '">' + dgEsc(b.label) + '</button>').join('') + '</div></div>';
+  const btns = Array.prototype.slice.call(back.querySelectorAll('button'));
+  const box = { el: back, close() { if (DG_OPEN !== box) return; DG_OPEN = null; doc.removeEventListener('keydown', key, true); back.remove(); } };
+  const pick = (i) => { box.close(); buttons[i].run && buttons[i].run(); };
+  btns.forEach((b, i) => b.addEventListener('click', (e) => { e.preventDefault(); pick(i); }));
+  const key = (e) => {
+    if (DG_OPEN !== box) return;
+    if (e.key === 'Escape') { e.preventDefault(); pick(buttons.length - 1); }
+    else if (e.key === 'Tab') { e.preventDefault(); const k = btns.indexOf(doc.activeElement); btns[(k + (e.shiftKey ? btns.length - 1 : 1)) % btns.length].focus(); }
+  };
+  doc.addEventListener('keydown', key, true);
+  (doc.body || doc.documentElement).appendChild(back);
+  DG_OPEN = box;
+  const main = buttons.findIndex((b) => b.main);
+  btns[main >= 0 ? main : 0].focus();
+  return box;
+}
+// 칸 하나: 입력중지
+function dgStop(el, why) {
+  const label = el.getAttribute('data-date-label') || el.getAttribute('aria-label') || '날짜';
+  const shown = el.type === 'date' ? '' : String(el.value || '').trim();
+  const fmt = el.getAttribute('data-date-fmt') || { ymd8: 'YYYYMMDD 8자리(예: 20260228)', rrn: '900101-1처럼 생년월일 6자리 + 성별 숫자', iso: '연 · 월 · 일(예: 2026. 02. 28.)', text: '2016.04.01처럼 연 · 월 · 일' }[el.getAttribute('data-date')] || '';
+  dgBox('입력 중지 · 날짜 확인',
+    '<p style="margin:0 0 6px"><b>' + dgEsc(label) + '</b>' + (shown ? ' <b style="color:#C0261D">' + dgEsc(shown) + '</b>' : '') + ': ' + dgEsc(why) + '</p>'
+    + '<p style="margin:0;color:#4B5563">이 값은 받지 않습니다. ' + dgEsc(fmt) + '로 다시 넣으세요.</p>',
+    [{ label: '다시 입력', main: true, run: () => { if (!el.isConnected) return; el.__dgRetry = true; el.focus(); try { if (el.select && el.type !== 'date') el.select(); } catch (e) {} } },
+     { label: '취소', run: () => { dgSet(el, el.__dgPrev == null ? '' : el.__dgPrev); delete el.__dgPrev; } }]);
+}
+// 여러 줄(붙여넣기 · 불러오기): 알림만
+function dgReport(title, lines, tail) {
+  if (!lines || !lines.length) return;
+  const shown = lines.slice(0, 8);
+  dgBox(title, '<ul style="margin:0 0 8px;padding-left:20px">' + shown.map((l) => '<li>' + dgEsc(l) + '</li>').join('') + '</ul>'
+    + (lines.length > shown.length ? '<p style="margin:0 0 6px">외 ' + (lines.length - shown.length) + '건</p>' : '')
+    + '<p style="margin:0;color:#4B5563">' + dgEsc(tail || '빨간 칸을 고치기 전까지 그 줄은 계산에서 빠집니다.') + '</p>',
+    [{ label: '확인', main: true }]);
+}
+// 화면 틀(독립 실행기 · 캔버스)이 모두 알아듣도록 값을 바꾸고 input 이벤트를 보냅니다.
+function dgSet(el, v) {
+  const proto = el.tagName === 'TEXTAREA' ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+  const set = Object.getOwnPropertyDescriptor(proto, 'value').set;
+  set.call(el, v);
+  el.dispatchEvent(new Event('input', { bubbles: true }));
+}
+(function dgInstall() {
+  if (typeof document === 'undefined' || window.__dgOn) return;
+  window.__dgOn = true;
+  const target = (e) => { const p = e.composedPath ? e.composedPath() : []; const t = p[0] || e.target; return t && t.getAttribute && t.getAttribute('data-date') ? t : null; };
+  document.addEventListener('focusin', (e) => {
+    const el = target(e); if (!el) return;
+    if (el.__dgRetry) { el.__dgRetry = false; return; }
+    if (el.__dgPrev === undefined) el.__dgPrev = el.value;   // 이 칸에 들어오기 전 값(취소하면 되돌림)
+  }, true);
+  document.addEventListener('focusout', (e) => {
+    const el = target(e); if (!el || DG_OPEN) return;
+    if (!document.hasFocus()) return;                       // 다른 창으로 옮겨 간 것: 돌아오면 이어서 봄
+    const kind = el.getAttribute('data-date');
+    const changed = el.value !== el.__dgPrev || (kind === 'iso' && el.validity && el.validity.badInput);
+    const why = changed ? dgWhy(kind, el.value, el) : '';
+    if (!why) { delete el.__dgPrev; return; }
+    DG_PENDING = true;                                       // 경고창이 뜰 때까지 다른 버튼 누름을 막음
+    setTimeout(() => { DG_PENDING = false; if (!DG_OPEN) dgStop(el, why); }, 0);
+  }, true);
+  // 경고창이 떠 있는 동안(또는 뜨기 직전) 화면의 다른 버튼 · 탭은 눌리지 않게 합니다.
+  const block = (e) => { if (!(DG_PENDING || DG_OPEN)) return; if (DG_OPEN && DG_OPEN.el.contains(e.target)) return; e.preventDefault(); e.stopPropagation(); };
+  ['click', 'mousedown', 'mouseup'].forEach((t) => document.addEventListener(t, block, true));
+})();
+// ===== 내보내기(엑셀 전용) · 불러오기 =====
+const XE = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
+const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(b) { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC_T[(c ^ b[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function zipStore(files) { // files: [{name, data:Uint8Array}] → Uint8Array (무압축 zip)
+  const enc = new TextEncoder(); const chunks = []; const cen = []; let off = 0;
+  const u16 = (v) => [v & 255, (v >>> 8) & 255], u32 = (v) => [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255];
+  files.forEach((f) => {
+    const nm = enc.encode(f.name), crc = crc32(f.data), sz = f.data.length;
+    const lh = new Uint8Array([0x50, 0x4B, 3, 4, ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(sz), ...u32(sz), ...u16(nm.length), ...u16(0)]);
+    chunks.push(lh, nm, f.data);
+    cen.push(new Uint8Array([0x50, 0x4B, 1, 2, ...u16(20), ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(sz), ...u32(sz), ...u16(nm.length), ...u16(0), ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(off)]), nm);
+    off += lh.length + nm.length + sz;
+  });
+  const cenLen = cen.reduce((a, b) => a + b.length, 0);
+  const end = new Uint8Array([0x50, 0x4B, 5, 6, 0, 0, 0, 0, ...u16(files.length), ...u16(files.length), ...u32(cenLen), ...u32(off), 0, 0]);
+  const all = chunks.concat(cen, [end]); const out = new Uint8Array(all.reduce((a, b) => a + b.length, 0)); let p = 0; all.forEach((b) => { out.set(b, p); p += b.length; }); return out;
+}
+const colName = (i) => { let s = ''; i++; while (i) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
+function packState(obj) { const u = new TextEncoder().encode(JSON.stringify(obj)); let b = ''; for (let i = 0; i < u.length; i += 8192) b += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); b = btoa(b); const n = Math.max(1, Math.ceil(b.length / 30000)); const out = []; for (let i = 0; i < n; i++) out.push('YGD|' + i + '|' + n + '|' + b.slice(i * 30000, (i + 1) * 30000)); return out; }
+const MIME = { pdf: 'application/pdf', xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' };
+// 이 화면에서 파일로 저장할 수 있는지: 'claude'(Claude 저장 확인 창) · 'browser'(일반 브라우저 내려받기) · 'none'(Claude 공유 링크에 로그인 안 함 등)
+async function saveMode() {
+  if (!(window.claude && typeof window.claude.use === 'function')) return 'browser';
+  try { const d = await window.claude.use('downloads'); return d && typeof d.save === 'function' ? 'claude' : 'none'; } catch (e) { return 'none'; }
+}
+async function saveFile(fname, data) {
+  let dl = null; const inClaude = !!(window.claude && typeof window.claude.use === 'function');
+  if (inClaude) { try { dl = await window.claude.use('downloads'); } catch (e) { dl = null; } }
+  if (dl) { await dl.save({ filename: fname, data }); return 'claude'; }
+  // Claude 화면 안인데 저장 기능이 없으면 브라우저 다운로드도 막혀 있으므로, 성공한 것처럼 안내하지 않습니다.
+  if (inClaude) { const err = new Error('unavailable'); err.code = 'unavailable'; throw err; }
+  const ext = fname.split('.').pop().toLowerCase();
+  const blob = new Blob([data], { type: MIME[ext] || 'application/octet-stream' });
+  if (window.navigator && typeof window.navigator.msSaveOrOpenBlob === 'function') { window.navigator.msSaveOrOpenBlob(blob, fname); return 'browser'; }
+  const url = URL.createObjectURL(blob); const a = document.createElement('a');
+  a.href = url; a.download = fname; a.rel = 'noopener'; a.style.display = 'none'; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 4000);
+  return 'browser';
+}
+const safeName = (s) => String(s || '').replace(/[^0-9A-Za-zㄱ-ㆎ가-힣 ._-]/g, '').trim() || '회사';
+const pDate = (d) => (d ? d.getUTCFullYear() + '.' + String(d.getUTCMonth() + 1).padStart(2, '0') + '.' + String(d.getUTCDate()).padStart(2, '0') : '');
+// ===== 엑셀(.xlsx) 작성기: 서식·병합·보호·드롭다운·인쇄 설정까지 직접 만듭니다 (외부 라이브러리 없음) =====
+const XN = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+// 스타일 이름 → 속성. fill: 배경색, b: 굵게, sz: 글자 크기, col: 글자색, h: 가로 정렬, wrap, bd: 테두리, nf: 숫자 서식, un: 잠금 해제(입력칸)
+const XST = {
+  base: {},
+  title: { b: 1, sz: 16, h: 'center' },
+  sub: { sz: 9, col: '1F3B8C' },
+  brand: { sz: 8, col: '1F3B8C' },
+  warn: { b: 1, sz: 10, col: 'C00000' },
+  note: { sz: 9, col: '555555', wrap: 1 },
+  noteBox: { b: 1, sz: 10, col: 'C00000', h: 'center', bd: 1 },
+  cap: { b: 1, sz: 10 },
+  th: { b: 1, fill: 'F2F2F2', h: 'center', wrap: 1, bd: 1 },
+  thG: { b: 1, fill: 'C6E0B4', h: 'center', wrap: 1, bd: 1 },
+  td: { h: 'center', bd: 1 },
+  tdL: { h: 'left', bd: 1 },
+  tdN: { h: 'right', bd: 1, nf: '0.00' },
+  tdD: { h: 'right', bd: 1, nf: '0.00;-0.00;"-"' },
+  sumD: { b: 1, h: 'right', bd: 1, fill: 'FDF6EA', nf: '0.00;-0.00;"-"' },
+  tdB: { h: 'center', bd: 1, b: 1 },
+  inp: { h: 'center', bd: 1, fill: 'FFFFCC', un: 1, nf: '@' },
+  inpL: { h: 'left', bd: 1, fill: 'FFFFCC', un: 1, nf: '@' },
+  blue: { h: 'center', bd: 1, fill: 'DDEBF7' },
+  yel: { h: 'center', bd: 1, fill: 'FFFFCC' },
+  sum: { b: 1, h: 'center', bd: 1, fill: 'FDF6EA' },
+  sumN: { b: 1, h: 'right', bd: 1, fill: 'FDF6EA', nf: '0.00' },
+};
+class XSheet {
+  constructor(name, opt) { this.name = name; this.opt = opt || {}; this.cells = {}; this.widths = {}; this.heights = {}; this.merges = []; this.vals = []; this.breaks = []; this.maxR = 0; this.maxC = 0; }
+  // r, c 는 1부터. v: 문자열·숫자·{f:수식}. st: XST 이름
+  put(r, c, v, st) { this.cells[r + ',' + c] = { r, c, v, st: st || 'base' }; if (r > this.maxR) this.maxR = r; if (c > this.maxC) this.maxC = c; return this; }
+  // 병합 범위 전체에 같은 스타일(테두리)을 깔고 왼쪽 위에 값
+  box(r1, c1, r2, c2, v, st) { for (let r = r1; r <= r2; r++) for (let c = c1; c <= c2; c++) this.put(r, c, r === r1 && c === c1 ? v : '', st); if (r1 !== r2 || c1 !== c2) this.merges.push([r1, c1, r2, c2]); return this; }
+  w(c, wd) { this.widths[c] = wd; return this; }
+  h(r, ht) { this.heights[r] = ht; return this; }
+  list(r1, c1, r2, c2, items) { this.vals.push({ ref: colName(c1 - 1) + r1 + ':' + colName(c2 - 1) + r2, items }); return this; }
+  brk(r) { this.breaks.push(r); return this; }
+}
+const ref = (r, c) => colName(c - 1) + r;
+function buildBook(sheets) {
+  const enc = new TextEncoder();
+  // 스타일 등록
+  const fonts = ['<font><sz val="10"/><name val="맑은 고딕"/><family val="2"/></font>'], fills = ['<fill><patternFill patternType="none"/></fill>', '<fill><patternFill patternType="gray125"/></fill>'];
+  const borders = ['<border><left/><right/><top/><bottom/><diagonal/></border>', '<border><left style="thin"><color rgb="FF000000"/></left><right style="thin"><color rgb="FF000000"/></right><top style="thin"><color rgb="FF000000"/></top><bottom style="thin"><color rgb="FF000000"/></bottom><diagonal/></border>'];
+  const numFmts = []; const xfs = ['<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>']; const xfIdx = { base: 0 };
+  const idxOf = (arr, x) => { let i = arr.indexOf(x); if (i < 0) { arr.push(x); i = arr.length - 1; } return i; };
+  Object.keys(XST).forEach((k) => {
+    if (k === 'base') return; const s = XST[k];
+    const fid = idxOf(fonts, `<font>${s.b ? '<b/>' : ''}<sz val="${s.sz || 10}"/>${s.col ? `<color rgb="FF${s.col}"/>` : ''}<name val="맑은 고딕"/><family val="2"/></font>`);
+    const flid = s.fill ? idxOf(fills, `<fill><patternFill patternType="solid"><fgColor rgb="FF${s.fill}"/><bgColor indexed="64"/></patternFill></fill>`) : 0;
+    let nf = 0; if (s.nf === '@') nf = 49; else if (s.nf === '0.00') nf = 2; else if (s.nf) nf = 164 + idxOf(numFmts, s.nf);
+    const al = `<alignment horizontal="${s.h || 'general'}" vertical="center"${s.wrap ? ' wrapText="1"' : ''}/>`;
+    xfs.push(`<xf numFmtId="${nf}" fontId="${fid}" fillId="${flid}" borderId="${s.bd ? 1 : 0}" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1" applyNumberFormat="1" applyProtection="1">${al}<protection locked="${s.un ? 0 : 1}"/></xf>`);
+    xfIdx[k] = xfs.length - 1;
+  });
+  // 계산내역 시트: 칸마다 정한 스타일(글꼴·채우기·테두리·표시 형식, un: 잠금 해제)
+  sheets.forEach((sh) => Object.values(sh.cells || {}).forEach((c) => {
+    const s = c.st; if (!s || typeof s !== 'object' || xfIdx[s.k] != null) return;
+    const fid = idxOf(fonts, s.font); const flid = s.fill ? idxOf(fills, s.fill) : 0; const bid = s.border ? idxOf(borders, s.border) : 0;
+    const nf = !s.nf || s.nf === 'General' ? 0 : s.nf === '0.00' ? 2 : 164 + idxOf(numFmts, s.nf);
+    xfs.push(`<xf numFmtId="${nf}" fontId="${fid}" fillId="${flid}" borderId="${bid}" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1" applyNumberFormat="1" applyProtection="1">${s.al}<protection locked="${s.un ? 0 : 1}"/></xf>`);
+    xfIdx[s.k] = xfs.length - 1;
+  }));
+  const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="${XN}">${numFmts.length ? `<numFmts count="${numFmts.length}">${numFmts.map((f, i) => `<numFmt numFmtId="${164 + i}" formatCode="${XE(f)}"/>`).join('')}</numFmts>` : ''}<fonts count="${fonts.length}">${fonts.join('')}</fonts><fills count="${fills.length}">${fills.join('')}</fills><borders count="${borders.length}">${borders.join('')}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${xfs.length}">${xfs.join('')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  const sheetXml = (sh) => {
+    if (sh.opt.raw) return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="${XN}"><sheetData>${sh.opt.raw.map((t, i) => `<row r="${i + 1}"><c r="A${i + 1}" t="inlineStr"><is><t>${XE(t)}</t></is></c></row>`).join('')}</sheetData></worksheet>`;
+    const rows = {}; Object.values(sh.cells).forEach((c) => { (rows[c.r] = rows[c.r] || []).push(c); });
+    const data = Object.keys(rows).map(Number).sort((a, b) => a - b).map((r) => {
+      const cs = rows[r].sort((a, b) => a.c - b.c).map((c) => {
+        const s = (c.st && typeof c.st === 'object' ? xfIdx[c.st.k] : xfIdx[c.st]) || 0, rf = ref(c.r, c.c), v = c.v;
+        if (v && typeof v === 'object' && v.f) return `<c r="${rf}" s="${s}" t="str"><f>${XE(v.f)}</f><v></v></c>`;
+        if (typeof v === 'number' && isFinite(v)) return `<c r="${rf}" s="${s}"><v>${v}</v></c>`;
+        if (v === '' || v == null) return `<c r="${rf}" s="${s}"/>`;
+        return `<c r="${rf}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${XE(v)}</t></is></c>`;
+      }).join('');
+      return `<row r="${r}"${sh.heights[r] ? ` ht="${sh.heights[r]}" customHeight="1"` : ''}>${cs}</row>`;
+    }).join('');
+    const cols = Object.keys(sh.widths).map(Number).sort((a, b) => a - b).map((c) => `<col min="${c}" max="${c}" width="${sh.widths[c]}" customWidth="1"/>`).join('');
+    const o = sh.opt;
+    const pane = o.freeze ? `<pane ySplit="${o.freeze - 1}" topLeftCell="A${o.freeze}" activePane="bottomLeft" state="frozen"/>` : '';
+    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="${XN}" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">`
+      + `<sheetPr>${o.tab ? `<tabColor rgb="FF${o.tab}"/>` : ''}<pageSetUpPr fitToPage="1"/></sheetPr>`
+      + `<dimension ref="A1:${ref(Math.max(1, sh.maxR), Math.max(1, sh.maxC))}"/>`
+      + `<sheetViews><sheetView workbookViewId="0" zoomScale="90">${pane}</sheetView></sheetViews><sheetFormatPr defaultRowHeight="16.5"/>`
+      + (cols ? `<cols>${cols}</cols>` : '') + `<sheetData>${data}</sheetData>`
+      + (o.protect ? '<sheetProtection sheet="1" objects="1" scenarios="1" formatColumns="0" formatRows="0"/>' : '')
+      + (sh.merges.length ? `<mergeCells count="${sh.merges.length}">${sh.merges.map(([a, b, c, d]) => `<mergeCell ref="${ref(a, b)}:${ref(c, d)}"/>`).join('')}</mergeCells>` : '')
+      + (sh.vals.length ? `<dataValidations count="${sh.vals.length}">${sh.vals.map((v) => `<dataValidation type="list" allowBlank="1" showErrorMessage="1" errorTitle="목록에서 고르세요" error="목록에 있는 값만 입력할 수 있습니다." sqref="${v.ref}"><formula1>"${XE(v.items.join(','))}"</formula1></dataValidation>`).join('')}</dataValidations>` : '')
+      + '<printOptions horizontalCentered="1"/><pageMargins left="0.3" right="0.3" top="0.4" bottom="0.5" header="0.2" footer="0.25"/>'
+      + `<pageSetup paperSize="9" orientation="${o.portrait ? 'portrait' : 'landscape'}" fitToWidth="1" fitToHeight="0"/>`
+      + `<headerFooter><oddFooter>${XE('&L&8야근의 서식저장소 · ' + (o.footer || '상시근로자 수 계산기') + ' (BETA)&R&8&P / &N')}</oddFooter></headerFooter>`
+      + (sh.breaks.length ? `<rowBreaks count="${sh.breaks.length}" manualBreakCount="${sh.breaks.length}">${sh.breaks.map((r) => `<brk id="${r}" max="16383" man="1"/>`).join('')}</rowBreaks>` : '')
+      + '</worksheet>';
+  };
+  const used = {};
+  const names = sheets.map((s) => { let n = String(s.name).replace(/[\[\]:*?\/\\]/g, ' ').slice(0, 31) || 'Sheet'; let k = n, i = 2; while (used[k]) k = n.slice(0, 28) + ' ' + i++; used[k] = 1; return k; });
+  const defined = sheets.map((s, i) => (s.opt.titles ? `<definedName name="_xlnm.Print_Titles" localSheetId="${i}">'${names[i].replace(/'/g, "''")}'!$${s.opt.titles[0]}:$${s.opt.titles[1]}</definedName>` : '')).join('');
+  const files = [
+    { name: '[Content_Types].xml', s: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>` },
+    { name: '_rels/.rels', s: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>` },
+    { name: 'xl/workbook.xml', s: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="${XN}" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView activeTab="0"/></bookViews><sheets>${names.map((n, i) => `<sheet name="${XE(n)}" sheetId="${i + 1}"${sheets[i].opt.hidden ? ' state="veryHidden"' : ''} r:id="rId${i + 1}"/>`).join('')}</sheets>${defined ? `<definedNames>${defined}</definedNames>` : ''}<calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>` },
+    { name: 'xl/_rels/workbook.xml.rels', s: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>` },
+    { name: 'xl/styles.xml', s: styles },
+  ].concat(sheets.map((sh, i) => ({ name: `xl/worksheets/sheet${i + 1}.xml`, s: sheetXml(sh) })));
+  return zipStore(files.map((f) => ({ name: f.name, data: enc.encode(f.s) })));
+}
+
+// ===== 엑셀 읽기: 근로자 정보 시트의 노란 칸 =====
+async function unzipMap(u8) {
+  const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength); let e = -1;
+  for (let i = u8.length - 22; i >= Math.max(0, u8.length - 70000); i--) if (dv.getUint32(i, true) === 0x06054b50) { e = i; break; }
+  if (e < 0) throw new Error('zip');
+  const cnt = dv.getUint16(e + 10, true); let p = dv.getUint32(e + 16, true); const dec = new TextDecoder(); const out = {};
+  for (let k = 0; k < cnt; k++) {
+    const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true), nlen = dv.getUint16(p + 28, true), xlen = dv.getUint16(p + 30, true), clen = dv.getUint16(p + 32, true), lo = dv.getUint32(p + 42, true);
+    const name = dec.decode(u8.subarray(p + 46, p + 46 + nlen)); p += 46 + nlen + xlen + clen;
+    if (!/\.(xml|rels)$/i.test(name)) continue;
+    const ds = lo + 30 + dv.getUint16(lo + 26, true) + dv.getUint16(lo + 28, true); const raw = u8.subarray(ds, ds + csize);
+    if (method === 0) out[name.replace(/^\//, '')] = dec.decode(raw);
+    else if (method === 8) { const st = new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw')); out[name.replace(/^\//, '')] = await new Response(st).text(); }
+  }
+  return out;
+}
+const xmlDoc = (t) => new DOMParser().parseFromString(t, 'application/xml');
+const byTag = (node, tag) => Array.prototype.filter.call(node.getElementsByTagName('*'), (n) => n.localName === tag);
+// 시트 이름으로 셀 값 지도 {A6: '값'} 를 돌려줍니다.
+function readSheet(files, sheetName) {
+  const wb = xmlDoc(files['xl/workbook.xml'] || '');
+  const sh = byTag(wb, 'sheet').find((s) => s.getAttribute('name') === sheetName); if (!sh) return null;
+  const rid = sh.getAttribute('r:id') || sh.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id');
+  const rels = xmlDoc(files['xl/_rels/workbook.xml.rels'] || '');
+  const rel = byTag(rels, 'Relationship').find((r) => r.getAttribute('Id') === rid); if (!rel) return null;
+  let target = rel.getAttribute('Target').replace(/^\//, ''); if (!target.startsWith('xl/')) target = 'xl/' + target;
+  const sst = files['xl/sharedStrings.xml'] ? byTag(xmlDoc(files['xl/sharedStrings.xml']), 'si').map((si) => byTag(si, 't').filter((t) => !byTag(si, 'rPh').some((ph) => ph.contains(t))).map((t) => t.textContent).join('')) : [];
+  const doc = xmlDoc(files[target] || ''); const cells = {};
+  byTag(doc, 'c').forEach((c) => {
+    const r = c.getAttribute('r'), t = c.getAttribute('t'); const v = byTag(c, 'v')[0];
+    let val = '';
+    if (t === 's') val = v ? (sst[+v.textContent] || '') : '';
+    else if (t === 'inlineStr') val = byTag(c, 't').map((x) => x.textContent).join('');
+    else if (t === 'b') val = v ? (v.textContent === '1' ? 'TRUE' : 'FALSE') : '';
+    else val = v ? v.textContent : '';
+    cells[r] = { v: val, num: !t || t === 'n' };
+  });
+  return cells;
+}
+// 날짜 칸: 20250331 · 2025-03-31 · 2025.3.31 · 엑셀 날짜 숫자 모두 YYYYMMDD 로
+function normDate(cell) {
+  if (!cell) return '';
+  let s = String(cell.v || '').trim(); if (!s) return '';
+  if (cell.num && /^\d+(\.\d+)?$/.test(s) && Number(s) > 0 && Number(s) < 100000) { const d = new Date(Date.UTC(1899, 11, 30) + Math.floor(Number(s)) * 86400000); return d.toISOString().slice(0, 10).replace(/-/g, ''); }
+  const m = s.match(/^(\d{4})\D+(\d{1,2})\D+(\d{1,2})/); if (m) return m[1] + m[2].padStart(2, '0') + m[3].padStart(2, '0');
+  const t = s.replace(/[^0-9]/g, ''); return t.length >= 8 ? t.slice(0, 8) : s;
+}
+const cellText = (cell) => (cell ? String(cell.v == null ? '' : cell.v).trim() : '');
+
+
+// ===== PDF 만들기 · 이어쓰기 자료 읽기 (모든 서식 공통, 외부 라이브러리 없음) =====
+// 쪽마다 캔버스로 그린 JPEG 한 장을 넣고, 복원 데이터(core/file-io의 packState 줄)를 PDF 안에 따로 담습니다.
+// 한글 글꼴을 파일에 넣지 않아도 되지만, 글자는 그림이라 PDF에서 검색 · 복사되지 않습니다.
+// 다른 프로그램에서 다시 저장 · 인쇄한 PDF는 복원 데이터가 빠질 수 있습니다.
+// pages: [{ w, h, data: Uint8Array(JPEG) }] (w · h는 그림 픽셀), size: 쪽 크기(pt, 기본 A4 세로)
+function pdfBuild(pages, pack, size) {
+  const [PW, PH] = size || [595.28, 841.89], enc = new TextEncoder(), chunks = [], off = []; let pos = 0;
+  const put = (d) => { const b = typeof d === 'string' ? enc.encode(d) : d; chunks.push(b); pos += b.length; };
+  const obj = (n, head, stream) => {
+    off[n] = pos; put(n + ' 0 obj\n' + head + '\n');
+    if (stream) { put('stream\n'); put(stream); put('\nendstream\n'); }
+    put('endobj\n');
+  };
+  put('%PDF-1.4\n'); put(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+  const data = enc.encode((pack || []).join('\n') + '\n'), first = 4;
+  obj(1, '<< /Type /Catalog /Pages 2 0 R /YGData 3 0 R >>');
+  obj(2, '<< /Type /Pages /Count ' + pages.length + ' /Kids [' + pages.map((_, i) => (first + i * 3) + ' 0 R').join(' ') + '] >>');
+  obj(3, '<< /Length ' + data.length + ' >>', data);
+  pages.forEach((p, i) => {
+    const n = first + i * 3, c = enc.encode('q ' + PW + ' 0 0 ' + PH + ' 0 0 cm /Im0 Do Q');
+    obj(n, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + PW + ' ' + PH + '] /Resources << /XObject << /Im0 ' + (n + 2) + ' 0 R >> >> /Contents ' + (n + 1) + ' 0 R >>');
+    obj(n + 1, '<< /Length ' + c.length + ' >>', c);
+    obj(n + 2, '<< /Type /XObject /Subtype /Image /Width ' + p.w + ' /Height ' + p.h + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + p.data.length + ' >>', p.data);
+  });
+  const total = first + pages.length * 3, x = pos;
+  put('xref\n0 ' + total + '\n0000000000 65535 f \n');
+  for (let n = 1; n < total; n++) put(String(off[n]).padStart(10, '0') + ' 00000 n \n');
+  put('trailer\n<< /Size ' + total + ' /Root 1 0 R >>\nstartxref\n' + x + '\n%%EOF\n');
+  const out = new Uint8Array(pos); let q = 0; chunks.forEach((b) => { out.set(b, q); q += b.length; });
+  return out;
+}
+// packState로 담은 줄(YGD|순서|개수|내용)을 글에서 찾아 되살립니다. 없으면 null, 깨졌으면 오류
+function unpackState(text) {
+  const parts = {}, re = /YGD\|(\d+)\|(\d+)\|([A-Za-z0-9+\/=]+)/g; let total = 0, m;
+  while ((m = re.exec(text))) { parts[+m[1]] = m[3]; total = +m[2]; }
+  if (!total) return null;
+  let b64 = ''; for (let i = 0; i < total; i++) { if (parts[i] == null) throw new Error('broken'); b64 += parts[i]; }
+  return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))));
+}
+const isPdf = (u8) => u8[0] === 0x25 && u8[1] === 0x50 && u8[2] === 0x44 && u8[3] === 0x46;
+const pdfState = (u8) => unpackState(new TextDecoder('latin1').decode(u8));
+// ===== 신고리스트 엔진: 세목별 법정기한 · 내부마감일 · 남은 개수 =====
+// 기한 근거(2026-12-24 확인): 원천세 소득세법 제128조 / 부가세 부가가치세법 제48조 · 제49조 / 면세 사업장현황신고 소득세법 제78조 /
+//   종합소득세 소득세법 제70조 · 제70조의2 / 법인세 법인세법 제60조 / 토 · 일 · 공휴일이면 다음 날 국세기본법 제5조
+const FL_APP = 'yageun-filing-list';
+const FL_TAX = [
+  { id: 'wht', name: '원천세', per: 'month', perLabel: '지급월', kinds: ['매월', '반기'], one: true, law: '소득세법 제128조: 징수일이 속하는 달의 다음 달 10일(반기별 납부는 반기 마지막 달의 다음 달 10일)' },
+  { id: 'vat', name: '부가세', per: 'vat', perLabel: '신고', kinds: ['법인', '개인(일반)', '개인(간이)'], one: true, law: '부가가치세법 제48조 · 제49조: 예정신고기간 · 과세기간이 끝난 후 25일 이내' },
+  { id: 'exempt', name: '면세현황', per: 'year', perLabel: '귀속연도', kinds: null, law: '소득세법 제78조: 다음 연도 2월 10일(사업장 현황신고)' },
+  { id: 'inc', name: '종합소득세', per: 'year', perLabel: '귀속연도', kinds: ['일반', '성실신고'], law: '소득세법 제70조 · 제70조의2: 다음 연도 5월 31일(성실신고확인서 제출자는 6월 30일)' },
+  { id: 'corp', name: '법인세', per: 'month', perLabel: '사업연도 종료월', kinds: ['일반', '성실신고'], law: '법인세법 제60조: 사업연도 종료일이 속하는 달의 말일부터 3개월(성실신고확인서 제출 법인은 4개월) 이내' }
+];
+// one: 신고하는 구분끼리 기한이 같아 기한을 한 줄로만 둠(구분은 이번에 신고하는지만 가름)
+const FL_SIDES = [{ id: 'book', name: '기장' }, { id: 'agent', name: '신고대리' }];
+const FL_STAGES = [['req', '요청·통화'], ['col', '자료수거'], ['inp', '입력'], ['ret', '신고서'], ['apv', '결재'], ['snd', '전송'], ['pay', '납부서']].map(([id, name]) => ({ id, name }));
+const FL_VAT = { 1: '1기 예정', 2: '1기 확정', 3: '2기 예정', 4: '2기 확정' };
+// 토 · 일이 아닌 공휴일(대체 · 임시공휴일 포함). 표에 없는 해는 토 · 일만 보고 화면에 확인 안내를 냅니다.
+const FL_HOL = {
+  2025: '0101 0127 0128 0129 0130 0303 0505 0506 0603 0606 0815 1003 1006 1007 1008 1009 1225',
+  2026: '0101 0216 0217 0218 0302 0501 0505 0525 0603 0717 0817 0924 0925 1005 1009 1225',
+  2027: '0101 0208 0209 0301 0503 0505 0513 0719 0816 0914 0915 0916 1004 1011 1227',
+  2028: '0126 0127 0128 0301 0412 0501 0502 0505 0606 0717 0815 1002 1003 1004 1005 1009 1225'
+};
+const flTax = (id) => FL_TAX.find((t) => t.id === id);
+const flP2 = (n) => String(n).padStart(2, '0');
+const flIso = (d) => d.getUTCFullYear() + '-' + flP2(d.getUTCMonth() + 1) + '-' + flP2(d.getUTCDate());
+const flUtc = (iso) => new Date(iso + 'T00:00:00Z');
+const flReal = (s) => { if (!/^\d{4}-\d{2}-\d{2}$/.test(s || '')) return false; const d = flUtc(s); return !isNaN(d) && flIso(d) === s; };
+const flAdd = (iso, n) => { const d = flUtc(iso); d.setUTCDate(d.getUTCDate() + n); return flIso(d); };
+const flToday = () => { const d = new Date(); return d.getFullYear() + '-' + flP2(d.getMonth() + 1) + '-' + flP2(d.getDate()); };
+const flDiff = (a, b) => Math.round((flUtc(a) - flUtc(b)) / 86400000);
+const flWeek = (iso) => '일월화수목금토'[flUtc(iso).getUTCDay()];
+function flOff(iso) { const w = flUtc(iso).getUTCDay(); return w === 0 || w === 6 || (FL_HOL[iso.slice(0, 4)] || '').split(' ').indexOf(iso.slice(5, 7) + iso.slice(8)) >= 0; }
+const flNextBiz = (iso) => { while (flOff(iso)) iso = flAdd(iso, 1); return iso; };
+const flPrevBiz = (iso) => { while (flOff(iso)) iso = flAdd(iso, -1); return iso; };
+const flEom = (y, m) => { const d = new Date(Date.UTC(y, m, 0)); return flIso(d); };   // m: 1~(12를 넘으면 다음 해)
+const flYm = (y, m) => { const k = y * 12 + m - 1; return [Math.floor(k / 12), (k % 12) + 1]; };
+// 신고 대상 기간 글자가 맞는지: month 'YYYY-MM' · vat 'YYYY-1~4' · year 'YYYY'
+function flPerOk(tax, p) {
+  const k = flTax(tax).per, s = String(p || ''), y = +s.slice(0, 4);
+  if (!(y >= 2000 && y <= 2099)) return false;
+  return k === 'month' ? /^\d{4}-(0[1-9]|1[0-2])$/.test(s) : k === 'vat' ? /^\d{4}-[1-4]$/.test(s) : /^\d{4}$/.test(s);
+}
+// 법정기한. 이번 기간에 신고가 없는 구분이면 null (raw: 휴일을 미루기 전 날짜)
+function flDue(tax, per, kind) {
+  if (!flPerOk(tax, per)) return null;
+  const y = +per.slice(0, 4), n = +per.slice(5); let raw = '';
+  if (tax === 'wht') { if (kind === '반기' && n !== 6 && n !== 12) return null; const [a, b] = flYm(y, n + 1); raw = a + '-' + flP2(b) + '-10'; }
+  else if (tax === 'vat') {
+    if ((kind === '개인(일반)' || kind === '개인(간이)') && n % 2) return null;   // 간이는 7월에도 불러오고, 신고하지 않는 곳은 줄에서 제외
+    raw = [0, y + '-04-25', y + '-07-25', y + '-10-25', (y + 1) + '-01-25'][n];
+  } else if (tax === 'exempt') raw = (y + 1) + '-02-10';
+  else if (tax === 'inc') raw = (y + 1) + (kind === '성실신고' ? '-06-30' : '-05-31');
+  else { const [a, b] = flYm(y, n + (kind === '성실신고' ? 4 : 3)); raw = flEom(a, b); }
+  const iso = flNextBiz(raw);
+  return { iso, raw, moved: iso !== raw, table: !!FL_HOL[raw.slice(0, 4)] };
+}
+// 내부마감일(자동): 법정기한 하루 전. 쉬는 날이면 그 앞 영업일
+const flInner = (iso) => flPrevBiz(flAdd(iso, -1));
+function flStep(tax, per, dir) {
+  const y = +per.slice(0, 4), n = +per.slice(5), k = flTax(tax).per;
+  if (k === 'year') return String(y + dir);
+  if (tax === 'corp') return (y + dir) + per.slice(4);
+  if (k === 'vat') { const v = y * 4 + n - 1 + dir; return Math.floor(v / 4) + '-' + ((v % 4) + 1); }
+  const [a, b] = flYm(y, n + dir); return a + '-' + flP2(b);
+}
+// 오늘 기준으로 아직 법정기한이 지나지 않은 가장 이른 신고
+function flDefault(tax, today) {
+  const y = +today.slice(0, 4), k = flTax(tax).per;
+  let p = k === 'year' ? String(y - 2) : k === 'vat' ? (y - 1) + '-1' : tax === 'corp' ? (y - 2) + '-12' : (y - 1) + '-10';
+  for (let i = 0; i < 40 && flDue(tax, p, null).iso < today; i++) p = flStep(tax, p, 1);
+  return p;
+}
+function flPerName(tax, per) {
+  const y = per.slice(0, 4), n = +per.slice(5);
+  return tax === 'wht' ? y + '년 ' + n + '월 지급분' : tax === 'vat' ? y + '년 ' + FL_VAT[n] : tax === 'corp' ? y + '년 ' + n + '월 결산' : y + '년 귀속';
+}
+const flSide = (id) => FL_SIDES.find((s) => s.id === id);
+const flTitle = (tax, side, per) => flPerName(tax, per) + ' ' + flTax(tax).name + ' ' + flSide(side).name + ' 신고리스트';
+function flDday(iso, today) { const n = flDiff(iso, today); return n === 0 ? 'D-DAY' : n > 0 ? 'D-' + n : -n + '일 지남'; }
+
+// ---- 목록
+let FL_SEQ = 0;
+const flId = () => 'r' + Date.now().toString(36) + (FL_SEQ++).toString(36);
+const flRow = (o) => ({ id: flId(), name: '', rep: '', kind: '', note: '', cid: '', inc: '', st: {}, ...(o || {}) });   // cid: 등록 거래처 · inc: 'n' 이번 신고 제외, 'y' 이번 신고 포함
+const flList = (tax, today) => ({ per: flDefault(tax, today), ov: {}, hide: [], names: {}, xs: [], ord: [], who: '', rows: [] });
+const flEmpty = (today) => { const o = {}; FL_TAX.forEach((t) => FL_SIDES.forEach((s) => { o[t.id + '.' + s.id] = flList(t.id, today); })); return o; };
+// 부가세 구분의 옛 이름(2026-12-24 두 번 바꿈): 저장된 목록 · 받아 둔 파일 · 엑셀 배포본 2.0.0을 이어받음
+const FL_OLD = { '예정 · 확정': '법인', '확정만': '개인(일반)', '간이(1월만)': '개인(간이)', '일반(법인)': '법인', '일반(개인)': '개인(일반)', '간이': '개인(간이)' };
+const flKind = (tax, k) => { const ks = flTax(tax).kinds; k = (tax === 'vat' && FL_OLD[k]) || k; return ks ? (ks.indexOf(k) >= 0 ? k : ks[0]) : ''; };
+const flBlank = (r) => !(r.name.trim() || r.rep.trim() || r.note.trim() || Object.keys(r.st).some((k) => r.st[k]));
+// 기한 줄: one이면 첫 구분 하나, 아니면 구분마다
+const flDueKinds = (tax) => { const T = flTax(tax), ks = T.kinds || ['']; return T.one ? ks.slice(0, 1) : ks; };
+const flOvKey = (tax, k) => (flTax(tax).one ? flTax(tax).kinds[0] : k);
+// 구분별 기한 한 벌: 직접 고친 날짜(ov)가 있으면 그 날짜
+function flDates(tax, L, kind) {
+  const k = flKind(tax, kind), auto = flDue(tax, L.per, k); if (!auto) return null;
+  const o = L.ov || {}, w = flOvKey(tax, k), legal = flReal(o['L' + w]) ? o['L' + w] : auto.iso, autoIn = flInner(legal), inner = flReal(o['I' + w]) ? o['I' + w] : autoIn;
+  return { kind: k, auto, legal, autoIn, inner };
+}
+// 단계 이름은 목록마다 바꿀 수 있음(names). 비우면 원래 이름. id의 뜻은 그대로라 snd는 늘 신고가 끝났는지 정하는 칸
+const FL_NMAX = 8;
+// 추가한 단계는 xs({ id: 'x…', name: 처음 이름 }), 순서를 바꾸면 ord(id 배열)에 둠
+const FL_XMAX = 5;
+function flAll(L) {
+  const all = FL_STAGES.concat(L.xs || []), ord = (L.ord || []).filter((id) => all.some((s) => s.id === id));
+  const ids = ord.concat(all.map((s) => s.id).filter((id) => ord.indexOf(id) < 0));
+  return ids.map((id) => { const s = all.find((x) => x.id === id); return { id, base: s.name, x: FL_STAGES.indexOf(s) < 0, name: String((L.names || {})[id] || '').trim() || s.name }; });
+}
+const flStName = (L, id) => flAll(L).find((s) => s.id === id).name;
+const flStages = (L) => flAll(L).filter((s) => s.id === 'snd' || (L.hide || []).indexOf(s.id) < 0);
+function flStAdd(L) {
+  const xs = L.xs || []; if (xs.length >= FL_XMAX) return L;
+  let n = 1; while (xs.some((s) => s.name === '추가' + n)) n++;
+  const x = { id: 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: '추가' + n };
+  return { ...L, xs: xs.concat([x]), ord: flAll(L).map((s) => s.id).concat([x.id]) };
+}
+function flStMove(L, id, dir) {
+  const ord = flAll(L).map((s) => s.id), i = ord.indexOf(id), j = i + dir; if (i < 0 || j < 0 || j >= ord.length) return L;
+  ord[i] = ord[j]; ord[j] = id; return { ...L, ord };
+}
+// 추가한 단계 지우기: 적어 둔 날짜도 함께 지움
+function flStDel(L, id) {
+  const names = { ...(L.names || {}) }; delete names[id];
+  return { ...L, xs: L.xs.filter((s) => s.id !== id), ord: (L.ord || []).filter((x) => x !== id), hide: L.hide.filter((x) => x !== id), names, rows: L.rows.map((r) => { const st = { ...r.st }; delete st[id]; return { ...r, st }; }) };
+}
+// src의 단계 이름 · 추가 · 순서를 dst에 넣음(켜고 끄기는 그대로). dst에서 따로 추가한 단계는 이름이 같으면 합치고,
+// 날짜가 있으면 남김. 남길 단계가 많아 한도를 넘으면 null
+function flStCopy(src, dst) {
+  const sx = src.xs || [], ids = sx.map((s) => s.id), same = {}, keep = [];
+  flAll(dst).filter((s) => s.x && ids.indexOf(s.id) < 0).forEach((s) => {
+    const m = flAll(src).find((a) => a.x && a.name === s.name);
+    if (m) same[s.id] = m.id; else if (dst.rows.some((r) => r.st[s.id])) keep.push(s);
+  });
+  if (sx.length + keep.length > FL_XMAX) return null;
+  const names = { ...(src.names || {}) }; keep.forEach((s) => { if (s.name !== s.base) names[s.id] = s.name; });
+  const rows = dst.rows.map((r) => { const st = { ...r.st }; Object.keys(same).forEach((k) => { if (st[k] && !st[same[k]]) st[same[k]] = st[k]; delete st[k]; }); return { ...r, st }; });
+  const xs = sx.concat(keep.map((s) => ({ id: s.id, name: s.base }))), known = FL_STAGES.concat(xs).map((s) => s.id);
+  return { ...dst, names, xs, ord: flAll(src).map((s) => s.id).concat(keep.map((s) => s.id)), hide: dst.hide.map((id) => same[id] || id).filter((id, i, a) => known.indexOf(id) >= 0 && a.indexOf(id) === i), rows };
+}
+// 줄 상태: off(이번 신고 없음) · done(쓰는 단계 모두 끝) · sent · late(법정기한 지남) · innerLate(내부마감 지남)
+function flRowInfo(tax, L, r, today) {
+  const d = r.inc === 'n' ? null : flDates(tax, L, r.kind) || (r.inc === 'y' ? flDates(tax, L, '') : null), sent = !!r.st.snd, done = flStages(L).every((s) => r.st[s.id]);
+  return { d, off: !d, sent, done, late: !!d && !sent && today > d.legal, innerLate: !!d && !sent && today > d.inner && today <= d.legal };
+}
+function flSum(tax, L, today) {
+  const out = { total: 0, off: 0, sent: 0, unsent: 0, late: 0, innerLate: 0, done: 0, todayRet: 0, noName: 0, left: {}, next: null };
+  const all = flAll(L); all.forEach((s) => { out.left[s.id] = 0; });
+  L.rows.forEach((r) => {
+    if (!r.name.trim()) { if (!flBlank(r)) out.noName++; return; }
+    const i = flRowInfo(tax, L, r, today);
+    if (i.off) { out.off++; return; }
+    out.total++; i.sent ? out.sent++ : out.unsent++;
+    if (i.done) out.done++; if (i.late) out.late++; if (i.innerLate) out.innerLate++;
+    if (r.st.ret === today) out.todayRet++;
+    all.forEach((s) => { if (!r.st[s.id]) out.left[s.id]++; });
+    if (!i.sent && (!out.next || i.d.legal < out.next.legal)) out.next = i.d;
+  });
+  return out;
+}
+// 단계별 진행률: 끝난 거래처(완료 · 해당없음) ÷ 이번 신고 거래처. 다 끝나기 전에는 100%로 보이지 않게 버림
+const flRate = (sum, id) => { const d = sum.total - sum.left[id]; return { done: d, total: sum.total, pct: sum.total ? Math.floor(d * 100 / sum.total) : 0 }; };
+const FL_RATE = ['ret', 'apv', 'snd', 'pay'];   // 진행률을 보여 주는 단계
+const flRateText = (stages, sum) => '진행률  ' + stages.filter((g) => FL_RATE.indexOf(g.id) >= 0).map((g) => { const r = flRate(sum, g.id); return g.name + ' ' + (r.total ? r.pct + '%' : '-'); }).join(' · ');
+// 칸 누르기: 미완료 → 완료(날짜) → 해당없음 → 미완료
+const flCycle = (v, day) => (!v ? day : v === 'na' ? '' : 'na');
+
+// ---- 넣기
+// 붙여넣기: 한 줄에 거래처 하나, 탭으로 상호 · 대표자 · 비고. 앞의 번호 칸과 머리 줄은 뺌
+function flPaste(text) {
+  return String(text || '').split(/\r?\n/).map((l) => l.split('\t').map((c) => c.replace(/^"|"$/g, '').trim())).map((c) => (c.length > 1 && /^\d{1,4}$/.test(c[0]) ? c.slice(1) : c))
+    .filter((c) => c[0] && c[0] !== '상호' && c[0] !== '번호').map((c) => ({ name: c[0].slice(0, 60), rep: (c[1] || '').slice(0, 30), note: (c[2] || '').slice(0, 200) }));
+}
+const flKey = (r) => (r.name + '|' + r.rep).replace(/\s+/g, '');
+// 이미 있는 거래처(상호 · 대표자 같음)는 건너뜀
+function flAddRows(L, items) {
+  const seen = {}; L.rows.forEach((r) => { if (r.name.trim()) seen[flKey(r)] = 1; });
+  const add = []; let dup = 0;
+  items.forEach((it) => { const k = flKey(it); if (seen[k]) { dup++; return; } seen[k] = 1; add.push(flRow(it)); });
+  return { list: { ...L, rows: L.rows.filter((r) => !flBlank(r)).concat(add) }, added: add.length, dup };
+}
+// 다음 신고: 거래처 · 구분 · 비고 · 담당은 남기고 진행 상황 · 제외/포함 · 직접 고친 기한은 비움.
+// 등록에서 온 줄은 거래종료했거나 지웠거나 이 세목으로 보내지 않게 된 거래처를 뺌(cs: 그 업무의 등록 거래처)
+const flNext = (tax, L, cs) => ({ ...L, per: flStep(tax, L.per, 1), ov: {}, rows: L.rows.filter((r) => { const c = r.cid && (cs || []).find((x) => x.id === r.cid); return !r.cid || !cs || (c && !c.end && flWant(c, tax) !== null); }).map((r) => ({ ...r, st: {}, inc: '' })) });
+
+// ---- 거래처 등록: 기장 · 신고대리마다 한 벌. 등록한 거래처가 세목별 목록에 자동으로 들어감
+const FL_RVAT = ['법인', '개인(일반)', '개인(간이)', '면세(개인)', '면세(법인)'], FL_RWHT = ['매월', '반기', '없음'], FL_RIT = ['일반', '성실신고', '없음'];
+const flClient = (o) => ({ id: 'c' + Date.now().toString(36) + (FL_SEQ++).toString(36) + Math.random().toString(36).slice(2, 6), name: '', rep: '', vat: '', wht: '매월', it: '일반', end: false, no: {}, ...(o || {}) });
+const flRegNew = () => ({ book: [], agent: [] });
+// 이 거래처가 갈 수 있는 세목이면 그 목록의 구분, 아니면 null. 부가세 구분을 고르기 전에는 아무 데도 보내지 않음
+function flFit(c, tax) {
+  if (!c.vat) return null;
+  const corp = c.vat.indexOf('법인') >= 0;
+  if (tax === 'wht') return c.wht === '없음' ? null : c.wht;
+  if (tax === 'vat') return c.vat.indexOf('면세') < 0 ? c.vat : null;
+  if (tax === 'exempt') return c.vat === '면세(개인)' ? '' : null;
+  return c.it === '없음' || corp !== (tax === 'corp') ? null : c.it;
+}
+const flWant = (c, tax) => (c.no[tax] ? null : flFit(c, tax));   // no: '보내는 곳'에서 끈 세목
+const flBusy = (r) => Object.keys(r.st).some((k) => r.st[k]);
+// 등록 → 세목별 목록. 상호 · 대표자 · 구분을 맞추고, 없는 줄은 넣고(상호 · 대표자가 같은 줄이 있으면 그 줄에 이음),
+// 더 보내지 않는 줄은 지우되 진행 기록이 있으면 남김(kept). typing: 글자를 치는 중에는 이미 이어진 줄만 고침
+function flSync(lists, side, cs, typing) {
+  const cm = {}, out = { ...lists }, kept = []; cs.forEach((c) => { cm[c.id] = c; });
+  FL_TAX.forEach((t) => {
+    const key = t.id + '.' + side, has = {}, free = {}; let rows = [], diff = false;
+    lists[key].rows.forEach((r) => {
+      const c = cm[r.cid], w = c ? flWant(c, t.id) : null;
+      if (r.cid && w === null) { if (flBusy(r)) { rows.push(r); kept.push({ cid: r.cid, tax: t.id }); if (c) has[r.cid] = 1; } else diff = true; return; }
+      if (c) { has[r.cid] = 1; if (r.name !== c.name || r.rep !== c.rep || r.kind !== w) { diff = true; r = { ...r, name: c.name, rep: c.rep, kind: w }; } }
+      rows.push(r);
+    });
+    if (!typing) {
+      rows.forEach((r, i) => { if (!cm[r.cid] && r.name.trim()) { const k = flKey(r); (free[k] = free[k] || []).push(i); } });
+      const add = [];
+      cs.forEach((c) => {
+        const w = flWant(c, t.id); if (w === null || c.end || has[c.id] || !c.name.trim()) return;
+        const f = free[flKey(c)], p = { cid: c.id, name: c.name, rep: c.rep, kind: w }; diff = true;
+        if (f && f.length) { const i = f.shift(); rows[i] = { ...rows[i], ...p }; } else add.push(flRow(p));
+      });
+      if (add.length) rows = rows.filter((r) => !flBlank(r)).concat(add);
+    }
+    if (diff) out[key] = { ...lists[key], rows };
+  });
+  return { lists: out, kept };
+}
+// 이미 넣은 거래처 모으기: 지금 들어 있는 세목에만 이어지게 등록(원천세 목록에 없으면 '없음', 다른 세목은 보내는 곳에서 끔)
+function flCollect(lists, side, cs) {
+  const got = {}, seen = {}, live = {}; cs.forEach((c) => { seen[flKey(c)] = 1; live[c.id] = 1; });
+  ['vat', 'exempt', 'wht', 'inc', 'corp'].forEach((t) => lists[t + '.' + side].rows.forEach((r) => {
+    const k = flKey(r); if (!r.name.trim() || live[r.cid] || seen[k]) return;
+    const g = got[k] = got[k] || { name: r.name, rep: r.rep, on: {} }; if (!(t in g.on)) g.on[t] = flKind(t, r.kind);
+  }));
+  return Object.keys(got).map((k) => {
+    const g = got[k], on = g.on, no = {}; ['vat', 'exempt', 'inc', 'corp'].forEach((t) => { if (!(t in on)) no[t] = true; });
+    return flClient({ name: g.name, rep: g.rep, vat: on.vat || ('exempt' in on ? '면세(개인)' : ''), wht: on.wht || '없음', it: on.inc || on.corp || '일반', no });
+  });
+}
+// 붙여넣기: 상호 · 대표자 · 부가세 구분 · 원천세 · 소득/법인세. '면세'만 적혀 있으면 법인 · 개인을 알 수 없어 비워 둠
+function flRegPaste(text) {
+  const vat = (v) => { v = String(v || '').replace(/\s+/g, ''); return !v ? '' : /면세/.test(v) ? (/법인/.test(v) ? '면세(법인)' : /개인/.test(v) ? '면세(개인)' : '') : /간이/.test(v) ? '개인(간이)' : /법인/.test(v) ? '법인' : /개인|^일반$/.test(v) ? '개인(일반)' : ''; };
+  const none = (v) => /^(없음|x|-|해당\s*없음)$/i.test(String(v || '').trim());
+  return String(text || '').split(/\r?\n/).map((l) => l.split('\t').map((c) => c.replace(/^"|"$/g, '').trim())).map((c) => (c.length > 1 && /^\d{1,4}$/.test(c[0]) ? c.slice(1) : c)).filter((c) => c[0] && c[0] !== '상호' && c[0] !== '번호')
+    .map((c) => flClient({ name: c[0].slice(0, 60), rep: (c[1] || '').slice(0, 30), vat: vat(c[2]), wht: none(c[3]) ? '없음' : /반기/.test(c[3] || '') ? '반기' : '매월', it: none(c[4]) ? '없음' : /성실/.test(c[4] || '') ? '성실신고' : '일반' }));
+}
+function flRegClean(x) {
+  const out = flRegNew(), s = (v, n) => (v == null ? '' : String(v)).slice(0, n), pick = (v, a, d) => (a.indexOf(v) >= 0 ? v : d);
+  FL_SIDES.forEach((d) => {
+    const seen = {};
+    (x && Array.isArray(x[d.id]) ? x[d.id] : []).slice(0, 1000).forEach((c) => {
+      if (!c || typeof c !== 'object' || !/^c[a-z0-9]{1,30}$/.test(c.id) || seen[c.id]) return; seen[c.id] = 1;
+      const no = {}; FL_TAX.forEach((t) => { if (c.no && c.no[t.id] === true) no[t.id] = true; });
+      out[d.id].push({ id: c.id, name: s(c.name, 60), rep: s(c.rep, 30), vat: pick(c.vat, FL_RVAT, ''), wht: pick(c.wht, FL_RWHT, '매월'), it: pick(c.it, FL_RIT, '일반'), end: c.end === true, no });
+    });
+  });
+  return out;
+}
+const flRegHas = (reg) => FL_SIDES.some((s) => reg[s.id].some((c) => c.name.trim() || c.rep.trim()));
+// 엑셀 신고리스트(25.07.19) 한 칸 → { v: 날짜 · 'na' · '', memo: 완료로 볼 수 없는 글자 }
+function flCell(cell, year) {
+  if (!cell) return { v: '' };
+  const s = String(cell.v == null ? '' : cell.v).trim(); if (!s) return { v: '' };
+  if (cell.num && /^\d+(\.\d+)?$/.test(s) && +s > 20000 && +s < 100000) return { v: flIso(new Date(Date.UTC(1899, 11, 30) + Math.floor(+s) * 86400000)) };
+  if (/^(x|-|–|해당\s*없음|없음|n\/?a)$/i.test(s)) return { v: 'na' };
+  let m = /^(\d{4})\D+(\d{1,2})\D+(\d{1,2})\D*$/.exec(s), t = m && m[1] + '-' + flP2(m[2]) + '-' + flP2(m[3]);
+  if (!m && (m = /^(\d{1,2})\s*[.\/월-]\s*(\d{1,2})\s*[.일]?$/.exec(s))) t = year + '-' + flP2(m[1]) + '-' + flP2(m[2]);
+  return t && flReal(t) ? { v: t } : { v: '', memo: s };
+}
+// 불러온 자료 정리: 모르는 값은 버리고 길이를 제한
+function flClean(tax, x, today) {
+  const L = flList(tax, today), s = (v, n) => (v == null ? '' : String(v)).slice(0, n);
+  if (!x || typeof x !== 'object') return L;
+  if (flPerOk(tax, x.per)) L.per = String(x.per);
+  L.who = s(x.who, 30);
+  (Array.isArray(x.xs) ? x.xs : []).forEach((g) => { const id = g && String(g.id), n = s(g && g.name, FL_NMAX).trim(); if (/^x[a-z0-9]{1,20}$/.test(id) && n && L.xs.length < FL_XMAX && !L.xs.some((q) => q.id === id)) L.xs.push({ id, name: n }); });
+  const all = FL_STAGES.concat(L.xs), ids = all.map((g) => g.id);
+  L.ord = (Array.isArray(x.ord) ? x.ord : []).filter((id, i, a) => ids.indexOf(id) >= 0 && a.indexOf(id) === i);
+  all.forEach((g) => { const v = s(x.names && typeof x.names === 'object' ? x.names[g.id] : '', FL_NMAX).trim(); if (v && v !== g.name) L.names[g.id] = v; });
+  L.hide = ids.filter((g) => g !== 'snd' && Array.isArray(x.hide) && x.hide.indexOf(g) >= 0);
+  flDueKinds(tax).forEach((k) => ['L', 'I'].forEach((p) => { const old = tax === 'vat' && x.ov ? Object.keys(FL_OLD).find((o) => FL_OLD[o] === k && x.ov[p + o]) : '', v = x.ov && (x.ov[p + k] || (old && x.ov[p + old])); if (flReal(v)) L.ov[p + k] = v; }));
+  L.rows = (Array.isArray(x.rows) ? x.rows : []).slice(0, 1000).filter((r) => r && typeof r === 'object').map((r) => {
+    const st = {}; all.forEach((g) => { const v = r.st && r.st[g.id]; if (v === 'na' || flReal(v)) st[g.id] = v; });
+    return flRow({ name: s(r.name, 60), rep: s(r.rep, 30), note: s(r.note, 200), kind: r.kind ? flKind(tax, r.kind) : '', cid: /^c[a-z0-9]{1,30}$/.test(r.cid) ? r.cid : '', inc: r.inc === 'n' || r.inc === 'y' ? r.inc : '', st });
+  });
+  return L;
+}
+// ===== 신고리스트 · 엑셀과 PDF 내려받기, 파일 불러오기 =====
+// 쓰는 부품: core/file-io, core/xlsx-writer, core/xlsx-reader, core/pdf-writer, filing/engine
+// 두 파일 모두 담은 목록만 복원 데이터로 넣습니다(다른 목록의 거래처가 함께 나가지 않게).
+// 등록 거래처(reg)는 모두 내려받기에만 담음
+const flPack = (lists, reg) => packState({ app: FL_APP, v: 1, saved: new Date().toISOString(), lists, ...(reg ? { reg } : {}) });
+const flStText = (v) => (v === 'na' ? '해당없음' : v ? v.slice(5).replace('-', '.') : '');
+const flSplit = (key) => key.split('.');
+// 화면 · 엑셀 · PDF가 같이 쓰는 한 목록의 내용
+function flSheetData(key, L, today) {
+  const [tax, side] = flSplit(key), T = flTax(tax), S = flSum(tax, L, today), stages = flStages(L), kinds = T.kinds;
+  const dues = flDueKinds(tax).map((k) => ({ k: T.one ? '' : k, d: flDates(tax, L, k) })).filter((x) => x.d && (!x.k || x.k === kinds[0] || L.rows.some((r) => r.name.trim() && flKind(tax, r.kind) === x.k)));
+  const rows = L.rows.filter((r) => !flBlank(r)).map((r, i) => { const n = flRowInfo(tax, L, r, today); return { no: i + 1, name: r.name, rep: r.rep, kind: kinds ? flKind(tax, r.kind) : '', st: stages.map((s) => (n.off ? (r.inc === 'n' ? '제외' : '신고 없음') : flStText(r.st[s.id]))), off: n.off, late: n.late, innerLate: n.innerLate, note: r.note }; });
+  return { tax, side, nm: (id) => flStName(L, id), title: flTitle(tax, side, L.per), who: L.who, S, stages, kinds, dues, rows };
+}
+const flDueText = (x, today) => (x.k ? x.k + ': ' : '') + '법정기한 ' + x.d.legal + '(' + flWeek(x.d.legal) + ') ' + flDday(x.d.legal, today) + ' / 내부마감 ' + x.d.inner + '(' + flWeek(x.d.inner) + ') ' + flDday(x.d.inner, today);
+// 등록 거래처 한 업무의 표
+const FL_RHEAD = ['번호', '상호', '대표자', '부가세 구분', '원천세', '소득 · 법인세', '보내는 곳'];
+const flRegRows = (cs) => cs.filter((c) => c.name.trim() || c.rep.trim()).map((c, i) => [i + 1, c.name, c.rep, c.vat || '고르지 않음', c.wht, c.it, c.end ? '거래종료' : FL_TAX.filter((t) => flWant(c, t.id) !== null).map((t) => t.name).join(' · ')]);
+const flRegSides = (reg) => (reg ? FL_SIDES.map((s) => ({ name: s.name, rows: flRegRows(reg[s.id]) })).filter((x) => x.rows.length) : []);
+function flBook(lists, today, reg) {
+  const sheets = Object.keys(lists).map((key) => {
+    const D = flSheetData(key, lists[key], today), n = D.stages.length, C = 4 + n + 1;   // 면세현황은 구분이 없지만 표 모양을 맞추려고 빈 칸으로 둠
+    const sh = new XSheet(flTax(D.tax).name + '(' + flSide(D.side).name + ')', { portrait: n <= 9, protect: true, footer: '신고리스트' });
+    [6, 24, 11, 12].concat(D.stages.map(() => 9.5), [32]).forEach((w, i) => sh.w(i + 1, w));
+    let r = 1;
+    sh.box(r, 1, r, C, D.title, 'title').h(r, 33); r++;
+    sh.box(r, 1, r, C, '작성일 ' + today + (D.who ? ' · 담당 ' + D.who : '') + ' · 총 ' + D.S.total + '건 · ' + D.nm('snd') + ' 남음 ' + D.S.unsent + '건 · 오늘 작성한 ' + D.nm('ret') + ' ' + D.S.todayRet + '건', 'cap'); r++;
+    sh.box(r, 1, r, C, flRateText(D.stages, D.S), 'cap'); r++;
+    D.dues.forEach((x) => { sh.box(r, 1, r, C, flDueText(x, today), 'cap'); r++; });
+    sh.box(r, 1, r, C, '웹에서 받은 결과(값)입니다. 이어서 작업하려면 웹 신고리스트의 \'파일 올리기\'로 이 파일을 올리세요. 이 엑셀에서 고친 내용은 웹에 반영되지 않습니다.', 'note'); r++;
+    const head = ['번호', '상호', '대표자', '구분'].concat(D.stages.map((s) => s.name), ['비고']);
+    head.forEach((t, i) => sh.put(r, i + 1, t, 'th')); sh.h(r, 34); r++;
+    ['', '총 개수', D.S.total, '남은 개수'].concat(D.stages.map((s) => D.S.left[s.id]), ['']).forEach((t, i) => sh.put(r, i + 1, t, 'sum')); const top = r; r++;
+    sh.opt.freeze = r; sh.opt.titles = [top - 1, top];
+    D.rows.forEach((x) => {
+      sh.put(r, 1, x.no, 'td').put(r, 2, x.name, 'tdL').put(r, 3, x.rep, 'td').put(r, 4, x.kind, 'td');
+      x.st.forEach((t, i) => sh.put(r, 5 + i, t, t || !x.name ? 'td' : 'yel')); sh.put(r, C, x.note, 'tdL').h(r, 24); r++;
+    });
+    return sh;
+  });
+  const regs = flRegSides(reg).map((x) => {
+    const sh = new XSheet('거래처(' + x.name + ')', { portrait: true, protect: true, footer: '신고리스트' }); let r = 1;
+    [6, 26, 12, 14, 9.5, 13, 40].forEach((w, i) => sh.w(i + 1, w));
+    sh.box(r, 1, r, 7, '등록 거래처 · ' + x.name, 'title').h(r, 33); r++;
+    sh.box(r, 1, r, 7, '작성일 ' + today + ' · 총 ' + x.rows.length + '곳', 'cap'); r++;
+    FL_RHEAD.forEach((t, i) => sh.put(r, i + 1, t, 'th')); sh.h(r, 28); sh.opt.titles = [r, r]; r++; sh.opt.freeze = r;
+    x.rows.forEach((v) => { v.forEach((t, i) => sh.put(r, i + 1, t, i === 1 || i === 6 ? 'tdL' : 'td')); sh.h(r, 24); r++; });
+    return sh;
+  });
+  return buildBook(sheets.concat(regs, [new XSheet('_복원데이터', { hidden: true, raw: flPack(lists, reg) })]));
+}
+// ---- PDF: A4 세로 한 쪽을 캔버스로 그림
+async function flPdf(lists, today, reg) {
+  const W = 1240, H = 1754, K = 1.6, M = 44, FF = '"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif';
+  const datas = Object.keys(lists).map((k) => flSheetData(k, lists[k], today)).concat(flRegSides(reg).map((x) => ({ reg: 1, title: '등록 거래처 · ' + x.name, who: '', stages: [], dues: [], rows: x.rows.map((v) => ({ v: v.map(String), name: v[1], rep: v[2], note: '', kind: v[3] })) })));
+  const all = datas.map((D) => D.title + D.who + D.stages.map((s) => s.name).join('') + D.rows.map((r) => r.name + r.rep + r.note + r.kind).join('')).join('') + '신고리스트등록보내는곳부가세원천세소득법인종합면세현황매월반기없음성실거래종료고르지않음일간이제외담당총건남음개수번호상호대표자구분비고법정기한내부마감요청통화자료수거입력서결재전송납부해당없음작성일지남이어쓰기용자료';
+  try { await Promise.race([Promise.all([400, 700].map((w) => document.fonts.load(w + ' 20px "Noto Sans KR"', all))), new Promise((r) => setTimeout(r, 6000))]); } catch (e) {}
+  const pages = [];
+  for (const D of datas) {
+    const n = D.stages.length, c0 = n > 8 ? [40, 172, 78, 86] : [44, 196, 92, 104], w0 = c0.reduce((a, b) => a + b, 0), sw = Math.min(72, Math.floor((W - 2 * M - w0 - 116) / n)), fixed = w0 + n * sw;   // 단계가 늘면 칸을 좁혀 비고 자리를 남김
+    const cols = D.reg ? [44, 300, 120, 130, 90, 120, W - 2 * M - 804] : c0.concat(D.stages.map(() => sw), [W - 2 * M - fixed]);
+    const headH = 236 + D.dues.length * 30, rh = 38, per = Math.floor((H - headH - 84 - 70) / rh), pn = Math.max(1, Math.ceil(D.rows.length / per));
+    for (let p = 0; p < pn; p++) {
+      const cv = document.createElement('canvas'); cv.width = Math.round(W * K); cv.height = Math.round(H * K);
+      const g = cv.getContext('2d'); g.scale(K, K); g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, W, H); g.textBaseline = 'middle';
+      const font = (sz, b) => { g.font = (b ? 700 : 400) + ' ' + sz + 'px ' + FF; };
+      const cut = (t, w) => { t = String(t); if (g.measureText(t).width <= w) return t; while (t && g.measureText(t + '…').width > w) t = t.slice(0, -1); return t + '…'; };
+      const text = (t, x, y, w, al, col) => { g.fillStyle = col || '#1B2230'; g.textAlign = al || 'left'; g.fillText(cut(t, w), x, y); };
+      let y = 76; font(32, 1); text(D.title, W / 2, y, W - 2 * M, 'center'); y += 50;
+      font(17); text('작성일 ' + today + (D.who ? ' · 담당 ' + D.who : ''), M, y, 700); font(17, 1);
+      if (D.reg) { text('총 ' + D.rows.length + '곳', W - M, y, 700, 'right'); y += 34; }
+      else { text('총 ' + D.S.total + '건 · ' + D.nm('snd') + ' 남음 ' + D.S.unsent + '건 · 오늘 작성한 ' + D.nm('ret') + ' ' + D.S.todayRet + '건', W - M, y, 700, 'right'); y += 34;
+      font(17, 1); text(flRateText(D.stages, D.S), M, y, W - 2 * M); y += 30; }
+      D.dues.forEach((x) => { text(flDueText(x, today), M, y, W - 2 * M); y += 30; });
+      if (!D.reg && D.S.late) { font(17, 1); text('법정기한이 지났는데 전송하지 않은 거래처 ' + D.S.late + '건', W - M, y - 30, 420, 'right', '#A31515'); }
+      const row = (vals, h, o) => {
+        let x = M;
+        vals.forEach((v, i) => {
+          const w = cols[i], f = o.fill && o.fill(i); if (f) { g.fillStyle = f; g.fillRect(x, y, w, h); }
+          g.strokeStyle = '#1B2230'; g.lineWidth = 1; g.strokeRect(x, y, w, h);
+          const last = i === cols.length - 1, left = !o.head && (i === 1 || last), st = !D.reg && i >= 4 && !last;
+          const sz = o.head ? 16 : st && String(v).length > 5 ? 13 : last ? 14 : 16; font(sz, o.head || o.b); if (o.head || (st && sw < 72) || (i === 3 && n > 8)) for (let q = sz; q > (o.head ? 13 : 10) && g.measureText(v).width > w - 6; ) font(--q, o.head || o.b);
+          if (last && !o.head && g.measureText(v).width > w - 14) { let a = v; while (g.measureText(a).width > w - 14) a = a.slice(0, -1); text(a, x + 7, y + h / 2 - 9, w - 12); text(v.slice(a.length), x + 7, y + h / 2 + 9, w - 14); }
+          else if (o.head && i > 3 && !last && g.measureText(v).width > w - 6) { const k = Math.ceil(v.length / 2); for (let q = 14; font(q, 1), q > 10 && Math.max(g.measureText(v.slice(0, k)).width, g.measureText(v.slice(k)).width) > w - 4; ) q--; text(v.slice(0, k), x + w / 2, y + h / 2 - 9, w - 2, 'center'); text(v.slice(k), x + w / 2, y + h / 2 + 9, w - 2, 'center'); }
+          else text(v, left ? x + 7 : x + w / 2, y + h / 2, w - (left ? 14 : 6), left ? 'left' : 'center', !o.head && i === 0 && o.late ? '#A31515' : o.off ? '#6B7280' : '');
+          x += w;
+        }); y += h;
+      };
+      y += 4;
+      if (D.reg) { row(FL_RHEAD, 46, { head: 1, fill: () => '#F2F2F2' }); D.rows.slice(p * per, (p + 1) * per).forEach((r) => row(r.v, rh, {})); }
+      else { row(['번호', '상호', '대표자', '구분'].concat(D.stages.map((s) => s.name), ['비고']), 46, { head: 1, fill: () => '#F2F2F2' });
+      row(['', '총 개수', String(D.S.total), '남은 개수'].concat(D.stages.map((s) => String(D.S.left[s.id])), ['']), 38, { head: 1, fill: () => '#FAF8F3' });
+      D.rows.slice(p * per, (p + 1) * per).forEach((r) => row([String(r.no), r.name, r.rep, r.kind].concat(r.st, [r.note]), rh, { off: r.off, late: r.late, fill: (i) => { const s = i - 4; return s >= 0 && s < n && !r.st[s] && r.name ? '#FFFFCC' : ''; } })); }
+      font(14); text('야근의 서식저장소 · 신고리스트(BETA) · 이 PDF에는 이어쓰기용 자료(담은 목록의 거래처)가 들어 있습니다', M, H - 34, 940, 'left', '#4B5563');
+      text((p + 1) + ' / ' + pn, W - M, H - 34, 100, 'right', '#4B5563');
+      const blob = await new Promise((r) => cv.toBlob(r, 'image/jpeg', 0.86));
+      pages.push({ w: cv.width, h: cv.height, data: new Uint8Array(await blob.arrayBuffer()) });
+    }
+  }
+  return pdfBuild(pages, flPack(lists, reg));
+}
+// 엑셀 배포본 ver.2.0.0: 시트 '세목(업무)' 10장(칸 위치는 tools/filing-list/make_v200.py). 거래처가 있는 시트만 읽음
+function flReadV2(files, names, today) {
+  const lists = {}; let memo = 0, seen = false;
+  FL_TAX.forEach((t) => FL_SIDES.forEach((s) => {
+    const n = t.name + '(' + s.name + ')', c = names.indexOf(n) >= 0 ? readSheet(files, n) : null, T = (a) => cellText(c && c[a]);
+    if (!c || T('B10') !== '상호' || T('L10') !== '비고') return; seen = true;
+    const y = T('C3'), p = T('E3'), v = Object.keys(FL_VAT).find((k) => FL_VAT[k] === p), per = t.per === 'year' ? y : t.per === 'vat' ? y + '-' + (v || '') : y + '-' + flP2(p), ov = {}, rows = [];
+    flDueKinds(t.id).forEach((k, i) => { [['L', 'F'], ['I', 'K']].forEach(([w, col]) => { const x = flCell(c[col + (5 + i)], y); if (x.v && x.v !== 'na') ov[w + k] = x.v; }); });
+    for (let r = 11; r <= 210; r++) {
+      const st = {}, notes = T('L' + r) ? [T('L' + r)] : [], kind = T('D' + r);
+      FL_STAGES.forEach((g, i) => { const x = flCell(c['EFGHIJK'[i] + r], y); if (x.v) st[g.id] = x.v; if (x.memo) { notes.push(g.name + ': ' + x.memo); memo++; } });
+      const inc = T('M10') === '이번 신고' ? { '포함': 'y', '제외': 'n' }[T('M' + r)] || '' : '';
+      const row = { name: T('B' + r), rep: T('C' + r), kind, note: notes.join(' / '), inc, st }; if (row.name || row.rep || row.note || Object.keys(st).length) rows.push(row);
+    }
+    if (rows.length) lists[t.id + '.' + s.id] = flClean(t.id, { per, ov, hide: [], who: T('H3'), rows }, today);
+  }));
+  return !seen ? null : Object.keys(lists).length ? { lists, memo } : { err: '신고리스트 엑셀에 거래처가 없습니다.' };
+}
+// ---- 불러오기: ① 이 서식에서 받은 PDF · 엑셀(담긴 목록만) ② 엑셀 배포본 ver.2.0.0(flReadV2) ③ 이전 엑셀(25.07.19) → 지금 보는 목록
+async function flRead(f, key, cur, today) {
+  const u8 = new Uint8Array(await f.arrayBuffer()), pdf = isPdf(u8); let files = null, o = null;
+  if (!pdf && !(u8[0] === 0x50 && u8[1] === 0x4B)) return { err: 'PDF나 엑셀(.xlsx) 파일이 아닙니다.' };
+  try { if (pdf) o = pdfState(u8); else { files = await unzipMap(u8); o = unpackState(Object.values(files).join('\n')); } } catch (e) { return { err: '이어쓰기용 자료가 깨져 읽을 수 없습니다.' }; }
+  if (o) {
+    if (o.app !== FL_APP) return { err: '다른 서식에서 받은 파일입니다.' };
+    const lists = {}; Object.keys(o.lists || {}).forEach((k) => { const [t, s] = flSplit(k); if (flTax(t) && flSide(s) && k === t + '.' + s) lists[k] = flClean(t, o.lists[k], today); });
+    const reg = o.reg ? flRegClean(o.reg) : null;
+    return Object.keys(lists).length || (reg && flRegHas(reg)) ? { lists, reg } : { err: '담긴 목록이 없습니다.' };
+  }
+  if (pdf) return { err: '이어쓰기용 자료가 없는 PDF입니다. 이 서식에서 받은 PDF가 아니거나, 다른 프로그램에서 다시 저장 · 인쇄해 자료가 빠졌습니다.' };
+  const names = byTag(xmlDoc(files['xl/workbook.xml'] || ''), 'sheet').map((s) => s.getAttribute('name'));
+  const v2 = flReadV2(files, names, today); if (v2) return v2;
+  for (const n of names) {
+    const c = readSheet(files, n), T = (a) => cellText(c && c[a]);
+    if (!c || T('B5') !== '상호' || T('C5') !== '대표자') continue;
+    const [tax] = flSplit(key), rows = [], year = T('K4') && c.K4.num ? flCell(c.K4).v.slice(0, 4) : today.slice(0, 4), last = Math.min(2000, Math.max(...Object.keys(c).map((a) => +a.replace(/\D/g, '')))); let memo = 0;
+    for (let r = 6; r <= last; r++) {
+      const st = {}, notes = T('K' + r) ? [T('K' + r)] : [];
+      FL_STAGES.forEach((s, i) => { const x = flCell(c['DEFGHIJ'[i] + r], year); if (x.v) st[s.id] = x.v; if (x.memo) { notes.push(s.name + ': ' + x.memo); memo++; } });
+      const row = { name: T('B' + r), rep: T('C' + r), note: notes.join(' / '), st }; if (row.name || row.rep || row.note || Object.keys(st).length) rows.push(row);
+    }
+    return rows.length ? { lists: { [key]: flClean(tax, { ...cur, rows }, today) }, memo, xl: 1 } : { err: '신고리스트 엑셀에 거래처가 없습니다.' };
+  }
+  return { err: '이 서식에서 받은 엑셀이나 엑셀 신고리스트가 아닙니다.' };
+}
+const FL_PUBLIC = 'https://yageun-jeno.github.io/filing-list-calc.html';
+// 브라우저 저장: 이 PC의 이 브라우저에만 남습니다. 이름을 바꾸면 저장된 목록이 사라지므로 바꾸지 않습니다.
+const FL_KEY = 'yg-filing-list-v1', FL_OFF = 'yg-filing-list-off';
+const flStore = {
+  get(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { window.localStorage.setItem(k, v); return window.localStorage.getItem(k) === v; } catch (e) { return false; } },
+  del(k) { try { window.localStorage.removeItem(k); } catch (e) {} }
+};
+function flLoad(text, today) {
+  const lists = flEmpty(today); let cur = 'vat.book', reg = flRegNew();
+  try { const o = JSON.parse(text || 'null'); if (o && o.lists) { Object.keys(lists).forEach((k) => { if (o.lists[k]) lists[k] = flClean(flSplit(k)[0], o.lists[k], today); }); if (lists[o.cur]) cur = o.cur; reg = flRegClean(o.reg); } } catch (e) {}
+  return { lists, cur, reg };
+}
+const flHas = (L) => L.rows.some((r) => !flBlank(r));
+// 예시(가짜 거래처)
+function flSample(today) {
+  const L = flEmpty(today), d = (n) => flAdd(today, -n), full = (n) => ({ req: d(n + 3), col: d(n + 2), inp: d(n + 1), ret: d(n), apv: d(n), snd: d(n), pay: d(n) });
+  const put = (k, rows) => { L[k].who = '김야근'; L[k].rows = rows.map(([name, rep, kind, st, note]) => flRow({ name, rep, kind, st, note: note || '' })); };
+  put('vat.book', [['가상상사', '홍길동', '법인', full(0)], ['견본산업(주)', '이견본', '법인', { req: d(4), col: d(3), inp: d(1), ret: today }, '결재 대기'], ['예시물산', '박예시', '개인(일반)', { req: d(4), col: d(2) }, '카드 매입 자료 일부 누락'], ['모의식품', '최모의', '개인(일반)', { req: d(1) }], ['연습기계(주)', '정연습', '법인', {}, '통장 요청 보류']]);
+  put('vat.agent', [['샘플카페', '강샘플', '개인(일반)', { req: d(2), col: d(1), inp: 'na' }], ['테스트문구', '윤테스트', '개인(간이)', {}]]);
+  put('wht.book', [['가상상사', '홍길동', '매월', { req: d(2), col: 'na' }], ['모의식품', '최모의', '반기', {}]]);
+  put('inc.agent', [['샘플카페', '강샘플', '일반', {}], ['견본의원', '오견본', '성실신고', {}]]);
+  const reg = flRegNew(); let lists = L;
+  FL_SIDES.forEach((s) => { reg[s.id] = flCollect(L, s.id, []).map((c) => (c.vat ? c : { ...c, vat: '면세(개인)' })); lists = flSync(lists, s.id, reg[s.id]).lists; });
+  return { lists, reg };
+}
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const save = flStore.get(FL_OFF) !== '1', s = flLoad(save ? flStore.get(FL_KEY) : '', flToday());
+    this.hist = [];
+    this.state = { ...s, save, bad: false, at: '', filter: 'all', sort: 'in', q: '', fAt: 'top', msg: '', fmsg: '', ask: null, view: 'list', rq: '', regOpen: false, regPaste: '', inOpen: false, stOpen: false, paste: '', from: '' };
+    try {
+      // 같은 브라우저의 다른 창에서 고치면 그 내용을 따라갑니다(서로 덮어쓰지 않게)
+      window.addEventListener('storage', (e) => { if (e.key === FL_KEY && this.state.save) { this.hist = []; const n = flLoad(e.newValue, flToday()); this.setState({ lists: n.lists, reg: n.reg, msg: '다른 창에서 고친 내용을 반영했습니다.' }); } });
+      // 자정을 넘겨 켜 두어도 D-DAY가 맞게
+      setInterval(() => { const t = flToday(); if (t !== this.day) this.setState({}); }, 60000);
+    } catch (e) {}
+  }
+  write(lists, cur, save, reg) {
+    if (!save) return {};
+    const ok = flStore.set(FL_KEY, JSON.stringify({ v: 1, cur, lists, reg: reg || this.state.reg })), t = new Date();
+    return { bad: !ok, at: ok ? flP2(t.getHours()) + ':' + flP2(t.getMinutes()) : this.state.at };
+  }
+  // tag가 같은 연속 입력(글자 치기)은 되돌리기 한 번으로 묶습니다
+  commit(lists, extra, tag) {
+    const S = this.state;
+    if (!tag || tag !== this.tag) { this.hist.push({ lists: S.lists, reg: S.reg }); if (this.hist.length > 50) this.hist.shift(); }
+    this.tag = tag || '';
+    this.setState({ lists, ask: null, msg: '', fmsg: '', ...this.write(lists, (extra && extra.cur) || S.cur, S.save, extra && extra.reg), ...(extra || {}) });
+  }
+  upd(fn, tag, extra) { const S = this.state; this.commit({ ...S.lists, [S.cur]: fn(S.lists[S.cur]) }, extra, tag); }
+  row(id, p, tag) { this.upd((L) => ({ ...L, rows: L.rows.map((r) => (r.id === id ? { ...r, ...p } : r)) }), tag); }
+  // 등록 거래처 고치기 → 그 업무의 세목별 목록에 바로 반영. typing이면 이미 이어진 줄의 글자만 고침
+  setReg(fn, tag, msg) {
+    const S = this.state, side = flSplit(S.cur)[1], reg = { ...S.reg, [side]: fn(S.reg[side]) }, x = flSync(S.lists, side, reg[side], !!tag);
+    this.commit(x.lists, { reg, ...(msg ? { msg: msg(x) } : {}) }, tag);
+  }
+  client(id, p, tag, msg) { this.setReg((cs) => cs.map((c) => (c.id === id ? { ...c, ...p } : c)), tag, msg); }
+  go(cur, view) { this.tag = ''; this.setState({ view: view || 'list', rq: '', cur, ask: null, msg: '', from: '', q: '', filter: 'all', ...this.write(this.state.lists, cur, this.state.save) }); }
+  undo() { const l = this.hist.pop(); if (!l) return; this.tag = ''; this.setState({ ...l, ask: null, fmsg: '', msg: '한 단계 되돌렸습니다.', ...this.write(l.lists, this.state.cur, this.state.save, l.reg) }); }
+  async download(kind, all) {
+    const S = this.state, today = flToday(), fAt = all ? 'top' : 'one', keys = !all ? [S.cur] : Object.keys(S.lists).filter((k) => flHas(S.lists[k]));
+    const reg = all && flRegHas(S.reg) ? S.reg : null;
+    if (!reg && !keys.some((k) => flHas(S.lists[k]))) { this.setState({ fAt, fmsg: '내려받을 거래처가 없습니다. 거래처를 먼저 넣으세요.' }); return; }
+    const lists = {}; keys.forEach((k) => { lists[k] = { ...S.lists[k], rows: S.lists[k].rows.filter((r) => !flBlank(r)) }; });
+    const [t, s] = flSplit(keys[0] || S.cur), fname = (keys.length === 1 && !all ? safeName(flTitle(t, s, lists[keys[0]].per)).replace(/ /g, '_') : '신고리스트_전체') + '_' + today.replace(/-/g, '') + '.' + kind;
+    this.setState({ fAt, fmsg: '파일을 만들고 있습니다.' });
+    try {
+      const how = await saveFile(fname, kind === 'pdf' ? await flPdf(lists, today, reg) : flBook(lists, today, reg));
+      this.setState({ fmsg: (how === 'browser' ? fname + ' 을(를) 내려받았습니다. 다운로드 폴더를 확인하세요.' : fname + ' 내려받기를 요청했습니다. 저장 확인 창이 뜨면 [Save file]을 눌러 주세요.') + ' 담은 목록 ' + keys.length + '개' + (reg ? ' · 등록 거래처' : '') + '.' });
+    } catch (e) {
+      const c = e && e.code;
+      this.setState({ fmsg: c === 'unavailable' ? '이 화면에서는 내려받을 수 없습니다. Claude 공유 링크는 Claude에 로그인한 사람만 내려받을 수 있습니다.' : c === 'declined' ? '내려받기를 취소했습니다.' : c === 'rate_limited' ? '이미 열린 저장 확인 창이 있습니다. 잠시 뒤 다시 눌러 주세요.' : '파일을 만들지 못했습니다' + (e && e.message ? ': ' + e.message : '.') });
+    }
+  }
+  async upload(e) {
+    const f = e.target.files && e.target.files[0]; try { e.target.value = ''; } catch (_) {}
+    if (!f) return;
+    let r; try { r = await flRead(f, this.state.cur, this.state.lists[this.state.cur], flToday()); } catch (x) { r = { err: '파일을 읽지 못했습니다.' }; }
+    if (r.err) { this.setState({ fAt: 'top', fmsg: f.name + ': ' + r.err }); return; }
+    const ks = Object.keys(r.lists), S = this.state, over = ks.filter((k) => flHas(S.lists[k])).length, n = ks.reduce((a, k) => a + r.lists[k].rows.length, 0);
+    const name = (k) => { const [t, s] = flSplit(k); return flTax(t).name + ' ' + flSide(s).name; };
+    // 줄이 가리키는 등록 거래처가 이 화면에 없으면(다른 PC에서 받은 목록 등) 직접 넣은 줄로 바꾼 뒤, 등록 거래처와 다시 맞춤
+    const reg = r.reg || S.reg, live = {}; FL_SIDES.forEach((d) => reg[d.id].forEach((c) => { live[c.id] = 1; }));
+    let next = { ...S.lists, ...r.lists }; Object.keys(next).forEach((k) => { if (!!r.lists[k] !== !!r.reg) next[k] = { ...next[k], rows: next[k].rows.map((x) => (x.cid && !live[x.cid] ? { ...x, cid: '' } : x)) }; });
+    FL_SIDES.forEach((d) => { next = flSync(next, d.id, reg[d.id]).lists; });
+    this.commit(next, { reg, view: ks.length ? 'list' : 'reg', cur: r.lists[S.cur] || !ks.length ? S.cur : ks[0], q: '', filter: 'all', fAt: 'top', fmsg: f.name + ' 을(를) 열었습니다: ' + (ks.length ? ks.map(name).join(', ') + ' · 거래처 ' + n + '곳.' : '') + (r.reg ? ' 등록 거래처 ' + (reg.book.length + reg.agent.length) + '곳.' : '') + (r.xl ? ' 신고 기간과 기한은 화면에서 확인하세요.' : '') + (r.memo ? ' 날짜가 아닌 글자 ' + r.memo + '칸은 미완료로 두고 비고에 옮겼습니다.' : '') + (over ? ' 원래 있던 목록 ' + over + '개를 바꿨습니다. 잘못 올렸으면 아래의 되돌리기를 누르세요.' : '') });
+  }
+  renderVals() {
+    const S = this.state, today = this.day = flToday(), L = S.lists[S.cur], [tax, side] = flSplit(S.cur), T = flTax(tax), sum = flSum(tax, L, today), stages = flStages(L);
+    const day = flReal(S.stamp) ? S.stamp : today, K = T.kinds;
+    const sums = {}; Object.keys(S.lists).forEach((k) => { sums[k] = flSum(flSplit(k)[0], S.lists[k], today); });
+    const R = S.view === 'reg', cs = S.reg[side], nReg = (d) => S.reg[d].filter((c) => c.name.trim() && !c.end).length;
+    const tabs = [{ name: '거래처 등록', on: R ? 'true' : 'false', sub: '등록 ' + (nReg('book') + nReg('agent')) + '곳', pick: () => this.go(S.cur, 'reg') }].concat(FL_TAX.map((t) => { const a = sums[t.id + '.book'], b = sums[t.id + '.agent'], n = a.unsent + b.unsent, nx = [a.next, b.next].filter(Boolean).map((x) => x.legal).sort()[0]; return { name: t.name, on: !R && t.id === tax ? 'true' : 'false', sub: a.total + b.total === 0 ? '거래처 없음' : n ? '전송 남음 ' + n + ' · ' + flDday(nx, today).replace('-', '\u2011') : '모두 전송', pick: () => this.go(t.id + '.' + side) }; }));
+    const sides = FL_SIDES.map((s) => { const k = tax + '.' + s.id, x = sums[k]; return { name: s.name, on: s.id === side ? 'true' : 'false', sub: R ? '등록 ' + nReg(s.id) + '곳' : flPerName(tax, S.lists[k].per) + ' · 거래처 ' + x.total + ' · 전송 남음 ' + x.unsent, pick: () => this.go(k, S.view) }; });
+    const cls = (iso) => { const n = flDiff(iso, today); return n < 0 ? 'over' : n <= 3 ? 'soon' : 'ok'; };
+    const setOv = (k, v) => this.upd((l) => ({ ...l, ov: { ...l.ov, [k]: v } }), 'ov' + k);
+    const DK = flDueKinds(tax), dues = DK.map((k) => {
+      const d = flDates(tax, L, k), o = L.ov || {}, name = DK.length > 1 ? k : '신고 기한'; if (!d) return { name, has: false, none: true };
+      const ov = ('L' + k) in o || ('I' + k) in o;
+      return { name, has: true, none: false, ov, legal: ('L' + k) in o ? o['L' + k] : d.legal, inner: ('I' + k) in o ? o['I' + k] : d.inner, legalD: flDday(d.legal, today), innerD: flDday(d.inner, today), legalCls: cls(d.legal), innerCls: cls(d.inner),
+        hint: d.inner > d.legal ? '내부마감일이 법정기한보다 늦습니다.' : ('L' + k) in o && d.legal !== d.auto.iso ? '직접 고친 법정기한입니다(자동 계산 ' + d.auto.iso + ').' : flWeek(d.legal) + '요일' + (d.auto.moved ? ' · 원래 ' + d.auto.raw.slice(5).replace('-', '.') + '(' + flWeek(d.auto.raw) + ')이 쉬는 날이라 미뤄짐' : '') + (d.auto.table ? '' : ' · 이 해의 공휴일은 직접 확인하세요'),
+        onLegal: (e) => setOv('L' + k, e.target.value), onInner: (e) => setOv('I' + k, e.target.value),
+        reset: () => this.upd((l) => { const n = { ...l.ov }; delete n['L' + k]; delete n['I' + k]; return { ...l, ov: n }; }) };
+    });
+    const setPer = (p) => { if (flPerOk(tax, p)) this.upd((l) => ({ ...l, per: p, ov: {}, rows: l.rows.map((r) => (r.inc ? { ...r, inc: '' } : r)) })); };
+    const alerts = []; if (sum.late) alerts.push('법정기한이 지났는데 전송하지 않은 거래처가 ' + sum.late + '곳 있습니다.'); if (sum.innerLate) alerts.push('내부마감일이 지난 거래처가 ' + sum.innerLate + '곳 있습니다.'); if (sum.noName) alerts.push('상호가 없는 줄 ' + sum.noName + '개는 개수에서 뺐습니다.');
+    const q = S.q.replace(/\s+/g, '');
+    let view = L.rows.map((r, i) => ({ r, i, n: flRowInfo(tax, L, r, today) })).filter(({ r, n }) => (S.filter === 'all' || !r.name.trim() || (!n.off && (S.filter === 'todo' ? !n.sent : !n.done))) && (!q || (r.name + r.rep + r.note).replace(/\s+/g, '').indexOf(q) >= 0));
+    if (S.sort === 'name') view.sort((a, b) => a.r.name.localeCompare(b.r.name, 'ko') || a.i - b.i);
+    if (S.sort === 'due') { const w = (x) => (x.n.off ? '9' : x.n.sent ? '8' : '0' + x.n.d.legal); view.sort((a, b) => (w(a) < w(b) ? -1 : w(a) > w(b) ? 1 : a.i - b.i)); }
+    const rows = view.map(({ r, i, n }) => ({
+      no: i + 1, cls: n.off ? 'off' : n.late ? 'late' : n.innerLate ? 'inl' : '', tag: n.off ? (r.inc === 'n' ? '제외' : '신고 없음') : n.late ? '기한 지남' : n.innerLate ? '내부 지남' : '', why: r.inc === 'n' ? '이번 신고에서 제외했습니다' : n.off ? '이번 기간에는 신고가 없는 구분입니다' : '', reg: !!r.cid, incls: r.cid ? 'rd' : 'in',
+      incT: n.off ? '제외' : '포함', incN: n.off ? '포함' : '제외', incC: n.off ? 'ex' : 'inc', /* 글자는 지금 상태 */ onInc: () => { const due = !!flDates(tax, L, r.kind); this.row(r.id, { inc: n.off ? (due ? '' : 'y') : due ? 'n' : '' }); },
+      name: r.name, rep: r.rep, note: r.note, kind: flKind(tax, r.kind),
+      onName: (e) => this.row(r.id, { name: e.target.value.slice(0, 60) }, 'n' + r.id), onRep: (e) => this.row(r.id, { rep: e.target.value.slice(0, 30) }, 'p' + r.id), onNote: (e) => this.row(r.id, { note: e.target.value.slice(0, 200) }, 'm' + r.id), onKind: (e) => this.row(r.id, { kind: e.target.value }),
+      st: stages.map((s) => { const v = r.st[s.id] || ''; return { name: s.name, t: flStText(v), cls: v === 'na' ? 'n' : v || !r.name.trim() || n.off ? '' : 'y', say: v === 'na' ? '해당없음' : v ? v + ' 완료' : '미완료', hit: () => this.row(r.id, { st: { ...r.st, [s.id]: flCycle(r.st[s.id], day) } }) }; }),
+      del: () => { const c = cs.find((x) => x.id === r.cid); this.upd((l) => ({ ...l, rows: l.rows.filter((x) => x.id !== r.id) }), '', { msg: (r.name.trim() || '빈 줄') + '을(를) 지웠습니다. ' + (c ? '이 세목으로 다시 보내려면 거래처 등록의 [보내는 곳]에서 켜세요.' : '잘못 지웠으면 되돌리기를 누르세요.'), ...(c ? { reg: { ...S.reg, [side]: cs.map((x) => (x === c ? { ...c, no: { ...c.no, [tax]: true } } : x)) } } : {}) }); }
+    }));
+    // 거래처 등록 화면
+    const tname = (id) => flTax(id).name, keptMsg = (x, id) => { const k = x.kept.filter((y) => y.cid === id).map((y) => tname(y.tax)); return k.length ? ' 진행 기록이 있는 ' + k.join(' · ') + ' 목록에는 이번 신고까지 남겨 두었습니다.' : ''; };
+    const rq = S.rq.replace(/\s+/g, ''), regRows = !R ? [] : cs.map((c, i) => ({ c, i })).filter(({ c }) => !rq || !c.name.trim() || (c.name + c.rep).replace(/\s+/g, '').indexOf(rq) >= 0).map(({ c, i }) => {
+      const nm = c.name.trim() || '이름 없는 거래처', set = (p) => { const n = { ...c, ...p }, to = FL_TAX.filter((t) => flWant(n, t.id) !== null).map((t) => t.name); this.client(c.id, p, '', (x) => (!n.vat ? '' : nm + ': ' + (to.length ? to.join(' · ') + ' 목록에 반영했습니다.' : '보내는 목록이 없습니다.') + keptMsg(x, c.id))); };
+      return { no: i + 1, name: c.name, rep: c.rep, vat: c.vat, wht: c.wht, it: c.it, end: c.end, noName: !c.name.trim(), ask: c.name.trim() ? '고르세요' : '상호 먼저', cls: c.end ? 'off' : '',
+        onName: (e) => this.client(c.id, { name: e.target.value.slice(0, 60) }, 'rn' + c.id), onRep: (e) => this.client(c.id, { rep: e.target.value.slice(0, 30) }, 'rr' + c.id),
+        onVat: (e) => set({ vat: e.target.value }), onWht: (e) => set({ wht: e.target.value }), onIt: (e) => set({ it: e.target.value }),
+        to: FL_TAX.filter((t) => flFit(c, t.id) !== null).map((t) => ({ name: t.name, on: c.no[t.id] ? 'false' : 'true', hit: () => { const no = { ...c.no }; if (no[t.id]) delete no[t.id]; else no[t.id] = true; set({ no }); } })),
+        onEnd: (e) => { const end = e.target.checked; this.client(c.id, { end }, '', () => nm + (end ? ': 거래종료로 표시했습니다. 지금 목록에는 남고 다음 신고부터 빠집니다. 이번 신고도 하지 않으면 그 목록의 이번 신고 칸을 \'제외\'로 바꾸세요.' : ': 거래종료를 풀었습니다.')); },
+        del: () => this.setReg((a) => a.filter((x) => x.id !== c.id), '', (x) => nm + '을(를) 등록에서 지웠습니다.' + keptMsg(x, c.id) + ' 잘못 지웠으면 되돌리기를 누르세요.') };
+    });
+    const needN = cs.filter((c) => c.name.trim() && !c.vat).length, coll = R ? flCollect(S.lists, side, cs) : [];
+    const regIn = (items, extra, tail) => {
+      const seen = {}; cs.forEach((c) => { seen[flKey(c)] = 1; }); const add = items.filter((c) => { const k = flKey(c); if (seen[k]) return false; seen[k] = 1; return true; }), blank = add.filter((c) => !c.vat).length;
+      const list = cs.filter((c) => c.name.trim() || c.rep.trim()).concat(add), x = flSync(S.lists, side, list);
+      this.commit(x.lists, { ...extra, reg: { ...S.reg, [side]: list }, msg: '거래처 ' + add.length + '곳을 등록했습니다.' + (items.length > add.length ? ' 이미 등록한 ' + (items.length - add.length) + '곳은 건너뛰었습니다.' : '') + (blank ? ' 부가세 구분을 골라야 할 곳이 ' + blank + '곳 있습니다.' : '') + (tail || '') });
+    };
+    const vq = +L.per.slice(5), tips = tax === 'vat' && vq % 2 ? ['예정고지를 받아 예정신고를 하지 않는 법인은 이번 신고 칸을 눌러 \'제외\'로 바꾸고 비고에 적으세요. 예정신고를 하는 개인은 \'포함\'으로 바꾸세요.'] : tax === 'vat' && vq === 2 ? ['7월에 신고하지 않는 간이과세자는 이번 신고 칸을 눌러 \'제외\'로 바꾸세요. 1월 ~ 6월에 세금계산서를 발급한 간이과세자는 신고 대상입니다.'] : ['이번 신고 칸은 누를 때마다 \'포함\'과 \'제외\'가 바뀝니다. \'제외\'로 둔 거래처는 개수와 진행률에서 빠지고, 다음 신고 때 다시 들어옵니다.'];
+    if (L.rows.some((r) => r.cid)) tips.push('흰 칸의 상호 · 대표자 · 구분은 거래처 등록에서 고칩니다.');
+    const any = flRegHas(S.reg) || Object.keys(S.lists).some((k) => flHas(S.lists[k])), others = Object.keys(S.lists).filter((k) => k !== S.cur && S.lists[k].rows.some((r) => r.name.trim())).map((k) => { const [t, s] = flSplit(k); return { v: k, t: flTax(t).name + ' ' + flSide(s).name + ' (' + S.lists[k].rows.filter((r) => r.name.trim()).length + ')' }; });
+    const ask = (msg, label, run) => () => this.setState({ ask: { msg, label, run }, msg: '' });
+    const addItems = (items, extra) => { const x = flAddRows(L, items); this.commit({ ...S.lists, [S.cur]: x.list }, { ...extra, msg: '거래처 ' + x.added + '곳을 넣었습니다.' + (x.dup ? ' 이미 있는 ' + x.dup + '곳은 건너뛰었습니다.' : '') }); };
+    const colw = ['50px', 'minmax(150px,1.3fr)', '80px'].concat(K ? ['106px'] : [], stages.map(() => '68px'), ['minmax(150px,1.4fr)', '50px', '40px']);
+    const y0 = +today.slice(0, 4), py = L.per.slice(0, 4), years = []; for (let y = Math.min(y0 - 3, +py); y <= Math.max(y0 + 1, +py); y++) years.push({ v: String(y), t: y + '년' });
+    const nextName = flPerName(tax, flStep(tax, L.per, 1));
+    return {
+      saveOn: S.save, onSave: (e) => { const on = e.target.checked; if (on) { flStore.del(FL_OFF); this.setState({ save: true, ...this.write(S.lists, S.cur, true) }); } else { flStore.del(FL_KEY); flStore.set(FL_OFF, '1'); this.setState({ save: false, bad: false, at: '' }); } },
+      saveCls: S.save && !S.bad ? 'info' : 'warn',
+      saveMsg: !S.save ? '저장하지 않습니다. 창을 닫으면 사라지니 끝낼 때 PDF나 엑셀로 내려받으세요.' : S.bad ? '이 화면에서는 브라우저 저장이 막혀 있습니다. 창을 닫기 전에 PDF나 엑셀로 내려받으세요.' : (S.at ? S.at + ' 저장됨. ' : '') + '거래처 정보는 서버로 보내지 않고 이 PC의 이 브라우저에만 남습니다. 같이 쓰는 PC라면 저장을 끄세요.',
+      isReg: R, isList: !R, regSide: flSide(side).name, regRows, regNone: R && !regRows.length, regNoneMsg: cs.length ? '조건에 맞는 거래처가 없습니다.' : '아직 등록한 거래처가 없습니다. 한 곳씩 등록하거나 엑셀에서 붙여넣으세요.', regSum: '총 ' + nReg(side) + '곳' + (cs.some((c) => c.end) ? ' · 거래종료 ' + cs.filter((c) => c.end).length + '곳' : ''),
+      rcols: '58px minmax(170px,1.3fr) 100px 122px 84px 104px minmax(250px,1.5fr) 72px 44px', rvat: FL_RVAT.map((v) => ({ v })), rwht: FL_RWHT.map((v) => ({ v })), rit: FL_RIT.map((v) => ({ v })),
+      needD: needN ? 'block' : 'none', need: '부가세 구분을 고르지 않은 거래처 ' + needN + '곳은 아직 어느 목록에도 들어가지 않았습니다.', rq: S.rq, onRq: (e) => this.setState({ rq: e.target.value }),
+      regAdd: () => this.setReg((a) => a.concat([flClient()])), regOpen: S.regOpen, toggleReg: () => this.setState({ regOpen: !S.regOpen }), regPaste: S.regPaste, onRegPaste: (e) => this.setState({ regPaste: e.target.value }),
+      addRegPaste: () => { const it = flRegPaste(S.regPaste); if (!it.length) { this.setState({ msg: '붙여넣은 거래처가 없습니다.' }); return; } regIn(it, { regPaste: '' }); },
+      canCollect: coll.length > 0, collectN: coll.length, regCollect: () => regIn(coll, {}, ' 지금 들어 있는 목록에만 이었습니다. 다른 세목도 맡으면 원천세 칸과 [보내는 곳]을 고치세요.'), tip: tips.join(' '),
+      tabs, sides, title: flTitle(tax, side, L.per), perLabel: T.perLabel, isMonth: T.per === 'month', isVat: T.per === 'vat', isYear: T.per === 'year', perY: py, perN: L.per.slice(5), years, months: Array.from({ length: 12 }, (_, i) => ({ v: flP2(i + 1), t: (i + 1) + '월' })),
+      onPerY: (e) => setPer(e.target.value + L.per.slice(4)), onPerN: (e) => setPer(py + '-' + e.target.value),
+      who: L.who, onWho: (e) => { const v = e.target.value.slice(0, 30); this.upd((l) => ({ ...l, who: v }), 'who'); },
+      rates: stages.filter((g) => FL_RATE.indexOf(g.id) >= 0).map((g) => { const r = flRate(sum, g.id); return { id: g.id, name: g.name, pct: r.total ? r.pct + '%' : '-', now: r.pct, w: r.pct + '%', cnt: r.total + '건 중 ' + r.done + '건' }; }),
+      dues, law: T.law, hasAlert: alerts.length > 0, alert: alerts.join(' '),
+      noUndo: !this.hist.length, undo: () => this.undo(),
+      askNext: ask(nextName + '(으)로 넘어갑니다. 거래처 · 구분 · 비고는 남기고 진행 상황과 제외 표시는 비웁니다. 거래종료한 거래처는 빠집니다. 지금 기록을 남기려면 먼저 PDF나 엑셀로 내려받으세요.', '다음 신고 시작', () => this.upd((l) => flNext(tax, l, cs), '', { msg: nextName + ' 목록을 시작했습니다.' })),
+      askClear: ask(flTax(tax).name + ' ' + flSide(side).name + ' 목록에서 직접 넣은 거래처는 지우고, 등록한 거래처는 진행 상황만 비웁니다.', '이 목록 비우기', () => this.upd((l) => ({ ...l, rows: l.rows.filter((r) => cs.some((c) => c.id === r.cid && flWant(c, tax) !== null)).map((r) => ({ ...r, st: {}, inc: '' })) }), '', { msg: '목록을 비웠습니다.' })),
+      askWipe: ask('등록 거래처와 다섯 세목의 기장 · 신고대리 목록을 모두 지우고, 이 브라우저에 저장한 것도 지웁니다. 되돌릴 수 없습니다.', '모두 지우기', () => { flStore.del(FL_KEY); this.hist = []; this.tag = ''; this.setState({ lists: flEmpty(today), reg: flRegNew(), ask: null, at: '', fmsg: '', msg: '모든 목록과 저장된 자료를 지웠습니다.' }); }),
+      hasAsk: !!S.ask, ask: S.ask ? S.ask.msg : '', askLabel: S.ask ? S.ask.label : '', askYes: () => S.ask && S.ask.run(), askNo: () => this.setState({ ask: null }),
+      hasMsg: !!S.msg, msg: S.msg,
+      sum: '총 ' + sum.total + '건 · ' + flStName(L, 'snd') + ' ' + sum.sent + '건 · ' + flStName(L, 'snd') + ' 남음 ' + sum.unsent + '건 · 오늘 작성한 ' + flStName(L, 'ret') + ' ' + sum.todayRet + '건' + (sum.off ? ' · 이번 신고 없음 ' + sum.off + '건' : ''),
+      filter: S.filter, onFilter: (e) => this.setState({ filter: e.target.value }), sort: S.sort, onSort: (e) => this.setState({ sort: e.target.value }), q: S.q, onQ: (e) => this.setState({ q: e.target.value }),
+      stamp: S.stamp == null ? today : S.stamp, onStamp: (e) => this.setState({ stamp: e.target.value === today ? null : e.target.value }),
+      minW: 50 + 170 + 80 + (K ? 106 : 0) + stages.length * 68 + 170 + 50 + 40, cols: colw.join(' '), hasKind: !!K, kinds: (K || []).map((v) => ({ v })), heads: stages.map((s) => ({ id: s.id, name: s.name, left: sum.left[s.id] })), rows,
+      none: !rows.length, noneMsg: L.rows.length ? '조건에 맞는 거래처가 없습니다.' : '아직 거래처가 없습니다. 한 곳씩 추가하거나 엑셀에서 복사해 한꺼번에 넣으세요.',
+      addRow: () => this.upd((l) => ({ ...l, rows: l.rows.concat([flRow()]) }), '', { filter: 'all', q: '', sort: 'in' }),
+      inOpen: S.inOpen, toggleIn: () => this.setState({ inOpen: !S.inOpen }), stOpen: S.stOpen, toggleSt: () => this.setState({ stOpen: !S.stOpen }),
+      paste: S.paste, onPaste: (e) => this.setState({ paste: e.target.value }), addPaste: () => { const it = flPaste(S.paste); if (!it.length) { this.setState({ msg: '붙여넣은 거래처가 없습니다.' }); return; } addItems(it, { paste: '' }); },
+      hasOther: others.length > 0, others, from: S.from, onFrom: (e) => this.setState({ from: e.target.value }), addFrom: () => { if (!S.lists[S.from]) { this.setState({ msg: '가져올 목록을 먼저 고르세요.' }); return; } addItems(S.lists[S.from].rows.filter((r) => r.name.trim()).map((r) => ({ name: r.name, rep: r.rep, note: '' })), {}); },
+      stFull: (L.xs || []).length >= FL_XMAX,
+      addStage: () => this.upd(flStAdd, '', { msg: '단계를 맨 뒤에 넣었습니다. 이름을 적고 ◀로 자리를 옮기세요.' }),
+      allNames: () => { const lists = {}, no = []; Object.keys(S.lists).forEach((k) => { const x = k === S.cur ? L : flStCopy(L, S.lists[k]), [t, d] = flSplit(k); lists[k] = x || S.lists[k]; if (!x) no.push(flTax(t).name + ' ' + flSide(d).name); }); this.commit(lists, { msg: no.length ? '추가한 단계가 ' + FL_XMAX + '개를 넘게 되어 ' + no.join(', ') + '에는 넣지 못했습니다. 나머지 목록에는 넣었습니다.' : '단계 이름 · 추가 · 순서를 모든 세목의 기장 · 신고대리 목록에 넣었습니다.' }); },
+      resetNames: () => this.upd((l) => { const names = {}; (l.xs || []).forEach((s) => { if ((l.names || {})[s.id]) names[s.id] = l.names[s.id]; }); return { ...l, names }; }),
+      stSet: flAll(L).map((s, i, a) => ({ base: s.base, x: s.x, first: i === 0, last: i === a.length - 1, up: () => this.upd((l) => flStMove(l, s.id, -1)), down: () => this.upd((l) => flStMove(l, s.id, 1)), del: () => this.upd((l) => flStDel(l, s.id), '', { msg: s.name + ' 단계를 지웠습니다. 잘못 지웠으면 되돌리기를 누르세요.' }), val: (L.names || {})[s.id] || '', ren: (e) => { const v = e.target.value.slice(0, FL_NMAX); this.upd((l) => ({ ...l, names: { ...(l.names || {}), [s.id]: v } }), 'nm' + s.id); }, on: s.id === 'snd' || L.hide.indexOf(s.id) < 0, lock: s.id === 'snd', hit: () => this.upd((l) => ({ ...l, hide: l.hide.indexOf(s.id) >= 0 ? l.hide.filter((x) => x !== s.id) : l.hide.concat([s.id]) })) })),
+      canSample: !any, sample: () => { const x = flSample(today); this.commit(x.lists, { reg: x.reg, cur: 'vat.book', msg: '가짜 거래처로 만든 예시입니다. 다 보셨으면 아래 [모든 목록 지우기]를 누르세요.' }); },
+      dlPdf: () => this.download('pdf'), dlXlsx: () => this.download('xlsx'), dlPdfAll: () => this.download('pdf', true), dlXlsxAll: () => this.download('xlsx', true), onFile: (e) => this.upload(e), hasFmsg: !!S.fmsg && S.fAt !== 'one', hasFmsg1: !!S.fmsg && S.fAt === 'one', fmsg: S.fmsg
+    };
+  }
+}
+
+</script>
+<script>DCStart(Component, {});</script>
+</body>
+</html>
