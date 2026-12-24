@@ -651,7 +651,7 @@ function buildBook(sheets) {
       + (sh.merges.length ? `<mergeCells count="${sh.merges.length}">${sh.merges.map(([a, b, c, d]) => `<mergeCell ref="${ref(a, b)}:${ref(c, d)}"/>`).join('')}</mergeCells>` : '')
       + (sh.vals.length ? `<dataValidations count="${sh.vals.length}">${sh.vals.map((v) => `<dataValidation type="list" allowBlank="1" showErrorMessage="1" errorTitle="목록에서 고르세요" error="목록에 있는 값만 입력할 수 있습니다." sqref="${v.ref}"><formula1>"${XE(v.items.join(','))}"</formula1></dataValidation>`).join('')}</dataValidations>` : '')
       + '<printOptions horizontalCentered="1"/><pageMargins left="0.3" right="0.3" top="0.4" bottom="0.5" header="0.2" footer="0.25"/>'
-      + `<pageSetup paperSize="9" orientation="${o.portrait ? 'portrait' : 'landscape'}" fitToWidth="1" fitToHeight="0"/>`
+      + `<pageSetup paperSize="9" orientation="${o.portrait ? 'portrait' : 'landscape'}" fitToWidth="1" fitToHeight="${o.onePage ? 1 : 0}"/>`
       + `<headerFooter><oddFooter>${XE('&L&8야근의 서식저장소 · ' + (o.footer || '상시근로자 수 계산기') + ' (BETA)&R&8&P / &N')}</oddFooter></headerFooter>`
       + (sh.breaks.length ? `<rowBreaks count="${sh.breaks.length}" manualBreakCount="${sh.breaks.length}">${sh.breaks.map((r) => `<brk id="${r}" max="16383" man="1"/>`).join('')}</rowBreaks>` : '')
       + '</worksheet>';

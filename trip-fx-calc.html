@@ -66,6 +66,7 @@
 body{margin:0;background:#F6F4EF;word-break:keep-all}
 a{color:#1B2230}a:hover{color:#9A5512}
 button,select,input,textarea{font-family:inherit}
+.inp.au{background:#DDEBF7}
 .inp{box-sizing:border-box;width:100%;height:34px;padding:0 6px;border:1px solid #C9C2B4;border-radius:6px;background:#FFFFCC;color:#1B2230;font-size:13px}
 .num{text-align:right;font-variant-numeric:tabular-nums}
 .card{min-width:0;background:#FFFFFF;border:1px solid #E3DED3;border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
@@ -122,7 +123,8 @@ button,select,input,textarea{font-family:inherit}
 
 <div style="max-width: 1400px; margin: 0 auto; padding: 24px 32px 0; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between">
   <p style="margin: 0; padding: 8px 16px; border: 1px solid #C9C2B4; border-radius: 10px; background: #FFFFCC; font-size: 14px; font-weight: 700">노란 칸에 입력하세요</p>
-  <p style="margin: 0; padding: 8px 16px; border-radius: 10px; background: #FBEBD3; color: #5B3A0C; font-size: 14px; font-weight: 700">참고용 · 입력 정보는 서버로 보내지 않고 이 브라우저 안에서만 계산합니다</p>
+  <p data-blue style="margin: 0; padding: 8px 16px; border: 1px solid #C9C2B4; border-radius: 10px; background: #DDEBF7; font-size: 14px; font-weight: 700">파란 칸은 자동으로 채워지고 고칠 수 있습니다</p>
+  <p style="margin: 0 0 0 auto; padding: 8px 16px; border-radius: 10px; background: #FBEBD3; color: #5B3A0C; font-size: 14px; font-weight: 700">참고용 · 입력 정보는 서버로 보내지 않고 이 브라우저 안에서만 계산합니다</p>
 </div>
 
 <sc-if value="{{dlNoSave}}" hint-placeholder-val="{{false}}">
@@ -268,12 +270,12 @@ button,select,input,textarea{font-family:inherit}
 
   <section class="card" aria-labelledby="tf-h2">
     <h2 id="tf-h2">3. 통화별 합계</h2>
-    <p>통화 기호(노란 칸)는 업로드 적요에 쓰입니다.</p>
+    <p>통화 기호(파란 칸)는 자동으로 채워지고 업로드 적요에 쓰입니다. 회사 표기에 맞게 고칠 수 있습니다.</p>
     <div class="tw" role="table" aria-label="통화별 합계">
       <div class="g g-sum gh" role="row"><span role="columnheader">국가코드</span><span role="columnheader">국가(통화)</span><span role="columnheader">고시 단위</span><span role="columnheader">기호</span><span role="columnheader" class="num">외화 사용금액</span><span role="columnheader" class="num">원화환산</span></div>
       <sc-for list="{{sumV}}" as="s" hint-placeholder-count="6">
       <div class="g g-sum" role="row"><span role="cell" style="text-align: center; font-weight: 700">{{s.code}}</span><span role="cell">{{s.name}}</span><span role="cell" style="text-align: center">{{s.unit}}</span>
-        <span role="cell"><sc-if value="{{s.symEdit}}" hint-placeholder-val="{{true}}"><input class="inp" aria-label="{{s.name}} 통화 기호" value="{{s.sym}}" onChange="{{s.onSym}}" style="text-align: center"></sc-if><sc-if value="{{s.symFix}}" hint-placeholder-val="{{false}}"><span style="display: block; text-align: center">{{s.sym}}</span></sc-if></span>
+        <span role="cell"><sc-if value="{{s.symEdit}}" hint-placeholder-val="{{true}}"><input class="inp au" aria-label="{{s.name}} 통화 기호" value="{{s.sym}}" onChange="{{s.onSym}}" style="text-align: center"></sc-if><sc-if value="{{s.symFix}}" hint-placeholder-val="{{false}}"><span style="display: block; text-align: center">{{s.sym}}</span></sc-if></span>
         <span role="cell" class="num">{{s.fx}}</span><span role="cell" class="num" style="font-weight: 700">{{s.krw}}</span></div>
       </sc-for>
       <div class="g g-sum gf" role="row"><span role="cell" style="grid-column: span 5">해외출장비 합계</span><span role="cell" class="num" id="tf-sum-total">{{totalShow}}</span></div>
@@ -699,7 +701,7 @@ function buildBook(sheets) {
       + (sh.merges.length ? `<mergeCells count="${sh.merges.length}">${sh.merges.map(([a, b, c, d]) => `<mergeCell ref="${ref(a, b)}:${ref(c, d)}"/>`).join('')}</mergeCells>` : '')
       + (sh.vals.length ? `<dataValidations count="${sh.vals.length}">${sh.vals.map((v) => `<dataValidation type="list" allowBlank="1" showErrorMessage="1" errorTitle="목록에서 고르세요" error="목록에 있는 값만 입력할 수 있습니다." sqref="${v.ref}"><formula1>"${XE(v.items.join(','))}"</formula1></dataValidation>`).join('')}</dataValidations>` : '')
       + '<printOptions horizontalCentered="1"/><pageMargins left="0.3" right="0.3" top="0.4" bottom="0.5" header="0.2" footer="0.25"/>'
-      + `<pageSetup paperSize="9" orientation="${o.portrait ? 'portrait' : 'landscape'}" fitToWidth="1" fitToHeight="0"/>`
+      + `<pageSetup paperSize="9" orientation="${o.portrait ? 'portrait' : 'landscape'}" fitToWidth="1" fitToHeight="${o.onePage ? 1 : 0}"/>`
       + `<headerFooter><oddFooter>${XE('&L&8야근의 서식저장소 · ' + (o.footer || '상시근로자 수 계산기') + ' (BETA)&R&8&P / &N')}</oddFooter></headerFooter>`
       + (sh.breaks.length ? `<rowBreaks count="${sh.breaks.length}" manualBreakCount="${sh.breaks.length}">${sh.breaks.map((r) => `<brk id="${r}" max="16383" man="1"/>`).join('')}</rowBreaks>` : '')
       + '</worksheet>';

@@ -107,6 +107,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .gr .st{position:sticky;left:0;z-index:1}
 .gr .no{flex-direction:column}.no small{font-size:11px;font-weight:700}
 .gr .in{background:#FFFFCC}
+.f .au{background:#DDEBF7}
 .gr .rd{background:#FFFFFF}.rd select{appearance:none;opacity:1}.in input,.in select,.rd input,.rd select{box-sizing:border-box;width:100%;height:45px;padding:0 8px;border:0;background:transparent;color:#1B2230;font-size:14px}
 .c{width:100%;height:100%;min-height:45px;padding:0 2px;border:0;background:#FFFFFF;color:#1B2230;font-size:14px;cursor:pointer}
 .c.inc{font-weight:700}.gr .c.ex{background:#E3DED3;color:#1B2230}.c.y{background:#FFFF66}.c.n{color:#4B5563;font-size:12px}
@@ -183,9 +184,9 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
     </div>
     <div class="row">
       <label class="f">{{perLabel}}
-        <sc-if value="{{isMonth}}" hint-placeholder-val="{{false}}"><span class="row"><select id="fl-y" aria-label="{{perLabel}} 연도" value="{{perY}}" onChange="{{onPerY}}"><sc-for list="{{years}}" as="y"><option value="{{y.v}}">{{y.t}}</option></sc-for></select><select id="fl-m" aria-label="{{perLabel}} 월" value="{{perN}}" onChange="{{onPerN}}"><sc-for list="{{months}}" as="m"><option value="{{m.v}}">{{m.t}}</option></sc-for></select></span></sc-if>
-        <sc-if value="{{isVat}}" hint-placeholder-val="{{true}}"><span class="row"><select id="fl-vy" aria-label="부가세 연도" value="{{perY}}" onChange="{{onPerY}}"><sc-for list="{{years}}" as="y"><option value="{{y.v}}">{{y.t}}</option></sc-for></select><select id="fl-vq" aria-label="부가세 기" value="{{perN}}" onChange="{{onPerN}}"><option value="1">1기 예정</option><option value="2">1기 확정</option><option value="3">2기 예정</option><option value="4">2기 확정</option></select></span></sc-if>
-        <sc-if value="{{isYear}}" hint-placeholder-val="{{false}}"><select id="fl-yy" aria-label="귀속연도" value="{{perY}}" onChange="{{onPerY}}"><sc-for list="{{years}}" as="y"><option value="{{y.v}}">{{y.t}}</option></sc-for></select></sc-if>
+        <sc-if value="{{isMonth}}" hint-placeholder-val="{{false}}"><span class="row"><select id="fl-y" class="au" aria-label="{{perLabel}} 연도" value="{{perY}}" onChange="{{onPerY}}"><sc-for list="{{years}}" as="y"><option value="{{y.v}}">{{y.t}}</option></sc-for></select><select id="fl-m" class="au" aria-label="{{perLabel}} 월" value="{{perN}}" onChange="{{onPerN}}"><sc-for list="{{months}}" as="m"><option value="{{m.v}}">{{m.t}}</option></sc-for></select></span></sc-if>
+        <sc-if value="{{isVat}}" hint-placeholder-val="{{true}}"><span class="row"><select id="fl-vy" class="au" aria-label="부가세 연도" value="{{perY}}" onChange="{{onPerY}}"><sc-for list="{{years}}" as="y"><option value="{{y.v}}">{{y.t}}</option></sc-for></select><select id="fl-vq" class="au" aria-label="부가세 기" value="{{perN}}" onChange="{{onPerN}}"><option value="1">1기 예정</option><option value="2">1기 확정</option><option value="3">2기 예정</option><option value="4">2기 확정</option></select></span></sc-if>
+        <sc-if value="{{isYear}}" hint-placeholder-val="{{false}}"><select id="fl-yy" class="au" aria-label="귀속연도" value="{{perY}}" onChange="{{onPerY}}"><sc-for list="{{years}}" as="y"><option value="{{y.v}}">{{y.t}}</option></sc-for></select></sc-if>
       </label>
       <label class="f">담당<input id="fl-who" value="{{who}}" onChange="{{onWho}}" autocomplete="off" style="width: 130px"></label>
     </div>
@@ -270,7 +271,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
       <label class="f">보기<select id="fl-filter" value="{{filter}}" onChange="{{onFilter}}"><option value="all">모두</option><option value="todo">전송 안 한 거래처</option><option value="open">안 끝난 단계가 있는 거래처</option></select></label>
       <label class="f">순서<select id="fl-sort" value="{{sort}}" onChange="{{onSort}}"><option value="in">넣은 순서</option><option value="name">상호 순</option><option value="due">기한 급한 순</option></select></label>
       <label class="f">찾기<input id="fl-q" value="{{q}}" onChange="{{onQ}}" placeholder="상호 · 대표자 · 비고" autocomplete="off"></label>
-      <label class="f">완료 반영일<input aria-describedby="fl-stamph" id="fl-stamp" type="date" max="9999-12-31" data-date="iso" data-date-label="완료 반영일" value="{{stamp}}" onChange="{{onStamp}}"></label>
+      <label class="f">완료 반영일<input aria-describedby="fl-stamph" id="fl-stamp" class="au" type="date" max="9999-12-31" data-date="iso" data-date-label="완료 반영일" value="{{stamp}}" onChange="{{onStamp}}"></label>
       <span class="hint" id="fl-stamph" style="flex: 1 1 240px; align-self: center">자료수거 · 입력 등 단계 칸을 누르면 이 날짜에 완료한 것으로 적힙니다.</span>
     </div>
     <p>단계 칸을 누르면 <span class="lg y">미완료</span> → <span class="lg">완료(날짜)</span> → <span class="lg n">해당없음</span> 순서로 바뀝니다. 보류 사유는 비고에 적으세요. 비고에 적은 것은 완료로 세지 않습니다.</p>
@@ -727,7 +728,7 @@ function buildBook(sheets) {
       + (sh.merges.length ? `<mergeCells count="${sh.merges.length}">${sh.merges.map(([a, b, c, d]) => `<mergeCell ref="${ref(a, b)}:${ref(c, d)}"/>`).join('')}</mergeCells>` : '')
       + (sh.vals.length ? `<dataValidations count="${sh.vals.length}">${sh.vals.map((v) => `<dataValidation type="list" allowBlank="1" showErrorMessage="1" errorTitle="목록에서 고르세요" error="목록에 있는 값만 입력할 수 있습니다." sqref="${v.ref}"><formula1>"${XE(v.items.join(','))}"</formula1></dataValidation>`).join('')}</dataValidations>` : '')
       + '<printOptions horizontalCentered="1"/><pageMargins left="0.3" right="0.3" top="0.4" bottom="0.5" header="0.2" footer="0.25"/>'
-      + `<pageSetup paperSize="9" orientation="${o.portrait ? 'portrait' : 'landscape'}" fitToWidth="1" fitToHeight="0"/>`
+      + `<pageSetup paperSize="9" orientation="${o.portrait ? 'portrait' : 'landscape'}" fitToWidth="1" fitToHeight="${o.onePage ? 1 : 0}"/>`
       + `<headerFooter><oddFooter>${XE('&L&8야근의 서식저장소 · ' + (o.footer || '상시근로자 수 계산기') + ' (BETA)&R&8&P / &N')}</oddFooter></headerFooter>`
       + (sh.breaks.length ? `<rowBreaks count="${sh.breaks.length}" manualBreakCount="${sh.breaks.length}">${sh.breaks.map((r) => `<brk id="${r}" max="16383" man="1"/>`).join('')}</rowBreaks>` : '')
       + '</worksheet>';

@@ -75,6 +75,7 @@ html{scroll-behavior:smooth}
 .no{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;margin-right:10px;border-radius:50%;background:#1B2230;color:#F6F4EF;font-size:15px;vertical-align:2px}
 .ui{padding:1px 6px;border-radius:4px;background:#EFEAE0;color:#1B2230;font-weight:500;white-space:nowrap}
 .yl{padding:1px 6px;border-radius:4px;background:#FFFFCC;border:1px solid #C9C2B4;white-space:nowrap}
+.bl{padding:1px 6px;border-radius:4px;background:#DDEBF7;border:1px solid #C9C2B4;white-space:nowrap}
 .note{margin:0;padding:12px 14px;border-radius:8px;background:#FBEBD3;font-size:14px;line-height:1.7;color:#5B3A0C}
 .info{margin:0;padding:12px 14px;border-radius:8px;background:#EEF1F5;font-size:14px;line-height:1.7;color:#262F40}
 .tw{overflow-x:auto}
@@ -156,7 +157,8 @@ html{scroll-behavior:smooth}
     <section id="m2" class="card" aria-labelledby="m2h">
       <h2 id="m2h"><span class="no">2</span>사용 전 꼭 확인하세요</h2>
       <ul>
-        <li><b>노란 칸</b><span class="yl" style="margin-left: 6px">예</span>에만 입력합니다. 결과는 입력할 때마다 바로 다시 계산됩니다.</li>
+        <li><b>노란 칸</b><span class="yl" style="margin-left: 6px">예</span>에 입력합니다. 결과는 입력할 때마다 바로 다시 계산됩니다.</li>
+        <li><b>파란 칸</b><span class="bl" style="margin-left: 6px">예</span>은 자동으로 채우거나 계산하는 칸입니다. 올린 파일에서 가져온 금액과 자료 기간, 연결 항목, 비워 둔 남은 기간 예상 등이며 값이 다르면 직접 고칠 수 있습니다.</li>
         <li><b>입력한 내용은 저장되지 않습니다.</b> 새로고침하거나 창을 닫으면 사라집니다. 결과를 남기려면 가결산 보고서 탭의 <span class="ui">인쇄 · PDF 저장</span>을 쓰거나 엑셀 배포본에 같은 내용을 넣어 두세요.</li>
         <li><b>금액은 원 단위</b>로 넣습니다. 숫자만 넣으면 쉼표가 붙습니다.</li>
         <li><b>귀속연도를 확인하세요.</b> 2025년 · 2026년 귀속을 고를 수 있고, 법인세율은 귀속연도에 맞는 세율을 씁니다(2026년 귀속부터 구간마다 1%p 높음).</li>
@@ -190,7 +192,7 @@ html{scroll-behavior:smooth}
         <li><b>결산 자료 기간</b> — <span class="ui">자료 시작월</span>과 <span class="ui">자료 종료월(실적 마감월)</span>을 고릅니다. 올해 개업했으면 <span class="ui">사업개시일</span>, 폐업 · 해산하면 <span class="ui">사업종료일</span>을 넣어 사업 개월 수를 맞춥니다. 아래 안내 문장에 실적 개월 수와 남은 개월 수가 나옵니다.</li>
         <li><b>손익 자료 넣기</b> — <span class="ui">손익계산서 · 원가명세서 올리기</span>(3.4)와 <span class="ui">직접 입력</span> 중 고릅니다. <span class="ui">예시 불러오기</span>는 배포본 견본을, <span class="ui">손익 지우기</span>는 빈 표를 만듭니다.</li>
         <li><b>손익 표</b> — 항목마다 <b>전년(1년)</b> · <b>당기 실적</b> · <b>남은 기간 예상</b> · <b>연간 추정</b> · <b>전년 대비</b>가 있습니다. 매출은 세 줄까지 이름을 바꿔 쓸 수 있습니다.</li>
-        <li><b>남은 기간 예상</b> — 비워 두면 월할(실적 ÷ 실적 개월 수 × 남은 개월 수)로 채웁니다. 계절성이 크거나 큰 매출 · 매입이 예정돼 있으면 그 항목만 직접 넣으세요.</li>
+        <li><b>남은 기간 예상</b> — 파란 칸이며, 비워 두면 월할(실적 ÷ 실적 개월 수 × 남은 개월 수)로 채웁니다. 직접 넣으면 진한 노란색이 됩니다. 계절성이 크거나 큰 매출 · 매입이 예정돼 있으면 그 항목만 직접 넣으세요.</li>
         <li><b>재고</b> — 기초재고를 비우면 전년 기말재고를, 기말재고는 연말 예상 재고를 넣지 않으면 현재 재고를 씁니다. 기말재고액은 상품 · 제품 · 원재료 · 재공품을 합친 한 줄입니다.</li>
         <li><b>결산 전 자료의 기말재고</b> — 연도 중간에는 결산이 안 되어 기말 원재료가 '기초 + 매입' 그대로이거나 기말재공품이 기초와 같은 경우가 많습니다. 그대로 두면 쓴 재고가 원가로 넘어가지 않아 이익과 세금이 크게 나옵니다. 기말재고액의 <b>당기 실적</b> 칸을 마감월 실사 · 추정 금액(원재료 · 재공품을 고친 합계)으로 고치고, 연말 재고가 다를 것 같으면 <b>연말 예상 재고</b> 칸에 넣으세요.</li>
         <li><b>【법인세】 법인세비용</b> — 연간 칸은 2번 탭의 계산 결과(결정세액 + 농특세 + 지방소득세)가 들어가고, 전년 법인세비용은 2번 탭의 <span class="ui">전년 법인세비용</span>에 넣습니다.</li>
@@ -201,7 +203,7 @@ html{scroll-behavior:smooth}
         <li><b>읽는 파일</b> — 위하고(과목별 내보내기 .xlsx · 인쇄 화면 .xls), 세무사랑(일반 내보내기 .xls · 인쇄 화면 .xlsx)과 그 밖의 [과목 | 당기 | 전기] 모양 표입니다. 한 파일에 두 표가 시트로 함께 있어도 되고, 암호가 걸린 파일은 읽지 못합니다.</li>
         <li><b>순서</b> — ① <span class="ui">당기 실적</span> 또는 <span class="ui">전년 1년 결산</span>을 고르고 ② <span class="ui">엑셀 파일 고르기</span>로 손익계산서와 원가명세서를 하나씩 올린 뒤 ③ 읽은 계정의 연결 항목을 확인하고 ④ 표 합계 대조를 본 다음 ⑤ <span class="ui">손익 표에 반영</span>을 누릅니다.</li>
         <li><b>기간</b> — 당기 파일의 기간이 귀속연도와 같으면 자료 기간을 파일 기간으로 맞춥니다. 다르면 안내만 하니 기간을 확인하세요.</li>
-        <li><b>연결 항목</b> — 계정마다 손익 표의 어느 항목에 더할지 자동으로 골라 둡니다. 틀린 줄은 목록에서 바꾸고, 차감할 줄은 부호 버튼(＋/−)을 누릅니다. 합계 줄은 '합계 · 검증용', 쓰지 않을 줄은 '반영 안 함'입니다. 직접 고친 줄은 진한 노란색으로 표시됩니다.</li>
+        <li><b>연결 항목</b> — 계정마다 손익 표의 어느 항목에 더할지 자동으로 골라 둡니다(파란 칸). 틀린 줄은 목록에서 바꾸고, 차감할 줄은 부호 버튼(＋/−)을 누릅니다. 합계 줄은 '합계 · 검증용', 쓰지 않을 줄은 '반영 안 함'입니다. 직접 고친 줄은 진한 노란색으로 표시됩니다.</li>
         <li><b>전기 금액</b> — 당기 파일에 전기 금액이 있으면 '파일의 전기 금액을 전년 칸에도 넣을까요?'가 나옵니다. 전기가 12개월이면 <span class="ui">넣기</span>로 골라 두고, 전년 같은 기간 누계라면 <span class="ui">넣지 않기</span>를 고르세요.</li>
         <li><b>표 합계와 맞춰 보기</b> — 연결한 금액으로 계산한 매출액 · 매출원가 · 판매비와관리비 · 영업이익 · 차감전이익과, 원가명세서의 당기총제조(공사)비용 · 당기제품제조(공사)원가를 파일의 합계와 비교해 '일치' 또는 '차이'로 보여 줍니다.</li>
         <li><b>원가가 서로 다를 때</b> — 손익계산서의 제조(공사)원가와 원가명세서가 다르면 안내가 나옵니다. 결산 전이라 재고 · 원가 대체 분개가 덜 된 자료일 때 흔합니다. 계산기는 원가명세서 금액으로 매출원가를 만들며, 손익계산서 금액을 쓰려면 원가명세서를 <span class="ui">빼기</span>로 지우세요.</li>

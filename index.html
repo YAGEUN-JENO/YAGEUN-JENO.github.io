@@ -485,7 +485,6 @@ class Component extends DCLogic {
         ] },
       { id: 'incorporation', name: '법인전환 세금 비교 시뮬레이션', cat: '세무', sits: ['법인전환·급여설계'], desc: '개인사업자를 유지할 때와 법인으로 전환할 때의 세 부담을 비교합니다.' },
       { id: 'salary-dividend', name: '주주 급여·배당 분산 세금 시뮬레이션', cat: '세무', sits: ['법인전환·급여설계', '가결산기간'], desc: '급여와 배당 비율에 따라 달라지는 총 세 부담을 비교합니다.' },
-      { id: 'income-tax-report', name: '종소세 신고 결과서', cat: '세무', sits: ['신고기간'], desc: '종합소득세 신고 결과를 안내용 문서로 정리합니다.' },
       { id: 'startup-exemption', name: '창업중소기업감면 체크리스트', cat: '세무', sits: ['공제감면 검토', '신고기간'], desc: '기본정보와 확인 질문으로 창업중소기업 세액감면(조특법 제6조) 가능 여부와 감면율을 판정하고, 업종코드로 중특감 · 창중감 가부를 봅니다.',
         ver: '배포본 ver.2.2.5', asOf: '2026.12.20', manual: 'startup-exemption-manual.html',
         guide: [
@@ -528,7 +527,7 @@ class Component extends DCLogic {
       const on = c === cat;
       return { label: c, pick: () => this.setState({ cat: c }), pressed: on ? 'true' : 'false', bg: on ? '#1B2230' : '#FFFFFF', fg: on ? '#F6F4EF' : '#1B2230' };
     });
-    const sits = ['일상업무', '신고기간', '가결산기간', '출장비 정산', '퇴사자 발생', '법인전환·급여설계', '공제감면 검토', '근태·인력관리'].filter((s) => data.some((d) => d.sits.indexOf(s) >= 0)).map((s) => {
+    const sits = ['일상업무', '신고기간', '신고완료', '가결산기간', '출장비 정산', '퇴사자 발생', '법인전환·급여설계', '공제감면 검토', '근태·인력관리'].filter((s) => data.some((d) => d.sits.indexOf(s) >= 0)).map((s) => {
       const on = s === sit;
       return { label: s, pick: () => this.setState({ sit: on ? '' : s }), pressed: on ? 'true' : 'false', bg: on ? '#1B2230' : '#FFFFFF', fg: on ? '#F6F4EF' : '#1B2230', border: on ? '#1B2230' : '#C9C2B4' };
     });

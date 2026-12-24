@@ -66,6 +66,7 @@
 body{margin:0;background:#F6F4EF;word-break:keep-all}
 a{color:#1B2230}a:hover{color:#9A5512}
 button,select,input{font-family:inherit}
+.inp.au{background:#DDEBF7}
 .inp{box-sizing:border-box;width:100%;height:38px;padding:0 8px;border:1px solid #C9C2B4;border-radius:6px;background:#FFFFCC;color:#1B2230;font-size:14px}
 .inp:disabled{background:#F1EEE7;color:#8A8F99}
 .inp::placeholder{color:#8A8F99}
@@ -180,7 +181,8 @@ button,select,input{font-family:inherit}
 
   <div class="noprint" style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between">
     <p style="margin: 0; padding: 8px 16px; border: 1px solid #C9C2B4; border-radius: 10px; background: #FFFFCC; font-size: 14px; font-weight: 700">노란 칸에 입력하세요</p>
-    <p style="margin: 0; padding: 8px 16px; border-radius: 10px; background: #FBEBD3; color: #5B3A0C; font-size: 14px; font-weight: 700">참고용 · 입력 정보는 저장되지 않고 이 브라우저 안에서만 계산합니다</p>
+  <p data-blue style="margin: 0; padding: 8px 16px; border: 1px solid #C9C2B4; border-radius: 10px; background: #DDEBF7; font-size: 14px; font-weight: 700">파란 칸은 자동으로 채워지고 고칠 수 있습니다</p>
+    <p style="margin: 0 0 0 auto; padding: 8px 16px; border-radius: 10px; background: #FBEBD3; color: #5B3A0C; font-size: 14px; font-weight: 700">참고용 · 입력 정보는 저장되지 않고 이 브라우저 안에서만 계산합니다</p>
   </div>
 
   <section id="tx-sum" aria-label="예상 세액" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
@@ -202,8 +204,8 @@ button,select,input{font-family:inherit}
   <section class="card" aria-labelledby="tx-h-period">
     <h2 id="tx-h-period">결산 자료 기간</h2>
     <div class="fgrid">
-      <div class="fld"><label for="tx-from">자료 시작월</label><select id="tx-from" class="inp" value="{{fromStr}}" onChange="{{onFrom}}"><sc-for list="{{monthOpts}}" as="mo" hint-placeholder-count="12"><option value="{{mo.v}}">{{mo.label}}</option></sc-for></select></div>
-      <div class="fld"><label for="tx-to">자료 종료월(실적 마감월)</label><select id="tx-to" class="inp" value="{{toStr}}" onChange="{{onTo}}"><sc-for list="{{toOpts}}" as="mo" hint-placeholder-count="12"><option value="{{mo.v}}">{{mo.label}}</option></sc-for></select></div>
+      <div class="fld"><label for="tx-from">자료 시작월</label><select id="tx-from" class="inp {{perCls}}" value="{{fromStr}}" onChange="{{onFrom}}"><sc-for list="{{monthOpts}}" as="mo" hint-placeholder-count="12"><option value="{{mo.v}}">{{mo.label}}</option></sc-for></select></div>
+      <div class="fld"><label for="tx-to">자료 종료월(실적 마감월)</label><select id="tx-to" class="inp {{perCls}}" value="{{toStr}}" onChange="{{onTo}}"><sc-for list="{{toOpts}}" as="mo" hint-placeholder-count="12"><option value="{{mo.v}}">{{mo.label}}</option></sc-for></select></div>
       <div class="fld"><label for="tx-bstart">사업개시일 <span style="font-weight: 400">(올해 개업했을 때)</span></label><input id="tx-bstart" type="date" max="9999-12-31" data-date="iso" data-date-label="사업개시일" class="inp" value="{{start}}" onChange="{{onStart}}"></div>
       <div class="fld"><label for="tx-bend">사업종료일 <span style="font-weight: 400">(폐업 · 해산할 때)</span></label><input id="tx-bend" type="date" max="9999-12-31" data-date="iso" data-date-label="사업종료일" class="inp" value="{{end}}" onChange="{{onEnd}}"></div>
     </div>
@@ -222,7 +224,7 @@ button,select,input{font-family:inherit}
       <button type="button" id="tx-in-file" onClick="{{modeFile}}" aria-pressed="{{fileP}}" style="background: {{fileBg}}; color: {{fileFg}}">손익계산서 · 원가명세서 올리기</button>
       <button type="button" id="tx-in-direct" onClick="{{modeDirect}}" aria-pressed="{{directP}}" style="background: {{directBg}}; color: {{directFg}}">직접 입력</button>
     </div>
-    <sc-if value="{{modeIsDirect}}" hint-placeholder-val="{{true}}"><p>아래 손익 표의 노란 칸에 <b>전년(1년)</b>과 <b>당기 실적</b>을 넣으세요. 남은 기간은 비워 두면 월할로 채워지고, 예상 매출 · 매입이 있으면 직접 넣으면 됩니다.</p></sc-if>
+    <sc-if value="{{modeIsDirect}}" hint-placeholder-val="{{true}}"><p>아래 손익 표의 노란 칸에 <b>전년(1년)</b>과 <b>당기 실적</b>을 넣으세요. 남은 기간(파란 칸)은 비워 두면 월할로 채워지고, 예상 매출 · 매입이 있으면 직접 넣으면 됩니다.</p></sc-if>
     <sc-if value="{{modeIsFile}}" hint-placeholder-val="{{false}}">
     <div style="display: flex; flex-direction: column; gap: 12px">
       <p>위하고 · 세무사랑 등에서 내려받은 <b>손익계산서</b>와 <b>제조원가명세서(공사원가명세서)</b> 엑셀(.xlsx · .xls)을 올리면 계정을 읽어 아래 손익 표 항목에 자동으로 연결합니다. 과목별 내보내기와 인쇄 화면에서 내려받은 파일 모두 됩니다. 한 파일에 두 표가 시트로 함께 있어도 됩니다. 연결이 틀린 줄은 고쳐서 반영하세요.</p>
@@ -286,9 +288,9 @@ button,select,input{font-family:inherit}
       <div class="g g-pl gh" role="row"><span role="columnheader">항목</span><span role="columnheader">전년({{prevYear}}년 1년)</span><span role="columnheader">당기 실적<br>({{periodShort}})</span><span role="columnheader">남은 기간 예상<br>({{remainShort}})</span><span role="columnheader">연간 추정</span><span role="columnheader">전년 대비</span></div>
       <sc-for list="{{plRows}}" as="p" hint-placeholder-count="20">
       <div class="g g-pl {{p.cls}}" role="row">
-        <span role="rowheader" class="m2 {{p.lv}}"><sc-if value="{{p.nameEdit}}" hint-placeholder-val="{{false}}"><input class="inp" style="height: 32px" aria-label="{{p.nmAria}}" value="{{p.nm}}" onChange="{{p.onNm}}" placeholder="{{p.label}}"></sc-if><sc-if value="{{p.nameFix}}" hint-placeholder-val="{{true}}">{{p.label}}</sc-if><sc-if value="{{p.hasHint}}" hint-placeholder-val="{{false}}"><span style="display: block; margin-top: 2px; font-size: 11px; font-weight: 500; line-height: 1.4; color: #9A5512">{{p.hint}}</span></sc-if></span>
-        <span role="cell" data-l="전년"><sc-if value="{{p.inp}}" hint-placeholder-val="{{true}}"><input class="inp num" style="height: 32px" aria-label="{{p.label}} 전년" value="{{p.prev}}" onChange="{{p.onPrev}}" inputmode="numeric" placeholder="0"></sc-if><sc-if value="{{p.out}}" hint-placeholder-val="{{false}}"><span class="num" style="display: block">{{p.prevS}}</span></sc-if></span>
-        <span role="cell" data-l="당기 실적"><sc-if value="{{p.inp}}" hint-placeholder-val="{{true}}"><input class="inp num" style="height: 32px" aria-label="{{p.label}} 당기 실적" value="{{p.act}}" onChange="{{p.onAct}}" inputmode="numeric" placeholder="{{p.actPh}}"></sc-if><sc-if value="{{p.out}}" hint-placeholder-val="{{false}}"><span class="num" style="display: block">{{p.actS}}</span></sc-if></span>
+        <span role="rowheader" class="m2 {{p.lv}}"><sc-if value="{{p.nameEdit}}" hint-placeholder-val="{{false}}"><input class="inp {{p.cNm}}" style="height: 32px" aria-label="{{p.nmAria}}" value="{{p.nm}}" onChange="{{p.onNm}}" placeholder="{{p.label}}"></sc-if><sc-if value="{{p.nameFix}}" hint-placeholder-val="{{true}}">{{p.label}}</sc-if><sc-if value="{{p.hasHint}}" hint-placeholder-val="{{false}}"><span style="display: block; margin-top: 2px; font-size: 11px; font-weight: 500; line-height: 1.4; color: #9A5512">{{p.hint}}</span></sc-if></span>
+        <span role="cell" data-l="전년"><sc-if value="{{p.inp}}" hint-placeholder-val="{{true}}"><input class="inp num {{p.cPrev}}" style="height: 32px" aria-label="{{p.label}} 전년" value="{{p.prev}}" onChange="{{p.onPrev}}" inputmode="numeric" placeholder="0"></sc-if><sc-if value="{{p.out}}" hint-placeholder-val="{{false}}"><span class="num" style="display: block">{{p.prevS}}</span></sc-if></span>
+        <span role="cell" data-l="당기 실적"><sc-if value="{{p.inp}}" hint-placeholder-val="{{true}}"><input class="inp num {{p.cAct}}" style="height: 32px" aria-label="{{p.label}} 당기 실적" value="{{p.act}}" onChange="{{p.onAct}}" inputmode="numeric" placeholder="{{p.actPh}}"></sc-if><sc-if value="{{p.out}}" hint-placeholder-val="{{false}}"><span class="num" style="display: block">{{p.actS}}</span></sc-if></span>
         <span role="cell" data-l="{{p.futL}}"><sc-if value="{{p.futOn}}" hint-placeholder-val="{{true}}"><input class="inp num" style="height: 32px; background: {{p.futBg}}" aria-label="{{p.label}} {{p.futL}}" value="{{p.fut}}" onChange="{{p.onFut}}" inputmode="numeric" placeholder="{{p.futPh}}" title="비워 두면 {{p.futPh}}"></sc-if><sc-if value="{{p.futOff}}" hint-placeholder-val="{{false}}"><span class="num" style="display: block; color: #6B7280">{{p.futS}}</span></sc-if></span>
         <span role="cell" class="num" data-l="연간 추정" style="font-weight: 700">{{p.annS}}<sc-if value="{{p.futUsed}}" hint-placeholder-val="{{false}}"> <span class="tag o" title="남은 기간 직접 입력">입력</span></sc-if></span>
         <span role="cell" class="num" data-l="전년 대비" style="font-size: 12px">{{p.chg}}</span>
@@ -325,7 +327,7 @@ button,select,input{font-family:inherit}
       <sc-if value="{{isNewRed}}" hint-placeholder-val="{{false}}">
       <div class="fld"><span class="l">고용증가 추가감면</span><label style="display: flex; gap: 8px; align-items: center; min-height: 44px; font-size: 15px; cursor: pointer"><input id="tx-addemp" type="checkbox" checked="{{addEmp}}" onChange="{{onAddEmp}}" style="width: 20px; height: 20px"> 추가감면 포함(제6조⑦)</label><small>추가감면을 받으면 추가 감면율을 감면율에 더해서 넣으세요(한도 50%, 75% 감면 해는 25%, 100% 감면 해는 적용 안 됨). 체크는 중복 적용 경고에만 씁니다.</small></div>
       </sc-if>
-      <div class="fld"><label for="tx-excl">감면배제 소득</label><input id="tx-excl" class="inp num" value="{{excl}}" onChange="{{onExcl}}" inputmode="numeric" placeholder="{{exclPh}}"><small>{{exclNote}}</small></div>
+      <div class="fld"><label for="tx-excl">감면배제 소득</label><input id="tx-excl" class="inp num {{exclCls}}" value="{{excl}}" onChange="{{onExcl}}" inputmode="numeric" placeholder="{{exclPh}}"><small>{{exclNote}}</small></div>
       <sc-if value="{{isCorp}}" hint-placeholder-val="{{true}}">
       <div class="fld"><label for="tx-minrate">최저한세 구분</label><select id="tx-minrate" class="inp" value="{{minRate}}" onChange="{{onMinRate}}"><sc-for list="{{minOpts}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.label}}</option></sc-for></select><small>조세특례제한법 제132조① · 과세표준에 곱합니다.</small></div>
       </sc-if>
@@ -372,7 +374,7 @@ button,select,input{font-family:inherit}
       <div class="g g-cr" role="row">
         <span role="cell" class="m2" style="display: flex; flex-direction: column; gap: 4px"><select class="inp" style="height: 34px; font-size: 13px" aria-label="{{c.no}}번 공제 종류" value="{{c.id}}" onChange="{{c.onId}}"><sc-for list="{{crOpts}}" as="o" hint-placeholder-count="13"><option value="{{o.id}}">{{o.label}}</option></sc-for></select><sc-if value="{{c.custom}}" hint-placeholder-val="{{false}}"><input class="inp" style="height: 32px" aria-label="{{c.no}}번 공제 이름" value="{{c.name}}" onChange="{{c.onName}}" placeholder="공제 이름(예: 제3자물류비용 세액공제)"></sc-if></span>
         <span role="cell" data-l="공제 대상 세액"><input class="inp num" style="height: 34px" aria-label="{{c.no}}번 공제 대상 세액" value="{{c.amt}}" onChange="{{c.onAmt}}" inputmode="numeric" placeholder="0"></span>
-        <span role="cell" data-l="공제세액 직접(선택)"><input class="inp num" style="height: 34px" aria-label="{{c.no}}번 공제세액 직접" value="{{c.man}}" onChange="{{c.onMan}}" inputmode="numeric" placeholder="자동"></span>
+        <span role="cell" data-l="공제세액 직접(선택)"><input class="inp num {{c.manCls}}" style="height: 34px" aria-label="{{c.no}}번 공제세액 직접" value="{{c.man}}" onChange="{{c.onMan}}" inputmode="numeric" placeholder="자동"></span>
         <span role="cell" class="num" data-l="공제세액" style="font-weight: 700">{{c.used}}</span>
         <span role="cell" class="num" data-l="이월 예상">{{c.carry}}</span>
         <span role="cell" class="m2" style="display: flex; flex-wrap: wrap; gap: 4px; align-items: center"><button type="button" class="tg" onClick="{{c.flipMin}}" aria-pressed="{{c.minP}}" aria-label="{{c.no}}번 공제 최저한세 적용 바꾸기" style="background: {{c.minBg}}">{{c.minT}}</button><button type="button" class="tg" onClick="{{c.flipNong}}" aria-pressed="{{c.nongP}}" aria-label="{{c.no}}번 공제 농특세 바꾸기" style="background: {{c.nongBg}}">{{c.nongT}}</button><sc-if value="{{c.bizOn}}" hint-placeholder-val="{{false}}"><button type="button" class="tg" onClick="{{c.flipBiz}}" aria-pressed="{{c.bizP}}" aria-label="{{c.no}}번 공제 사업소득분 바꾸기" style="background: {{c.bizBg}}">{{c.bizT}}</button></sc-if><sc-if value="{{c.changed}}" hint-placeholder-val="{{false}}"><span class="tag" style="background: #FDECEC; color: #9A1B1B">기준표와 다름</span><button type="button" class="tg" onClick="{{c.reset}}" aria-label="{{c.no}}번 공제 기준표대로 되돌리기" style="background: #FFFFFF; border-style: dashed">기준표대로</button></sc-if></span>
@@ -1439,25 +1441,24 @@ function txiVerifyMfg(items, col) {
   if (chk.mfgc != null) out.push({ k: 'mfgc', label: '당기제품제조(공사)원가', file: chk.mfgc, mine: all, ok: Math.round(chk.mfgc) === Math.round(all) });
   return out;
 }
-// 엑셀 파일(압축 풀린 xml 지도) → 시트별 표
-function txiWorkbook(files) {
-  const wb = xmlDoc(files['xl/workbook.xml'] || '');
-  return byTag(wb, 'sheet').map((s) => s.getAttribute('name')).map((nm) => { const cells = readSheet(files, nm); return cells ? txiParse(txiRows(cells), nm) : null; }).filter((x) => x && x.lines.length >= 2);
-}
-// 셀 지도 목록([{name, cells}]: .xls · HTML 표) → 시트별 표
+// 셀 지도 목록([{name, cells}]) → 시트별 표
 function txiSheetsFrom(list) { return list.map((s) => txiParse(txiRows(s.cells), s.name)).filter((x) => x && x.lines.length >= 2); }
-// 파일 바이트 → 시트별 표. 종류: xlsx(압축) · xls(복합 문서) · .xls 로 저장된 HTML 표
-async function txiReadFile(u8) {
-  if (u8[0] === 0x50 && u8[1] === 0x4B) return { kind: 'xlsx', sheets: txiWorkbook(await unzipMap(u8)) };
-  if (u8[0] === 0xD0 && u8[1] === 0xCF && u8[2] === 0x11 && u8[3] === 0xE0) return { kind: 'xls', sheets: txiSheetsFrom(xlsSheets(u8)) };
+// 파일 바이트 → 셀 지도 목록. 종류: xlsx(압축) · xls(복합 문서) · .xls 로 저장된 HTML 표
+async function txiReadCells(u8) {
+  if (u8[0] === 0x50 && u8[1] === 0x4B) {
+    const files = await unzipMap(u8), wb = xmlDoc(files['xl/workbook.xml'] || '');
+    return { kind: 'xlsx', list: byTag(wb, 'sheet').map((s) => s.getAttribute('name')).map((name) => ({ name, cells: readSheet(files, name) })).filter((s) => s.cells) };
+  }
+  if (u8[0] === 0xD0 && u8[1] === 0xCF && u8[2] === 0x11 && u8[3] === 0xE0) return { kind: 'xls', list: xlsSheets(u8) };
   const head = new TextDecoder().decode(u8.subarray(0, 2048)).replace(/^\uFEFF/, '').trim().toLowerCase();
   if (/^<(!doctype|html|table|\?xml|meta|head|body)/.test(head) || /<table/.test(head)) {
     let text = new TextDecoder().decode(u8); const cs = (text.slice(0, 4000).match(/charset\s*=\s*["']?([\w-]+)/i) || [])[1];
     if (cs && !/utf-?8/i.test(cs)) { try { text = new TextDecoder(cs.toLowerCase() === 'ks_c_5601-1987' ? 'euc-kr' : cs).decode(u8); } catch (e) { /* 그대로 */ } }
-    return { kind: 'html', sheets: txiSheetsFrom(htmlSheets(text)) };
+    return { kind: 'html', list: htmlSheets(text) };
   }
   throw new Error('엑셀 파일 형식이 아닙니다');
 }
+async function txiReadFile(u8) { const f = await txiReadCells(u8); return { kind: f.kind, sheets: txiSheetsFrom(f.list) }; }
 const TX_EMPTY_ROWS = () => { const o = {}; TX_PL_ROWS.forEach((d) => { o[d.k] = { act: '', fut: '', prev: '' }; }); return o; };
 const txW = (n) => (n == null || !isFinite(n) ? '—' : Math.round(n).toLocaleString('ko-KR'));
 const txWU = (n) => txW(n) + '원';
@@ -1483,7 +1484,7 @@ class Component extends DCLogic {
     const mNow = new Date().getMonth();   // 0~11: 지난달까지 실적이라고 보고 시작
     this.state = { step: 'start', name: '', biz: '', type: '', typeAuto: false, year: 2026,
       from: 1, to: mNow === 0 ? 12 : mNow, start: '', end: '', rows: TX_EMPTY_ROWS(), revNames: { rev1: '', rev2: '', rev3: '' }, taxPrev: '',
-      inMode: 'direct', imports: [], over: {}, impRole: 'cur', impPrev: null, impMsg: '', impErr: false,
+      inMode: 'direct', imports: [], over: {}, auto: {}, impRole: 'cur', impPrev: null, impMsg: '', impErr: false,
       add: '', sub: '', target: '', loss: '', excl: '', reduceKind: '중특감', reduceRate: '', minRate: '0.07', founded: '', headDiff: '', addEmp: false,
       credits: [{ id: 'emp', amt: '', man: '' }], reduces: [], sme: true, paid: '', share: '', other: '', yellow: '', deduct: '', biz40: '',
       pMid: '', pWh: '', pLabor: '', pEtc: '', localPaid: '', tab: 'pl' };
@@ -1493,7 +1494,7 @@ class Component extends DCLogic {
     const T = this.state.type || 'corp', s = TX_SAMPLE[T]; const rows = TX_EMPTY_ROWS();
     Object.keys(s.rows).forEach((k) => { const [p, a] = s.rows[k]; rows[k] = { act: a === '' ? '' : txW(a), fut: '', prev: p === '' ? '' : txW(p) }; });
     const t = s.tax || {}; const f = (v) => (v == null ? '' : txW(v));
-    this.setState({ name: this.state.name || s.name, from: s.from, to: s.to, start: '', end: '', rows, revNames: { rev1: '', rev2: '', rev3: '', ...s.revNames }, taxPrev: s.taxPrev ? txW(s.taxPrev) : '',
+    this.setState({ auto: {}, name: this.state.name || s.name, from: s.from, to: s.to, start: '', end: '', rows, revNames: { rev1: '', rev2: '', rev3: '', ...s.revNames }, taxPrev: s.taxPrev ? txW(s.taxPrev) : '',
       add: f(t.add), sub: '', target: '', loss: '', excl: t.excl ? txW(t.excl) : '', reduceKind: '중특감', reduceRate: t.reduceRate || '', minRate: '0.07',
       credits: (s.credits || []).map((c) => ({ id: c.id, amt: txW(c.amt), man: '' })).concat(s.credits ? [] : [{ id: 'emp', amt: '', man: '' }]),
       reduces: [], paid: f(t.paid), other: f(t.other), deduct: f(t.deduct), biz40: f(t.biz40), yellow: '', share: '', pMid: f(t.mid), pWh: '', pLabor: '', pEtc: '', localPaid: f(t.localPaid) });
@@ -1514,7 +1515,7 @@ class Component extends DCLogic {
       const next = { imports: this.state.imports.concat(add) };
       const per = role === 'cur' ? (add.find((s) => s.period) || {}).period : null;
       let msg = f.name + ': ' + add.map((s) => (s.title || s.sheet) + '(' + s.lines.length + '줄)').join(' · ') + '를 읽었습니다.';
-      if (per && per.year === this.state.year) { next.from = per.from; next.to = per.to; msg += ' 파일 기간에 맞춰 자료 기간을 ' + per.from + '~' + per.to + '월로 바꿨습니다.'; }
+      if (per && per.year === this.state.year) { next.from = per.from; next.to = per.to; next.auto = { ...this.state.auto, per: 1 }; msg += ' 파일 기간에 맞춰 자료 기간을 ' + per.from + '~' + per.to + '월로 바꿨습니다.'; }
       else if (per) msg += ' 파일 기간(' + per.year + '년 ' + per.from + '~' + per.to + '월)이 귀속연도와 다릅니다. 확인하세요.';
       msg += ' 연결 항목을 확인하고 [손익 표에 반영]을 누르세요.';
       next.impMsg = msg; next.impErr = false; this.setState(next);
@@ -1529,13 +1530,14 @@ class Component extends DCLogic {
   }
   usePrevOn() { const S = this.state; if (S.impPrev != null) return S.impPrev; return S.imports.some((im) => im.role === 'cur' && im.hasPrev && im.prevMonths === 12); }
   applyImp() {
-    const S = this.state, rows = { ...S.rows }; const next = {}; const done = [];
-    const put = (sum, field) => TX_PL_ROWS.forEach((d) => { const v = sum[d.k]; rows[d.k] = { ...rows[d.k], [field]: v == null ? '' : txW(v) }; });
+    const S = this.state, rows = { ...S.rows }, auto = { ...S.auto }; const next = { auto }; const done = [];
+    const put = (sum, field) => TX_PL_ROWS.forEach((d) => { const v = sum[d.k]; rows[d.k] = { ...rows[d.k], [field]: v == null ? '' : txW(v) }; auto[d.k + '.' + field] = 1; });
     const cur = this.impItems('cur'), prevF = this.impItems('prev');
     if (cur.length) { const s = txiSum(cur, 'cur'); put(s.sum, 'act'); next.revNames = { rev1: s.names.rev1 || '', rev2: s.names.rev2 || '', rev3: s.names.rev3 || '' }; done.push('당기 실적'); }
     let prevSum = null;
     if (prevF.length) prevSum = txiSum(prevF, 'cur'); else if (cur.length && this.usePrevOn()) prevSum = txiSum(cur, 'prev');
     if (prevSum) { put(prevSum.sum, 'prev'); next.taxPrev = prevSum.sum.tax != null ? txW(prevSum.sum.tax) : ''; if (!next.revNames) next.revNames = { rev1: prevSum.names.rev1 || '', rev2: prevSum.names.rev2 || '', rev3: prevSum.names.rev3 || '' }; done.push('전년'); }
+    if (next.revNames) ['rev1', 'rev2', 'rev3'].forEach((k) => { auto[k + '.nm'] = 1; }); if (prevSum) auto.taxPrev = 1;
     next.rows = rows; next.impMsg = done.length ? done.join(' · ') + ' 칸에 반영했습니다. 아래 손익 표에서 확인하세요.' : '반영할 자료가 없습니다.'; next.impErr = !done.length;
     this.setState(next);
   }
@@ -1604,14 +1606,14 @@ class Component extends DCLogic {
       : '실적 ' + pl.months + '개월(' + periodShort + ') · 사업 ' + months + '개월 → ' + (pl.remain > 0 ? '남은 ' + pl.remain + '개월은 월평균(실적 ÷ ' + pl.months + ' × ' + pl.remain + ')으로 채우고, 예상 매출 · 매입을 아는 항목은 직접 넣을 수 있습니다.' : '남은 기간이 없어 실적이 곧 연간 금액입니다.') +
         (months < 12 ? (isCorp ? ' 사업연도가 1년 미만이라 법인세는 과세표준을 연환산해 계산한 뒤 월수 비율만큼 냅니다(법인세법 제55조②).' : '') : '') + (pl.months > months && months ? ' 자료 개월 수가 사업 개월 수보다 깁니다.' : '');
     // 손익 표 줄
-    const plRows = []; const G = pl.rows;
+    const plRows = []; const G = pl.rows, au = (k, v) => (S.auto[k] && txHas(v) ? 'au' : '');   // 올린 파일에서 채운 칸(파란 칸)
     const inRow = (d) => { const g = G[d.k], v = S.rows[d.k];
       const futOn = d.kind === 'end' || (d.kind === 'flow' && pl.remain > 0);
       return { cls: '', lv: 'lv1', label: d.k.startsWith('rev') ? (S.revNames[d.k] || d.label) : d.label, nameEdit: d.k.startsWith('rev'), nameFix: !d.k.startsWith('rev'), nm: S.revNames[d.k] || '', nmAria: d.label + ' 이름',
         onNm: (e) => this.setState({ revNames: { ...this.state.revNames, [d.k]: e.target.value } }),
         inp: true, out: false, prev: v.prev, act: v.act, actPh: d.kind === 'beg' ? '전년 기말 ' + txW(G.end.prev) : '0',
         onPrev: (e) => this.setRow(d.k, 'prev', txIn(e.target.value)), onAct: (e) => this.setRow(d.k, 'act', txIn(e.target.value)),
-        futOn, futOff: !futOn, fut: v.fut, futL: d.kind === 'end' ? '연말 예상 재고' : '남은 기간 예상', futPh: d.kind === 'end' ? '실적 ' + txW(g.act) : '월할 ' + txW(g.autoFut), futBg: txHas(v.fut) ? '#FFE9B0' : '#FFFFCC',
+        futOn, futOff: !futOn, fut: v.fut, futL: d.kind === 'end' ? '연말 예상 재고' : '남은 기간 예상', futPh: d.kind === 'end' ? '실적 ' + txW(g.act) : '월할 ' + txW(g.autoFut), futBg: txHas(v.fut) ? '#FFE9B0' : '#DDEBF7', cNm: au(d.k + '.nm', S.revNames[d.k]), cPrev: au(d.k + '.prev', v.prev), cAct: d.kind === 'beg' && !txHas(v.act) ? 'au' : au(d.k + '.act', v.act),
         futS: d.kind === 'beg' ? '—' : '없음', onFut: (e) => this.setRow(d.k, 'fut', txIn(e.target.value)),
         annS: txW(g.ann), futUsed: g.futUsed, chg: txChange(g.ann, g.prev),
         hasHint: d.kind === 'end', hint: d.kind === 'end' ? '결산 전 자료면 원재료 · 재공품 실사(추정) 금액으로 고치세요' : '' }; };
@@ -1635,7 +1637,7 @@ class Component extends DCLogic {
     }
     const plNote = '연간 추정 = 당기 실적 + 남은 기간 예상. 남은 기간 칸을 비워 두면 월할(실적 ÷ ' + pl.months + '개월 × 사업 ' + months + '개월)로 채웁니다. 기초재고는 비우면 전년 기말재고를, 기말재고는 연말 예상 재고를 넣지 않으면 현재 재고를 씁니다. 결산 전 자료는 기말 원재료가 기초 + 매입 그대로인 경우가 많으니 현재 재고를 실사 · 추정 금액으로 고치세요(파일을 다시 반영하면 파일 금액으로 돌아갑니다).' + (isCorp ? ' 법인세비용(연간)은 2단계 계산 결과(결정세액 + 농특세 + 지방소득세)이고, 전년 법인세비용은 2단계의 전년 법인세비용 칸에 넣습니다.' : '');
     // ----- 세금 계산 입력 -----
-    const fld = (id, label, key, ph, note, kind) => ({ id, label, v: S[key], ph: ph || '0', note: note || '', cls: kind === 'pct' ? 'num' : 'num',
+    const fld = (id, label, key, ph, note, kind) => ({ id, label, v: S[key], ph: ph || '0', note: note || '', cls: 'num' + (S.auto[key] && txHas(S[key]) ? ' au' : ''),
       on: (e) => this.setState({ [key]: kind === 'pct' ? txPctIn(e.target.value) : txIn(e.target.value) }) });
     const adjFields = isCorp ? [
       fld('tx-add', '익금산입 · 손금불산입', 'add', '0', '접대비 한도초과 · 업무무관경비 · 감가상각 한도초과 등 연간 예상액'),
@@ -1668,7 +1670,7 @@ class Component extends DCLogic {
       const d = custom ? null : txDbFind(c.id), sm = d && d.min === 'sme';
       const m = tgl(!!info.min, '최저한세 적용', '최저한세 미적용'), ng = tgl(!!info.nong, '농특세 과세', '농특세 없음'), bz = tgl(!!info.biz, '사업소득분만 공제', '종합소득에서 공제');
       const flip = (k) => (custom ? setList('credits', i, { [k]: !c[k] }) : setList('credits', i, { ov: { ...(c.ov || {}), [k]: !info[k] } }));
-      return { no: String(i + 1), id: c.id, amt: c.amt, man: c.man, name: c.name || '', custom, fixed: !custom, changed: !!info.changed, reset: () => setList('credits', i, { ov: {} }),
+      return { no: String(i + 1), id: c.id, amt: c.amt, man: c.man, manCls: txHas(c.man) ? '' : 'au', name: c.name || '', custom, fixed: !custom, changed: !!info.changed, reset: () => setList('credits', i, { ov: {} }),
         used: u ? txW(u.used) : '—', carry: u ? txW(u.carry) : '—',
         minT: sm && !info.changed ? (info.min ? '최저한세 적용(중소기업 아님)' : '최저한세 미적용(중소기업)') : m.t, minCls: info.min ? 'o' : '', minP: m.p, minBg: m.bg, nongT: ng.t, nongP: ng.p, nongBg: ng.bg,
         bizOn: !isCorp, bizT: bz.t, bizP: bz.p, bizBg: bz.bg,
@@ -1775,7 +1777,7 @@ class Component extends DCLogic {
     const mapRows = curItems.concat(prevItems).filter((x) => x.line.cur != null || x.line.prev != null || x.line.head).map((x) => {
       const neg = x.sign < 0, isTot = x.t === 'chk' || x.t === 'skip';
       return { src: (x.im.role === 'prev' ? '전년 · ' : '') + (x.im.title || x.im.sheet).replace(/\s/g, ''), name: x.line.name, fw: x.line.head ? '700' : '400', ind: x.line.head ? '0' : '12px',
-        cur: x.line.cur == null ? '' : txW(x.line.cur), prev: x.line.prev == null ? '' : txW(x.line.prev), t: x.t, selBg: isTot ? '#F1EEE7' : (S.over[x.key] && S.over[x.key].t ? '#FFE9B0' : '#FFFFCC'),
+        cur: x.line.cur == null ? '' : txW(x.line.cur), prev: x.line.prev == null ? '' : txW(x.line.prev), t: x.t, selBg: isTot ? '#F1EEE7' : (S.over[x.key] && S.over[x.key].t ? '#FFE9B0' : '#DDEBF7'),
         bg: x.line.head ? '#FAF8F3' : '#FFFFFF', sign: neg ? '−' : '＋', negP: neg ? 'true' : 'false', negBg: neg ? '#FDECEC' : '#FFFFFF',
         onT: (e) => this.setState({ over: { ...this.state.over, [x.key]: { ...(this.state.over[x.key] || {}), t: e.target.value } } }),
         flip: () => this.setState({ over: { ...this.state.over, [x.key]: { ...(this.state.over[x.key] || {}), sign: neg ? 1 : -1 } } }) }; });
@@ -1812,10 +1814,10 @@ class Component extends DCLogic {
     return {
       ...base, tabs, tabPl: tab === 'pl', tabTax: tab === 'tax', tabRep: tab === 'rep', sumCards,
       isCorp, isInd: !isCorp, year: String(Y), prevYear: String(Y - 1), periodShort, remainShort,
-      fromStr: String(S.from), toStr: String(S.to), monthOpts, toOpts,
+      perCls: S.auto.per ? 'au' : '', fromStr: String(S.from), toStr: String(S.to), monthOpts, toOpts,
       onFrom: (e) => { const v = Number(e.target.value) || 1; this.setState({ from: v, to: Math.max(v, this.state.to) }); }, onTo: (e) => this.setState({ to: Number(e.target.value) || 12 }),
       start: S.start, end: S.end, onStart: (e) => this.setState({ start: e.target.value }), onEnd: (e) => this.setState({ end: e.target.value }), periodNote,
-      loadSample: () => this.loadSample(), clearPl: () => this.setState({ rows: TX_EMPTY_ROWS(), revNames: { rev1: '', rev2: '', rev3: '' }, taxPrev: '' }),
+      loadSample: () => this.loadSample(), clearPl: () => this.setState({ auto: {}, rows: TX_EMPTY_ROWS(), revNames: { rev1: '', rev2: '', rev3: '' }, taxPrev: '' }),
       modeFile: () => this.setState({ inMode: 'file' }), modeDirect: () => this.setState({ inMode: 'direct' }), modeIsFile: S.inMode === 'file', modeIsDirect: S.inMode === 'direct',
       fileP: fS.p, fileBg: fS.bg, fileFg: fS.fg, directP: dS.p, directBg: dS.bg, directFg: dS.fg,
       roleCur: () => this.setState({ impRole: 'cur' }), rolePrev: () => this.setState({ impRole: 'prev' }), roleCurP: rc.p, roleCurBg: rc.bg, roleCurFg: rc.fg, rolePrevP: rp.p, rolePrevBg: rp.bg, rolePrevFg: rp.fg,
@@ -1824,7 +1826,7 @@ class Component extends DCLogic {
       askUsePrev, usePrevYes: () => this.setState({ impPrev: true }), usePrevNo: () => this.setState({ impPrev: false }), upYesP: uy.p, upYesBg: uy.bg, upYesFg: uy.fg, upNoP: un.p, upNoBg: un.bg, upNoFg: un.fg,
       usePrevNote: pm === 12 ? '파일의 전기 기간이 12개월이라 넣도록 골라 두었습니다.' : '전년 칸은 전년 1년 결산 금액이어야 합니다. 전기가 전년 같은 기간(누계)이면 넣지 마세요.',
       applyImp: () => this.applyImp(), applyWhat: [curItems.length ? '당기 실적' : '', prevItems.length || (curItems.length && up) ? '전년' : ''].filter(Boolean).join(' · ') || '해당',
-      plRows: plRows.map((p) => ({ cls: '', lv: '', nameEdit: false, nameFix: true, nm: '', nmAria: '', hasHint: false, hint: '', inp: false, out: false, prev: '', act: '', actPh: '', futOn: false, futOff: true, fut: '', futL: '', futPh: '', futBg: '#FFFFCC', futUsed: false, futS: '', prevS: '', actS: '', annS: '', chg: '', ...p })),
+      plRows: plRows.map((p) => ({ cls: '', lv: '', nameEdit: false, nameFix: true, nm: '', nmAria: '', cNm: '', cPrev: '', cAct: '', hasHint: false, hint: '', inp: false, out: false, prev: '', act: '', actPh: '', futOn: false, futOff: true, fut: '', futL: '', futPh: '', futBg: '#FFFFCC', futUsed: false, futS: '', prevS: '', actS: '', annS: '', chg: '', ...p })),
       plNote,
       adjTitle: isCorp ? '세무조정 · 결손금' : '소득 · 공제 · 결손금', adjFields,
       redSme: () => this.setState({ reduceKind: '중특감' }), redNew: () => this.setState({ reduceKind: '창중감' }),
@@ -1836,7 +1838,7 @@ class Component extends DCLogic {
       headDiff: S.headDiff, onHeadDiff: (e) => this.setState({ headDiff: txDecIn(e.target.value) }),
       addEmp: !!S.addEmp, onAddEmp: (e) => this.setState({ addEmp: !!e.target.checked }),
       reduceRate: S.reduceRate, onRedRate: (e) => this.setState({ reduceRate: txPctIn(e.target.value) }),
-      excl: S.excl, onExcl: (e) => this.setState({ excl: txIn(e.target.value) }), exclPh: '비우면 ' + txW(exclDefault),
+      exclCls: txHas(S.excl) ? '' : 'au', excl: S.excl, onExcl: (e) => this.setState({ excl: txIn(e.target.value) }), exclPh: '비우면 ' + txW(exclDefault),
       exclNote: (isCorp ? '감면 대상이 아닌 소득. 비우면 영업외수익 연간 추정액을 씁니다(배포본과 같음).' : '감면 대상이 아닌 소득. 비우면 다른 종합소득금액을 씁니다.') + ' 사업장별로 감면율이 다르거나 감면 사업과 비감면 사업이 섞이면 실제 신고 금액과 차이가 클 수 있습니다.',
       minRate: S.minRate, minOpts: TX_MIN_CORP, onMinRate: (e) => this.setState({ minRate: e.target.value }),
       crOpts, crRows, crCorpNote: isCorp ? '(개인 전용 공제는 법인 목록에서 뺐습니다)' : '',

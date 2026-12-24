@@ -73,6 +73,7 @@ button,select,input{font-family:inherit}
 .btn{min-height:40px;padding:0 14px;border:1px solid #C9C2B4;border-radius:8px;background:#FFFFFF;color:#1B2230;font-size:14px;cursor:pointer}
 .btn.dk{border-color:#1B2230;background:#1B2230;color:#FFFFFF;font-weight:700}
 .in{padding:0 !important;background:#FFFFCC !important}
+.in.au{background:#DDEBF7 !important}
 .in input{box-sizing:border-box;width:100%;height:42px;padding:0 6px;border:0;background:transparent;color:#1B2230;font-size:14px;text-align:center;font-variant-numeric:tabular-nums}
 .in input.r{text-align:right}
 .in input:focus{outline:2px solid #9A5512;outline-offset:-2px}
@@ -133,7 +134,8 @@ button,select,input{font-family:inherit}
 
 <div style="max-width: 1100px; margin: 0 auto; padding: 24px 32px 0; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between">
   <p style="margin: 0; padding: 8px 16px; border: 1px solid #C9C2B4; border-radius: 10px; background: #FFFFCC; font-size: 14px; font-weight: 700">노란 칸에 입력하세요</p>
-  <p style="margin: 0; padding: 8px 16px; border-radius: 10px; background: #FBEBD3; color: #5B3A0C; font-size: 14px; font-weight: 700">참고용 · 입력 정보는 저장되지 않고 이 브라우저 안에서만 계산합니다</p>
+  <p data-blue style="margin: 0; padding: 8px 16px; border: 1px solid #C9C2B4; border-radius: 10px; background: #DDEBF7; font-size: 14px; font-weight: 700">파란 칸은 자동으로 채워지고 고칠 수 있습니다</p>
+  <p style="margin: 0 0 0 auto; padding: 8px 16px; border-radius: 10px; background: #FBEBD3; color: #5B3A0C; font-size: 14px; font-weight: 700">참고용 · 입력 정보는 저장되지 않고 이 브라우저 안에서만 계산합니다</p>
 </div>
 
 <div style="max-width: 1100px; margin: 0 auto; padding: 20px 32px 56px; display: flex; flex-direction: column; gap: 20px">
@@ -170,8 +172,8 @@ button,select,input{font-family:inherit}
           <span role="cell" class="in" data-l="원금상환"><input id="ir-p-{{r.no}}" class="r" aria-label="{{r.no}}회차 원금상환" value="{{r.principal}}" onChange="{{r.onP}}" inputmode="text" autocomplete="off"></span>
           <span role="cell" class="in" data-l="이자"><input id="ir-i-{{r.no}}" class="r" aria-label="{{r.no}}회차 이자" value="{{r.interest}}" onChange="{{r.onI}}" inputmode="numeric" autocomplete="off"></span>
           <span role="cell" class="n" data-l="잔액"><output id="ir-b-{{r.no}}">{{r.bal}}</output></span>
-          <span role="cell" class="in" data-l="이자시작"><input id="ir-s-{{r.no}}" type="date" max="9999-12-31" data-date="iso" data-date-label="{{r.no}}회차 이자시작" aria-label="{{r.no}}회차 이자시작" value="{{r.start}}" onChange="{{r.onS}}"></span>
-          <span role="cell" class="in" data-l="이자종료"><input id="ir-e-{{r.no}}" type="date" max="9999-12-31" data-date="iso" data-date-label="{{r.no}}회차 이자종료" aria-label="{{r.no}}회차 이자종료" value="{{r.end}}" onChange="{{r.onE}}"></span>
+          <span role="cell" class="{{r.cS}}" data-l="이자시작"><input id="ir-s-{{r.no}}" type="date" max="9999-12-31" data-date="iso" data-date-label="{{r.no}}회차 이자시작" aria-label="{{r.no}}회차 이자시작" value="{{r.start}}" onChange="{{r.onS}}"></span>
+          <span role="cell" class="{{r.cE}}" data-l="이자종료"><input id="ir-e-{{r.no}}" type="date" max="9999-12-31" data-date="iso" data-date-label="{{r.no}}회차 이자종료" aria-label="{{r.no}}회차 이자종료" value="{{r.end}}" onChange="{{r.onE}}"></span>
           <span role="cell" data-l="일수"><output id="ir-n-{{r.no}}">{{r.days}}</output></span>
           <span role="cell" class="{{r.dCls}}" data-l="일할 연이율"><output id="ir-d-{{r.no}}">{{r.day}}</output></span>
           <span role="cell" class="{{r.mCls}}" data-l="월할 연이율"><output id="ir-m-{{r.no}}">{{r.month}}</output></span>
@@ -614,7 +616,7 @@ function buildBook(sheets) {
       + (sh.merges.length ? `<mergeCells count="${sh.merges.length}">${sh.merges.map(([a, b, c, d]) => `<mergeCell ref="${ref(a, b)}:${ref(c, d)}"/>`).join('')}</mergeCells>` : '')
       + (sh.vals.length ? `<dataValidations count="${sh.vals.length}">${sh.vals.map((v) => `<dataValidation type="list" allowBlank="1" showErrorMessage="1" errorTitle="목록에서 고르세요" error="목록에 있는 값만 입력할 수 있습니다." sqref="${v.ref}"><formula1>"${XE(v.items.join(','))}"</formula1></dataValidation>`).join('')}</dataValidations>` : '')
       + '<printOptions horizontalCentered="1"/><pageMargins left="0.3" right="0.3" top="0.4" bottom="0.5" header="0.2" footer="0.25"/>'
-      + `<pageSetup paperSize="9" orientation="${o.portrait ? 'portrait' : 'landscape'}" fitToWidth="1" fitToHeight="0"/>`
+      + `<pageSetup paperSize="9" orientation="${o.portrait ? 'portrait' : 'landscape'}" fitToWidth="1" fitToHeight="${o.onePage ? 1 : 0}"/>`
       + `<headerFooter><oddFooter>${XE('&L&8야근의 서식저장소 · ' + (o.footer || '상시근로자 수 계산기') + ' (BETA)&R&8&P / &N')}</oddFooter></headerFooter>`
       + (sh.breaks.length ? `<rowBreaks count="${sh.breaks.length}" manualBreakCount="${sh.breaks.length}">${sh.breaks.map((r) => `<brk id="${r}" max="16383" man="1"/>`).join('')}</rowBreaks>` : '')
       + '</worksheet>';
@@ -795,7 +797,7 @@ function irSample() {
 }
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = { opening: '', rows: irBlank(12), dl: '', msg: '' }; }
-  setCell(i, k, v) { this.setState({ rows: this.state.rows.map((r, j) => (j === i ? { ...r, [k]: v } : r)), msg: '' }); }
+  setCell(i, k, v) { this.setState({ rows: this.state.rows.map((r, j) => (j === i ? { ...r, [k]: v, ...(v ? {} : { [k + 'A']: 0 }) } : r)), msg: '' }); }
   fillDates() {
     const rows = this.state.rows.map((r) => ({ ...r })); let at = -1;
     rows.forEach((r, i) => { if (typeof irDay(r.start) === 'number' && typeof irDay(r.end) === 'number' && irDay(r.end) >= irDay(r.start)) at = i; });
@@ -805,7 +807,8 @@ class Component extends DCLogic {
     let next = irDay(rows[at].end) + 1, n = 0;
     for (let i = at + 1; i < rows.length && !rows[i].start && !rows[i].end; i++) {
       const [y, m] = irYmd(next), last = irYmd(irOf(y, m + step + 1, 0))[2], to = irOf(y, m + step, Math.min(dom, last));
-      rows[i].start = irIso(next); rows[i].end = irIso(to - 1); next = to; n++;
+      rows[i].start = irIso(next); rows[i].end = irIso(to - 1); rows[i].startA = rows[i].endA = 1; next = to;   // startA · endA: 자동으로 채운 날짜(파란 칸)
+      n++;
     }
     this.setState({ rows, msg: n ? (at + 2) + '회차부터 ' + n + '줄의 날짜를 ' + step + '개월 간격으로 채웠습니다. 이자를 넣지 않을 줄은 날짜를 지우세요.' : '아래에 날짜가 빈 줄이 없습니다. 회차를 추가한 뒤 다시 누르세요.' });
   }
@@ -825,6 +828,7 @@ class Component extends DCLogic {
     const rowsV = R.rows.map((w, i) => {
       const d = S.rows[i], on = (k, f) => (e) => this.setCell(i, k, f ? f(e.target.value) : e.target.value);
       return {
+        cS: 'in' + (d.start && d.startA ? ' au' : ''), cE: 'in' + (d.end && d.endA ? ' au' : ''),
         no: String(w.no), principal: d.principal, interest: d.interest, start: d.start, end: d.end, bal: w.has ? irComma(w.end) : '', days: w.days === null ? '' : w.days + '일',
         day: pct(w.day), month: pct(w.month), msg: w.msg, dCls: R.method === '일할' && w.ok ? 'pk' : '', mCls: R.method === '월할' && w.ok ? 'pk' : '', cCls: w.code > 0 && w.code < 5 ? 'bad' : 'chg',
         onP: on('principal', (v) => irTidy(v, true)), onI: on('interest', (v) => irTidy(v)), onS: on('start'), onE: on('end')

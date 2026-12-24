@@ -75,6 +75,7 @@ html{scroll-behavior:smooth}
 .no{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;margin-right:10px;border-radius:50%;background:#1B2230;color:#F6F4EF;font-size:15px;vertical-align:2px}
 .ui{padding:1px 6px;border-radius:4px;background:#EFEAE0;color:#1B2230;font-weight:500;white-space:nowrap}
 .yl{padding:1px 6px;border-radius:4px;background:#FFFFCC;border:1px solid #C9C2B4;white-space:nowrap}
+.bl{padding:1px 6px;border-radius:4px;background:#DDEBF7;border:1px solid #C9C2B4;white-space:nowrap}
 .note{margin:0;padding:12px 14px;border-radius:8px;background:#FBEBD3;font-size:14px;line-height:1.7;color:#5B3A0C}
 .info{margin:0;padding:12px 14px;border-radius:8px;background:#EEF1F5;font-size:14px;line-height:1.7;color:#262F40}
 .tw{overflow-x:auto}
@@ -162,7 +163,8 @@ html{scroll-behavior:smooth}
     <section id="m2" class="card" aria-labelledby="m2h">
       <h2 id="m2h"><span class="no">2</span>사용 전 꼭 확인하세요</h2>
       <ul>
-        <li><b>노란 칸</b><span class="yl" style="margin-left: 6px">예</span>에만 입력합니다. 나머지 칸은 계산 결과입니다.</li>
+        <li><b>노란 칸</b><span class="yl" style="margin-left: 6px">예</span>에 입력합니다. 나머지 칸은 계산 결과입니다.</li>
+        <li><b>파란 칸</b><span class="bl" style="margin-left: 6px">예</span>은 자동으로 채운 칸입니다. 번호(사번), 최초연도별 설정, 계산기 결과로 채운 연도별 인원이며 값이 다르면 직접 고칠 수 있습니다.</li>
         <li><b>입력한 내용은 저장되지 않습니다.</b> 새로고침하거나 창을 닫으면 사라집니다. 작업 중간과 끝에 <span class="ui">전체 내려받기 (저장용)</span>으로 엑셀을 받아 두고, 다음에 <span class="ui">파일 불러오기</span>로 이어서 작업하세요.</li>
         <li>주민등록번호는 성별코드까지 <b>앞 7자리</b>만 남습니다. 13자리를 붙여넣어도 뒤 6자리는 자동으로 지워집니다. 입력 정보는 서버로 보내지 않고 이 브라우저 안에서만 계산합니다. 다만 내려받은 엑셀에는 명단이 들어 있으니 보관 위치와 공유 범위를 관리하세요.</li>
         <li>입력 전에 기준 과세연도, 기업 규모, 수도권 근무지 여부, 공동사업장이면 지분율을 먼저 확인합니다.</li>
@@ -222,7 +224,7 @@ html{scroll-behavior:smooth}
           <tr><th scope="row">입력 · 설정</th><td>
             <span class="ui">상시근로자 수 가져오기</span> — 계산기 결과를 쓰거나, 연도별 인원을 직접 넣습니다(직접 입력은 고용증대 청년의제를 반영하지 않음). 직접 입력할 때 통합고용 (2026~) 칸의 2025년 이전 인원은 전년 신고서 숫자가 아니라 현행 방식(합친 뒤 절사, 근속 1년 기준)으로 다시 계산한 값을 넣으세요. 방식이 섞이면 인원이 같아도 증가로 잡힐 수 있습니다.<br>
             <span class="ui">공동사업장 지분율</span> — 개인 공동사업자만 % 단위로 넣습니다(50 = 50%, 비우면 단독 100%).<br>
-            <span class="ui">최초연도별 설정</span> — 최초연도마다 아래를 정합니다. 기본값과 다르게 고른 칸은 주황색 바탕이 되고, <span class="ui">모두 기본값으로</span>로 되돌립니다.
+            <span class="ui">최초연도별 설정</span> — 최초연도마다 아래를 정합니다. 자동으로 채운 기본값은 파란 칸이고, 다르게 고른 칸은 둘레가 주황색 바탕이 되며, <span class="ui">모두 기본값으로</span>로 되돌립니다.
             <ul style="margin-top: 4px; font-size: 14px">
               <li>0. 공제 여부(가능 · 미적용 · 불가능) — 추계신고이거나 공제 제외 업종이면 '불가능'을 고르세요. 2025년까지는 최초연도(1차) 기준이라 1차를 미적용 · 불가능으로 두면 그 최초연도의 2 · 3차 공제와 추징도 빠지고, 2026년부터는 그 해(귀속연도) 통합고용 공제 전체에 적용됩니다.</li>
               <li>0-1 · 0-2. 2 · 3차 공제 반영 — 그 해 실제로 공제받았는지입니다. '미적용'이면 그 차수 공제를 빼고 3차 추징세액을 다시 계산합니다.</li>
