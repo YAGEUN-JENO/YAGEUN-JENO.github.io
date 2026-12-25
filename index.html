@@ -409,7 +409,7 @@ class Component extends DCLogic {
   renderVals() {
     const accent = this.props.accent ?? '#E3A04A';
     // 베타 공개 서식: 여기에 id를 추가하면 목록·상황별 찾기에 나타납니다.
-    const BETA = ['employment-credit', 'bookkeeping', 'tax-estimate', 'trip-fx', 'car-mileage', 'cost-rate', 'startup-exemption', 'construction-split', 'filing-list', 'interest-rate'];
+    const BETA = ['employment-credit', 'bookkeeping', 'tax-estimate', 'trip-fx', 'car-mileage', 'cost-rate', 'startup-exemption', 'construction-split', 'filing-list', 'interest-rate', 'income-tax-report'];
     const all = [
       { id: 'income-corp-tax', name: '소득세·법인세 간이계산기', cat: '세무', sits: ['신고기간', '가결산기간'], desc: '과세표준을 넣으면 예상 세액을 빠르게 확인합니다.' },
       { id: 'employment-credit', name: '통합고용 세액공제 계산기', cat: '세무', sits: ['신고기간', '가결산기간', '공제감면 검토'], desc: '상시근로자 수 변동을 기준으로 공제 가능 여부와 금액을 검토합니다.',
@@ -504,6 +504,16 @@ class Component extends DCLogic {
         ] },
       { id: 'incorporation', name: '법인전환 세금 비교 시뮬레이션', cat: '세무', sits: ['법인전환·급여설계'], desc: '개인사업자를 유지할 때와 법인으로 전환할 때의 세 부담을 비교합니다.' },
       { id: 'salary-dividend', name: '주주 급여·배당 분산 세금 시뮬레이션', cat: '세무', sits: ['법인전환·급여설계', '가결산기간'], desc: '급여와 배당 비율에 따라 달라지는 총 세 부담을 비교합니다.' },
+      { id: 'income-tax-report', name: '종소세 신고 결과서', cat: '세무', sits: ['신고완료'], desc: '종합소득세 신고 결과를 직전년도와 비교한 한 장으로 정리하고, 중간예납 · 지방소득세 · 건강보험료 예상액과 재무분석 보고서를 함께 만듭니다.',
+        ver: '배포본 ver.2.0.0', asOf: '2026.12.24', manual: 'income-tax-report-manual.html',
+        guide: [
+          ['이런 경우에 사용', '종합소득세 신고를 마친 뒤 거래처에 결과를 설명할 때 씁니다. 직전년도와 당해년도를 나란히 비교하고, 앞으로 낼 중간예납과 바뀔 건강보험료를 함께 알려 줄 수 있습니다.'],
+          ['준비자료', '직전년도 · 당해년도 종합소득세 신고서, 직원이 있으면 직원 최고 · 평균 보수, 다른 회사 급여가 있으면 총급여와 근로소득금액. 재무분석을 하려면 당기 · 전기와 전기 · 전전기 비교식 재무제표 PDF.'],
+          ['입력 순서', '1) 귀속연도 고르기 → 2) 신고서와 재무제표 파일 올리기(선택) → 3) 읽은 값 확인하고 반영하기 → 4) 빨간 칸과 빈칸 직접 입력 → 5) 건강보험의 직장가입 소득 입력 → 6) 미리보기로 확인하고 PDF나 엑셀로 내려받기.'],
+          ['결과 확인', '총 납부액은 납부세액(농특세 포함)에 지방소득세를 더한 금액입니다. 지방소득세는 추정액이니 신고서와 다르면 신고서 금액을 넣으세요. 보험료가 나온 과정은 보험료 계산 내역에서 봅니다.'],
+          ['주의사항 · 판단 제외 범위', '세금을 새로 계산하지 않습니다. 건강보험료는 재산점수 · 경감 · 정산을 반영하지 않은 예상액입니다. 중간예납 제외 대상(신규사업자 등)은 구분하지 않습니다. 스캔한 PDF와 암호가 걸린 파일은 읽지 못합니다.'],
+          ['자주 하는 실수', '소득금액에 사업소득금액만 넣음(종합소득금액이 맞음), 직장가입 소득에 근로소득금액 대신 총급여를 더함, 직원이 있는데 직장가입 소득을 비워 둠, 읽은 값을 신고서와 맞춰 보지 않고 보냄.']
+        ] },
       { id: 'startup-exemption', name: '창업중소기업감면 체크리스트', cat: '세무', sits: ['공제감면 검토', '신고기간'], desc: '기본정보와 확인 질문으로 창업중소기업 세액감면(조특법 제6조) 가능 여부와 감면율을 판정하고, 업종코드로 중특감 · 창중감 가부를 봅니다.',
         ver: '배포본 ver.2.2.5', asOf: '2026.12.20', manual: 'startup-exemption-manual.html',
         guide: [
@@ -528,9 +538,9 @@ class Component extends DCLogic {
       (!sit || d.sits.indexOf(sit) >= 0) &&
       (!qq || d.name.indexOf(qq) >= 0 || d.desc.indexOf(qq) >= 0)
     );
-    const PAGE_OF = { 'employment-credit': 'employment-credit.html', 'bookkeeping': 'bookkeeping.html', 'tax-estimate': 'tax-estimate.html', 'trip-fx': 'trip-fx.html', 'car-mileage': 'car-mileage.html', 'cost-rate': 'cost-rate.html', 'startup-exemption': 'startup-exemption.html', 'construction-split': 'construction-split.html', 'filing-list': 'filing-list.html', 'interest-rate': 'interest-rate.html' };
+    const PAGE_OF = { 'employment-credit': 'employment-credit.html', 'bookkeeping': 'bookkeeping.html', 'tax-estimate': 'tax-estimate.html', 'trip-fx': 'trip-fx.html', 'car-mileage': 'car-mileage.html', 'cost-rate': 'cost-rate.html', 'startup-exemption': 'startup-exemption.html', 'construction-split': 'construction-split.html', 'filing-list': 'filing-list.html', 'interest-rate': 'interest-rate.html', 'income-tax-report': 'income-tax-report.html' };
     // 블로그 글 번호는 서식마다 module.json의 "post"에 적고, build.py가 여기에 모아 넣습니다.
-    const POST_OF = {"bookkeeping": "224040594393", "car-mileage": "223787119248", "construction-split": "224530478771", "cost-rate": "224523688440", "employment-credit": "224151137290", "filing-list": "223770546301", "interest-rate": "223796070434", "startup-exemption": "223665197711", "tax-estimate": "223767391403", "trip-fx": "223661948555"};
+    const POST_OF = {"bookkeeping": "224040594393", "car-mileage": "223787119248", "construction-split": "224530478771", "cost-rate": "224523688440", "employment-credit": "224151137290", "filing-list": "223770546301", "income-tax-report": "223877269389", "interest-rate": "223796070434", "startup-exemption": "223665197711", "tax-estimate": "223767391403", "trip-fx": "223661948555"};
     const hrefOf = (id) => PAGE_OF[id] || './tools/' + id + '.html';
     const open = (id) => { this.setState({ view: id }); try { window.scrollTo(0, 0); } catch (e) {} };
     const verOf = (d) => (d.ver ? d.ver + (d.asOf ? ' · ' + d.asOf + ' 기준' : '') : '준비 중');
