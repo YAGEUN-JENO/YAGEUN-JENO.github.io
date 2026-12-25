@@ -194,7 +194,10 @@ button{font-family:inherit}
         <h1 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 40px; line-height: 1.3">{{cur.name}}</h1>
         <p style="margin: 12px 0 0; font-size: 17px; line-height: 1.7; color: #D5D9E0">{{cur.desc}}</p>
       </div>
-      <a href="{{cur.href}}" target="_blank" rel="noopener" style="flex: none; min-height: 52px; padding: 0 28px; display: flex; align-items: center; gap: 8px; border-radius: 10px; background: {{accent}}; color: #1B2230; font-size: 16px; font-weight: 700; text-decoration: none">사용하기<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+      <div style="flex: none; display: flex; flex-wrap: wrap; gap: 10px">
+        <sc-if value="{{hasPost}}" hint-placeholder-val="{{true}}"><a class="fbhead" href="{{postHref}}" target="_blank" rel="noopener" style="flex: none; min-height: 52px; padding: 0 22px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; border: 1px solid #E3A04A; border-radius: 10px; color: #F6F4EF; font-size: 16px; font-weight: 700; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"></path><path d="M5 4h13l-3 4 3 4H5"></path></svg>댓글 달기</a></sc-if><sc-if value="{{noPost}}" hint-placeholder-val="{{false}}"><a class="fbhead" href="{{askHref}}" target="_blank" rel="noopener" style="flex: none; min-height: 52px; padding: 0 22px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; border: 1px solid #E3A04A; border-radius: 10px; color: #F6F4EF; font-size: 16px; font-weight: 700; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"></path><path d="M5 4h13l-3 4 3 4H5"></path></svg>오류 제보</a></sc-if>
+        <a href="{{cur.href}}" target="_blank" rel="noopener" style="flex: none; min-height: 52px; padding: 0 28px; display: flex; align-items: center; gap: 8px; border-radius: 10px; background: {{accent}}; color: #1B2230; font-size: 16px; font-weight: 700; text-decoration: none">사용하기<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+      </div>
     </div>
   </div>
 </div>
@@ -215,16 +218,21 @@ button{font-family:inherit}
   <sc-if value="{{hasManual}}" hint-placeholder-val="{{true}}">
   <a href="{{manualHref}}" style="margin-top: 16px; min-height: 48px; padding: 0 22px; display: inline-flex; align-items: center; border: 1px solid #1B2230; border-radius: 10px; background: #FFFFFF; color: #1B2230; font-size: 15px; font-weight: 700; text-decoration: none">화면별 사용방법 자세히 보기 →</a>
   </sc-if>
-  <p style="margin: 16px 0 0; font-size: 15px; color: #4B5563">엑셀을 받아 두셨나요? <a href="{{versionHref}}" style="font-weight: 700">내 엑셀 버전 확인하기 →</a><span aria-hidden="true" style="margin: 0 10px; color: #C9C2B4">|</span><a href="versions.html#ask" style="font-weight: 700">오류 제보하기 →</a></p>
+  <p style="margin: 16px 0 0; font-size: 15px; color: #4B5563">엑셀을 받아 두셨나요? <a href="{{versionHref}}" style="font-weight: 700">내 엑셀 버전 확인하기 →</a><span aria-hidden="true" style="margin: 0 10px; color: #C9C2B4">|</span><a href="{{askHref}}" style="font-weight: 700">오류 제보하기 →</a></p>
+  <div id="comments" style="margin-top: 24px">
   <sc-if value="{{hasPost}}" hint-placeholder-val="{{true}}">
-  <div id="comments" style="margin-top: 24px; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; background: #FFFFFF; border: 1px solid #E3DED3; border-radius: 14px">
-    <div style="flex: 1 1 300px; min-width: 0">
-      <h2 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 18px">궁금한 점이나 의견이 있으신가요?</h2>
-      <p style="margin: 6px 0 0; font-size: 14px; line-height: 1.7; color: #4B5563">이 서식을 소개한 블로그 글의 댓글로 이어집니다. 댓글은 누구나 볼 수 있으니 <b>개인정보와 거래처 자료는 적지 마세요.</b></p>
-    </div>
-    <a href="{{postHref}}" target="_blank" rel="noopener" style="flex: none; min-height: 48px; padding: 0 22px; display: inline-flex; align-items: center; border: 1px solid #1B2230; border-radius: 10px; background: #FFFFFF; color: #1B2230; font-size: 15px; font-weight: 700; text-decoration: none">댓글 보기 · 쓰기 →</a>
-  </div>
+<div class="fb noprint" style="padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; background: #FFFFFF; border: 1px solid #E3DED3; border-radius: 14px">
+  <div style="flex: 1 1 300px; min-width: 0"><p style="margin: 0; font-size: 16px; font-weight: 700; color: #1B2230">써 보니 어떠셨나요?</p><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.7; color: #4B5563">블로그 글의 댓글로 이어집니다. 누구나 볼 수 있으니 <b>개인정보와 거래처 자료는 적지 마세요.</b> 자료를 보여 줘야 하는 오류는 <a href="{{askHref}}" target="_blank" rel="noopener">오류 제보</a>로 알려 주세요.</p></div>
+  <a href="{{postHref}}" target="_blank" rel="noopener" style="flex: none; min-height: 48px; padding: 0 22px; display: inline-flex; align-items: center; gap: 8px; border-radius: 10px; background: #E3A04A; color: #1B2230; font-size: 15px; font-weight: 700; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"></path><path d="M5 4h13l-3 4 3 4H5"></path></svg>댓글 달기</a>
+</div>
   </sc-if>
+  <sc-if value="{{noPost}}" hint-placeholder-val="{{false}}">
+<div class="fb noprint" style="padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; background: #FFFFFF; border: 1px solid #E3DED3; border-radius: 14px">
+  <div style="flex: 1 1 300px; min-width: 0"><p style="margin: 0; font-size: 16px; font-weight: 700; color: #1B2230">써 보니 어떠셨나요?</p><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.7; color: #4B5563">계산이 이상하거나 틀린 곳을 찾으셨다면 알려 주세요. <b>개인정보와 거래처 자료는 적지 마세요.</b></p></div>
+  <a href="{{askHref}}" target="_blank" rel="noopener" style="flex: none; min-height: 48px; padding: 0 22px; display: inline-flex; align-items: center; gap: 8px; border-radius: 10px; background: #E3A04A; color: #1B2230; font-size: 15px; font-weight: 700; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"></path><path d="M5 4h13l-3 4 3 4H5"></path></svg>오류 제보</a>
+</div>
+  </sc-if>
+  </div>
 </div>
 </sc-if>
 
@@ -521,8 +529,8 @@ class Component extends DCLogic {
       (!qq || d.name.indexOf(qq) >= 0 || d.desc.indexOf(qq) >= 0)
     );
     const PAGE_OF = { 'employment-credit': 'employment-credit.html', 'bookkeeping': 'bookkeeping.html', 'tax-estimate': 'tax-estimate.html', 'trip-fx': 'trip-fx.html', 'car-mileage': 'car-mileage.html', 'cost-rate': 'cost-rate.html', 'startup-exemption': 'startup-exemption.html', 'construction-split': 'construction-split.html', 'filing-list': 'filing-list.html', 'interest-rate': 'interest-rate.html' };
-    // 서식을 소개한 블로그 글 번호('댓글 보기 · 쓰기' 단추). 글이 없는 서식은 적지 않으면 단추가 나오지 않습니다.
-    const POST_OF = { 'employment-credit': '224151137290', 'bookkeeping': '224040594393', 'tax-estimate': '223767391403', 'trip-fx': '223661948555', 'car-mileage': '223787119248', 'cost-rate': '224523688440', 'interest-rate': '223796070434', 'filing-list': '223770546301', 'startup-exemption': '223665197711' };
+    // 블로그 글 번호는 서식마다 module.json의 "post"에 적고, build.py가 여기에 모아 넣습니다.
+    const POST_OF = {"bookkeeping": "224040594393", "car-mileage": "223787119248", "cost-rate": "224523688440", "employment-credit": "224151137290", "filing-list": "223770546301", "interest-rate": "223796070434", "startup-exemption": "223665197711", "tax-estimate": "223767391403", "trip-fx": "223661948555"};
     const hrefOf = (id) => PAGE_OF[id] || './tools/' + id + '.html';
     const open = (id) => { this.setState({ view: id }); try { window.scrollTo(0, 0); } catch (e) {} };
     const verOf = (d) => (d.ver ? d.ver + (d.asOf ? ' · ' + d.asOf + ' 기준' : '') : '준비 중');
@@ -560,7 +568,9 @@ class Component extends DCLogic {
       hasManual: !!(found && found.manual),
       manualHref: (found && found.manual) || '#',
       versionHref: 'versions.html#' + (found ? found.id : ''),
+      askHref: 'versions.html#ask' + (found ? '-' + found.id : ''),
       hasPost: !!(found && POST_OF[found.id]),
+      noPost: !!(found && !POST_OF[found.id]),
       postHref: found && POST_OF[found.id] ? 'https://blog.naver.com/jeno7304/' + POST_OF[found.id] : '#',
       isHome: !found,
       isDetail: !!found,

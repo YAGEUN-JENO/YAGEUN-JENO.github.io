@@ -141,8 +141,9 @@ html{scroll-behavior:smooth}
     <section id="ask" class="card" aria-labelledby="askh">
       <h2 id="askh">오류 제보</h2>
       <p>계산이 이상하거나 틀린 곳을 찾으셨다면 <b>서식 이름, 버전, 넣은 값, 나온 결과</b>를 알려 주세요. 확인된 오류는 고친 뒤 이 화면에 적습니다.</p>
+      <sc-if value="{{hasAskFor}}" hint-placeholder-val="{{false}}"><p id="askfor" class="now"><b>{{askFor}}</b> 제보입니다. 메일로 보내면 제목에 서식 이름이 들어갑니다.</p></sc-if>
       <div style="display: flex; flex-wrap: wrap; gap: 10px">
-        <a class="btn" href="mailto:jeno7304@naver.com?subject=%5B%EC%98%A4%EB%A5%98%20%EC%A0%9C%EB%B3%B4%5D%20%EC%84%9C%EC%8B%9D%20%EC%9D%B4%EB%A6%84%20%C2%B7%20%EB%B2%84%EC%A0%84&amp;body=%EC%84%9C%EC%8B%9D%20%EC%9D%B4%EB%A6%84%EA%B3%BC%20%EB%B2%84%EC%A0%84%3A%0A%EB%84%A3%EC%9D%80%20%EA%B0%92%3A%0A%EB%82%98%EC%98%A8%20%EA%B2%B0%EA%B3%BC%3A%0A%EB%A7%9E%EB%8B%A4%EA%B3%A0%20%EC%83%9D%EA%B0%81%ED%95%98%EB%8A%94%20%EA%B2%B0%EA%B3%BC%3A%0A%0A%28%EC%9D%B4%EB%A6%84%20%C2%B7%20%EC%A3%BC%EB%AF%BC%EB%93%B1%EB%A1%9D%EB%B2%88%ED%98%B8%20%C2%B7%20%EA%B1%B0%EB%9E%98%EC%B2%98%20%EC%9E%90%EB%A3%8C%EB%8A%94%20%EC%A7%80%EC%9A%B0%EA%B3%A0%20%EB%B3%B4%EB%82%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94%29">메일로 제보하기</a>
+        <a class="btn" href="{{mailHref}}">메일로 제보하기</a>
         <a class="btn" href="https://open.kakao.com/o/sSGli6jg" target="_blank" rel="noopener">오픈카톡으로 제보하기</a>
       </div>
       <p class="info">이름, 주민등록번호, 급여 같은 <b>개인정보와 거래처 자료는 적지 마세요.</b> 숫자는 가짜로 바꿔 보내 주셔도 됩니다.</p>
@@ -310,7 +311,7 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     // 주소에 #서식id가 붙어 들어오면 화면을 그린 뒤 그 서식으로 이동합니다(허브 · 블로그 · 엑셀의 링크).
-    setTimeout(() => { try { const h = (window.location.hash || '').slice(1); const el = h && document.getElementById(h); if (el) el.scrollIntoView(); } catch (e) {} }, 300);
+    setTimeout(() => { try { const h = (window.location.hash || '').slice(1).replace(/^ask-.*/, 'ask'); const el = h && document.getElementById(h); if (el) el.scrollIntoView(); } catch (e) {} }, 300);
   }
   renderVals() {
     // 새 버전을 내면: latest를 바꾸고, 바로 전 버전을 rows 맨 위에 넣고, updated를 고칩니다.
@@ -427,7 +428,12 @@ class Component extends DCLogic {
     const forms = data.map((d) => ({ ...d, hash: '#' + d.id, hasNote: !!d.note, hasRows: d.rows.length > 0,
       rows: d.rows.map((r) => ({ ...r, cls: 'st ' + r.s, label: LABEL[r.s] })) }));
     const redo = forms.map((f) => ({ name: f.name, hash: f.hash, vers: f.rows.filter((r) => r.s === 'redo').map((r) => r.v).join(' / ') })).filter((r) => r.vers);
-    return { updated, forms, redo };
+    // #ask-서식id로 들어오면 그 서식의 제보로 채웁니다(허브 · 서식 화면의 '오류 제보').
+    let askId = ''; try { askId = ((window.location.hash || '').match(/^#ask-(.+)$/) || [])[1] || ''; } catch (e) {}
+    const askFor = (forms.find((f) => f.id === askId) || {}).name || '';
+    const mailHref = 'mailto:jeno7304@naver.com?subject=' + encodeURIComponent('[오류 제보] ' + (askFor || '서식 이름 · 버전')) + '&body=' + encodeURIComponent(
+      '서식 이름: ' + askFor + '\n버전(엑셀 제목 옆 ver. / 웹이면 계산한 날짜): \n넣은 값: \n나온 결과: \n맞다고 생각하는 결과: \n\n(이름 · 주민등록번호 같은 개인정보와 거래처 자료는 적지 마세요)');
+    return { updated, forms, redo, askFor, hasAskFor: !!askFor, mailHref };
   }
 }
 
