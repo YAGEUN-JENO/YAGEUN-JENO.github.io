@@ -530,7 +530,7 @@ class Component extends DCLogic {
     );
     const PAGE_OF = { 'employment-credit': 'employment-credit.html', 'bookkeeping': 'bookkeeping.html', 'tax-estimate': 'tax-estimate.html', 'trip-fx': 'trip-fx.html', 'car-mileage': 'car-mileage.html', 'cost-rate': 'cost-rate.html', 'startup-exemption': 'startup-exemption.html', 'construction-split': 'construction-split.html', 'filing-list': 'filing-list.html', 'interest-rate': 'interest-rate.html' };
     // 블로그 글 번호는 서식마다 module.json의 "post"에 적고, build.py가 여기에 모아 넣습니다.
-    const POST_OF = {"bookkeeping": "224040594393", "car-mileage": "223787119248", "cost-rate": "224523688440", "employment-credit": "224151137290", "filing-list": "223770546301", "interest-rate": "223796070434", "startup-exemption": "223665197711", "tax-estimate": "223767391403", "trip-fx": "223661948555"};
+    const POST_OF = {"bookkeeping": "224040594393", "car-mileage": "223787119248", "construction-split": "224530478771", "cost-rate": "224523688440", "employment-credit": "224151137290", "filing-list": "223770546301", "interest-rate": "223796070434", "startup-exemption": "223665197711", "tax-estimate": "223767391403", "trip-fx": "223661948555"};
     const hrefOf = (id) => PAGE_OF[id] || './tools/' + id + '.html';
     const open = (id) => { this.setState({ view: id }); try { window.scrollTo(0, 0); } catch (e) {} };
     const verOf = (d) => (d.ver ? d.ver + (d.asOf ? ' · ' + d.asOf + ' 기준' : '') : '준비 중');
