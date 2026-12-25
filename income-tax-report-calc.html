@@ -153,11 +153,12 @@ div.g{display:table}.g .hd{display:table-header-group}.g .bd{display:table-row-g
     <h2 id="rp-h1">1. 파일로 채우기(선택)</h2>
     <p>파일이 없으면 아래 노란 칸에 직접 넣으면 됩니다. 읽은 값은 확인한 뒤 [반영하기]를 눌러야 들어갑니다.</p>
     <div class="up">
-      <div><b>종합소득세 신고서</b><span class="sm">세무 프로그램에서 저장한 PDF(스캔본 제외) 또는 엑셀. 신고서와 사업소득명세서, 기납부세액명세서를 읽습니다.</span>
+      <div><b>종합소득세 신고서</b><span class="sm">세무 프로그램이나 홈택스에서 저장한 PDF(스캔본 제외) 또는 엑셀. 신고서와 사업소득명세서, 기납부세액명세서를 읽습니다.</span>
         <div class="row"><label class="fl">{{upA}}<input type="file" id="rp-fa" multiple accept=".pdf,.xlsx,.xls" onChange="{{onTaxA}}" aria-label="전기 신고서 올리기"></label><label class="fl">{{upB}}<input type="file" id="rp-fb" multiple accept=".pdf,.xlsx,.xls" onChange="{{onTaxB}}" aria-label="당기 신고서 올리기"></label></div></div>
       <div><b>비교식 재무제표(재무분석용)</b><span class="sm">세무 프로그램에서 저장한 PDF(스캔본 제외). 재무상태표 · 손익계산서 · 원가명세서를 한꺼번에 고를 수 있습니다.</span>
         <div class="row"><label class="fl">{{up1}}<input type="file" id="rp-f1" multiple accept=".pdf" onChange="{{onFs1}}" aria-label="당기 · 전기 비교식 올리기"></label><label class="fl">{{up2}}<input type="file" id="rp-f2" multiple accept=".pdf" onChange="{{onFs2}}" aria-label="전기 · 전전기 비교식 올리기"></label></div></div>
     </div>
+    <p class="sm" id="rp-tested">지금까지 시험한 PDF는 신고서는 홈택스에서 출력한 것, 재무제표는 더존 위하고에서 저장한 것입니다. 다른 프로그램의 PDF도 올릴 수 있지만 모양이 달라 잘못 읽을 수 있으니 금액을 꼭 확인하세요.</p>
     <sc-if value="{{hasMsg}}" hint-placeholder-val="{{false}}"><p role="status" class="info" id="rp-msg">{{msg}}</p></sc-if>
     <sc-if value="{{hasCo}}" hint-placeholder-val="{{false}}"><p role="alert" class="note" id="rp-co" style="font-weight: 700">{{coNote}}</p></sc-if>
     <sc-if value="{{hasPend}}" hint-placeholder-val="{{false}}">
