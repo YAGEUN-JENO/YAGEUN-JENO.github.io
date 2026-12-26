@@ -212,7 +212,7 @@ div.g{display:table}.g .hd{display:table-header-group}.g .bd{display:table-row-g
     <div class="tw"><div role="table" class="g r six" id="rp-ad"><div role="rowgroup" class="hd"><div role="row" class="tr"><span role="columnheader" class="th">구분</span><span role="columnheader" class="th">총수입금액산입<br>필요경비불산입</span><span role="columnheader" class="th">구분</span><span role="columnheader" class="th">필요경비산입<br>총수입금액불산입</span><span role="columnheader" class="th">공제/감면</span><span role="columnheader" class="th">금액</span></div></div><div role="rowgroup" class="bd"><sc-for list="{{adRows}}" as="r" hint-placeholder-count="8"><sc-if value="{{r.adj}}" hint-placeholder-val="{{true}}"><div role="row" class="tr"><span role="cell" class="td {{r.cin}}"><input id="rp-in-{{r.k}}" aria-label="총수입금액산입 항목 {{r.no}}" value="{{r.in}}" onChange="{{r.ionN}}" maxlength="24" autocomplete="off"></span><span role="cell" class="td {{r.civ}}"><input id="rp-iv-{{r.k}}" aria-label="총수입금액산입 금액 {{r.no}}" value="{{r.iv}}" onChange="{{r.ionV}}" inputmode="numeric" autocomplete="off"></span><span role="cell" class="td {{r.con}}"><input id="rp-on-{{r.k}}" aria-label="필요경비산입 항목 {{r.no}}" value="{{r.on}}" onChange="{{r.oonN}}" maxlength="24" autocomplete="off"></span><span role="cell" class="td {{r.cov}}"><input id="rp-ov-{{r.k}}" aria-label="필요경비산입 금액 {{r.no}}" value="{{r.ov}}" onChange="{{r.oonV}}" inputmode="numeric" autocomplete="off"></span><span role="cell" class="td {{r.ccn}}"><input id="rp-cn-{{r.k}}" aria-label="공제감면 항목 {{r.no}}" value="{{r.cn}}" onChange="{{r.conN}}" maxlength="24" autocomplete="off"></span><span role="cell" class="td {{r.ccv}}"><input id="rp-cv-{{r.k}}" aria-label="공제감면 금액 {{r.no}}" value="{{r.cv}}" onChange="{{r.conV}}" inputmode="numeric" autocomplete="off"></span></div></sc-if><sc-if value="{{r.sub}}" hint-placeholder-val="{{false}}"><div role="row" class="tr"><span role="rowheader" class="th">소계</span><span role="cell" class="td"><b><output id="rp-ad-i">{{adI}}</output></b></span><span role="rowheader" class="th">소계</span><span role="cell" class="td"><b><output id="rp-ad-o">{{adO}}</output></b></span><span role="cell" class="td {{r.ccn}}"><input id="rp-cn-{{r.k}}" aria-label="공제감면 항목 {{r.no}}" value="{{r.cn}}" onChange="{{r.conN}}" maxlength="24" autocomplete="off"></span><span role="cell" class="td {{r.ccv}}"><input id="rp-cv-{{r.k}}" aria-label="공제감면 금액 {{r.no}}" value="{{r.cv}}" onChange="{{r.conV}}" inputmode="numeric" autocomplete="off"></span></div></sc-if></sc-for><div role="row" class="tr s"><span role="rowheader" class="th">합계</span><span role="cell" class="td"><output id="rp-ad-net">{{adNet}}</output></span><span role="cell" class="td"></span><span role="cell" class="td"></span><span role="rowheader" class="th">합계</span><span role="cell" class="td {{adCls}}"><output id="rp-ad-c">{{adC}}</output></span></div>
     </div></div></div>
     <sc-if value="{{adBad}}" hint-placeholder-val="{{false}}"><p class="note red" id="rp-ad-msg" role="status">{{adMsg}}</p></sc-if>
-    <p class="sm"><b>[줄 추가]를 누르면 6번 표에도 같은 줄이 생깁니다. 비어 있는 줄은 PDF와 엑셀에 나오지 않습니다.</b> 신고서 PDF에 소득금액조정합계표, 세액감면명세서, 세액공제명세서가 있으면 채워집니다. 한 표의 항목이 7~8개보다 많으면 금액이 작은 것을 '그 밖의 ○건'으로 모읍니다. 왼쪽 합계는 산입에서 불산입을 뺀 금액이고, 사업소득에만 해당합니다.</p>
+    <p class="sm"><b>[줄 추가]를 누르면 6번 표에도 같은 줄이 생깁니다. 비어 있는 줄은 PDF와 엑셀에 나오지 않습니다.</b> 신고서 PDF에 소득금액조정합계표, 세액감면명세서, 세액공제명세서가 있으면 채워집니다. 항목이 많으면 줄을 자동으로 늘리고, 공제/감면 20개(산입 · 불산입은 19개)를 넘을 때만 금액이 작은 것을 '그 밖의 ○건'으로 모읍니다. 왼쪽 합계는 산입에서 불산입을 뺀 금액이고, 사업소득에만 해당합니다.</p>
   </section>
 
   <section class="card" aria-labelledby="rp-h9">
@@ -1660,7 +1660,7 @@ function rpPaySum(pages, S) {   // → { rev: ⑤ 합계, inc: 맞춰 볼 칸 �
   return out.n ? out : null;
 }
 // ---- 당해 세무조정 · 공제감면(소득금액조정합계표, 세액감면 · 세액공제명세서)과 이월결손금명세서
-const RP_CAP = { i: 7, o: 7, c: 8 };   // 결과서 5번 표의 줄 수
+const RP_CAP = { i: RP_ROWMAX - 1, o: RP_ROWMAX - 1, c: RP_ROWMAX };   // 결과서 5번 표의 최대 줄 수. 처음 줄 수보다 많으면 화면(applyAd)이 줄을 늘림
 function rpFit(l, n) {   // 줄이 넘치면 금액이 작은 항목을 마지막 줄에 모음(이월될 수 있는 공제는 먼저 남김)
   if (l.length <= n) return l; const big = l.slice().sort((a, b) => (b.carry ? 1 : 0) - (a.carry ? 1 : 0) || Math.abs(b.v) - Math.abs(a.v)).slice(0, n - 1), rest = l.filter((x) => big.indexOf(x) < 0);
   return l.filter((x) => big.indexOf(x) >= 0).concat({ n: '그 밖의 ' + rest.length + '건', v: rest.reduce((a, x) => a + x.v, 0), carry: rest.some((x) => x.carry) });
@@ -1712,11 +1712,14 @@ function rpCreditPages(pages, all, note) {   // 세액감면 · 세액공제명�
 }
 // 세액공제액조정명세서의 '당기 공제세액 및 이월액 계산' → [{ n, q: [당기분, 이월분, 공제세액, 이월액] }]
 function rpCarryPages(pages) {
-  const out = [], bare = (c) => rpFlat(c.t).replace(/^(\(\d+\)|[①-⑳])/, ''), KEY = [/^당기분$/, /^이월분$/, /^공제세액/, /^이월액$/]; let cur = null;
+  const out = [], bare = (c) => rpFlat(c.t).replace(/^(\(\d+\)|[①-⑳])/, ''), KEY = [/^당기분$/, /^이월분$/, /^공제(세액|$)/, /^이월액/]; let cur = null;
   const flush = () => { if (cur && cur.n && cur.hit) out.push({ n: rpTidyName(cur.n) || '이름 확인', q: cur.q }); cur = { n: '', hit: false, q: [0, 0, 0, 0] }; };
   pages.forEach((p) => {
-    const s = p.findIndex((L) => /공제세액및이월액계산/.test(rpLine(L))); if (s < 0) return; const sec = p.slice(s + 1), yr = (c) => /^(19|20)\d\d([.\-].*)?$/.test(c.t.trim());
-    const f = sec.findIndex((L) => L.c.some(yr)), top = f < 0 ? sec : sec.slice(0, f), hs = top.flatMap((L) => L.c.flatMap((c) => rpCut(c, c.t.split(/(?=\(\d+\)\s*[가-힣\d])/)).map((q) => ({ ...q, y: L.y })))).filter((c) => /^(\(\d+\)|[①-⑳])/.test(rpFlat(c.t))), at = KEY.map((k) => hs.find((c) => k.test(bare(c)))), per = hs.find((c) => /^(과세|사업)/.test(bare(c)));
+    const s = p.findIndex((L) => /공제세액및이월액계산/.test(rpLine(L))); if (s < 0) return; const sec = p.slice(s + 1).map((L) => ({ ...L, c: L.c.map((c) => ({ ...c, t: c.t.trim().replace(/^(1[0-2]\d)(?=\s*(\d{1,2}차|[가-힣]))/, '($1)') })) })),   // '107당기분'처럼 괄호 없이 붙은 번호
+       yr = (c) => /^(19|20)\d\d(0[1-9]|1[0-2]|[.\-].*)?$/.test(c.t.trim());
+    const f = sec.findIndex((L) => L.c.some(yr)), top = f < 0 ? sec : sec.slice(0, f), hs = top.flatMap((L) => L.c.flatMap((c) => rpCut(c, c.t.split(/(?=\(\d+\)\s*[가-힣\d])/)).map((q) => ({ ...q, y: L.y })))).filter((c) => /^(\(\d+\)|[①-⑳])/.test(rpFlat(c.t)));
+    hs.forEach((h) => { if (/^(\(\d+\)|[①-⑳])$/.test(rpFlat(h.t))) h.t += top.filter((L) => L.y < h.y - 1 && L.y > h.y - 34).flatMap((L) => L.c).filter((c) => Math.abs(rpMid(c) - rpMid(h)) < 14 && /^[가-힣]/.test(c.t.trim())).map((c) => c.t).join(''); });   // 번호만 있는 칸은 바로 아래 이름을 붙임
+    const at = KEY.map((k) => hs.find((c) => k.test(bare(c)))), per = hs.find((c) => /^(과세|사업)/.test(bare(c)));
     if (at.some((c) => !c) || !per) return; const y0 = Math.min(...hs.map((c) => c.y)); flush();
     for (const L of sec) {
       if (L.y >= y0 - 4) continue; const f0 = rpLine(L); if (/^합계/.test(f0)) break;
@@ -1822,13 +1825,17 @@ function rpCutNum(L) {
   return { ...L, c: [].concat(...L.c.map((c) => { const m = /^\s*([△▲-]?\d{1,3}(?:,\d{3})+)\s*([가-힣①-⑳(].*)$/.exec(c.t); if (!m || /^[원만천백억]/.test(m[2])) return [c];
     return rpCut(c, [m[1], m[2]]); })) };
 }
-async function rpTaxRead(files) {
+async function rpTaxFiles(files) {   // PDF · 엑셀 파일들 → { pages, errs }
   let pages = []; const errs = [];
   for (const f of files) {
     if (isPdfHead(f.u8)) { const r = await rpPdfPages(f); if (r.err) errs.push(r.err); else pages = pages.concat(r.pages.map((p) => p.map(rpCutNum))); continue; }
     try { pages = pages.concat((await txiReadCells(f.u8)).list.map((s) => txiRows(s.cells).map((r, i) => ({ y: -i * 20, c: r.map((c, j) => ({ x: j * 100, e: j * 100 + 90, t: txiText(c) })).filter((c) => c && c.t) })))); }
     catch (e) { errs.push(f.name + ': 파일을 읽지 못했습니다.'); }
   }
+  return { pages, errs };
+}
+async function rpTaxRead(files) {
+  const { pages, errs } = await rpTaxFiles(files);
   const r = rpTaxPages(pages); if (pages.length && !r.main) errs.push('세액 계산 표를 찾지 못했습니다. 종합소득세 신고서의 세액 계산 쪽이 들어 있는 파일인지 확인하세요. 세무조정계산서만 따로 저장했다면 신고서도 함께 올리세요.');
   return { ...r, errs };
 }
@@ -1837,11 +1844,11 @@ async function rpTaxRead(files) {
 // 서식마다 book.js에서 RP_DOC = { name 서식 이름, ver, pub 공개 주소, file 파일 이름 뒷부분, blank 상호가 없을 때 이름, sheet 결과서 시트 함수, adj 세무조정 · 이월 쪽(rpAdjSheet, 없으면 안 나옴), corp, noFs · noFin 카드 번호 }를 정합니다.
 const RP_ACC = '#,##0;-#,##0;"-"', RP_COL = ['#2a5f9e', '#d98324'];   // 차트 색: 당기 · 전기
 const RP_STS = {};
-// 스타일: sz 크기 · b 굵게 · c 글자색 · fill 바탕 · h 가로 맞춤 · wrap · nf 숫자 모양 · bd 테두리(왼 · 오 · 위 · 아래, 0 없음)
+// 스타일: sz 크기 · b 굵게 · it 기울임 · c 글자색 · fill 바탕 · h 가로 맞춤 · wrap · nf 숫자 모양 · bd 테두리(왼 · 오 · 위 · 아래, 0 없음)
 function rpSt(o) {
   const k = 'rp_' + JSON.stringify(o); if (RP_STS[k]) return RP_STS[k];
   const bd = o.bd === 0 ? null : o.bd || ['thin', 'thin', 'thin', 'thin'], side = (n, s) => (s ? `<${n} style="${s}"><color rgb="FF000000"/></${n}>` : `<${n}/>`);
-  return (RP_STS[k] = { k, o: { ...o, bd }, un: 0, nf: o.nf || '', font: `<font>${o.b ? '<b/>' : ''}<sz val="${o.sz || 11}"/><color rgb="FF${o.c || '000000'}"/><name val="맑은 고딕"/><family val="3"/><charset val="129"/></font>`,
+  return (RP_STS[k] = { k, o: { ...o, bd }, un: 0, nf: o.nf || '', font: `<font>${o.b ? '<b/>' : ''}${o.it ? '<i/>' : ''}<sz val="${o.sz || 11}"/><color rgb="FF${o.c || '000000'}"/><name val="맑은 고딕"/><family val="3"/><charset val="129"/></font>`,
     fill: o.fill ? `<fill><patternFill patternType="solid"><fgColor rgb="FF${o.fill}"/><bgColor indexed="64"/></patternFill></fill>` : '', border: bd ? `<border>${side('left', bd[0])}${side('right', bd[1])}${side('top', bd[2])}${side('bottom', bd[3])}<diagonal/></border>` : '',
     al: `<alignment horizontal="${o.h || 'center'}" vertical="center"${o.wrap ? ' wrapText="1"' : ''}/>` });
 }
@@ -1881,15 +1888,16 @@ function rpDraw(sh, W, H, K) {
   const X = [0], Y = [0]; for (let c = 1; c <= sh.maxC; c++) X.push(X[c - 1] + (sh.widths[c] || 9) * 7 + 5); for (let r = 1; r <= sh.maxR; r++) Y.push(Y[r - 1] + (sh.heights[r] || 16.5) * 4 / 3);
   const M = 50, z = Math.min((W - 2 * M) / X[sh.maxC], (H - 2 * M - 24) / Y[sh.maxR]), ox = (W - X[sh.maxC] * z) / 2, oy = M, mg = {}, hide = {};
   sh.merges.forEach(([a, b, c, d]) => { mg[a + ',' + b] = [c, d]; for (let r = a; r <= c; r++) for (let q = b; q <= d; q++) if (r !== a || q !== b) hide[r + ',' + q] = 1; });
-  const px = (pt) => pt * 4 / 3 * z, font = (s, b) => { g.font = (b ? 700 : 400) + ' ' + s + 'px ' + RP_FF; }, at = (c) => { const [r2, c2] = mg[c.r + ',' + c.c] || [c.r, c.c]; return [ox + X[c.c - 1] * z, oy + Y[c.r - 1] * z, ox + X[c2] * z, oy + Y[r2] * z]; };
+  const px = (pt) => pt * 4 / 3 * z, font = (s, b, it) => { g.font = (it ? 'italic ' : '') + (b ? 700 : 400) + ' ' + s + 'px ' + RP_FF; }, at = (c) => { const [r2, c2] = mg[c.r + ',' + c.c] || [c.r, c.c]; return [ox + X[c.c - 1] * z, oy + Y[c.r - 1] * z, ox + X[c2] * z, oy + Y[r2] * z]; };
   const cells = Object.values(sh.cells); g.textBaseline = 'middle';
   cells.forEach((c) => { const o = c.st.o; if (o && o.fill && !hide[c.r + ',' + c.c]) { const [x, y, x2, y2] = at(c); g.fillStyle = '#' + o.fill; g.fillRect(x, y, x2 - x, y2 - y); } });
   cells.forEach((c) => { const o = c.st.o; if (!o || !o.bd) return; const x = ox + X[c.c - 1] * z, y = oy + Y[c.r - 1] * z, x2 = ox + X[c.c] * z, y2 = oy + Y[c.r] * z, inn = (dr, dc) => { const k = Object.keys(mg).find((m) => { const [a, b] = m.split(',').map(Number), [e, f] = mg[m]; return c.r >= a && c.r <= e && c.c >= b && c.c <= f; }); if (!k) return false; const [a, b] = k.split(',').map(Number), [e, f] = mg[k], r = c.r + dr, q = c.c + dc; return r >= a && r <= e && q >= b && q <= f; };
     [[0, x, y, x, y2, 0, -1], [1, x2, y, x2, y2, 0, 1], [2, x, y, x2, y, -1, 0], [3, x, y2, x2, y2, 1, 0]].forEach(([i, a, b, d, e, dr, dc]) => { if (!o.bd[i] || inn(dr, dc)) return; g.strokeStyle = '#1B2230'; g.lineWidth = o.bd[i] === 'medium' ? 2 : 0.9; g.beginPath(); g.moveTo(a, b); g.lineTo(d, e); g.stroke(); }); });
   cells.forEach((c) => {
-    if (hide[c.r + ',' + c.c] || c.v === '' || c.v == null) return; const o = c.st.o || {}, [x, y, x2, y2] = at(c), w = x2 - x - 8 * z; let s = px(o.sz || 11), t = rpFmt(c.v, o.nf || ''), ls = t.split('\n'); font(s, o.b);
-    const wrap = () => (o.wrap ? ls.flatMap((l) => { const out = []; let q = ''; l.split(/(?<= )/).forEach((p) => { if (q && g.measureText((q + p).trimEnd()).width > w) { out.push(q); q = p; } else q += p; }); out.push(q); return out; }) : ls);
-    let li = wrap(); while (s > 5 && (li.some((l) => g.measureText(l.trimEnd()).width > w) || li.length * s * 1.35 > y2 - y + 2)) { s -= 0.5; font(s, o.b); li = wrap(); }
+    if (hide[c.r + ',' + c.c] || c.v === '' || c.v == null) return; const o = c.st.o || {}, [x, y, x2, y2] = at(c), w = x2 - x - 8 * z; let s = px(o.sz || 11), t = rpFmt(c.v, o.nf || ''), ls = t.split('\n'); font(s, o.b, o.it);
+    // 띄어쓰기 없이 긴 이름(프로그램 PDF에서 읽은 항목)은 글자 사이에서 줄을 나눔(엑셀과 같음)
+    const wrap = () => (o.wrap ? ls.flatMap((l) => { const out = []; let q = ''; l.split(/(?<= )/).flatMap((p) => (p.length > 8 && /[가-힣]/.test(p) && g.measureText(p.trimEnd()).width > w ? [...p] : [p])).forEach((p) => { if (q && g.measureText((q + p).trimEnd()).width > w) { out.push(q); q = p; } else q += p; }); out.push(q); return out; }) : ls);
+    let li = wrap(); while (s > 5 && (li.some((l) => g.measureText(l.trimEnd()).width > w) || li.length * s * 1.35 > y2 - y + 2)) { s -= 0.5; font(s, o.b, o.it); li = wrap(); }
     g.fillStyle = '#' + (o.c || '1B2230'); g.textAlign = o.h === 'left' ? 'left' : o.h === 'right' ? 'right' : 'center'; const tx = o.h === 'left' ? x + 5 * z : o.h === 'right' ? x2 - 5 * z : (x + x2) / 2, lh = s * 1.35, y0 = (y + y2) / 2 - (li.length - 1) * lh / 2;
     li.forEach((l, i) => g.fillText(l.trimEnd(), tx, y0 + i * lh));
   });
@@ -1970,12 +1978,13 @@ class RpBase extends DCLogic {
     return out.concat(ad.loss ? RP_CFH.map((h, i) => ({ n: '이월결손금 ' + h, a: rpComma(ad.loss[i]), b: '', cls: '' })) : []);
   }
   applyAd(A, red, auto) {   // 읽은 세무조정 · 공제감면 · 이월결손금 → { ad, cf }
-    const S = this.state, ad = { ...S.ad }, cf = { l: S.cf.l, r: S.cf.r }, base = rpAdjBlank(S.ad.c.length);
+    const S = this.state, ad = { ...S.ad }, cf = { l: S.cf.l, r: S.cf.r }, base = rpAdjBlank(A ? Math.max(S.ad.c.length, (A.c || []).length, (A.i || []).length + 1, (A.o || []).length + 1) : S.ad.c.length);   // 읽은 항목이 많으면 줄을 늘림
     if (A) {   // 읽은 표는 통째로 바꿈. 공제 이름이 바뀌면 그 줄의 이월금액도 비움
       ['i', 'o', 'c'].forEach((g) => { if (!A[g] && !base.ad[g].some((x, i) => auto[g + i + 'n'])) return; const l = base.ad[g], old = S.ad.c, r = base.cf.r; (A[g] || []).forEach((x, i) => { l[i] = [x.n, rpComma(x.v)]; }); l.forEach((x, i) => { ['n', 'v'].forEach((w) => { delete auto[g + i + w]; if (x[0]) auto[g + i + w] = 1; }); });
         if (g === 'c') { l.forEach((x, i) => { const k = old.findIndex((y) => y[0] && y[0] === x[0]), p = (A.c || [])[i], q = p && p.q; if (q) r[i] = [q[0], q[1], q[3]].map((v) => rpComma(v)); else if (k >= 0 && !S.auto['r' + k + '2']) r[i] = S.cf.r[k]; delete red['r' + i + '2']; [0, 1, 2].forEach((j) => { delete auto['r' + i + j]; if (q && r[i][j] !== '') auto['r' + i + j] = 1; }); if (p && p.carry && !r[i][2]) red['r' + i + '2'] = 1; }); cf.r = r; } ad[g] = l; });
       if (A.loss) { cf.l = A.loss.map((v) => rpComma(v)); cf.l.forEach((v, i) => { auto['l' + i] = 1; }); } else if (auto.l0) { cf.l = base.cf.l; cf.l.forEach((v, i) => { delete auto['l' + i]; }); }   // 앞 파일에서 읽은 값은 남기지 않음
     }
+    const grow = (l, b) => l.concat(b.slice(l.length)); ['i', 'o', 'c'].forEach((g) => { ad[g] = grow(ad[g], base.ad[g]); }); cf.r = grow(cf.r, base.cf.r);   // 바꾸지 않은 표도 줄 수를 맞춤
     return { ad, cf };
   }
   async upFs(slot, e) {
