@@ -160,7 +160,7 @@ div.g{display:table}.g .hd{display:table-header-group}.g .bd{display:table-row-g
       <div><b>비교식 재무제표(재무분석용)</b><span class="sm">세무 프로그램에서 저장한 PDF(스캔본 제외). 재무상태표 · 손익계산서 · 원가명세서를 한꺼번에 고를 수 있습니다.</span>
         <div class="row"><label class="fl">{{up1}}<input type="file" id="rp-f1" multiple accept=".pdf" onChange="{{onFs1}}" aria-label="당기 · 전기 비교식 올리기"></label><label class="fl">{{up2}}<input type="file" id="rp-f2" multiple accept=".pdf" onChange="{{onFs2}}" aria-label="전기 · 전전기 비교식 올리기"></label></div></div>
     </div>
-    <p class="sm" id="rp-tested">지금까지 시험한 PDF는 세무조정계산서(신고서 포함)는 세무사랑에서 저장한 것을 포함해 3개입니다. 다른 프로그램의 PDF도 올릴 수 있지만 모양이 달라 읽지 못하는 칸이 있을 수 있으니, 금액을 신고서와 꼭 맞춰 보세요. 재무제표는 더존 위하고와 세무사랑에서 저장한 PDF로 시험했습니다.</p>
+    <p class="sm" id="rp-tested">지금까지 시험한 PDF는 세무조정계산서(신고서 포함)는 세무사랑과 더존 위하고에서 저장한 것을 포함해 3개입니다. 다른 프로그램의 PDF도 올릴 수 있지만 모양이 달라 읽지 못하는 칸이 있을 수 있으니, 금액을 신고서와 꼭 맞춰 보세요. 재무제표는 더존 위하고와 세무사랑에서 저장한 PDF로 시험했습니다.</p>
     <sc-if value="{{hasMsg}}" hint-placeholder-val="{{false}}"><p role="status" class="info" id="rp-msg">{{msg}}</p></sc-if>
     <sc-if value="{{hasCo}}" hint-placeholder-val="{{false}}"><p role="alert" class="note" id="rp-co" style="font-weight: 700">{{coNote}}</p></sc-if>
     <sc-if value="{{hasPend}}" hint-placeholder-val="{{false}}">
