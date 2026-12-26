@@ -115,7 +115,9 @@ button,select,input{font-family:inherit}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:2px solid #1B2230}
 .tabs button{min-height:44px;padding:0 18px;border:1px solid #1B2230;border-bottom:0;border-radius:10px 10px 0 0;font-size:15px;font-weight:700;cursor:pointer}
 .bar{height:8px;border-radius:4px}
-@media print{.noprint{display:none !important}body{background:#FFFFFF}.card{border:0;padding:0}}
+.rv{box-sizing:border-box;width:100%;padding:10px 12px;border:1px solid #C9C2B4;border-radius:8px;background:#DDEBF7;color:#1B2230;font-family:inherit;font-size:14px;line-height:1.7;resize:vertical;field-sizing:content}.rv:focus{outline:2px solid #9A5512;outline-offset:1px}
+.tx-review{display:none;white-space:pre-wrap}
+@media print{.tx-review{display:block}.noprint{display:none !important}body{background:#FFFFFF}.card{border:0;padding:0}}
 </style>
 
 </head>
@@ -430,8 +432,10 @@ button,select,input{font-family:inherit}
   </section>
   <section class="card" aria-labelledby="tx-h-rev">
     <h2 id="tx-h-rev">손익 및 수익성 분석 · 평가</h2>
+    <p class="noprint" style="font-size: 13px">평가 문구는 자동으로 채운 뒤 고칠 수 있고, 고친 그대로 인쇄됩니다.</p>
     <sc-for list="{{reviews}}" as="r" hint-placeholder-count="3">
-    <div style="display: flex; flex-direction: column; gap: 4px; padding: 10px 0; border-top: 1px solid #E3DED3"><b style="font-size: 14px">{{r.t}}</b><p class="tx-review">{{r.s}}</p></div>
+    <div style="display: flex; flex-direction: column; gap: 4px; padding: 10px 0; border-top: 1px solid #E3DED3"><b style="font-size: 14px">{{r.t}}</b><textarea id="{{r.id}}" class="rv noprint" rows="{{r.rows}}" maxlength="600" value="{{r.s}}" onChange="{{r.on}}" aria-label="{{r.t}} 문구"></textarea><p class="tx-review">{{r.s}}</p>
+      <sc-if value="{{r.edited}}" hint-placeholder-val="{{false}}"><div class="noprint" style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><span class="rv-note" style="font-size: 13px; color: {{r.fg}}">{{r.note}}</span><button type="button" class="btn" onClick="{{r.reset}}" aria-label="{{r.t}} 자동 문구로 되돌리기">자동 문구로 되돌리기</button></div></sc-if></div>
     </sc-for>
   </section>
   </sc-if>
@@ -759,6 +763,70 @@ function dgSet(el, v) {
   const block = (e) => { if (!(DG_PENDING || DG_OPEN)) return; if (DG_OPEN && DG_OPEN.el.contains(e.target)) return; e.preventDefault(); e.stopPropagation(); };
   ['click', 'mousedown', 'mouseup'].forEach((t) => document.addEventListener(t, block, true));
 })();
+// ===== 저장 도움: 앱 안에서 열린 화면이나 태블릿 · 휴대폰에서 파일이 저장되지 않을 때의 안내 =====
+// 쓰는 법: 서식 스크립트 끝에서 saveReady(공개 주소)를 한 번 부릅니다. saveFile(core/file-io)과 savePrint가 안내 상자를 띄웁니다.
+const SAVE = { url: '', blob: '', box: null, tm: 0 };
+const saveInClaude = () => !!(window.claude && typeof window.claude.use === 'function');
+// 앱 안의 화면: 안드로이드 웹뷰(; wv) · 이름이 드러나는 앱 · 아이폰과 아이패드의 앱 안 화면(Safari 표시 없음)
+function saveInApp() {
+  const u = navigator.userAgent || '';
+  return /; wv\)|NAVER\(inapp|KAKAOTALK|DaumApps|FBAN|FBAV|Instagram|\bLine\//i.test(u) || (/iPhone|iPad|iPod/.test(u) && !/Safari\//.test(u) && !navigator.standalone);
+}
+const saveTouch = () => !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+function saveEl(tag, css, text) { const e = document.createElement(tag); e.style.cssText = css; if (text) e.textContent = text; return e; }
+const SAVE_BTN = 'box-sizing:border-box;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;border:1px solid #1B2230;border-radius:8px;background:#FFFFFF;color:#1B2230;font:700 14px/1.4 inherit;font-family:inherit;text-decoration:none;cursor:pointer';
+// 주소와 [주소 복사]. 복사가 막힌 앱에서는 주소를 골라 두고 길게 눌러 복사하도록 알림
+function saveAddr() {
+  const row = saveEl('div', 'display:flex;flex-wrap:wrap;gap:8px;align-items:center'), inp = saveEl('input', 'box-sizing:border-box;flex:1 1 240px;min-width:0;height:44px;padding:0 10px;border:1px solid #C9C2B4;border-radius:8px;background:#FFFFFF;color:#1B2230;font-size:14px;font-family:inherit'), b = saveEl('button', SAVE_BTN, '주소 복사');
+  inp.readOnly = true; inp.value = SAVE.url; inp.setAttribute('aria-label', '크롬에서 열 주소'); b.type = 'button';
+  b.onclick = async () => {
+    let ok = false; try { await navigator.clipboard.writeText(SAVE.url); ok = true; } catch (e) { /* 아래 방법으로 */ }
+    if (!ok) { inp.focus(); inp.select(); inp.setSelectionRange(0, inp.value.length); try { ok = document.execCommand('copy'); } catch (e) { ok = false; } }
+    b.textContent = ok ? '복사했습니다' : '주소를 길게 눌러 복사하세요';
+  };
+  row.append(inp, b); return row;
+}
+function saveBox(id, text, css) {
+  const box = saveEl('div', 'box-sizing:border-box;padding:14px 16px;display:flex;flex-direction:column;gap:10px;border:2px solid #9A5512;background:#FBEBD3;color:#1B2230;font-family:"Noto Sans KR",system-ui,sans-serif;font-size:15px;line-height:1.6;' + css), top = saveEl('div', 'display:flex;gap:10px;align-items:flex-start;justify-content:space-between'), x = saveEl('button', SAVE_BTN + ';flex:none', '닫기');
+  box.id = id; box.className = 'noprint save-help'; box.setAttribute('role', 'status'); x.type = 'button'; x.onclick = () => box.remove(); top.append(saveEl('span', 'min-width:0', text), x); box.append(top);
+  if (!document.getElementById('save-help-css')) { const s = document.createElement('style'); s.id = 'save-help-css'; s.textContent = '@media print{.save-help{display:none !important}}'; document.head.append(s); }
+  return box;
+}
+function saveHide() { clearTimeout(SAVE.tm); if (SAVE.box) SAVE.box.remove(); SAVE.box = null; }
+// 화면 아래에 붙는 상자. o.addr 주소와 복사, o.file 다시 저장 · 공유
+function saveShow(text, o) {
+  saveHide(); const box = SAVE.box = saveBox('save-help', text, 'position:fixed;left:12px;right:12px;bottom:12px;max-width:760px;margin:0 auto;z-index:9999;border-radius:12px;box-shadow:0 6px 24px rgba(27,34,48,.25)');
+  if (o && o.file) {
+    const row = saveEl('div', 'display:flex;flex-wrap:wrap;gap:8px'), a = saveEl('a', SAVE_BTN, '다시 저장'); a.href = SAVE.blob; a.download = o.file.name; row.append(a);
+    let can = false; try { can = !!(navigator.canShare && navigator.canShare({ files: [o.file] })); } catch (e) { can = false; }
+    if (can) { const s = saveEl('button', SAVE_BTN, '공유'); s.type = 'button'; s.onclick = () => { navigator.share({ files: [o.file], title: o.file.name }).catch((e) => { if (!e || e.name !== 'AbortError') s.textContent = '이 기기에서는 공유할 수 없습니다'; }); }; row.append(s); }
+    box.append(row);
+  }
+  if (o && o.addr && SAVE.url) box.append(saveAddr());
+  document.body.append(box);
+}
+const SAVE_MOVE = '크롬이나 삼성 인터넷(아이패드 · 아이폰은 사파리) 앱을 직접 열고 아래 주소로 들어가세요. 입력한 내용은 옮겨지지 않습니다.';
+const saveFail = () => saveShow('이 화면에서는 파일이 저장되지 않습니다. ' + SAVE_MOVE, { addr: 1 });
+// Claude 화면: 바로 준비 중이라고 알리고, 5초 안에 끝나지 않으면 다른 브라우저로 여는 방법을 보여 줌
+function saveWait() {
+  saveShow('파일을 준비하고 있습니다. 저장 확인 창이 뜨면 [Save file]을 눌러 주세요.');
+  SAVE.tm = setTimeout(() => saveShow('저장 확인 창이 보이지 않으면 이 앱에서는 저장되지 않는 것입니다. ' + SAVE_MOVE, { addr: 1 }), 5000);
+}
+// 일반 브라우저에서 저장을 요청한 뒤. PC에서는 띄우지 않음
+function saveDone(blob, fname) {
+  const app = saveInApp(); if (!app && !saveTouch()) return;
+  const file = typeof File === 'function' ? new File([blob], fname, { type: blob.type }) : { name: fname };
+  saveShow(fname + ' 저장을 요청했습니다. ' + (app ? '파일이 없으면 이 앱에서는 저장되지 않는 것입니다. ' + SAVE_MOVE : '파일이 보이지 않으면 [다시 저장]을 누르세요.'), { file, addr: app });
+}
+function savePrint() {
+  if (saveInApp()) saveShow('인쇄 창이 뜨지 않으면 이 앱에서는 인쇄와 PDF 저장이 되지 않는 것입니다. ' + SAVE_MOVE, { addr: 1 });
+  try { window.print(); } catch (e) { /* 막힌 화면 */ }
+}
+// 앱 안에서 열렸으면 입력하기 전에 화면 맨 위에 알림
+function saveReady(url) {
+  SAVE.url = url; if (!saveInApp() || document.getElementById('save-top')) return;
+  const box = saveBox('save-top', '앱 안에서 열린 화면입니다. 파일 저장이나 인쇄가 안 될 수 있으니, 입력하기 전에 크롬이나 삼성 인터넷(아이패드 · 아이폰은 사파리) 앱에서 아래 주소로 여세요.', 'border-width:0 0 2px'); box.append(saveAddr()); document.body.prepend(box);
+}
 // ===== 엑셀 읽기: 근로자 정보 시트의 노란 칸 =====
 async function unzipMap(u8) {
   const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength); let e = -1;
@@ -1485,13 +1553,14 @@ const TX_SAMPLE = {
     credits: [{ id: 'rnd', amt: 21292815 }, { id: 'sincere', amt: 919032 }, { id: 'emp', amt: 1160000 }, { id: 'faith', amt: 1200000 }, { id: 'special', amt: 70000 }] }
 };
 let TX_UID = 1;
+saveReady('https://yageun-jeno.github.io/tax-estimate-calc.html');
 class Component extends DCLogic {
   constructor(props) {
     super(props);
     const mNow = new Date().getMonth();   // 0~11: 지난달까지 실적이라고 보고 시작
     this.state = { step: 'start', name: '', biz: '', type: '', typeAuto: false, year: 2026,
       from: 1, to: mNow === 0 ? 12 : mNow, start: '', end: '', rows: TX_EMPTY_ROWS(), revNames: { rev1: '', rev2: '', rev3: '' }, taxPrev: '',
-      inMode: 'direct', imports: [], over: {}, auto: {}, impRole: 'cur', impPrev: null, impMsg: '', impErr: false,
+      inMode: 'direct', imports: [], over: {}, auto: {}, rvTxt: {}, impRole: 'cur', impPrev: null, impMsg: '', impErr: false,
       add: '', sub: '', target: '', loss: '', excl: '', reduceKind: '중특감', reduceRate: '', minRate: '0.07', founded: '', headDiff: '', addEmp: false,
       credits: [{ id: 'emp', amt: '', man: '' }], reduces: [], sme: true, paid: '', share: '', other: '', yellow: '', deduct: '', biz40: '',
       pMid: '', pWh: '', pLabor: '', pEtc: '', localPaid: '', tab: 'pl' };
@@ -1501,7 +1570,7 @@ class Component extends DCLogic {
     const T = this.state.type || 'corp', s = TX_SAMPLE[T]; const rows = TX_EMPTY_ROWS();
     Object.keys(s.rows).forEach((k) => { const [p, a] = s.rows[k]; rows[k] = { act: a === '' ? '' : txW(a), fut: '', prev: p === '' ? '' : txW(p) }; });
     const t = s.tax || {}; const f = (v) => (v == null ? '' : txW(v));
-    this.setState({ auto: {}, name: this.state.name || s.name, from: s.from, to: s.to, start: '', end: '', rows, revNames: { rev1: '', rev2: '', rev3: '', ...s.revNames }, taxPrev: s.taxPrev ? txW(s.taxPrev) : '',
+    this.setState({ auto: {}, rvTxt: {}, name: this.state.name || s.name, from: s.from, to: s.to, start: '', end: '', rows, revNames: { rev1: '', rev2: '', rev3: '', ...s.revNames }, taxPrev: s.taxPrev ? txW(s.taxPrev) : '',
       add: f(t.add), sub: '', target: '', loss: '', excl: t.excl ? txW(t.excl) : '', reduceKind: '중특감', reduceRate: t.reduceRate || '', minRate: '0.07',
       credits: (s.credits || []).map((c) => ({ id: c.id, amt: txW(c.amt), man: '' })).concat(s.credits ? [] : [{ id: 'emp', amt: '', man: '' }]),
       reduces: [], paid: f(t.paid), other: f(t.other), deduct: f(t.deduct), biz40: f(t.biz40), yellow: '', share: '', pMid: f(t.mid), pWh: '', pLabor: '', pEtc: '', localPaid: f(t.localPaid) });
@@ -1767,7 +1836,10 @@ class Component extends DCLogic {
       return { k: x.k, f: txP(x.f), e: txP(x.e), d: x.diff == null ? '—' : (x.diff > 0 ? '+' : '') + x.diff.toFixed(2), dfg: good == null || Math.abs(x.diff) < 0.005 ? '#1B2230' : good ? '#1F6B3A' : '#9A1B1B',
         fw: Math.round(Math.abs(x.f || 0) / maxAbs * 100) + '%', ew: Math.round(Math.abs(x.e || 0) / maxAbs * 100) + '%' }; });
     const rv = txReview(pl.ann, pl.prev, G.labor.ann, G.labor.prev);
-    const reviews = [['01 종합 평가 — 매출 및 영업수익성', rv[0]], ['02 원가 구조 — 원가율 및 매출총이익', rv[1]], ['03 비용 관리 — 판관비율 및 노무비율', rv[2]]].map(([t, s]) => ({ t, s }));
+    const reviews = [['01 종합 평가 — 매출 및 영업수익성', rv[0]], ['02 원가 구조 — 원가율 및 매출총이익', rv[1]], ['03 비용 관리 — 판관비율 및 노무비율', rv[2]]]
+      .map(([t, base], i) => { const x = S.rvTxt[i], s = x ? x.v : base, stale = !!x && x.base !== base;   // 고친 문구(v)와 고칠 때의 자동 문구(base)
+        const put = (v) => { const m = { ...this.state.rvTxt }; if (v === null || v === base) delete m[i]; else m[i] = { v, base: (m[i] || { base }).base }; this.setState({ rvTxt: m }); };
+        return { t, s, id: 'tx-rv-' + i, rows: String(Math.max(2, s.split('\n').reduce((n, l) => n + Math.max(1, Math.ceil(l.length / 70)), 0))), edited: !!x, fg: stale ? '#9A1B1B' : '#4B5563', note: stale ? '고친 뒤 손익 금액이 바뀌었습니다. 문구 속 숫자를 확인하세요.' : '직접 고친 문구입니다.', on: (e) => put(e.target.value), reset: () => put(null) }; });
     const notes = [
       '연환산은 실적을 월할한 추정치입니다. 계절성이 큰 업종은 남은 기간 매출 · 매입을 직접 넣어야 결과가 현실에 가깝습니다.',
       isCorp ? '법인세 지방소득세는 산출세액의 10%로 어림합니다. 실제로는 과세표준에 지방소득세율을 적용하고 국세 공제 · 감면은 빼지 않습니다.' : '지방소득세는 결정세액의 10%로 어림합니다.',
@@ -1824,7 +1896,7 @@ class Component extends DCLogic {
       perCls: S.auto.per ? 'au' : '', fromStr: String(S.from), toStr: String(S.to), monthOpts, toOpts,
       onFrom: (e) => { const v = Number(e.target.value) || 1; this.setState({ from: v, to: Math.max(v, this.state.to) }); }, onTo: (e) => this.setState({ to: Number(e.target.value) || 12 }),
       start: S.start, end: S.end, onStart: (e) => this.setState({ start: e.target.value }), onEnd: (e) => this.setState({ end: e.target.value }), periodNote,
-      loadSample: () => this.loadSample(), clearPl: () => this.setState({ auto: {}, rows: TX_EMPTY_ROWS(), revNames: { rev1: '', rev2: '', rev3: '' }, taxPrev: '' }),
+      loadSample: () => this.loadSample(), clearPl: () => this.setState({ auto: {}, rvTxt: {}, rows: TX_EMPTY_ROWS(), revNames: { rev1: '', rev2: '', rev3: '' }, taxPrev: '' }),
       modeFile: () => this.setState({ inMode: 'file' }), modeDirect: () => this.setState({ inMode: 'direct' }), modeIsFile: S.inMode === 'file', modeIsDirect: S.inMode === 'direct',
       fileP: fS.p, fileBg: fS.bg, fileFg: fS.fg, directP: dS.p, directBg: dS.bg, directFg: dS.fg,
       roleCur: () => this.setState({ impRole: 'cur' }), rolePrev: () => this.setState({ impRole: 'prev' }), roleCurP: rc.p, roleCurBg: rc.bg, roleCurFg: rc.fg, rolePrevP: rp.p, rolePrevBg: rp.bg, rolePrevFg: rp.fg,
@@ -1858,7 +1930,7 @@ class Component extends DCLogic {
       crMismatch: anyMan && crUsed !== crTotal, crMismatchText: '직접 넣은 공제세액을 더한 ' + txWU(crUsed) + '이 계산한 세액공제 ' + txWU(crTotal) + '과 다릅니다. 세액 계산은 ' + txWU(crTotal) + '으로 하고, 농특세만 넣은 금액으로 계산합니다.',
       paidFields, resTitle: (isCorp ? '법인세' : '종합소득세') + ' 계산 결과', resRows, taxWarns,
       repTitle: Y + '년 ' + S.from + '월 ~ ' + S.to + '월 (가)결산 보고서', repSub: '상호: ' + (S.name || '—') + (S.biz ? ' · ' + S.biz : '') + ' · 작성일: ' + new Date().toISOString().slice(0, 10),
-      print: () => { try { window.print(); } catch (e) {} }, repRows, indRows, reviews, notes
+      print: () => { savePrint(); }, repRows, indRows, reviews, notes
     };
   }
   pickType(t) { const ok = txCreditList(t).map((c) => c.id), okR = txReduceList(t).map((c) => c.id); const cs = this.state.credits.filter((c) => ok.indexOf(c.id) >= 0);

@@ -604,6 +604,70 @@ function dgSet(el, v) {
   const block = (e) => { if (!(DG_PENDING || DG_OPEN)) return; if (DG_OPEN && DG_OPEN.el.contains(e.target)) return; e.preventDefault(); e.stopPropagation(); };
   ['click', 'mousedown', 'mouseup'].forEach((t) => document.addEventListener(t, block, true));
 })();
+// ===== 저장 도움: 앱 안에서 열린 화면이나 태블릿 · 휴대폰에서 파일이 저장되지 않을 때의 안내 =====
+// 쓰는 법: 서식 스크립트 끝에서 saveReady(공개 주소)를 한 번 부릅니다. saveFile(core/file-io)과 savePrint가 안내 상자를 띄웁니다.
+const SAVE = { url: '', blob: '', box: null, tm: 0 };
+const saveInClaude = () => !!(window.claude && typeof window.claude.use === 'function');
+// 앱 안의 화면: 안드로이드 웹뷰(; wv) · 이름이 드러나는 앱 · 아이폰과 아이패드의 앱 안 화면(Safari 표시 없음)
+function saveInApp() {
+  const u = navigator.userAgent || '';
+  return /; wv\)|NAVER\(inapp|KAKAOTALK|DaumApps|FBAN|FBAV|Instagram|\bLine\//i.test(u) || (/iPhone|iPad|iPod/.test(u) && !/Safari\//.test(u) && !navigator.standalone);
+}
+const saveTouch = () => !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+function saveEl(tag, css, text) { const e = document.createElement(tag); e.style.cssText = css; if (text) e.textContent = text; return e; }
+const SAVE_BTN = 'box-sizing:border-box;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;border:1px solid #1B2230;border-radius:8px;background:#FFFFFF;color:#1B2230;font:700 14px/1.4 inherit;font-family:inherit;text-decoration:none;cursor:pointer';
+// 주소와 [주소 복사]. 복사가 막힌 앱에서는 주소를 골라 두고 길게 눌러 복사하도록 알림
+function saveAddr() {
+  const row = saveEl('div', 'display:flex;flex-wrap:wrap;gap:8px;align-items:center'), inp = saveEl('input', 'box-sizing:border-box;flex:1 1 240px;min-width:0;height:44px;padding:0 10px;border:1px solid #C9C2B4;border-radius:8px;background:#FFFFFF;color:#1B2230;font-size:14px;font-family:inherit'), b = saveEl('button', SAVE_BTN, '주소 복사');
+  inp.readOnly = true; inp.value = SAVE.url; inp.setAttribute('aria-label', '크롬에서 열 주소'); b.type = 'button';
+  b.onclick = async () => {
+    let ok = false; try { await navigator.clipboard.writeText(SAVE.url); ok = true; } catch (e) { /* 아래 방법으로 */ }
+    if (!ok) { inp.focus(); inp.select(); inp.setSelectionRange(0, inp.value.length); try { ok = document.execCommand('copy'); } catch (e) { ok = false; } }
+    b.textContent = ok ? '복사했습니다' : '주소를 길게 눌러 복사하세요';
+  };
+  row.append(inp, b); return row;
+}
+function saveBox(id, text, css) {
+  const box = saveEl('div', 'box-sizing:border-box;padding:14px 16px;display:flex;flex-direction:column;gap:10px;border:2px solid #9A5512;background:#FBEBD3;color:#1B2230;font-family:"Noto Sans KR",system-ui,sans-serif;font-size:15px;line-height:1.6;' + css), top = saveEl('div', 'display:flex;gap:10px;align-items:flex-start;justify-content:space-between'), x = saveEl('button', SAVE_BTN + ';flex:none', '닫기');
+  box.id = id; box.className = 'noprint save-help'; box.setAttribute('role', 'status'); x.type = 'button'; x.onclick = () => box.remove(); top.append(saveEl('span', 'min-width:0', text), x); box.append(top);
+  if (!document.getElementById('save-help-css')) { const s = document.createElement('style'); s.id = 'save-help-css'; s.textContent = '@media print{.save-help{display:none !important}}'; document.head.append(s); }
+  return box;
+}
+function saveHide() { clearTimeout(SAVE.tm); if (SAVE.box) SAVE.box.remove(); SAVE.box = null; }
+// 화면 아래에 붙는 상자. o.addr 주소와 복사, o.file 다시 저장 · 공유
+function saveShow(text, o) {
+  saveHide(); const box = SAVE.box = saveBox('save-help', text, 'position:fixed;left:12px;right:12px;bottom:12px;max-width:760px;margin:0 auto;z-index:9999;border-radius:12px;box-shadow:0 6px 24px rgba(27,34,48,.25)');
+  if (o && o.file) {
+    const row = saveEl('div', 'display:flex;flex-wrap:wrap;gap:8px'), a = saveEl('a', SAVE_BTN, '다시 저장'); a.href = SAVE.blob; a.download = o.file.name; row.append(a);
+    let can = false; try { can = !!(navigator.canShare && navigator.canShare({ files: [o.file] })); } catch (e) { can = false; }
+    if (can) { const s = saveEl('button', SAVE_BTN, '공유'); s.type = 'button'; s.onclick = () => { navigator.share({ files: [o.file], title: o.file.name }).catch((e) => { if (!e || e.name !== 'AbortError') s.textContent = '이 기기에서는 공유할 수 없습니다'; }); }; row.append(s); }
+    box.append(row);
+  }
+  if (o && o.addr && SAVE.url) box.append(saveAddr());
+  document.body.append(box);
+}
+const SAVE_MOVE = '크롬이나 삼성 인터넷(아이패드 · 아이폰은 사파리) 앱을 직접 열고 아래 주소로 들어가세요. 입력한 내용은 옮겨지지 않습니다.';
+const saveFail = () => saveShow('이 화면에서는 파일이 저장되지 않습니다. ' + SAVE_MOVE, { addr: 1 });
+// Claude 화면: 바로 준비 중이라고 알리고, 5초 안에 끝나지 않으면 다른 브라우저로 여는 방법을 보여 줌
+function saveWait() {
+  saveShow('파일을 준비하고 있습니다. 저장 확인 창이 뜨면 [Save file]을 눌러 주세요.');
+  SAVE.tm = setTimeout(() => saveShow('저장 확인 창이 보이지 않으면 이 앱에서는 저장되지 않는 것입니다. ' + SAVE_MOVE, { addr: 1 }), 5000);
+}
+// 일반 브라우저에서 저장을 요청한 뒤. PC에서는 띄우지 않음
+function saveDone(blob, fname) {
+  const app = saveInApp(); if (!app && !saveTouch()) return;
+  const file = typeof File === 'function' ? new File([blob], fname, { type: blob.type }) : { name: fname };
+  saveShow(fname + ' 저장을 요청했습니다. ' + (app ? '파일이 없으면 이 앱에서는 저장되지 않는 것입니다. ' + SAVE_MOVE : '파일이 보이지 않으면 [다시 저장]을 누르세요.'), { file, addr: app });
+}
+function savePrint() {
+  if (saveInApp()) saveShow('인쇄 창이 뜨지 않으면 이 앱에서는 인쇄와 PDF 저장이 되지 않는 것입니다. ' + SAVE_MOVE, { addr: 1 });
+  try { window.print(); } catch (e) { /* 막힌 화면 */ }
+}
+// 앱 안에서 열렸으면 입력하기 전에 화면 맨 위에 알림
+function saveReady(url) {
+  SAVE.url = url; if (!saveInApp() || document.getElementById('save-top')) return;
+  const box = saveBox('save-top', '앱 안에서 열린 화면입니다. 파일 저장이나 인쇄가 안 될 수 있으니, 입력하기 전에 크롬이나 삼성 인터넷(아이패드 · 아이폰은 사파리) 앱에서 아래 주소로 여세요.', 'border-width:0 0 2px'); box.append(saveAddr()); document.body.prepend(box);
+}
 // ===== 내보내기(엑셀 전용) · 불러오기 =====
 const XE = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
 const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
@@ -630,18 +694,22 @@ async function saveMode() {
   if (!(window.claude && typeof window.claude.use === 'function')) return 'browser';
   try { const d = await window.claude.use('downloads'); return d && typeof d.save === 'function' ? 'claude' : 'none'; } catch (e) { return 'none'; }
 }
+// 저장이 안 되는 화면의 안내 상자는 core/save-help(함께 넣어야 함)
 async function saveFile(fname, data) {
-  let dl = null; const inClaude = !!(window.claude && typeof window.claude.use === 'function');
-  if (inClaude) { try { dl = await window.claude.use('downloads'); } catch (e) { dl = null; } }
-  if (dl) { await dl.save({ filename: fname, data }); return 'claude'; }
-  // Claude 화면 안인데 저장 기능이 없으면 브라우저 다운로드도 막혀 있으므로, 성공한 것처럼 안내하지 않습니다.
-  if (inClaude) { const err = new Error('unavailable'); err.code = 'unavailable'; throw err; }
+  const inClaude = saveInClaude();
+  if (inClaude) {
+    let dl = null; saveWait();
+    try { dl = await window.claude.use('downloads'); } catch (e) { dl = null; }
+    // Claude 화면 안인데 저장 기능이 없으면 브라우저 다운로드도 막혀 있으므로, 성공한 것처럼 안내하지 않습니다.
+    if (!dl) { saveFail(); const err = new Error('unavailable'); err.code = 'unavailable'; throw err; }
+    try { await dl.save({ filename: fname, data }); saveHide(); return 'claude'; } catch (e) { if (e && (e.code === 'declined' || e.code === 'rate_limited')) saveHide(); else saveFail(); throw e; }
+  }
   const ext = fname.split('.').pop().toLowerCase();
   const blob = new Blob([data], { type: MIME[ext] || 'application/octet-stream' });
-  if (window.navigator && typeof window.navigator.msSaveOrOpenBlob === 'function') { window.navigator.msSaveOrOpenBlob(blob, fname); return 'browser'; }
-  const url = URL.createObjectURL(blob); const a = document.createElement('a');
-  a.href = url; a.download = fname; a.rel = 'noopener'; a.style.display = 'none'; document.body.appendChild(a); a.click();
-  setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 4000);
+  if (SAVE.blob) URL.revokeObjectURL(SAVE.blob);
+  SAVE.blob = URL.createObjectURL(blob); const a = document.createElement('a');   // 주소는 [다시 저장]에 쓰므로 다음 저장 때 지움
+  a.href = SAVE.blob; a.download = fname; a.rel = 'noopener'; a.style.display = 'none'; document.body.appendChild(a); a.click();
+  setTimeout(() => a.remove(), 4000); saveDone(blob, fname);
   return 'browser';
 }
 const safeName = (s) => String(s || '').replace(/[^0-9A-Za-zㄱ-ㆎ가-힣 ._-]/g, '').trim() || '회사';
@@ -1294,6 +1362,7 @@ function flSample(today) {
   FL_SIDES.forEach((s) => { reg[s.id] = flCollect(L, s.id, []).map((c) => (c.vat ? c : { ...c, vat: '면세(개인)' })); lists = flSync(lists, s.id, reg[s.id]).lists; });
   return { lists, reg };
 }
+saveReady('https://yageun-jeno.github.io/filing-list-calc.html');
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -1338,7 +1407,7 @@ class Component extends DCLogic {
     this.setState({ fAt, fmsg: '파일을 만들고 있습니다.' });
     try {
       const how = await saveFile(fname, kind === 'pdf' ? await flPdf(lists, today, reg) : flBook(lists, today, reg));
-      this.setState({ fmsg: (how === 'browser' ? fname + ' 을(를) 내려받았습니다. 다운로드 폴더를 확인하세요.' : fname + ' 내려받기를 요청했습니다. 저장 확인 창이 뜨면 [Save file]을 눌러 주세요.') + ' 담은 목록 ' + keys.length + '개' + (reg ? ' · 등록 거래처' : '') + '.' });
+      this.setState({ fmsg: (how === 'browser' ? fname + ' 저장을 요청했습니다. 다운로드 폴더를 확인하세요.' : fname + ' 내려받기를 요청했습니다. 저장 확인 창이 뜨면 [Save file]을 눌러 주세요.') + ' 담은 목록 ' + keys.length + '개' + (reg ? ' · 등록 거래처' : '') + '.' });
     } catch (e) {
       const c = e && e.code;
       this.setState({ fmsg: c === 'unavailable' ? '이 화면에서는 내려받을 수 없습니다. Claude 공유 링크는 Claude에 로그인한 사람만 내려받을 수 있습니다.' : c === 'declined' ? '내려받기를 취소했습니다.' : c === 'rate_limited' ? '이미 열린 저장 확인 창이 있습니다. 잠시 뒤 다시 눌러 주세요.' : '파일을 만들지 못했습니다' + (e && e.message ? ': ' + e.message : '.') });
