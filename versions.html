@@ -154,6 +154,7 @@ html{scroll-behavior:smooth}
       <h2>{{f.name}}</h2>
       <p class="now"><b>최신 버전</b> {{f.latest}}</p>
       <sc-if value="{{f.hasNote}}" hint-placeholder-val="{{false}}"><p>{{f.note}}</p></sc-if>
+      <sc-if value="{{f.hasPost}}" hint-placeholder-val="{{false}}"><p><a class="btn" href="{{f.postHref}}" target="_blank" rel="noopener">블로그에서 엑셀 받기 · 댓글 달기</a></p><p class="info">댓글에 개인정보와 거래처 자료는 적지 마세요.</p></sc-if>
       <sc-if value="{{f.hasRows}}" hint-placeholder-val="{{true}}">
       <div role="table" class="vt" aria-label="{{f.name}} 이전 버전">
         <div role="row" class="vr hd"><span role="columnheader">내 버전</span><span role="columnheader">구분</span><span role="columnheader">확인된 내용</span><span role="columnheader">다시 볼 것</span></div>
@@ -316,8 +317,9 @@ class Component extends DCLogic {
   renderVals() {
     // 새 버전을 내면: latest를 바꾸고, 바로 전 버전을 rows 맨 위에 넣고, updated를 고칩니다.
     // s: 'redo' 결과가 틀렸을 수 있음 · 'swap' 계산 오류는 확인되지 않음. 저장소 기록과 사용설명서 '버전별 달라진 점'에 있는 것만 적습니다.
+    // post: 웹이 없어 허브에 화면이 없는 서식의 블로그 글 번호(웹이 있는 서식은 module.json에 적습니다).
     // 서식 id는 허브(index.html)와 같게 둡니다. 아직 공개하지 않는 서식(module.json hold)은 공개용 빌드에서 빠집니다.
-    const updated = '2026.12.25';
+    const updated = '2026.12.26';
     const data = [
       { id: 'employment-credit', name: '통합고용 세액공제 계산기', latest: '2024년 이전 ver.4.4.3 · 2025년 ver.5.3.6 · 2026년 ver.2.1.6 (모두 26.12.25)', note: '엑셀은 연도별로 버전이 다릅니다. 1번(세액공제 계산기) 파일은 아래 26.12.24 수정에서 계산이 바뀌지 않았습니다. 2번(상시근로자 통합본)과 3번(상시근로자 수 계산기)으로 센 인원을 확인하세요.', rows: [
         { v: '12월이 아닌 결산법인 · 2024년 이전 ver.4.4.2 · 2025년 ver.5.3.5 · 2026년 ver.2.1.5 이하', s: 'redo',
@@ -425,6 +427,7 @@ class Component extends DCLogic {
             '직장가입자의 보수 외 소득 보험료에 최저 보험료가 잘못 적용되었습니다.'],
           todo: '건강보험료 예상액' }
       ] },
+      { id: 'corp-tax-report', name: '법인세 신고 결과서', latest: 'ver.2.0.0 (26.12.26)', post: '224531473742', note: '엑셀로만 배포합니다. 처음 공개하는 버전이라 다시 확인할 이전 버전이 없습니다.', rows: [] },
       { id: 'startup-exemption', name: '창업중소기업감면 체크리스트', latest: 'ver.2.2.5 (26.12.23)', note: '', rows: [
         { v: 'ver.2.2.4', s: 'swap',
           why: ['판정 결과는 최신 버전과 같습니다. 최신 버전에는 업종을 세분류로 비교하라는 안내가 더 있습니다.'],
@@ -449,7 +452,7 @@ class Component extends DCLogic {
       ] }
     ];
     const LABEL = { redo: '다시 확인', swap: '교체 권장' };
-    const forms = data.map((d) => ({ ...d, hash: '#' + d.id, hasNote: !!d.note, hasRows: d.rows.length > 0,
+    const forms = data.map((d) => ({ ...d, hash: '#' + d.id, hasNote: !!d.note, hasPost: !!d.post, postHref: 'https://blog.naver.com/jeno7304/' + (d.post || ''), hasRows: d.rows.length > 0,
       rows: d.rows.map((r) => ({ ...r, cls: 'st ' + r.s, label: LABEL[r.s] })) }));
     const redo = forms.map((f) => ({ name: f.name, hash: f.hash, vers: f.rows.filter((r) => r.s === 'redo').map((r) => r.v).join(' / ') })).filter((r) => r.vers);
     // #ask-서식id로 들어오면 그 서식의 제보로 채웁니다(허브 · 서식 화면의 '오류 제보').
