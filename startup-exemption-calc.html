@@ -627,6 +627,70 @@ function dgSet(el, v) {
   const block = (e) => { if (!(DG_PENDING || DG_OPEN)) return; if (DG_OPEN && DG_OPEN.el.contains(e.target)) return; e.preventDefault(); e.stopPropagation(); };
   ['click', 'mousedown', 'mouseup'].forEach((t) => document.addEventListener(t, block, true));
 })();
+// ===== 저장 도움: 앱 안에서 열린 화면이나 태블릿 · 휴대폰에서 파일이 저장되지 않을 때의 안내 =====
+// 쓰는 법: 서식 스크립트 끝에서 saveReady(공개 주소)를 한 번 부릅니다. saveFile(core/file-io)과 savePrint가 안내 상자를 띄웁니다.
+const SAVE = { url: '', blob: '', box: null, tm: 0 };
+const saveInClaude = () => !!(window.claude && typeof window.claude.use === 'function');
+// 앱 안의 화면: 안드로이드 웹뷰(; wv) · 이름이 드러나는 앱 · 아이폰과 아이패드의 앱 안 화면(Safari 표시 없음)
+function saveInApp() {
+  const u = navigator.userAgent || '';
+  return /; wv\)|NAVER\(inapp|KAKAOTALK|DaumApps|FBAN|FBAV|Instagram|\bLine\//i.test(u) || (/iPhone|iPad|iPod/.test(u) && !/Safari\//.test(u) && !navigator.standalone);
+}
+const saveTouch = () => !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+function saveEl(tag, css, text) { const e = document.createElement(tag); e.style.cssText = css; if (text) e.textContent = text; return e; }
+const SAVE_BTN = 'box-sizing:border-box;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;border:1px solid #1B2230;border-radius:8px;background:#FFFFFF;color:#1B2230;font:700 14px/1.4 inherit;font-family:inherit;text-decoration:none;cursor:pointer';
+// 주소와 [주소 복사]. 복사가 막힌 앱에서는 주소를 골라 두고 길게 눌러 복사하도록 알림
+function saveAddr() {
+  const row = saveEl('div', 'display:flex;flex-wrap:wrap;gap:8px;align-items:center'), inp = saveEl('input', 'box-sizing:border-box;flex:1 1 240px;min-width:0;height:44px;padding:0 10px;border:1px solid #C9C2B4;border-radius:8px;background:#FFFFFF;color:#1B2230;font-size:14px;font-family:inherit'), b = saveEl('button', SAVE_BTN, '주소 복사');
+  inp.readOnly = true; inp.value = SAVE.url; inp.setAttribute('aria-label', '크롬에서 열 주소'); b.type = 'button';
+  b.onclick = async () => {
+    let ok = false; try { await navigator.clipboard.writeText(SAVE.url); ok = true; } catch (e) { /* 아래 방법으로 */ }
+    if (!ok) { inp.focus(); inp.select(); inp.setSelectionRange(0, inp.value.length); try { ok = document.execCommand('copy'); } catch (e) { ok = false; } }
+    b.textContent = ok ? '복사했습니다' : '주소를 길게 눌러 복사하세요';
+  };
+  row.append(inp, b); return row;
+}
+function saveBox(id, text, css) {
+  const box = saveEl('div', 'box-sizing:border-box;padding:14px 16px;display:flex;flex-direction:column;gap:10px;border:2px solid #9A5512;background:#FBEBD3;color:#1B2230;font-family:"Noto Sans KR",system-ui,sans-serif;font-size:15px;line-height:1.6;' + css), top = saveEl('div', 'display:flex;gap:10px;align-items:flex-start;justify-content:space-between'), x = saveEl('button', SAVE_BTN + ';flex:none', '닫기');
+  box.id = id; box.className = 'noprint save-help'; box.setAttribute('role', 'status'); x.type = 'button'; x.onclick = () => box.remove(); top.append(saveEl('span', 'min-width:0', text), x); box.append(top);
+  if (!document.getElementById('save-help-css')) { const s = document.createElement('style'); s.id = 'save-help-css'; s.textContent = '@media print{.save-help{display:none !important}}'; document.head.append(s); }
+  return box;
+}
+function saveHide() { clearTimeout(SAVE.tm); if (SAVE.box) SAVE.box.remove(); SAVE.box = null; }
+// 화면 아래에 붙는 상자. o.addr 주소와 복사, o.file 다시 저장 · 공유
+function saveShow(text, o) {
+  saveHide(); const box = SAVE.box = saveBox('save-help', text, 'position:fixed;left:12px;right:12px;bottom:12px;max-width:760px;margin:0 auto;z-index:9999;border-radius:12px;box-shadow:0 6px 24px rgba(27,34,48,.25)');
+  if (o && o.file) {
+    const row = saveEl('div', 'display:flex;flex-wrap:wrap;gap:8px'), a = saveEl('a', SAVE_BTN, '다시 저장'); a.href = SAVE.blob; a.download = o.file.name; row.append(a);
+    let can = false; try { can = !!(navigator.canShare && navigator.canShare({ files: [o.file] })); } catch (e) { can = false; }
+    if (can) { const s = saveEl('button', SAVE_BTN, '공유'); s.type = 'button'; s.onclick = () => { navigator.share({ files: [o.file], title: o.file.name }).catch((e) => { if (!e || e.name !== 'AbortError') s.textContent = '이 기기에서는 공유할 수 없습니다'; }); }; row.append(s); }
+    box.append(row);
+  }
+  if (o && o.addr && SAVE.url) box.append(saveAddr());
+  document.body.append(box);
+}
+const SAVE_MOVE = '크롬이나 삼성 인터넷(아이패드 · 아이폰은 사파리) 앱을 직접 열고 아래 주소로 들어가세요. 입력한 내용은 옮겨지지 않습니다.';
+const saveFail = () => saveShow('이 화면에서는 파일이 저장되지 않습니다. ' + SAVE_MOVE, { addr: 1 });
+// Claude 화면: 바로 준비 중이라고 알리고, 5초 안에 끝나지 않으면 다른 브라우저로 여는 방법을 보여 줌
+function saveWait() {
+  saveShow('파일을 준비하고 있습니다. 저장 확인 창이 뜨면 [Save file]을 눌러 주세요.');
+  SAVE.tm = setTimeout(() => saveShow('저장 확인 창이 보이지 않으면 이 앱에서는 저장되지 않는 것입니다. ' + SAVE_MOVE, { addr: 1 }), 5000);
+}
+// 일반 브라우저에서 저장을 요청한 뒤. PC에서는 띄우지 않음
+function saveDone(blob, fname) {
+  const app = saveInApp(); if (!app && !saveTouch()) return;
+  const file = typeof File === 'function' ? new File([blob], fname, { type: blob.type }) : { name: fname };
+  saveShow(fname + ' 저장을 요청했습니다. ' + (app ? '파일이 없으면 이 앱에서는 저장되지 않는 것입니다. ' + SAVE_MOVE : '파일이 보이지 않으면 [다시 저장]을 누르세요.'), { file, addr: app });
+}
+function savePrint() {
+  if (saveInApp()) saveShow('인쇄 창이 뜨지 않으면 이 앱에서는 인쇄와 PDF 저장이 되지 않는 것입니다. ' + SAVE_MOVE, { addr: 1 });
+  try { window.print(); } catch (e) { /* 막힌 화면 */ }
+}
+// 앱 안에서 열렸으면 입력하기 전에 화면 맨 위에 알림
+function saveReady(url) {
+  SAVE.url = url; if (!saveInApp() || document.getElementById('save-top')) return;
+  const box = saveBox('save-top', '앱 안에서 열린 화면입니다. 파일 저장이나 인쇄가 안 될 수 있으니, 입력하기 전에 크롬이나 삼성 인터넷(아이패드 · 아이폰은 사파리) 앱에서 아래 주소로 여세요.', 'border-width:0 0 2px'); box.append(saveAddr()); document.body.prepend(box);
+}
 // 수도권 · 수도권과밀억제권역 · 수도권 인구감소지역 판정(주소 문자열)
 //   근거: 수도권정비계획법 제2조(수도권 = 서울 · 인천 · 경기), 같은 법 시행령 별표1(과밀억제권역),
 //         인구감소지역 지정 고시 중 수도권 4곳(인천 강화군 · 옹진군, 경기 가평군 · 연천군)
@@ -2814,6 +2878,7 @@ const seDigits = (s, n) => String(s == null ? '' : s).replace(/\D/g, '').slice(0
 function seMoney(s) { const d = String(s == null ? '' : s).replace(/\D/g, '').replace(/^0+(?=\d)/, ''); return d ? Number(d).toLocaleString('ko-KR') : ''; }
 const seNum = (s) => { const d = String(s == null ? '' : s).replace(/[^\d]/g, ''); return d ? Number(d) : ''; };
 const seYmdKo = (s) => { const o = suYmd(s); return o ? o.y + '.' + String(o.m).padStart(2, '0') + '.' + String(o.d).padStart(2, '0') : ''; };
+saveReady('https://yageun-jeno.github.io/startup-exemption-calc.html');
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -2922,7 +2987,7 @@ class Component extends DCLogic {
       hasReasons: R.result === 'X' && R.reasons.length > 0, reasons: R.reasons, hasNotes: notes.length > 0, notes,
       showSummary: S.showSummary, summary, summaryBtn: S.showSummary ? '요약 닫기' : '결과 요약(복사용)',
       toggleSummary: () => this.setState({ showSummary: !S.showSummary }),
-      printPage: () => { try { window.print(); } catch (e) {} },
+      printPage: () => { savePrint(); },
       qc, qcSmeRate: qc.smeRate === '' ? '—' : typeof qc.smeRate === 'number' ? qc.smeRate + '%' : qc.smeRate, qcMin: qc.minStaff === '' ? '—' : typeof qc.minStaff === 'number' ? qc.minStaff + '명' : qc.minStaff,
       qcAge: qc.age === '' ? '—' : qc.age + '세', qcAmt: qc.youthAmt ? '청년 ' + qc.youthAmt + ' · 청년외 ' + (qc.otherAmt || '없음') : '—', sizeShow: S.size || '규모 미선택',
       hasQcNotes: qc.notes.length > 0, qcNotes: qc.notes.map((x) => x.replace(/^※ /, '')),

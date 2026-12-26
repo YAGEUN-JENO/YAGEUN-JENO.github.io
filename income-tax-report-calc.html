@@ -85,6 +85,7 @@ div.g{display:table}.g .hd{display:table-header-group}.g .bd{display:table-row-g
 .in select{box-sizing:border-box;width:100%;height:38px;padding:0 6px;border:0;background:transparent;color:#1B2230;font-size:14px;text-align:center}
 .in.auto{background:#DDEBF7 !important}
 .tx{box-sizing:border-box;width:100%;padding:10px 12px;border:1px solid #1B2230;border-radius:0;background:#DDEBF7;color:#1B2230;font-family:inherit;font-size:14px;line-height:1.7;resize:vertical;field-sizing:content}.tx:focus{outline:2px solid #9A5512;outline-offset:-2px}
+.g .diff{color:#C0261D;font-style:italic;font-weight:700}.g.six .th,.g.six .td{width:16.6%}.g.six .in input{font-size:14px}.g.six .in.lg input{font-size:12px;letter-spacing:-.5px;padding:0 3px}
 .in.miss{background:#FBDADA !important;box-shadow:inset 0 0 0 2px #C0261D}
 .red{color:#A31515 !important}.sm{font-size:13px !important;color:#4B5563 !important}
 .tw{overflow-x:auto;padding-right:1px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -127,7 +128,7 @@ div.g{display:table}.g .hd{display:table-header-group}.g .bd{display:table-row-g
   <div style="max-width: 1100px; margin: 0 auto; padding: 16px 32px 32px; display: flex; flex-direction: column; gap: 8px">
     <span style="font-size: 13px; color: #AEB6C2">종합소득세 신고 뒤 · 거래처에 보낼 결과 요약</span>
     <h1 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 34px; line-height: 1.3">종소세 신고 결과서</h1>
-    <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #D5D9E0">신고 금액을 넣거나 신고서 파일을 올리면 직전년도와 비교한 결과서를 만들고, 비교식 재무제표를 올리면 재무분석 보고서까지 만듭니다.</p>
+    <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #D5D9E0">신고 금액을 넣거나 세무조정계산서 · 신고서 파일을 올리면 직전년도와 비교한 결과서를 만들고, 비교식 재무제표를 올리면 재무분석 보고서까지 만듭니다.</p>
   </div>
 </div>
 
@@ -154,12 +155,12 @@ div.g{display:table}.g .hd{display:table-header-group}.g .bd{display:table-row-g
     <h2 id="rp-h1">1. 파일로 채우기(선택)</h2>
     <p>파일이 없으면 아래 노란 칸에 직접 넣으면 됩니다. 읽은 값은 확인한 뒤 [반영하기]를 눌러야 들어갑니다.</p>
     <div class="up">
-      <div><b>종합소득세 신고서</b><span class="sm">세무 프로그램이나 홈택스에서 저장한 PDF(스캔본 제외) 또는 엑셀. 신고서와 사업소득명세서, 기납부세액명세서를 읽습니다.</span>
-        <div class="row"><label class="fl">{{upA}}<input type="file" id="rp-fa" multiple accept=".pdf,.xlsx,.xls" onChange="{{onTaxA}}" aria-label="전기 신고서 올리기"></label><label class="fl">{{upB}}<input type="file" id="rp-fb" multiple accept=".pdf,.xlsx,.xls" onChange="{{onTaxB}}" aria-label="당기 신고서 올리기"></label></div></div>
+      <div><b>세무조정계산서(신고서 포함)</b><span class="sm">세무 프로그램이나 홈택스에서 저장한 PDF(스캔본 제외) 또는 엑셀. 여러 파일을 한꺼번에 고를 수 있습니다. 신고서만 올려도 읽히는 항목은 채우고, 조정계산서가 없는 추계 · 간편장부 신고도 신고서만 올리면 됩니다.</span>
+        <div class="row"><label class="fl">{{upA}}<input type="file" id="rp-fa" multiple accept=".pdf,.xlsx,.xls" onChange="{{onTaxA}}" aria-label="전기 세무조정계산서 올리기"></label><label class="fl">{{upB}}<input type="file" id="rp-fb" multiple accept=".pdf,.xlsx,.xls" onChange="{{onTaxB}}" aria-label="당기 세무조정계산서 올리기"></label></div></div>
       <div><b>비교식 재무제표(재무분석용)</b><span class="sm">세무 프로그램에서 저장한 PDF(스캔본 제외). 재무상태표 · 손익계산서 · 원가명세서를 한꺼번에 고를 수 있습니다.</span>
         <div class="row"><label class="fl">{{up1}}<input type="file" id="rp-f1" multiple accept=".pdf" onChange="{{onFs1}}" aria-label="당기 · 전기 비교식 올리기"></label><label class="fl">{{up2}}<input type="file" id="rp-f2" multiple accept=".pdf" onChange="{{onFs2}}" aria-label="전기 · 전전기 비교식 올리기"></label></div></div>
     </div>
-    <p class="sm" id="rp-tested">지금까지 시험한 PDF는 신고서는 홈택스에서 출력한 것, 재무제표는 더존 위하고에서 저장한 것입니다. 다른 프로그램의 PDF도 올릴 수 있지만 모양이 달라 잘못 읽을 수 있으니 금액을 꼭 확인하세요.</p>
+    <p class="sm" id="rp-tested">지금까지 시험한 PDF는 신고서는 홈택스에서 출력한 것, 세무조정계산서는 세무사랑에서 저장한 것, 재무제표는 더존 위하고에서 저장한 것입니다. 다른 프로그램의 PDF도 올릴 수 있지만 모양이 달라 잘못 읽을 수 있으니 금액을 꼭 확인하세요. 세무조정 항목, 공제감면, 이월결손금은 신고서에서, 세액공제의 이월금액은 세무조정계산서의 세액공제액조정명세서에서 읽습니다. 세무조정계산서는 한 가지 모양으로만 시험했습니다.</p>
     <sc-if value="{{hasMsg}}" hint-placeholder-val="{{false}}"><p role="status" class="info" id="rp-msg">{{msg}}</p></sc-if>
     <sc-if value="{{hasCo}}" hint-placeholder-val="{{false}}"><p role="alert" class="note" id="rp-co" style="font-weight: 700">{{coNote}}</p></sc-if>
     <sc-if value="{{hasPend}}" hint-placeholder-val="{{false}}">
@@ -191,7 +192,7 @@ div.g{display:table}.g .hd{display:table-header-group}.g .bd{display:table-row-g
       <sc-for list="{{taxOut}}" as="r" hint-placeholder-count="4"><div role="row" class="tr s"><span role="rowheader" class="th">{{r.n}}</span><span role="cell" class="td"><output id="rp-oa-{{r.k}}">{{r.a}}</output></span><span role="cell" class="td"><output id="rp-ob-{{r.k}}">{{r.b}}</output></span><span role="cell" class="td c">{{r.m}}</span></div></sc-for>
     </div></div></div>
     <p class="sm" id="rp-def"><b>수입금액</b>은 종합소득에 합산해 신고한 모든 소득(사업 · 이자 · 배당 · 근로 · 연금 · 기타)의 총수입금액 합계이고, <b>소득금액</b>은 종합소득금액입니다. 근로는 총급여, 연금은 총연금액, 배당은 가산액을 뺀 배당액이며, 분리과세 · 비과세 소득은 넣지 않습니다. <b>부양가족 수</b>는 본인을 포함해 기본공제를 받은 사람 수입니다.</p>
-    <p class="sm">지방소득세는 결정세액의 10%에서 원천징수분(10%)을 뺀 추정액이고, 신고서 금액을 넣으면 그 금액을 씁니다. 중간예납은 (결정세액 − 원천징수) ÷ 2이며 50만원 미만이면 0원입니다. 신규사업자 등 제외 대상은 따로 확인하세요.</p>
+    <p class="sm">지방소득세는 원천징수분을 빼기 전 금액입니다. 결정세액의 10%로 추정하고, 신고서 금액을 넣으면 그 금액을 씁니다. <b>신고서에 원천징수분을 뺀 금액만 있으면 그 원천징수분을 더해 넣으세요.</b> 지방 원천징수분(원천징수 세액의 10%)은 총 납부액에서 뺍니다. 중간예납은 (결정세액 − 원천징수) ÷ 2이며 50만원 미만이면 0원입니다. 신규사업자 등 제외 대상은 따로 확인하세요.</p>
   </section>
 
   <section class="card" aria-labelledby="rp-h4">
@@ -206,8 +207,24 @@ div.g{display:table}.g .hd{display:table-header-group}.g .bd{display:table-row-g
       <div class="tw" style="margin-top: 10px"><div role="table" class="g r"><div role="rowgroup" class="hd"><div role="row" class="tr"><span role="columnheader" class="th">구분</span><span role="columnheader" class="th">직전년도</span><span role="columnheader" class="th">당해년도</span></div></div><div role="rowgroup" class="bd"><sc-for list="{{hiSteps}}" as="r" hint-placeholder-count="8"><div role="row" class="tr"><span role="rowheader" class="th">{{r.n}}</span><span role="cell" class="td">{{r.a}}</span><span role="cell" class="td">{{r.b}}</span></div></sc-for></div></div></div></details>
   </section>
 
+  <section class="card" aria-labelledby="rp-h8">
+    <h2 id="rp-h8">5. 당해 세무조정 · 공제감면 현황</h2>
+    <div class="tw"><div role="table" class="g r six" id="rp-ad"><div role="rowgroup" class="hd"><div role="row" class="tr"><span role="columnheader" class="th">구분</span><span role="columnheader" class="th">총수입금액산입<br>필요경비불산입</span><span role="columnheader" class="th">구분</span><span role="columnheader" class="th">필요경비산입<br>총수입금액불산입</span><span role="columnheader" class="th">공제/감면</span><span role="columnheader" class="th">금액</span></div></div><div role="rowgroup" class="bd"><sc-for list="{{adRows}}" as="r" hint-placeholder-count="8"><sc-if value="{{r.adj}}" hint-placeholder-val="{{true}}"><div role="row" class="tr"><span role="cell" class="td {{r.cin}}"><input id="rp-in-{{r.k}}" aria-label="총수입금액산입 항목 {{r.no}}" value="{{r.in}}" onChange="{{r.ionN}}" maxlength="24" autocomplete="off"></span><span role="cell" class="td {{r.civ}}"><input id="rp-iv-{{r.k}}" aria-label="총수입금액산입 금액 {{r.no}}" value="{{r.iv}}" onChange="{{r.ionV}}" inputmode="numeric" autocomplete="off"></span><span role="cell" class="td {{r.con}}"><input id="rp-on-{{r.k}}" aria-label="필요경비산입 항목 {{r.no}}" value="{{r.on}}" onChange="{{r.oonN}}" maxlength="24" autocomplete="off"></span><span role="cell" class="td {{r.cov}}"><input id="rp-ov-{{r.k}}" aria-label="필요경비산입 금액 {{r.no}}" value="{{r.ov}}" onChange="{{r.oonV}}" inputmode="numeric" autocomplete="off"></span><span role="cell" class="td {{r.ccn}}"><input id="rp-cn-{{r.k}}" aria-label="공제감면 항목 {{r.no}}" value="{{r.cn}}" onChange="{{r.conN}}" maxlength="24" autocomplete="off"></span><span role="cell" class="td {{r.ccv}}"><input id="rp-cv-{{r.k}}" aria-label="공제감면 금액 {{r.no}}" value="{{r.cv}}" onChange="{{r.conV}}" inputmode="numeric" autocomplete="off"></span></div></sc-if><sc-if value="{{r.sub}}" hint-placeholder-val="{{false}}"><div role="row" class="tr"><span role="rowheader" class="th">소계</span><span role="cell" class="td"><b><output id="rp-ad-i">{{adI}}</output></b></span><span role="rowheader" class="th">소계</span><span role="cell" class="td"><b><output id="rp-ad-o">{{adO}}</output></b></span><span role="cell" class="td {{r.ccn}}"><input id="rp-cn-{{r.k}}" aria-label="공제감면 항목 {{r.no}}" value="{{r.cn}}" onChange="{{r.conN}}" maxlength="24" autocomplete="off"></span><span role="cell" class="td {{r.ccv}}"><input id="rp-cv-{{r.k}}" aria-label="공제감면 금액 {{r.no}}" value="{{r.cv}}" onChange="{{r.conV}}" inputmode="numeric" autocomplete="off"></span></div></sc-if></sc-for><div role="row" class="tr s"><span role="rowheader" class="th">합계</span><span role="cell" class="td"><output id="rp-ad-net">{{adNet}}</output></span><span role="cell" class="td"></span><span role="cell" class="td"></span><span role="rowheader" class="th">합계</span><span role="cell" class="td {{adCls}}"><output id="rp-ad-c">{{adC}}</output></span></div>
+    </div></div></div>
+    <sc-if value="{{adBad}}" hint-placeholder-val="{{false}}"><p class="note red" id="rp-ad-msg" role="status">{{adMsg}}</p></sc-if>
+    <p class="sm">신고서 PDF에 소득금액조정합계표, 세액감면명세서, 세액공제명세서가 있으면 채워집니다. 항목이 줄 수보다 많으면 금액이 작은 것을 '그 밖의 ○건'으로 모읍니다. 왼쪽 합계는 산입에서 불산입을 뺀 금액이고, 사업소득에만 해당합니다.</p>
+  </section>
+
+  <section class="card" aria-labelledby="rp-h9">
+    <h2 id="rp-h9">6. 공제감면 이월 현황</h2>
+    <div class="tw"><div role="table" class="g r six" id="rp-cf"><div role="rowgroup" class="hd"><div role="row" class="tr"><span role="columnheader" class="th">구분</span><span role="columnheader" class="th">당기 신청금액</span><span role="columnheader" class="th">전기 이월금액</span><span role="columnheader" class="th">당기 적용금액</span><span role="columnheader" class="th">차기 이월금액</span><span role="columnheader" class="th">비고</span></div></div><div role="rowgroup" class="bd"><sc-for list="{{cfRows}}" as="r" hint-placeholder-count="9"><sc-if value="{{r.loss}}" hint-placeholder-val="{{false}}"><div role="row" class="tr"><span role="rowheader" class="th">{{r.n}}</span><span role="cell" class="td {{r.c0}}"><input id="rp-q0-{{r.k}}" aria-label="{{r.lab}} 당기 신청금액" value="{{r.v0}}" onChange="{{r.on0}}" inputmode="numeric" autocomplete="off"></span><span role="cell" class="td {{r.c1}}"><input id="rp-q1-{{r.k}}" aria-label="{{r.lab}} 전기 이월금액" value="{{r.v1}}" onChange="{{r.on1}}" inputmode="numeric" autocomplete="off"></span><span role="cell" class="td {{r.cu}}"><input id="rp-qu-{{r.k}}" aria-label="이월결손금 당기 적용금액" value="{{r.used}}" onChange="{{r.onU}}" inputmode="numeric" autocomplete="off"></span><span role="cell" class="td {{r.c2}}"><input id="rp-q2-{{r.k}}" aria-label="{{r.lab}} 차기 이월금액" value="{{r.v2}}" onChange="{{r.on2}}" inputmode="numeric" autocomplete="off"></span><span role="cell" class="td c sm" id="rp-qm-{{r.k}}">{{r.memo}}</span></div></sc-if><sc-if value="{{r.item}}" hint-placeholder-val="{{true}}"><div role="row" class="tr"><span role="rowheader" class="th">{{r.n}}</span><span role="cell" class="td {{r.c0}}"><input id="rp-q0-{{r.k}}" aria-label="{{r.lab}} 당기 신청금액" value="{{r.v0}}" onChange="{{r.on0}}" inputmode="numeric" autocomplete="off"></span><span role="cell" class="td {{r.c1}}"><input id="rp-q1-{{r.k}}" aria-label="{{r.lab}} 전기 이월금액" value="{{r.v1}}" onChange="{{r.on1}}" inputmode="numeric" autocomplete="off"></span><span role="cell" class="td"><output id="rp-qu-{{r.k}}">{{r.used}}</output></span><span role="cell" class="td {{r.c2}}"><input id="rp-q2-{{r.k}}" aria-label="{{r.lab}} 차기 이월금액" value="{{r.v2}}" onChange="{{r.on2}}" inputmode="numeric" autocomplete="off"></span><span role="cell" class="td c sm" id="rp-qm-{{r.k}}">{{r.memo}}</span></div></sc-if></sc-for><div role="row" class="tr s"><span role="rowheader" class="th">합계</span><span role="cell" class="td"><output id="rp-qt-0">{{cfT0}}</output></span><span role="cell" class="td"><output id="rp-qt-1">{{cfT1}}</output></span><span role="cell" class="td"><output id="rp-qt-2">{{cfT2}}</output></span><span role="cell" class="td"><output id="rp-qt-3">{{cfT3}}</output></span><span role="cell" class="td"></span></div>
+    </div></div></div>
+    <p class="sm">항목 이름과 당기 적용금액은 5번에서 가져옵니다. <b>차기 이월금액을 비우면 '이월 불가능 공제/감면'으로 나오니, 이월되는 공제를 모두 썼으면 0을 넣으세요.</b> 빨간 칸은 이월될 수 있는 공제이니 남은 금액을 확인해 넣으세요. 이월결손금은 신고서의 이월결손금명세서에서 읽으며 합계에서 뺍니다. 당해에 생긴 결손금은 당기 신청금액에 넣습니다.</p>
+    <p class="sm">부동산임대업(주거용 건물 임대 제외) 결손금은 임대소득에서만 뺄 수 있으니 빼고 넣으세요(소득세법 제45조). 공제 기한은 결손금 15년(2020년 전에 발생한 것은 10년), 세액공제는 대부분 10년입니다.</p>
+  </section>
+
   <section class="card" aria-labelledby="rp-h5">
-    <h2 id="rp-h5">5. 재무제표(재무분석용 · 선택)</h2>
+    <h2 id="rp-h5">7. 재무제표(재무분석용 · 선택)</h2>
     <p>비교식 재무제표를 올리면 채워집니다. 직접 넣어도 됩니다. 전전기말 잔액은 전기의 ROA와 회전율에만 쓰며, 없으면 비워 두세요. 단위는 원입니다.</p>
     <div class="tw"><div role="table" class="g r" id="rp-fs"><div role="rowgroup" class="hd"><div role="row" class="tr"><span role="columnheader" class="th">항목</span><span role="columnheader" class="th">당기({{yB}}년)</span><span role="columnheader" class="th">전기({{yA}}년)</span><span role="columnheader" class="th">전전기말({{yP}}년)</span></div></div><div role="rowgroup" class="bd">
       <sc-for list="{{fsRows}}" as="r" hint-placeholder-count="20"><sc-if value="{{r.g}}" hint-placeholder-val="{{false}}"><div role="row" class="tr gh"><span role="rowheader" class="th">{{r.g}}</span><span role="cell" class="td"></span><span role="cell" class="td"></span><span role="cell" class="td"></span></div></sc-if><div role="row" class="tr"><span role="rowheader" class="th">{{r.n}}</span><span role="cell" class="td {{r.c0}}"><input id="rp-s0-{{r.k}}" aria-label="당기 {{r.n}}" value="{{r.v0}}" onChange="{{r.on0}}" inputmode="text" autocomplete="off"></span><span role="cell" class="td {{r.c1}}"><input id="rp-s1-{{r.k}}" aria-label="전기 {{r.n}}" value="{{r.v1}}" onChange="{{r.on1}}" inputmode="text" autocomplete="off"></span><sc-if value="{{r.pp}}" hint-placeholder-val="{{false}}"><span role="cell" class="td {{r.c2}}"><input id="rp-s2-{{r.k}}" aria-label="전전기말 {{r.n}}" value="{{r.v2}}" onChange="{{r.on2}}" inputmode="text" autocomplete="off"></span></sc-if><sc-if value="{{r.np}}" hint-placeholder-val="{{true}}"><span role="cell" class="td c" style="color: #4B5563">-</span></sc-if></div></sc-for>
@@ -217,7 +234,7 @@ div.g{display:table}.g .hd{display:table-header-group}.g .bd{display:table-row-g
 
   <sc-if value="{{finOn}}" hint-placeholder-val="{{false}}">
   <section class="card" id="rp-fin" aria-labelledby="rp-h6">
-    <h2 id="rp-h6">6. 재무분석 보고서</h2>
+    <h2 id="rp-h6">8. 재무분석 보고서</h2>
     <div class="kpi"><sc-for list="{{kpi}}" as="k" hint-placeholder-count="6"><div><span>{{k.n}}</span><b>{{k.c}}</b><span>전기 {{k.p}}</span></div></sc-for></div>
     <p class="sm">핵심 진단과 평가 문구는 자동으로 채운 뒤 고칠 수 있습니다. 한 줄이 한 문장으로 나가고, 고친 그대로 PDF와 엑셀에 담깁니다.</p>
     <div id="rp-diag" style="display: flex; flex-direction: column; gap: 8px"><b>핵심 진단</b><textarea id="rp-tx-diag" class="tx" rows="{{tx_diag.rows}}" maxlength="600" value="{{tx_diag.v}}" onChange="{{tx_diag.on}}" aria-label="핵심 진단 문구"></textarea><sc-if value="{{tx_diag.edited}}" hint-placeholder-val="{{false}}"><div class="row"><span class="sm" id="rp-ed-diag">{{tx_diag.note}}</span><button type="button" class="btn" id="rp-re-diag" onClick="{{tx_diag.reset}}">자동 문구로 되돌리기</button></div></sc-if></div>
@@ -380,6 +397,70 @@ div.g{display:table}.g .hd{display:table-header-group}.g .bd{display:table-row-g
 </script>
 <script>
 
+// ===== 저장 도움: 앱 안에서 열린 화면이나 태블릿 · 휴대폰에서 파일이 저장되지 않을 때의 안내 =====
+// 쓰는 법: 서식 스크립트 끝에서 saveReady(공개 주소)를 한 번 부릅니다. saveFile(core/file-io)과 savePrint가 안내 상자를 띄웁니다.
+const SAVE = { url: '', blob: '', box: null, tm: 0 };
+const saveInClaude = () => !!(window.claude && typeof window.claude.use === 'function');
+// 앱 안의 화면: 안드로이드 웹뷰(; wv) · 이름이 드러나는 앱 · 아이폰과 아이패드의 앱 안 화면(Safari 표시 없음)
+function saveInApp() {
+  const u = navigator.userAgent || '';
+  return /; wv\)|NAVER\(inapp|KAKAOTALK|DaumApps|FBAN|FBAV|Instagram|\bLine\//i.test(u) || (/iPhone|iPad|iPod/.test(u) && !/Safari\//.test(u) && !navigator.standalone);
+}
+const saveTouch = () => !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+function saveEl(tag, css, text) { const e = document.createElement(tag); e.style.cssText = css; if (text) e.textContent = text; return e; }
+const SAVE_BTN = 'box-sizing:border-box;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;border:1px solid #1B2230;border-radius:8px;background:#FFFFFF;color:#1B2230;font:700 14px/1.4 inherit;font-family:inherit;text-decoration:none;cursor:pointer';
+// 주소와 [주소 복사]. 복사가 막힌 앱에서는 주소를 골라 두고 길게 눌러 복사하도록 알림
+function saveAddr() {
+  const row = saveEl('div', 'display:flex;flex-wrap:wrap;gap:8px;align-items:center'), inp = saveEl('input', 'box-sizing:border-box;flex:1 1 240px;min-width:0;height:44px;padding:0 10px;border:1px solid #C9C2B4;border-radius:8px;background:#FFFFFF;color:#1B2230;font-size:14px;font-family:inherit'), b = saveEl('button', SAVE_BTN, '주소 복사');
+  inp.readOnly = true; inp.value = SAVE.url; inp.setAttribute('aria-label', '크롬에서 열 주소'); b.type = 'button';
+  b.onclick = async () => {
+    let ok = false; try { await navigator.clipboard.writeText(SAVE.url); ok = true; } catch (e) { /* 아래 방법으로 */ }
+    if (!ok) { inp.focus(); inp.select(); inp.setSelectionRange(0, inp.value.length); try { ok = document.execCommand('copy'); } catch (e) { ok = false; } }
+    b.textContent = ok ? '복사했습니다' : '주소를 길게 눌러 복사하세요';
+  };
+  row.append(inp, b); return row;
+}
+function saveBox(id, text, css) {
+  const box = saveEl('div', 'box-sizing:border-box;padding:14px 16px;display:flex;flex-direction:column;gap:10px;border:2px solid #9A5512;background:#FBEBD3;color:#1B2230;font-family:"Noto Sans KR",system-ui,sans-serif;font-size:15px;line-height:1.6;' + css), top = saveEl('div', 'display:flex;gap:10px;align-items:flex-start;justify-content:space-between'), x = saveEl('button', SAVE_BTN + ';flex:none', '닫기');
+  box.id = id; box.className = 'noprint save-help'; box.setAttribute('role', 'status'); x.type = 'button'; x.onclick = () => box.remove(); top.append(saveEl('span', 'min-width:0', text), x); box.append(top);
+  if (!document.getElementById('save-help-css')) { const s = document.createElement('style'); s.id = 'save-help-css'; s.textContent = '@media print{.save-help{display:none !important}}'; document.head.append(s); }
+  return box;
+}
+function saveHide() { clearTimeout(SAVE.tm); if (SAVE.box) SAVE.box.remove(); SAVE.box = null; }
+// 화면 아래에 붙는 상자. o.addr 주소와 복사, o.file 다시 저장 · 공유
+function saveShow(text, o) {
+  saveHide(); const box = SAVE.box = saveBox('save-help', text, 'position:fixed;left:12px;right:12px;bottom:12px;max-width:760px;margin:0 auto;z-index:9999;border-radius:12px;box-shadow:0 6px 24px rgba(27,34,48,.25)');
+  if (o && o.file) {
+    const row = saveEl('div', 'display:flex;flex-wrap:wrap;gap:8px'), a = saveEl('a', SAVE_BTN, '다시 저장'); a.href = SAVE.blob; a.download = o.file.name; row.append(a);
+    let can = false; try { can = !!(navigator.canShare && navigator.canShare({ files: [o.file] })); } catch (e) { can = false; }
+    if (can) { const s = saveEl('button', SAVE_BTN, '공유'); s.type = 'button'; s.onclick = () => { navigator.share({ files: [o.file], title: o.file.name }).catch((e) => { if (!e || e.name !== 'AbortError') s.textContent = '이 기기에서는 공유할 수 없습니다'; }); }; row.append(s); }
+    box.append(row);
+  }
+  if (o && o.addr && SAVE.url) box.append(saveAddr());
+  document.body.append(box);
+}
+const SAVE_MOVE = '크롬이나 삼성 인터넷(아이패드 · 아이폰은 사파리) 앱을 직접 열고 아래 주소로 들어가세요. 입력한 내용은 옮겨지지 않습니다.';
+const saveFail = () => saveShow('이 화면에서는 파일이 저장되지 않습니다. ' + SAVE_MOVE, { addr: 1 });
+// Claude 화면: 바로 준비 중이라고 알리고, 5초 안에 끝나지 않으면 다른 브라우저로 여는 방법을 보여 줌
+function saveWait() {
+  saveShow('파일을 준비하고 있습니다. 저장 확인 창이 뜨면 [Save file]을 눌러 주세요.');
+  SAVE.tm = setTimeout(() => saveShow('저장 확인 창이 보이지 않으면 이 앱에서는 저장되지 않는 것입니다. ' + SAVE_MOVE, { addr: 1 }), 5000);
+}
+// 일반 브라우저에서 저장을 요청한 뒤. PC에서는 띄우지 않음
+function saveDone(blob, fname) {
+  const app = saveInApp(); if (!app && !saveTouch()) return;
+  const file = typeof File === 'function' ? new File([blob], fname, { type: blob.type }) : { name: fname };
+  saveShow(fname + ' 저장을 요청했습니다. ' + (app ? '파일이 없으면 이 앱에서는 저장되지 않는 것입니다. ' + SAVE_MOVE : '파일이 보이지 않으면 [다시 저장]을 누르세요.'), { file, addr: app });
+}
+function savePrint() {
+  if (saveInApp()) saveShow('인쇄 창이 뜨지 않으면 이 앱에서는 인쇄와 PDF 저장이 되지 않는 것입니다. ' + SAVE_MOVE, { addr: 1 });
+  try { window.print(); } catch (e) { /* 막힌 화면 */ }
+}
+// 앱 안에서 열렸으면 입력하기 전에 화면 맨 위에 알림
+function saveReady(url) {
+  SAVE.url = url; if (!saveInApp() || document.getElementById('save-top')) return;
+  const box = saveBox('save-top', '앱 안에서 열린 화면입니다. 파일 저장이나 인쇄가 안 될 수 있으니, 입력하기 전에 크롬이나 삼성 인터넷(아이패드 · 아이폰은 사파리) 앱에서 아래 주소로 여세요.', 'border-width:0 0 2px'); box.append(saveAddr()); document.body.prepend(box);
+}
 // ===== 내보내기(엑셀 전용) · 불러오기 =====
 const XE = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
 const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
@@ -406,18 +487,22 @@ async function saveMode() {
   if (!(window.claude && typeof window.claude.use === 'function')) return 'browser';
   try { const d = await window.claude.use('downloads'); return d && typeof d.save === 'function' ? 'claude' : 'none'; } catch (e) { return 'none'; }
 }
+// 저장이 안 되는 화면의 안내 상자는 core/save-help(함께 넣어야 함)
 async function saveFile(fname, data) {
-  let dl = null; const inClaude = !!(window.claude && typeof window.claude.use === 'function');
-  if (inClaude) { try { dl = await window.claude.use('downloads'); } catch (e) { dl = null; } }
-  if (dl) { await dl.save({ filename: fname, data }); return 'claude'; }
-  // Claude 화면 안인데 저장 기능이 없으면 브라우저 다운로드도 막혀 있으므로, 성공한 것처럼 안내하지 않습니다.
-  if (inClaude) { const err = new Error('unavailable'); err.code = 'unavailable'; throw err; }
+  const inClaude = saveInClaude();
+  if (inClaude) {
+    let dl = null; saveWait();
+    try { dl = await window.claude.use('downloads'); } catch (e) { dl = null; }
+    // Claude 화면 안인데 저장 기능이 없으면 브라우저 다운로드도 막혀 있으므로, 성공한 것처럼 안내하지 않습니다.
+    if (!dl) { saveFail(); const err = new Error('unavailable'); err.code = 'unavailable'; throw err; }
+    try { await dl.save({ filename: fname, data }); saveHide(); return 'claude'; } catch (e) { if (e && (e.code === 'declined' || e.code === 'rate_limited')) saveHide(); else saveFail(); throw e; }
+  }
   const ext = fname.split('.').pop().toLowerCase();
   const blob = new Blob([data], { type: MIME[ext] || 'application/octet-stream' });
-  if (window.navigator && typeof window.navigator.msSaveOrOpenBlob === 'function') { window.navigator.msSaveOrOpenBlob(blob, fname); return 'browser'; }
-  const url = URL.createObjectURL(blob); const a = document.createElement('a');
-  a.href = url; a.download = fname; a.rel = 'noopener'; a.style.display = 'none'; document.body.appendChild(a); a.click();
-  setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 4000);
+  if (SAVE.blob) URL.revokeObjectURL(SAVE.blob);
+  SAVE.blob = URL.createObjectURL(blob); const a = document.createElement('a');   // 주소는 [다시 저장]에 쓰므로 다음 저장 때 지움
+  a.href = SAVE.blob; a.download = fname; a.rel = 'noopener'; a.style.display = 'none'; document.body.appendChild(a); a.click();
+  setTimeout(() => a.remove(), 4000); saveDone(blob, fname);
   return 'browser';
 }
 const safeName = (s) => String(s || '').replace(/[^0-9A-Za-zㄱ-ㆎ가-힣 ._-]/g, '').trim() || '회사';
@@ -1246,8 +1331,8 @@ function bkJudge(input) {
   res.newBuild = used.some((r) => BK_NEWBUILD.indexOf(r.code) >= 0);
   return res;
 }
-// ===== 종소세 신고 결과서 계산: 신고 현황 · 건강보험(배포본 2.0.0 수식과 같음) · 재무분석 =====
-const RP_VER = 'ver.2.0.0';
+// ===== 종소세 신고 결과서 계산: 신고 현황 · 건강보험(배포본 2.1.0 수식과 같음) · 재무분석 =====
+const RP_VER = 'ver.2.1.0';
 // 연도별 건강보험: r 건강보험료율, q 장기요양(건강보험료 대비) — 만분율, lo 월 하한, cap 직장 상한, cap2 지역 · 보수외 상한, tmp 고시 전 임시값
 // 매년 1월에 새 연도를 더합니다. 귀속연도 y의 '직전'은 y, '당해'는 y + 1 요율입니다(엑셀과 같음).
 const RP_RATES = {
@@ -1261,6 +1346,14 @@ const RP_BASE = 20000000;   // 직장가입자 보수외 소득에서 빼는 금
 const rpNum = (s) => { const t = String(s == null ? '' : s).replace(/[,\s원]/g, ''); return /^-?\d+$/.test(t) ? Number(t) : null; };
 const rpN = (s) => rpNum(s) || 0;
 const rpComma = (n) => (n == null ? '' : (n < 0 ? '-' : '') + Math.abs(n).toLocaleString('ko-KR'));
+// 5번 당해 세무조정 · 공제감면, 6번 공제감면 이월 현황(배포본 30~52줄). ad: { i · o 7줄, c 8줄: [이름, 금액] }, cf: { l: 이월결손금 [신청, 전기, 적용, 차기], r: 8줄 [신청, 전기, 차기] }, ask: 차기 이월금액을 확인할 줄
+const RP_NOCARRY = '이월 불가능 공제/감면';
+const rpAdjBlank = () => ({ ad: { i: Array.from({ length: 7 }, () => ['', '']), o: Array.from({ length: 7 }, () => ['', '']), c: Array.from({ length: 8 }, () => ['', '']) }, cf: { l: ['', '', '', ''], r: Array.from({ length: 8 }, () => ['', '', '']) } });
+function rpAdj(ad, cf, credit, ask) {
+  const sum = (l) => l.reduce((a, x) => a + rpN(x[1]), 0), i = sum(ad.i), o = sum(ad.o), c = sum(ad.c), tot = [0, 0, 0, 0];
+  const rows = ad.c.map(([n, v], k) => { const q = cf.r[k], nm = n.trim(), used = rpNum(v); [q[0], q[1], v, q[2]].forEach((x, j) => { tot[j] += rpN(x); }); return { n: nm, used, q, memo: !nm || (used === null && q.every((x) => rpNum(x) === null)) || rpNum(q[2]) !== null ? '' : ask && ask[k] ? '차기 이월금액 확인' : RP_NOCARRY }; });
+  return { i, o, net: i - o, c, bad: c !== rpN(credit), rows, tot };
+}
 const rpTen = (n, d) => Math.floor(n / d / 10) * 10;   // n ÷ d, 10원 미만 버림
 
 // 보험료(월). o: { total 종합소득금액, jik 직장가입 소득, pen 연금소득, top · avg 직원 최고 · 평균 보수(월), gross 총급여, inc 근로소득금액 }
@@ -1287,10 +1380,11 @@ function rpPremium(o, year) {
   return { own, ownPay, h1, c1, wage, h2, c2, etc, extra, month, h3, c3, work, area, sum: work + area, emp, warn };
 }
 // 신고 현황 한 해. o: { rev, income, dep, ded, calc, credit, decided, paid, localIn, held }
+// 지방소득세(local · localIn)는 원천징수분을 빼기 전 금액이고, 총 납부액에서 원천징수분(localHeld)을 뺌
 function rpYear(o) {
   const rev = rpNum(o.rev), inc = rpNum(o.income), dec = rpN(o.decided), held = rpN(o.held), half = dec - held;
-  const manual = rpNum(o.localIn) !== null, local = manual ? rpNum(o.localIn) : (Math.trunc(dec / 100) - Math.trunc(held / 100)) * 10;
-  return { ratio: rev ? Math.trunc((inc || 0) * 10000 / rev) / 10000 : null, local, manual, total: rpN(o.paid) + local, mid: half < 1000000 ? 0 : Math.floor(half / 2000) * 1000 };
+  const manual = rpNum(o.localIn) !== null, local = manual ? rpNum(o.localIn) : Math.trunc(dec / 100) * 10, localHeld = Math.trunc(held / 100) * 10;
+  return { ratio: rev ? Math.trunc((inc || 0) * 10000 / rev) / 10000 : null, local, manual, localHeld, total: rpN(o.paid) + local - localHeld, mid: half < 1000000 ? 0 : Math.floor(half / 2000) * 1000 };
 }
 const rpMark = (a, b) => (b > a ? '▲' : b < a ? '▽' : '-');   // 직전 a → 당해 b
 
@@ -1372,7 +1466,7 @@ const RP_FIN_NOTES = [
   'EBITDA는 영업손익에 판관비와 원가의 감가상각비를 더한 근사치입니다. 부채비율은 부채 ÷ 자본이고, 자본이 0원 이하이면 비교불가입니다.',
   '개인사업자의 자본에는 인출금이 포함돼 있어 부채비율이 실제보다 높거나 낮게 나올 수 있습니다.'
 ];
-// ===== 종소세 신고 결과서 불러오기: 비교식 재무제표(PDF) · 종합소득세 신고서(PDF · 엑셀) =====
+// ===== 종소세 신고 결과서 불러오기: 비교식 재무제표(PDF) · 세무조정계산서(종합소득세 신고서 포함, PDF · 엑셀) =====
 // 쓰는 부품: taxest/import(txiReadCells · txiParse · txiRows · txiAmt · txiDates), core/pdf-text(pdfText · pdfLines), income-report/engine
 // 읽은 값은 화면에서 확인한 뒤에만 반영합니다. 주민등록번호 · 주소는 찾지도 담지도 않습니다.
 
@@ -1523,6 +1617,9 @@ function rpFind(line, re) {
   }
   return null;
 }
+function rpSang(L) {   // '④ 상        호  ○○상사': 두 글자 사이가 옆 칸까지의 거리보다 넓은 줄
+  const i = L.c.findIndex((c, k) => /^④?상$/.test(rpFlat(c.t)) && L.c[k + 1] && rpFlat(L.c[k + 1].t) === '호'); return i < 0 ? null : { x0: L.c[i].x, x: L.c[i + 1].e };
+}
 function rpRow(page, re, all) {   // 이름과 같은 높이의 오른쪽 금액들 [{x, v}]
   const hits = [];
   for (const L of page) {
@@ -1533,11 +1630,12 @@ function rpRow(page, re, all) {   // 이름과 같은 높이의 오른쪽 금액
   return all ? hits : null;
 }
 // 이자 · 배당 · 근로연금기타 소득명세서(별지 제40호): 동그라미 번호 머리글의 자리로 칸을 정하고 일련번호가 있는 줄만 더함(코드별 합계 줄은 뺌)
+const RP_TNO = /^([❶-❿⑪-⑮]|\d{1,2})/;   // 명세서 제목 앞의 번호. 글꼴에 따라 동그라미 없이 숫자로만 나오기도 함
 const RP_PAY = [{ k: 'int', n: '이자소득', t: '이자소득명세서', chk: '⑤', at: ['이자소득금액'] }, { k: 'div', n: '배당소득', t: '배당소득명세서', chk: '⑧', at: ['배당소득금액', '출자공동사업자의배당소득금액'] }, { k: 'pay', n: '근로 · 연금 · 기타소득', t: '근로소득연금소득기타소득명세서', chk: '⑦', at: ['근로소득금액', '연금소득금액', '기타소득금액'] }];
 function rpPaySum(pages, S) {   // → { rev: ⑤ 합계, inc: 맞춰 볼 칸 합계, n: 줄 수 } 또는 null
   const out = { rev: 0, inc: 0, n: 0 }, num = (c) => txiAmt(c.t.replace(/\s/g, '')), mid = (c) => (c.x + c.e) / 2;
   pages.forEach((p) => {
-    const flat = p.map((L) => rpFlat(L.c.map((c) => c.t).join('')).replace(/^[❶-❿]/, '')), s = flat.findIndex((f) => f.indexOf(S.t) === 0 && f.length <= S.t.length + 6); if (s < 0) return;
+    const flat = p.map((L) => rpFlat(L.c.map((c) => c.t).join('')).replace(RP_TNO, '')), s = flat.findIndex((f) => f.indexOf(S.t) === 0 && f.length <= S.t.length + 6); if (s < 0) return;
     let e = flat.findIndex((f, i) => i > s && /^[^()]{2,30}명세서$/.test(f)); if (e < 0) e = p.length;
     const col = {}, rows = [];
     p.slice(s + 1, e).forEach((L) => {
@@ -1552,6 +1650,101 @@ function rpPaySum(pages, S) {   // → { rev: ⑤ 합계, inc: 맞춰 볼 칸 �
   });
   return out.n ? out : null;
 }
+// ---- 당해 세무조정 · 공제감면(소득금액조정합계표, 세액감면 · 세액공제명세서)과 이월결손금명세서
+const RP_CAP = { i: 7, o: 7, c: 8 };   // 결과서 5번 표의 줄 수
+function rpFit(l, n) {   // 줄이 넘치면 금액이 작은 항목을 마지막 줄에 모음(이월될 수 있는 공제는 먼저 남김)
+  if (l.length <= n) return l; const big = l.slice().sort((a, b) => (b.carry ? 1 : 0) - (a.carry ? 1 : 0) || Math.abs(b.v) - Math.abs(a.v)).slice(0, n - 1), rest = l.filter((x) => big.indexOf(x) < 0);
+  return l.filter((x) => big.indexOf(x) >= 0).concat({ n: '그 밖의 ' + rest.length + '건', v: rest.reduce((a, x) => a + x.v, 0), carry: rest.some((x) => x.carry) });
+}
+const rpMid = (c) => (c.x + c.e) / 2, rpCellNum = (c) => { const v = txiAmt(c.t.replace(/\s/g, '')); return v !== null && (v === 0 || Math.abs(v) >= 100) ? (/^[△▲]/.test(c.t.trim()) ? -Math.abs(v) : v) : null; };
+const rpLine = (L) => rpFlat(L.c.map((c) => c.t).join('')), rpTidyName = (s) => s.replace(/\s+/g, ' ').trim().replace(/^\(\d+\)\s*/, '').replace(/\s*\(최저한세 ?적용 ?(대상|제외)\)/, '').replace(/에 ?대한 ?/, ' ').slice(0, 24).trim();
+// 금액마다 같은 줄의 이름을 붙임. 이름이 두 줄로 나뉘었으면 가장 가까운 금액에 이어 붙임
+function rpPair(lines, isAmt, isName) {
+  const am = [], nm = []; lines.forEach((L) => { const a = L.c.find((c) => isAmt(c) && rpCellNum(c) !== null), n = L.c.filter((c) => isName(c) && /[가-힣A-Za-z]/.test(c.t)).map((c) => c.t).join(''); if (a) am.push({ y: L.y, v: rpCellNum(a), n: [] }); if (n) nm.push({ y: L.y, n }); });
+  nm.forEach((x) => { const a = am.slice().sort((p, q) => Math.abs(p.y - x.y) - Math.abs(q.y - x.y))[0]; if (a && Math.abs(a.y - x.y) <= 12) a.n.push(x.n); }); return am.filter((a) => a.v).map((a) => ({ n: rpTidyName(a.n.join('')) || '이름 확인', v: a.v }));
+}
+function rpAdjPages(pages, all, note) {   // 소득금액조정합계표 → { i: 총수입금액산입 · 필요경비불산입, o: 필요경비산입 · 총수입금액불산입 }
+  const out = { i: [], o: [] }; let hit = false, bad = false;
+  pages.forEach((p, k) => {
+    if (all[k].indexOf('소득금액조정합계표') < 0) return; const h = p.find((L) => { const f = rpLine(L); return f.indexOf('총수입금액산입') >= 0 && f.indexOf('필요경비산입') >= 0; }), cx = {};
+    if (!h) return; const a = rpFind(h, '총수입금액산입'), b = rpFind(h, '필요경비산입'); if (!a || !b || b.x0 <= a.x0) return;
+    p.forEach((L) => { if (L.y < h.y) L.c.forEach((c) => { const d = c.t.trim().replace(/^※/, '')[0]; if (/[①-⑥]/.test(d) && !cx[d]) cx[d] = c.x; }); }); if (!cx['③'] || !cx['④'] || !cx['⑥']) return;
+    const hy = p.find((L) => L.y < h.y && L.c.some((c) => c.t.trim()[0] === '③')).y, tl = p.find((L) => L.y < hy && L.c.some((c) => /^⑦/.test(c.t.trim()))) || p.find((L) => L.y < hy && /^합계/.test(rpLine(L))), body = p.filter((L) => L.y < hy - 2 && (!tl || L.y > tl.y + 2)); hit = true;
+    const cut = cx['④'] - (cx['④'] - cx['③']) * 0.15, side = { i: [(c) => c.e > cx['③'] && rpMid(c) < cut, (c) => c.x < (cx['②'] || cx['③']) && c.x < cut], o: [(c) => c.e > cx['⑥'], (c) => rpMid(c) >= cut && c.x < (cx['⑤'] || cx['⑥'])] };
+    ['i', 'o'].forEach((s) => { const l = rpPair(body, ...side[s]), t = tl && tl.c.filter((c) => side[s][0](c)).map(rpCellNum).filter((v) => v !== null).pop(); out[s] = out[s].concat(l); if (tl && (t || 0) !== l.reduce((x, q) => x + q.v, 0)) bad = true; });
+  });
+  if (bad) note.push('소득금액조정합계표의 항목 합계가 표의 합계와 다릅니다. 5번 표의 항목을 확인하세요.');
+  return hit ? { i: rpFit(out.i, RP_CAP.i), o: rpFit(out.o, RP_CAP.o) } : null;
+}
+// 세액공제명세서의 줄 이름: 칸이 나뉜 항목은 묶음 이름으로 적음
+const RP_CRN = [[/기본공제자녀|출산|입양/, '자녀세액공제'], [/과학기술인|퇴직연금|연금저축|ISA|연금계좌/, '연금계좌세액공제'], [/보장성|보험료/, '보험료세액공제'], [/의료비|난임|미숙아/, '의료비세액공제'], [/교육비/, '교육비세액공제'], [/기부금/, '기부금세액공제']];
+function rpCreditPages(pages, all, note) {   // 세액감면 · 세액공제명세서 → [{ n, v, carry(이월될 수 있는 공제) }]
+  let out = null;
+  pages.forEach((p, k) => {
+    if (all[k].indexOf('세액감면명세서') < 0 && all[k].indexOf('세액공제명세서') < 0) return; const at = (re) => p.findIndex((L) => re.test(rpLine(L)));
+    [['감면', /^([⑪-⑮]|\d{2})?세액감면명세서$/, /세액감면합계/, '③세액감면'], ['공제', /^([⑪-⑮]|\d{2})?세액공제명세서$/, /세액공제합계/, '③세액공제']].forEach(([kind, st, en, col]) => {
+      const s = at(st), e = at(en); if (s < 0 || e <= s) return; const sec = p.slice(s + 1, e), head = (w) => { for (const L of sec) { const h = L.c.find((c) => rpFlat(c.t).indexOf(w) === 0); if (h) return h; } return null; }, cd = head('②코드'), am = head(col), bn = head('④'); if (!cd || !am) return;
+      const lo = kind === '감면' ? cd.e : am.x - 14, hi = bn ? bn.x : 1e9, isAmt = (c) => rpMid(c) > lo && rpMid(c) < hi, sum = []; out = out || [];
+      if (kind === '감면') rpPair(sec.filter((L) => L.y < Math.min(cd.y || 1e9, sec.find((q) => q.c.indexOf(cd) >= 0).y) - 2), isAmt, (c) => c.x < cd.x).forEach((x) => sum.push(x));
+      else {
+        const hy = sec.find((q) => q.c.indexOf(cd) >= 0).y, ti = sec.findIndex((L) => /조세특례제한법.*상세액공제/.test(rpLine(L)));
+        sec.forEach((L, i) => {
+          if (L.y > hy - 8) return; const a = L.c.find((c) => isAmt(c) && rpCellNum(c)), act = ti >= 0 && i > ti; if (!a) return; const code = L.c.find((c) => /^[0-9A-Z]{3}$/.test(c.t.trim()) && Math.abs(rpMid(c) - rpMid(cd)) < 20);
+          const nmc = L.c.filter((c) => c.x < cd.x - 3 && !/^\d+$/.test(c.t.trim())).map((c) => c.t).join(''), raw = rpFlat(nmc) || (sec.map((q) => [Math.abs(q.y - L.y), rpFlat(q.c.filter((c) => c.x < cd.x - 3).map((c) => c.t).join(''))]).filter((q) => q[0] <= 12 && /[가-힣]/.test(q[1])).sort((x, y) => x[0] - y[0])[0] || [])[1] || '';
+          let n = ''; if (act) { const g = (raw.length <= 14 && /(이하|초과|일반)$|특별재난/.test(raw)) || /정치자금|고향사랑/.test(raw) ? sec.map((q) => [Math.abs(q.y - L.y), (rpLine(q).match(/정치자금|고향사랑/) || [])[0]]).filter((q) => q[1]).sort((x, y) => x[0] - y[0])[0] : null; n = g ? g[1] + '기부금세액공제' : ''; } else n = (RP_CRN.find(([re]) => re.test(raw)) || [])[1] || '';
+          n = n || rpTidyName(rpFlat(nmc) ? nmc : raw) || (code ? '세액공제(코드 ' + code.t.trim() + ')' : '이름 확인'); const old = sum.find((x) => x.n === n), v = rpCellNum(a); if (old) old.v += v; else sum.push({ n, v, carry: (act && !/정치자금|고향사랑|혼인/.test(n)) || /외국납부/.test(n) });
+        });
+      }
+      const t = p[e].c.map(rpCellNum).filter((v) => v !== null).pop(); if (t !== undefined && t !== sum.reduce((x, q) => x + q.v, 0)) note.push('세액' + kind + '명세서의 항목 합계가 표의 합계와 다릅니다. 산출세액이 적어 다 공제받지 못했을 수 있으니 5번 표의 공제/감면을 확인하세요.');
+      out = out.concat(sum);
+    });
+  });
+  return out;
+}
+// 세액공제액조정명세서의 '당기 공제세액 및 이월액 계산' → [{ n, q: [당기분, 이월분, 공제세액, 이월액] }]
+function rpCarryPages(pages) {
+  const out = [], bare = (c) => rpFlat(c.t).replace(/^(\(\d+\)|[①-⑳])/, ''), KEY = [/^당기분$/, /^이월분$/, /^공제세액/, /^이월액$/]; let cur = null;
+  const flush = () => { if (cur && cur.n && cur.hit) out.push({ n: rpTidyName(cur.n) || '이름 확인', q: cur.q }); cur = { n: '', hit: false, q: [0, 0, 0, 0] }; };
+  pages.forEach((p) => {
+    const s = p.findIndex((L) => /공제세액및이월액계산/.test(rpLine(L))); if (s < 0) return; const sec = p.slice(s + 1), yr = (c) => /^(19|20)\d\d([.\-].*)?$/.test(c.t.trim());
+    const f = sec.findIndex((L) => L.c.some(yr)), top = f < 0 ? sec : sec.slice(0, f), hs = top.flatMap((L) => L.c.flatMap((c) => rpCut(c, c.t.split(/(?=\(\d+\)\s*[가-힣\d])/)).map((q) => ({ ...q, y: L.y })))).filter((c) => /^(\(\d+\)|[①-⑳])/.test(rpFlat(c.t))), at = KEY.map((k) => hs.find((c) => k.test(bare(c)))), per = hs.find((c) => /^(과세|사업)/.test(bare(c)));
+    if (at.some((c) => !c) || !per) return; const y0 = Math.min(...hs.map((c) => c.y)); flush();
+    for (const L of sec) {
+      if (L.y >= y0 - 4) continue; const f0 = rpLine(L); if (/^합계/.test(f0)) break;
+      const nm = L.c.filter((c) => c.e < per.x - 4 && /[가-힣]/.test(c.t)).map((c) => c.t).join(''); if (/소계/.test(f0)) { flush(); continue; } if (/^※|작성방법|^-\d+-$/.test(f0)) break; cur.n += nm;
+      if (L.c.some(yr)) { cur.hit = true; L.c.forEach((c) => { const v = yr(c) ? null : rpCellNum(c); if (v === null) return; const h = hs.slice().sort((a, b) => Math.abs(rpMid(a) - rpMid(c)) - Math.abs(rpMid(b) - rpMid(c)))[0], i = at.indexOf(h); if (i >= 0) cur.q[i] += v; }); }
+    }
+    flush();
+  });
+  return out;
+}
+function rpCarryJoin(cr, ca, note) {   // 공제감면 항목에 이월 금액을 붙임. 올해 적용하지 못한 공제는 0원으로 더함
+  if (!cr && !ca.length) return null; const l = (cr || []).slice(), key = (s) => s.replace(/[^가-힣A-Za-z0-9]/g, '');
+  ca.forEach((x) => {
+    const a = key(x.n), free = l.filter((y) => y.carry && !y.q), hit = free.find((y) => key(y.n) === a) || free.find((y) => Math.min(a.length, key(y.n).length) >= 5 && (a.indexOf(key(y.n)) >= 0 || key(y.n).indexOf(a) >= 0)) || (x.q[2] ? free.find((y) => y.v === x.q[2]) : null);
+    if (hit) { if (hit.v !== x.q[2]) { note.push(hit.n + ': 세액공제명세서의 금액과 세액공제액조정명세서의 공제세액이 다릅니다. 5번과 6번 표를 확인하세요.'); } hit.q = x.q; return; }
+    if (!x.q[2] && x.q.some((v) => v)) l.push({ n: x.n, v: 0, carry: true, q: x.q }); else if (x.q[2]) note.push('세액공제액조정명세서의 ' + x.n + '을(를) 5번 표의 항목과 짝짓지 못했습니다. 6번 표에 직접 넣으세요.');
+  });
+  return rpFit(l, RP_CAP.c);
+}
+// 이월결손금명세서(부동산임대업 제외 칸만) → [당기 발생, 전기 이월, 당기 공제, 잔액] 또는 null. 한 쪽에 두 구분이 함께 있거나 구분마다 별지로 나뉨
+function rpLossPages(pages, all, year, note) {
+  const r = [0, 0, 0, 0]; let seen = false, n = 0, etc = 0, rent = false, bad = false, tot = false;
+  pages.forEach((p) => {
+    const s = p.findIndex((L) => /^([❶-❿]|\d{1,2})?이월결손금명세서($|[-(]?부동산임대업)/.test(rpLine(L))); if (s < 0) return; const own = rpLine(p[s]).match(/부동산임대업(외)?/), sec = p.slice(s + 1), col = {}, hq = sec.find((L) => /^구분/.test(rpLine(L))); if (!hq) return;
+    sec.forEach((L) => { if (L.y > hq.y - 14) L.c.forEach((c) => { const d = c.t.trim()[0]; if (/[①-⑦]/.test(d) && !col[d]) col[d] = rpMid(c); }); }); if (!col['①'] || !col['②'] || !col['⑦']) return;
+    const ks = '②③④⑤⑥⑦'.split('').filter((d) => col[d]).sort((x, y) => col[x] - col[y]), ly = sec.filter((L) => L.y < hq.y - 24 && L.c.some((c) => /[가-힣]/.test(c.t) && c.x < col['①'] - 25)).map((L) => L.y);
+    let gap = 0, cut = null; if (!own) ly.forEach((y, i) => { if (i && ly[i - 1] - y > gap) { gap = ly[i - 1] - y; cut = (ly[i - 1] + y) / 2; } }); if (!own && cut === null) bad = true; seen = true;
+    sec.forEach((L) => {
+      if (L.y > hq.y - 14) return; const y = L.c.find((c) => /^(19|20)\d\d/.test(c.t.trim()) && Math.abs(rpMid(c) - col['①']) < 40), sum = !y && L.c.some((c) => rpFlat(c.t) === '계'), v = {}; if (!y && !sum) return;
+      L.c.forEach((c) => { if (c === y) return; const q = rpCellNum(c), d = ks.filter((x) => col[x] <= c.e).pop(); if (q !== null && d) v[d] = q; }); const g = (d) => v[d] || 0, any = ks.some((d) => v[d]); if (own ? !own[1] : cut !== null && L.y > cut) { if (any) rent = true; return; }
+      if (sum) { if (any) tot = true; return; } n++; r[+y.t.trim().slice(0, 4) === year ? 0 : 1] += g('②') - g('③'); r[2] += g('④'); etc += g('⑤') + g('⑥'); r[3] += g('⑦');
+    });
+  });
+  if (!seen) return null; if (rent) note.push('이월결손금에서 부동산임대업(주거용 제외) 결손금은 뺐습니다.'); if (!n && !tot) return rent ? r : null;
+  if (bad || !n || r[0] + r[1] - r[2] - etc !== r[3]) { note.push('이월결손금명세서의 금액이 서로 맞지 않아 넣지 않았습니다. 6번 표에 직접 넣으세요.'); return null; }
+  if (etc) note.push('이월결손금 중 소급공제 등 ' + rpComma(etc) + '원은 당기 적용금액에 넣지 않았고, 차기 이월금액에서는 빠져 있습니다.'); return r;
+}
 function rpTaxPages(pages) {
   const got = {}, note = [], co = [], all = pages.map((p) => p.map((L) => rpFlat(L.c.map((c) => c.t).join(''))).join('\n')), has = (i, ...w) => w.every((x) => all[i].indexOf(x) >= 0);
   const main = pages.findIndex((p, i) => has(i, '종합소득금액', '산출세액', '기납부세액') && /총세액/.test(all[i]));
@@ -1563,16 +1756,17 @@ function rpTaxPages(pages) {
     const col = (v, k) => { if (!v) return null; const ks = Object.keys(hd); if (ks.length < 2) return k === 'it' ? v[0].v : null; const r = v.filter((n) => ks.reduce((a, b) => (Math.abs(hd[b] - n.x) < Math.abs(hd[a] - n.x) ? b : a)) === k); return r.length ? r[r.length - 1].v : null; };
     const g = (re, k) => col(rpRow(p, re), k || 'it'), red = g('세액감면'), crd = g('세액공제'), pre = g('기납부세액') || 0, TOT = '납부\\(환급\\)할총세액|납부할총세액|총납부할세액', tot = g(TOT);
     got.income = g('종합소득금액'); got.ded = g('소득공제'); got.calc = g('산출세액'); if (red !== null || crd !== null) got.credit = (red || 0) + (crd || 0);
-    if (tot !== null) { got.decided = tot + pre; got.paid = tot + (g(TOT, 'rt') || 0); if (hd.lt) got.localIn = g(TOT, 'lt'); }
+    if (tot !== null) { got.decided = tot + pre; got.paid = tot + (g(TOT, 'rt') || 0); if (hd.lt && g(TOT, 'lt') !== null) got.localIn = g(TOT, 'lt') + (g('기납부세액', 'lt') || 0); }   // 지방소득세는 기납부(원천징수)분을 빼기 전 금액
     const base = g('과세표준'); if (base !== null && got.income !== null && got.ded !== null && Math.max(got.income - got.ded, 0) !== base) note.push('종합소득금액 − 소득공제가 과세표준과 다릅니다. 두 금액을 확인하세요.');
     if (got.calc !== null && got.decided !== undefined && got.credit !== undefined && got.decided < got.calc - got.credit) note.push('결정세액이 산출세액 − 공제 · 감면보다 작습니다. 확인하세요.');
   }
-  const biz = pages.map((p, i) => i).filter((i) => i !== main && has(i, '총수입금액', '필요경비', '업종코드')), tit = biz.filter((i) => /(^|\n)❼?사업소득명세서/.test(all[i])), any = pages.findIndex((p, i) => has(i, '총수입금액', '필요경비'));
+  const biz = pages.map((p, i) => i).filter((i) => i !== main && has(i, '총수입금액', '필요경비', '업종코드')), tit = biz.filter((i) => /(^|\n)[❼7]?사업소득명세서/.test(all[i])), any = pages.findIndex((p, i) => has(i, '총수입금액', '필요경비'));
   const bl = tit.length ? tit : biz.length ? [biz[0]] : any >= 0 ? [any] : [];
   if (bl.length) {
     // 사업장마다 한 칸: 수입금액이 가장 큰 사업장의 칸에서 상호 · 업종코드 등을 읽음
     let top = null, cnt = 0; bl.forEach((i) => { const v = rpRow(pages[i], '총수입금액'); if (!v) return;
       const L2 = pages[i].map((L) => [L, rpFind(L, '②일련번호')]).find((x) => x[1]), seq = L2 ? L2[0].c.filter((c) => c.x > L2[1].x && /^\d{1,3}$/.test(c.t.trim())).map((c) => (c.x + c.e) / 2) : [];
+      if (L2 && !seq.length && L2[0].c.some((c) => rpFlat(c.t) === '합계')) return;   // 코드별 합계만 있는 이어진 쪽
       const last = v[v.length - 1].v, sum = !seq.length && v.length > 2 && v.slice(0, -1).reduce((a, c) => a + c.v, 0) === last;
       v.forEach((c, j) => {   // 일련번호가 없는 칸(코드별 합계)과 맨 끝 합계 칸은 빼고 더함
         const a = j ? v[j - 1].x + 5 : -1, b = v.length > 1 ? c.x + 5 : 1e9; if ((sum && j === v.length - 1) || (seq.length && !seq.some((x) => x > a && x <= b))) return;
@@ -1580,9 +1774,9 @@ function rpTaxPages(pages) {
       });
     });
     if (cnt > 1) note.push('사업장이 여러 개라 총수입금액을 더하고, 상호 · 업종코드 · 기장의무는 수입금액이 가장 큰 사업장의 것을 읽었습니다.');
-    const T = top || { i: bl[0], a: -1, b: 1e9 }, right = (re, ok) => { for (const L of pages[T.i]) { const h = rpFind(L, re); if (!h) continue; const c = L.c.filter((x) => x.x > h.x - 1 && (x.x + x.e) / 2 > T.a && (x.x + x.e) / 2 <= T.b).map((x) => x.t.trim()).find(ok); if (c) return c; } return null; };
+    const T = top || { i: bl[0], a: -1, b: 1e9 }, right = (re, ok) => { for (const L of pages[T.i]) { const h = (re === '상호' && rpSang(L)) || rpFind(L, re); if (!h) continue; const c = L.c.filter((x) => x.x > h.x - 1 && (x.x + x.e) / 2 > T.a && (x.x + x.e) / 2 <= T.b).map((x) => x.t.trim()).find(ok); if (c) return c; } return null; };
     got.code = right('주?업종코드', (t) => /^\d{6}$/.test(t)); got.biz = right('사업자등록번호', (t) => /^\d{3}-?\d{2}-?\d{5}$/.test(t)); got.name = right('상호', (t) => /[가-힣A-Za-z]/.test(t) && t.length <= 40 && !/^\D{0,2}상?\s*호$/.test(t));
-    bl.map((i) => pages[i]).forEach((p) => { for (const L of p) { const h = rpFind(L, '상호'); if (h) { L.c.forEach((c) => { const t = c.t.trim(); if (c.x > h.x && /[가-힣A-Za-z]/.test(t) && t.length <= 40 && !co.some((x) => rpSameCo(x, t))) co.push(t); }); break; } } });
+    bl.map((i) => pages[i]).forEach((p) => { for (const L of p) { const h = rpSang(L) || rpFind(L, '상호'); if (h) { L.c.forEach((c) => { const t = c.t.trim(); if (c.x > h.x && /[가-힣A-Za-z]/.test(t) && t.length <= 40 && !co.some((x) => rpSameCo(x, t))) co.push(t); }); break; } } });
     if (got.biz) got.biz = got.biz.replace(/^(\d{3})-?(\d{2})-?(\d{5})$/, '$1-$2-$3');
     const b = right('기장의무', (t) => /^[12]$|복식|간편/.test(t)), k = right('신고유형코드|신고유형', (t) => RP_TYPE[t] || /조정|성실|간편|추계|경비율/.test(t));
     if (b) got.book = /1|복식/.test(b) ? '복식부기의무자' : '간편장부대상자'; if (k) got.type = RP_TYPE[k] || (/기준경비율/.test(k) ? RP_TYPE[31] : /단순경비율/.test(k) ? RP_TYPE[32] : k);
@@ -1605,21 +1799,33 @@ function rpTaxPages(pages) {
   const pi = pages.findIndex((p, i) => has(i, '중간예납세액', '근로소득', '기타소득') && /기납부세액/.test(all[i]) && i !== main);
   if (pi >= 0) { let s = 0, n = 0; ['이자소득', '배당소득', '사업소득', '근로소득', '연금소득', '기타소득'].forEach((w) => { const v = rpRow(pages[pi], w); if (v) { s += v[0].v; n++; } }); if (n) got.held = s; else { const t = rpRow(pages[pi], '기납부세액합계'), m = rpRow(pages[pi], '중간예납세액'); if (t && m) got.held = t[0].v - m[0].v; } }
   Object.keys(got).forEach((k) => { if (got[k] === null || got[k] === undefined) delete got[k]; });
-  return { year, main: main >= 0, vals: got, note, co };
+  const n2 = [], adj = rpAdjPages(pages, all, n2), ad = { ...(adj || {}), c: rpCarryJoin(rpCreditPages(pages, all, n2), rpCarryPages(pages), n2), loss: rpLossPages(pages, all, year, n2) };   // 당기 파일에서만 씀(5 · 6번 표)
+  if (adj && adj.i.length + adj.o.length && all.some((t) => /공동사업자별분배명세서/.test(t))) n2.push('공동사업장이 있습니다. 세무조정 항목은 분배하기 전 공동사업장 전체 금액입니다.');
+  return { year, main: main >= 0, vals: got, note, co, ad, adNote: n2 };
+}
+// 한 조각을 글자 너비 비율로 나눔
+function rpCut(c, parts) {
+  const w = (s) => [...s].reduce((a, h) => a + (/[,.\s]/.test(h) ? 0.28 : /[\x21-\x7e]/.test(h) ? 0.5 : 1), 0), all = parts.reduce((a, s) => a + w(s), 0); let x = c.x;
+  return parts.map((s, i) => { const e = x + (c.e - c.x) * w(s) / all, o = { ...c, t: s, x: i ? x + 0.5 : x, e }; x = e; return o; });
+}
+// 금액 바로 뒤에 다음 칸의 글자가 붙어 나온 조각('1,234,500퇴직연금')을 둘로 나눔
+function rpCutNum(L) {
+  return { ...L, c: [].concat(...L.c.map((c) => { const m = /^\s*([△▲-]?\d{1,3}(?:,\d{3})+)\s*([가-힣①-⑳(].*)$/.exec(c.t); if (!m || /^[원만천백억]/.test(m[2])) return [c];
+    return rpCut(c, [m[1], m[2]]); })) };
 }
 async function rpTaxRead(files) {
   let pages = []; const errs = [];
   for (const f of files) {
-    if (isPdfHead(f.u8)) { const r = await rpPdfPages(f); if (r.err) errs.push(r.err); else pages = pages.concat(r.pages); continue; }
+    if (isPdfHead(f.u8)) { const r = await rpPdfPages(f); if (r.err) errs.push(r.err); else pages = pages.concat(r.pages.map((p) => p.map(rpCutNum))); continue; }
     try { pages = pages.concat((await txiReadCells(f.u8)).list.map((s) => txiRows(s.cells).map((r, i) => ({ y: -i * 20, c: r.map((c, j) => ({ x: j * 100, e: j * 100 + 90, t: txiText(c) })).filter((c) => c && c.t) })))); }
     catch (e) { errs.push(f.name + ': 파일을 읽지 못했습니다.'); }
   }
-  const r = rpTaxPages(pages); if (pages.length && !r.main) errs.push('종합소득세 신고서의 세액 계산 표를 찾지 못했습니다. 세액 계산 쪽이 들어 있는 신고서인지 확인하세요.');
+  const r = rpTaxPages(pages); if (pages.length && !r.main) errs.push('세액 계산 표를 찾지 못했습니다. 종합소득세 신고서의 세액 계산 쪽이 들어 있는 파일인지 확인하세요. 세무조정계산서만 따로 저장했다면 신고서도 함께 올리세요.');
   return { ...r, errs };
 }
 // ===== 종소세 신고 결과서 · 내려받기: 같은 표 모양(XSheet)으로 엑셀(값만)과 PDF를 함께 만듦 =====
 // 쓰는 부품: core/file-io, core/xlsx-writer(XSheet · buildBook), core/pdf-writer(pdfBuild), income-report/engine
-// 1쪽은 배포본 ver.2.0.0의 인쇄 영역(A1:L34)과 같은 칸 배치, 2쪽은 재무분석 보고서입니다.
+// 1쪽은 배포본 ver.2.1.0의 인쇄 영역(A1:L62)과 같은 칸 배치, 2쪽은 재무분석 보고서입니다.
 const RP_ACC = '#,##0;-#,##0;"-"', RP_COL = ['#2a5f9e', '#d98324'];   // 차트 색: 당기 · 전기
 const RP_STS = {};
 // 스타일: sz 크기 · b 굵게 · c 글자색 · fill 바탕 · h 가로 맞춤 · wrap · nf 숫자 모양 · bd 테두리(왼 · 오 · 위 · 아래, 0 없음)
@@ -1630,12 +1836,12 @@ function rpSt(o) {
     fill: o.fill ? `<fill><patternFill patternType="solid"><fgColor rgb="FF${o.fill}"/><bgColor indexed="64"/></patternFill></fill>` : '', border: bd ? `<border>${side('left', bd[0])}${side('right', bd[1])}${side('top', bd[2])}${side('bottom', bd[3])}<diagonal/></border>` : '',
     al: `<alignment horizontal="${o.h || 'center'}" vertical="center"${o.wrap ? ' wrapText="1"' : ''}/>` });
 }
-const RP_NOTES = ['※ 건강보험료는 예상액입니다. 재산점수 · 경감 · 정산은 반영하지 않으며, 공단 고지액과 다를 수 있습니다.', '※ 소득금액은 종합소득금액입니다. 다른 회사 급여 · 연금이 있으면 그 소득금액까지 더한 금액입니다.', '', '※ 중간예납은 직전연도 결정세액을 기준으로 한 예상액이며, 신규사업자 등 제외 대상은 따로 확인하세요.'];
+const RP_NOTES = ['※ 건강보험료는 예상액입니다. 재산점수 · 경감 · 정산은 반영하지 않으며, 공단 고지액과 다를 수 있습니다.', '※ 소득금액은 종합소득금액입니다. 다른 회사 급여 · 연금이 있으면 그 소득금액까지 더한 금액입니다.', '', '※ 중간예납은 직전연도 결정세액을 기준으로 한 예상액이며, 신규사업자 등 제외 대상은 따로 확인하세요.', '※ 이월결손금은 부동산임대업(주거용 제외) 결손금을 뺀 금액이며, 6번 표의 합계에서는 뺍니다.', '※ 이월 잔액에는 공제 기한이 있습니다. 결손금은 15년(2020년 전 발생분은 10년), 세액공제는 대부분 10년입니다.'];
 // D: { year, name, biz, book, type, code, simple, std, up, item, rep, who, a, b(입력), ya, yb(rpYear), pa, pb(rpPremium), day }
 function rpResultSheet(D) {
   const sh = new XSheet('신고 결과', { portrait: true, onePage: true, protect: true, footer: '종소세 신고 결과서 ' + RP_VER + ' 웹 결과(값)' }), G = 'F2F2F2', n0 = (s) => { const v = rpNum(s); return v === null ? '' : v; };
   [12.38, 13.62, 3.62, 16.12, 10.75, 1.88, 1.75, 3.62, 9.75, 13, 3.62, 13.25].forEach((w, i) => sh.w(i + 1, w));
-  [30, 30, 30, 25, 25, 17.25, 25, 25, 25, 30, 25, 25, 33, 33, 31.5, 25, 25, 33, 33, 31.5, 25, 25, 25, 25, 25, 25, 25, 25, 26.25, 12, 16.5, 16.5, 16.5, 16.5].forEach((h, i) => sh.h(i + 1, h));
+  [30, 30, 30, 25, 25, 17.25, 25, 25, 25, 30, 25, 25, 33, 33, 31.5, 25, 25, 33, 33, 31.5, 25, 25, 25, 25, 25, 25, 25, 25, 26.25, 27, 26, 20, 20, 20, 20, 20, 20, 20, 20, 20, 27, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 9, 16.5, 16.5, 16.5, 16.5, 16.5, 16.5].forEach((h, i) => sh.h(i + 1, h));
   const T = 'thin', M = 'medium', L = (r1, r2, r, l, rt) => [l ? M : T, rt ? M : T, r === r1 ? M : T, r === r2 ? M : T];   // 표 바깥은 굵은 선
   const cap = (r, t) => sh.box(r, 1, r, 12, t, rpSt({ b: 1, h: 'left', bd: 0 }));
   sh.box(1, 1, 1, 2, ' ※ CREATED BY 야근 (오픈톡)', rpSt({ sz: 9, b: 1, c: '1F3B8C', h: 'left', bd: 0 })).box(2, 1, 2, 2, ' ※ 야근의 서식저장소', rpSt({ sz: 9, b: 1, c: '1F3B8C', h: 'left', bd: 0 }))
@@ -1669,8 +1875,20 @@ function rpResultSheet(D) {
   sh.put(21, 9, '구분', hs(21, 1)).box(21, 10, 21, 11, '직전년도', hs(21)).put(21, 12, '당해년도', hs(21, 0, 1));
   [['직원 최고\n보수(월)', 'top'], ['직원 평균\n보수(월)', 'avg'], ['근로소득\n총급여(연)', 'gross'], ['근로소득\n금액(연)', 'inc']].forEach(([t, k], i) => sh.put(22 + i, 9, t, hs(22 + i, 1)).box(22 + i, 10, 22 + i, 11, n0(D.a[k]), vs(22 + i)).put(22 + i, 12, n0(D.b[k]), vs(22 + i, 1)));
   sh.box(26, 9, 26, 12, A.warn ? '직전: ' + A.warn : B.warn ? '당해: ' + B.warn : '', rpSt({ sz: 8, b: 1, c: 'C00000', h: 'left', bd: 0 })).box(27, 9, 29, 12, '직장가입 소득 = 내 사업장 소득 + 근로소득금액\n· 직장보험: 내 사업장분 전액 + 급여분 절반\n· ' + D.year + '년(직전) · ' + (D.year + 1) + '년(당해) 요율로 계산', rpSt({ sz: 8, h: 'left', wrap: 1, bd: 0 }));
-  const local = D.ya.manual && D.yb.manual ? '※ 지방소득세는 신고서 금액입니다.' : '※ 지방소득세는 결정세액의 10%에서 원천징수분(10%)을 뺀 추정액입니다' + (D.ya.manual || D.yb.manual ? '(' + (D.ya.manual ? '직전' : '당해') + '년도는 신고서 금액).' : '.');
-  RP_NOTES.forEach((t, i) => sh.box(31 + i, 1, 31 + i, 12, t || local, rpSt({ sz: 9, h: 'left', bd: 0 })));
+  // 5 · 6번 표(배포본 30~52줄)
+  const J = D.adj, am = (r1, r2, r, l, rt, o) => td(r1, r2, r, l, rt, { h: 'right', nf: RP_ACC, ...(o || {}) }), H2 = (r, l, rt) => rpSt({ b: 1, fill: G, wrap: 1, sz: 9, bd: L(31, 40, r, l, rt) }), nm = (t) => ({ b: 1, sz: t.length > 12 ? 7.5 : t.length > 8 ? 8.5 : 10, wrap: 1 }), LT = 'left';
+  cap(30, '5. 당해 세무조정 · 공제감면 현황');
+  sh.put(31, 1, '구분', hd(31, 40, 31, 1)).box(31, 2, 31, 3, '총수입금액산입\n필요경비불산입', H2(31)).put(31, 4, '구분', hd(31, 40, 31, 1)).box(31, 5, 31, 8, '필요경비산입\n총수입금액불산입', H2(31)).box(31, 9, 31, 10, '공제/감면', hd(31, 40, 31, 1)).box(31, 11, 31, 12, '금액', hd(31, 40, 31, 0, 1));
+  for (let i = 0; i < 8; i++) {
+    const r = 32 + i, [cn, cv] = D.ad.c[i]; sh.box(r, 9, r, 10, cn, td(31, 40, r, 1, 0, nm(cn))).box(r, 11, r, 12, n0(cv), am(31, 40, r, 0, 1));
+    if (i < 7) { const [a, x] = D.ad.i[i], [b, y] = D.ad.o[i]; sh.put(r, 1, a, td(31, 40, r, 1, 0, nm(a))).box(r, 2, r, 3, n0(x), am(31, 40, r)).put(r, 4, b, td(31, 40, r, 1, 0, nm(b))).box(r, 5, r, 8, n0(y), am(31, 40, r)); } else sh.put(r, 1, '소계', hd(31, 40, r, 1)).box(r, 2, r, 3, J.i, am(31, 40, r, 0, 0, { b: 1 })).put(r, 4, '소계', hd(31, 40, r, 1)).box(r, 5, r, 8, J.o, am(31, 40, r, 0, 0, { b: 1 }));
+  }
+  sh.put(40, 1, '합계', hd(31, 40, 40, 1)).box(40, 2, 40, 8, J.net, td(31, 40, 40, 0, 0, { b: 1, nf: '#,##0;(#,##0);"-"', c: J.net < 0 ? 'C00000' : '000000' })).box(40, 9, 40, 10, '합계', hd(31, 40, 40, 1)).box(40, 11, 40, 12, J.c, am(31, 40, 40, 0, 1, { b: 1, c: J.bad ? 'C00000' : '000000' }));
+  cap(41, '6. 공제감면 이월 현황'); const line6 = (r, t, v, memo, o, hx) => { sh.put(r, 1, t, hx || td(42, 52, r, 1, 0, { ...nm(t), fill: G })).box(r, 2, r, 3, v[0], am(42, 52, r, 0, 0, o)).put(r, 4, v[1], am(42, 52, r, 0, 0, o)).box(r, 5, r, 8, v[2], am(42, 52, r, 0, 0, o)).box(r, 9, r, 10, v[3], am(42, 52, r, 0, 0, o)).box(r, 11, r, 12, memo, td(42, 52, r, 0, 1, { h: o && o.head ? 'center' : LT, sz: 9, ...(o && o.head ? { b: 1, sz: 11, fill: G } : {}) })); };
+  line6(42, '구분', RP_CFH, '비고', { b: 1, fill: G, h: 'center', nf: '', head: 1 }, hd(42, 52, 42, 1)); line6(43, '이월결손금', D.cf.l.map(n0), '합계 제외', {}, hd(42, 52, 43, 1));
+  J.rows.forEach((x, i) => line6(44 + i, x.n, [n0(x.q[0]), n0(x.q[1]), x.used === null ? '' : x.used, n0(x.q[2])], x.memo)); line6(52, '합계', J.tot, '', { b: 1 }, hd(42, 52, 52, 1));
+  const local = '※ 지방소득세는 원천징수분을 빼기 전 ' + (D.ya.manual && D.yb.manual ? '신고서 금액' : '추정액(결정세액의 10%' + (D.ya.manual || D.yb.manual ? ', ' + (D.ya.manual ? '직전' : '당해') + '년도는 신고서 금액' : '') + ')') + '이고, 총 납부액에서 원천징수분(10%)을 뺐습니다.';
+  RP_NOTES.forEach((t, i) => sh.box(54 + i, 1, 54 + i, 12, t || local, rpSt({ sz: 9, h: 'left', bd: 0 })));
   return sh;
 }
 // F: rpFin 결과, pdf: 차트 자리를 둠(엑셀은 값만이라 차트를 넣지 않음)
@@ -1751,20 +1969,26 @@ async function rpPdf(D, F) {
 const RP_PUBLIC = 'https://yageun-jeno.github.io/income-tax-report-calc.html';
 const RP_INFO = ['name', 'biz', 'rep', 'who', 'code', 'simple', 'std', 'up', 'item', 'book', 'type'];
 const RP_BOOKS = ['복식부기의무자', '간편장부대상자', '비사업자'], RP_TYPES = ['자기조정', '외부조정', '성실신고확인', '간편장부', '추계(기준율)', '추계(단순율)', '분리과세'];
-const RP_ROWS = [['rev', '수입금액'], ['income', '소득금액'], ['ded', '소득공제'], ['dep', '부양가족 수'], ['calc', '산출세액'], ['credit', '공제/감면'], ['decided', '결정세액(가산세 포함)'], ['paid', '납부세액(농특세 포함)'], ['held', '원천징수 세액(기납부)'], ['localIn', '지방소득세 신고서 금액(선택)']];
+const RP_ROWS = [['rev', '수입금액'], ['income', '소득금액'], ['ded', '소득공제'], ['dep', '부양가족 수'], ['calc', '산출세액'], ['credit', '공제/감면'], ['decided', '결정세액(가산세 포함)'], ['paid', '납부세액(농특세 포함)'], ['held', '원천징수 세액(기납부)'], ['localIn', '지방소득세 신고서 금액(원천징수분 빼기 전 · 선택)']];
+const RP_ADN = { i: '총수입금액산입 · 필요경비불산입', o: '필요경비산입 · 총수입금액불산입', c: '공제/감면' }, RP_CFH = ['당기 신청금액', '전기 이월금액', '당기 적용금액', '차기 이월금액'];   // 5 · 6번 표
 const RP_HI = [['jik', '직장가입 소득'], ['pen', '연금소득'], ['top', '직원 최고 보수(월)'], ['avg', '직원 평균 보수(월)'], ['gross', '근로소득 총급여(연)'], ['inc', '근로소득금액(연)']];
 const rpTidy = (s) => { const t = String(s == null ? '' : s), m = /^\s*[-−–△]/.test(t) ? '-' : '', d = t.replace(/[^\d]/g, '').replace(/^0+(?=\d)/, '').slice(0, 13); return m + (d ? Number(d).toLocaleString('ko-KR') : ''); };
-const rpBlank = () => ({ year: 2025, info: { name: '', biz: '', rep: '', who: '', code: '', simple: '', std: '', up: '', item: '', book: '', type: '' }, a: {}, b: {}, fs: {}, red: {}, auto: {}, fsNote: [], co: {}, txt: {}, pend: null, msg: '', dl: '', pv: null });
-// 가상 예시: 신고 현황은 배포본 2.0.0 예시, 재무제표는 시험용 견본과 같은 금액
+const rpBlank = () => ({ year: 2025, info: { name: '', biz: '', rep: '', who: '', code: '', simple: '', std: '', up: '', item: '', book: '', type: '' }, a: {}, b: {}, ...rpAdjBlank(), fs: {}, red: {}, auto: {}, fsNote: [], co: {}, txt: {}, pend: null, msg: '', dl: '', pv: null });
+// 가상 예시: 신고 현황은 배포본 2.1.0 예시, 재무제표는 시험용 견본과 같은 금액
 function rpSample() {
   const c = (o) => { const r = {}; Object.keys(o).forEach((k) => { r[k] = rpComma(o[k]); }); return r; }, fs = {};
   Object.entries({ curA: [92000, 80000], quick: [76000, 66000], cash: [30000, 25000], ar: [44600, 39640, 33700], inv: [16000, 14000, 12000], asset: [140000, 140000, 119000], curL: [47000, 45000], debt: [77000, 83000], loan: [50000, 58000], cap: [63000, 57000], rev: [180000, 200000], cogs: [99000, 108000], sga: [43000, 50000], depS: [6000, 6000], nonI: [100, 80], nonE: [2100, 2080], int: [2100, 2080], tax: [0, 0], mat: [42000, 47000], lab: [30000, 31000], exp: [27000, 30000], out: [16000, 19000], depC: [6000, 6000] })
     .forEach(([k, v]) => { fs[k] = v.map((n) => rpComma(n * 1000)); });
   return { ...rpBlank(), info: { name: '○○상사', biz: '000-00-00000', rep: '홍길동', who: '야근', code: '602302', simple: '91.1%', std: '26.9%', up: '운수', item: '일반화물자동차', book: RP_BOOKS[0], type: RP_TYPES[0] },
-    a: c({ rev: 200000000, income: 40000000, ded: 6000000, dep: 2, calc: 3840000, credit: 1000000, decided: 2840000, paid: 1840000, jik: 40000000, top: 2500000, avg: 2200000 }), b: c({ rev: 180000000, income: 36000000, ded: 7000000, dep: 2, calc: 3090000, credit: 900000, decided: 2190000, paid: 770000, jik: 36000000, top: 2600000, avg: 2300000 }), fs };
+    a: c({ rev: 200000000, income: 40000000, ded: 6000000, dep: 2, calc: 3840000, credit: 1000000, decided: 2840000, paid: 1840000, jik: 40000000, top: 2500000, avg: 2200000 }), b: c({ rev: 180000000, income: 36000000, ded: 7000000, dep: 2, calc: 3090000, credit: 900000, decided: 2190000, paid: 770000, jik: 36000000, top: 2600000, avg: 2300000 }), ...rpAdjSample(), fs };
+}
+function rpAdjSample() {
+  const s = rpAdjBlank(), set = (l, v) => v.forEach(([n, x], i) => { l[i] = [n, rpComma(x)]; }); set(s.ad.i, [['항목1', 2000000], ['항목2', 1000000]]); set(s.ad.o, [['항목1', 500000]]); set(s.ad.c, [['항목1', 600000], ['항목2', 300000]]);
+  s.cf.l = ['', '5,000,000', '5,000,000', '0']; s.cf.r[0] = ['', '1,200,000', '600,000']; s.cf.r[1] = ['300,000', '', '']; return s;
 }
 const RP_TXT = [['diag', 'diag', 70], ['pl', 'plText', 36], ['bs', 'bsText', 36]];   // 고칠 수 있는 평가 문구: 상태 이름, rpFin 이름, 화면 한 줄 글자 수
 const RP_RATE = ['up', 'item', 'simple', 'std'];   // 업종코드로 채우는 칸
+saveReady('https://yageun-jeno.github.io/income-tax-report-calc.html');
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = rpBlank(); }
   put(o) { this.setState({ ...o, pv: null, dl: '' }); }
@@ -1775,6 +1999,9 @@ class Component extends DCLogic {
   fillRate(info, year) { const r = bkInfo(Number(info.code), year); if (r) { info.simple = r.simple + '%' + (r.simpleOver ? '(초과 ' + r.simpleOver + '%)' : ''); info.std = r.std + '%'; info.item = r.name; if (r.path) info.up = r.path.split(' › ')[0]; } return !!r; }
   setYear(y) { const info = { ...this.state.info }; if (info.code.length === 6) this.fillRate(info, y); this.put({ year: y, info }); }
   setCell(side, k, v) { this.put({ [side]: { ...this.state[side], [k]: rpTidy(v) } }); }
+  setAd(g, i, j, v) { const l = this.state.ad[g].map((x) => x.slice()); l[i][j] = j ? rpTidy(v) : v.slice(0, 24); this.put({ ad: { ...this.state.ad, [g]: l } }); }   // 5번 표
+  setCf(i, j, v) { const cf = { l: this.state.cf.l.slice(), r: this.state.cf.r.map((x) => x.slice()) }; (i < 0 ? cf.l : cf.r[i])[j] = rpTidy(v); this.put({ cf }); }   // 6번 표. i < 0: 이월결손금
+  adj() { const S = this.state, ask = {}; S.cf.r.forEach((q, i) => { if (S.red['r' + i + '2']) ask[i] = 1; }); return rpAdj(S.ad, S.cf, S.b.credit, ask); }
   setFs(k, i, v) { const a = (this.state.fs[k] || []).slice(); while (a.length < 3) a.push(''); a[i] = rpTidy(v); this.put({ fs: { ...this.state.fs, [k]: a } }); }
   // 평가 문구: 고친 문구(v)와 고칠 때의 자동 문구(base)를 함께 둠. 자동 문구와 같아지면 고친 것이 아님
   setTxt(k, v, base) { const txt = { ...this.state.txt }; if (v === base) delete txt[k]; else txt[k] = { v, base: (txt[k] || { base }).base }; this.put({ txt }); }
@@ -1782,13 +2009,17 @@ class Component extends DCLogic {
   async files(e) { const t = e.target, out = []; for (const f of Array.from(t.files || [])) out.push({ name: f.name, u8: new Uint8Array(await f.arrayBuffer()) }); t.value = ''; return out; }
   async upTax(side, e) {
     const files = await this.files(e); if (!files.length) return; this.setState({ msg: '파일을 읽는 중입니다…', pend: null });
-    const r = await rpTaxRead(files), want = this.state.year - (side === 'a' ? 1 : 0), n = Object.keys(r.vals).length, notes = r.errs.concat(r.note);
+    const r = await rpTaxRead(files), want = this.state.year - (side === 'a' ? 1 : 0), n = Object.keys(r.vals).length, notes = r.errs.concat(r.note, side === 'b' ? r.adNote : []);
     if (!n) return this.setState({ msg: notes.join(' ') || '읽을 수 있는 항목이 없습니다.' });
     if (r.year && r.year !== want) notes.unshift('이 신고서는 ' + r.year + '년 귀속입니다. 지금 칸은 ' + want + '년 귀속입니다. 귀속연도나 올린 칸을 확인하세요.');
     if (r.vals.held !== undefined) notes.push('원천징수 세액은 기납부세액명세서의 소득별 원천징수 합계입니다.');
     const diff = this.coNote({ ...this.state.co, [side]: r.co }); if (diff) notes.unshift(diff);
-    this.setState({ msg: '', pend: { kind: 'tax', co: r.co, side, title: (side === 'a' ? '직전년도' : '당해년도') + ' 신고서에서 읽은 값', c: '읽은 값', vals: r.vals, notes,
-      rows: RP_TAX.filter(([k]) => side === 'b' || RP_INFO.indexOf(k) < 0).filter(([k]) => k !== 'localIn' || r.vals.localIn !== undefined).map(([k, name]) => { const v = r.vals[k]; return { n: name, a: v === undefined ? '못 읽음 · 직접 입력' : typeof v === 'number' ? rpComma(v) : v, b: '', cls: v === undefined ? 'red' : '' }; }) } });
+    this.setState({ msg: '', pend: { kind: 'tax', co: r.co, side, ad: side === 'b' ? r.ad : null, title: (side === 'a' ? '직전년도' : '당해년도') + ' 세무조정계산서 · 신고서에서 읽은 값', c: '읽은 값', vals: r.vals, notes,
+      rows: RP_TAX.filter(([k]) => side === 'b' || RP_INFO.indexOf(k) < 0).filter(([k]) => k !== 'localIn' || r.vals.localIn !== undefined).map(([k, name]) => { const v = r.vals[k]; return { n: name, a: v === undefined ? '못 읽음 · 직접 입력' : typeof v === 'number' ? rpComma(v) : v, b: '', cls: v === undefined ? 'red' : '' }; }).concat(side === 'b' ? this.adPend(r.ad) : []) } });
+  }
+  adPend(ad) {   // 읽은 값 표에 덧붙일 5 · 6번 줄
+    const out = []; ['i', 'o', 'c'].forEach((g) => { if (!ad[g] || !ad[g].length) out.push({ n: RP_ADN[g], a: ad[g] ? '항목 없음' : '표를 찾지 못함 · 있으면 직접 입력', b: '', cls: '' }); else ad[g].forEach((x) => out.push({ n: RP_ADN[g] + ': ' + x.n, a: rpComma(x.v) + (x.q ? ' (신청 ' + rpComma(x.q[0]) + ' · 전기 이월 ' + rpComma(x.q[1]) + ' · 차기 이월 ' + rpComma(x.q[3]) + ')' : ''), b: '', cls: '' })); });
+    return out.concat(ad.loss ? RP_CFH.map((h, i) => ({ n: '이월결손금 ' + h, a: rpComma(ad.loss[i]), b: '', cls: '' })) : []);
   }
   async upFs(slot, e) {
     const files = await this.files(e); if (!files.length) return; this.setState({ msg: '파일을 읽는 중입니다…', pend: null });
@@ -1812,7 +2043,13 @@ class Component extends DCLogic {
       const side = { ...S[P.side] }, info = { ...S.info };
       RP_ROWS.forEach(([k]) => { if (P.vals[k] !== undefined) { side[k] = rpComma(P.vals[k]); auto[P.side + k] = 1; delete red[P.side + k]; } else if (k !== 'localIn') red[P.side + k] = 1; });
       if (P.side === 'b') { ['name', 'biz', 'book', 'type', 'code'].forEach((k) => { if (P.vals[k] !== undefined) { info[k] = P.vals[k]; auto['i' + k] = 1; delete red['i' + k]; } else { if (auto['i' + k]) { info[k] = ''; delete auto['i' + k]; } if (k === 'book' || k === 'type') red['i' + k] = 1; } }); if (info.code.length === 6) this.fillRate(info, S.year); }
-      return this.put({ co: { ...S.co, [P.side]: P.co }, [P.side]: side, info, red, auto, pend: null, msg: '반영했습니다. 빨간 칸은 읽지 못한 항목이니 직접 넣으세요. 건강보험의 직장가입 소득과 직원 보수도 직접 넣어야 합니다.' });
+      const ad = { ...S.ad }, cf = { l: S.cf.l, r: S.cf.r }, base = rpAdjBlank();
+      if (P.ad) {   // 읽은 표는 통째로 바꿈. 공제 이름이 바뀌면 그 줄의 이월금액도 비움
+        ['i', 'o', 'c'].forEach((g) => { if (!P.ad[g] && !base.ad[g].some((x, i) => auto[g + i + 'n'])) return; const l = base.ad[g], old = S.ad.c, r = base.cf.r; (P.ad[g] || []).forEach((x, i) => { l[i] = [x.n, rpComma(x.v)]; }); l.forEach((x, i) => { ['n', 'v'].forEach((w) => { delete auto[g + i + w]; if (x[0]) auto[g + i + w] = 1; }); });
+          if (g === 'c') { l.forEach((x, i) => { const k = old.findIndex((y) => y[0] && y[0] === x[0]), p = (P.ad.c || [])[i], q = p && p.q; if (q) r[i] = [q[0], q[1], q[3]].map((v) => rpComma(v)); else if (k >= 0 && !S.auto['r' + k + '2']) r[i] = S.cf.r[k]; delete red['r' + i + '2']; [0, 1, 2].forEach((j) => { delete auto['r' + i + j]; if (q) auto['r' + i + j] = 1; }); if (p && p.carry && !q && !r[i][2]) red['r' + i + '2'] = 1; }); cf.r = r; } ad[g] = l; });
+        if (P.ad.loss) { cf.l = P.ad.loss.map((v) => rpComma(v)); cf.l.forEach((v, i) => { auto['l' + i] = 1; }); } else if (auto.l0) { cf.l = base.cf.l; cf.l.forEach((v, i) => { delete auto['l' + i]; }); }   // 앞 파일에서 읽은 값은 남기지 않음
+      }
+      return this.put({ co: { ...S.co, [P.side]: P.co }, [P.side]: side, info, red, auto, ad, cf, pend: null, msg: '반영했습니다. 빨간 칸은 읽지 못한 항목이니 직접 넣으세요. 건강보험의 직장가입 소득과 직원 보수도 직접 넣어야 합니다. ' + (P.ad ? ' 6번 표의 공제감면 신청 · 이월금액은 세액공제액조정명세서가 있을 때만 채워집니다. 빈칸은 직접 넣으세요.' : '') });
     }
     const fs = { ...S.fs }, note = [], S3 = (k) => { const a = (fs[k] || []).slice(); while (a.length < 3) a.push(''); return a; };
     RP_FS.forEach((f) => {
@@ -1822,7 +2059,7 @@ class Component extends DCLogic {
       if (P.slot === 1) { clash(1, v[1]); a[0] = t(v[0]); auto['s0' + f.k] = 1; if (v[1] != null) { a[1] = t(v[1]); auto['s1' + f.k] = 1; } } else { clash(1, v[0]); if (a[1] === '') { a[1] = t(v[0]); auto['s1' + f.k] = 1; } if (f.pp) { a[2] = t(v[1]); auto['s2' + f.k] = 1; } }
       delete red['s' + (P.slot - 1) + f.k]; fs[f.k] = a;
     });
-    this.put({ co: { ...S.co, ['f' + P.slot]: P.co }, fs, red, auto, pend: null, fsNote: note.length ? note.concat(P.slot === 1 ? '당기 · 전기 비교식의 금액으로 바꿨습니다. 전기 재무제표가 수정됐는지 확인하세요.' : '당기 · 전기 비교식의 금액을 그대로 두었습니다. 전기 재무제표가 수정됐는지 확인하세요.') : [], msg: '반영했습니다. 아래 5번 표와 6번 보고서를 확인하세요.' });
+    this.put({ co: { ...S.co, ['f' + P.slot]: P.co }, fs, red, auto, pend: null, fsNote: note.length ? note.concat(P.slot === 1 ? '당기 · 전기 비교식의 금액으로 바꿨습니다. 전기 재무제표가 수정됐는지 확인하세요.' : '당기 · 전기 비교식의 금액을 그대로 두었습니다. 전기 재무제표가 수정됐는지 확인하세요.') : [], msg: '반영했습니다. 아래 7번 표와 8번 보고서를 확인하세요.' });
   }
   data() {
     const S = this.state, F = {}, at = (k, i) => rpNum((S.fs[k] || [])[i]);
@@ -1831,14 +2068,15 @@ class Component extends DCLogic {
     const now = new Date(), p2 = (n) => String(n).padStart(2, '0');
     const R = rpFin(F); R.auto = {}; R.stale = [];
     RP_TXT.forEach(([k, n]) => { const base = (R.auto[k] = R[n].join('\n')), x = S.txt[k]; if (!x) return; R.edited = true; if (x.base !== base) R.stale.push(k); R[n] = x.v.split('\n').map((l) => l.trim()).filter(Boolean); });
-    return { D: { year: S.year, ...S.info, a: S.a, b: S.b, ya: rpYear(S.a), yb: rpYear(S.b), pa: rpPremium({ ...S.a, total: S.a.income }, S.year), pb: rpPremium({ ...S.b, total: S.b.income }, S.year + 1), day: now.getFullYear() + '-' + p2(now.getMonth() + 1) + '-' + p2(now.getDate()) }, F: R };
+    return { D: { year: S.year, ...S.info, a: S.a, b: S.b, adj: this.adj(), ad: S.ad, cf: S.cf, ya: rpYear(S.a), yb: rpYear(S.b), pa: rpPremium({ ...S.a, total: S.a.income }, S.year), pb: rpPremium({ ...S.b, total: S.b.income }, S.year + 1), day: now.getFullYear() + '-' + p2(now.getMonth() + 1) + '-' + p2(now.getDate()) }, F: R };
   }
   async download(kind) {
     const { D, F } = this.data(), fname = safeName(D.name || '종소세') + '_' + D.year + '년_종소세_신고_결과서.' + kind;
     const none = [['book', '기장의무'], ['type', '신고유형']].filter(([k]) => !D[k]).map((x) => x[1]).join(' · '), ask = none ? ' ' + none + ' 칸을 고르지 않아 빈칸으로 나갔습니다.' : '', co = this.coNote(this.state.co), tail = ask + (co ? ' ' + co : '') + (F.on && F.stale.length ? ' 평가 문구를 고친 뒤 재무제표 금액이 바뀌었습니다. 문구 속 숫자를 확인하세요.' : '');
+    this.setState({ dl: '파일을 준비하고 있습니다…' });
     try {
       const how = await saveFile(fname, kind === 'pdf' ? await rpPdf(D, F) : buildBook(rpSheets(D, F, false)));
-      this.setState({ dl: how === 'browser' ? fname + ' 을(를) 내려받았습니다. 브라우저의 다운로드 폴더를 확인하세요.' + (kind === 'xlsx' ? ' 값만 담은 파일이라 고쳐도 다시 계산되지 않습니다.' : '') + tail : fname + ' 내려받기를 요청했습니다. 저장 확인 창이 뜨면 [Save file]을 눌러 주세요.' + tail });
+      this.setState({ dl: how === 'browser' ? fname + ' 저장을 요청했습니다. 브라우저의 다운로드 폴더를 확인하세요.' + (kind === 'xlsx' ? ' 값만 담은 파일이라 고쳐도 다시 계산되지 않습니다.' : '') + tail : fname + ' 내려받기를 요청했습니다. 저장 확인 창이 뜨면 [Save file]을 눌러 주세요.' + tail });
     } catch (e) {
       const c = e && e.code;
       this.setState({ dl: c === 'unavailable' ? '이 화면에서는 내려받을 수 없습니다. Claude 공유 링크는 Claude에 로그인한 사람만 내려받을 수 있습니다. 로그인 없이 받으려면 ' + RP_PUBLIC + ' 에서 여세요.' : c === 'declined' ? '내려받기를 취소했습니다.' : '파일을 만들지 못했습니다' + (e && e.message ? ': ' + e.message : '.') });
@@ -1865,8 +2103,12 @@ class Component extends DCLogic {
       onTaxA: (e) => this.upTax('a', e), onTaxB: (e) => this.upTax('b', e), onFs1: (e) => this.upFs(1, e), onFs2: (e) => this.upFs(2, e),
       hasCo: !S.pend && !!this.coNote(S.co), coNote: this.coNote(S.co), hasMsg: !!S.msg, msg: S.msg, hasDl: !!S.dl, dl: S.dl, hasPv: !!S.pv, pv: S.pv || [], hasPend: !!S.pend, pendTitle: P.title || '', pendC: P.c || '', pendP: P.p || '', pendTwo: !!P.two, pendRows: P.rows || [], pendNotes: t(P.notes || []), pendOk: () => this.apply(), pendNo: () => this.setState({ pend: null }),
       codeMsg: !S.info.code ? '업종코드 6자리를 넣으면 경비율과 업종 이름을 채웁니다.' : S.info.code.length < 6 ? '업종코드는 6자리입니다.' : !ci ? '표에 없는 업종코드입니다. 노란 칸으로 바뀐 경비율과 업종을 직접 넣으세요.' : ci.tableYear + '년 귀속 경비율입니다' + (ci.tableYear !== S.year ? '(' + S.year + '년 귀속 고시 전). ' : '. ') + (ci.simpleOver ? '단순경비율의 초과율은 수입금액 4천만원을 넘는 부분에 씁니다. ' : '') + '업태와 업종은 고칠 수 있습니다.',
-      taxRows: RP_ROWS.map(row), taxOut: [['ratio', '소득률', pct2], ['local', ya.manual || yb.manual ? '지방소득세' : '지방소득세(추정 10%)', w], ['total', '총 납부액(지방소득세 포함)', w], ['mid', '다음 중간예납 예상', w]].map(([k, n, f]) => ({ k, n, a: f(ya[k]), b: f(yb[k]), m: ya[k] === null || yb[k] === null ? '-' : rpMark(ya[k], yb[k]) })),
+      taxRows: RP_ROWS.map(row), taxOut: [['ratio', '소득률', pct2], ['local', ya.manual || yb.manual ? '지방소득세(원천징수분 빼기 전)' : '지방소득세(추정 10%, 원천징수분 빼기 전)', w], ['localHeld', '지방 원천징수분 차감', (n) => (n ? '-' + w(n) : '0')], ['total', '총 납부액(납부세액 + 지방소득세 − 지방 원천징수분)', w], ['mid', '다음 중간예납 예상', w]].map(([k, n, f]) => ({ k, n, a: f(ya[k]), b: f(yb[k]), m: ya[k] === null || yb[k] === null ? '-' : rpMark(ya[k], yb[k]) })),
       hiRows: RP_HI.map((x) => ({ ...row(x), m: diff(rpN(S.a[x[0]]), rpN(S.b[x[0]])) })), hiOut: [['etc', '그 외 소득'], ['extra', '보수외 소득'], ['work', '직장보험(월)'], ['area', '지역보험(월)'], ['sum', '합계(월)']].map(([k, n]) => ({ k, n, a: w(pa[k]), b: w(pb[k]), m: diff(pa[k], pb[k]), c: pb[k] < pa[k] ? 'red' : '' })),
+      adRows: S.ad.c.map((x, i) => { const f = (g) => (S.ad[g][i] || ['', '']), z = {}; ['i', 'o', 'c'].forEach((g) => { z[g + 'n'] = f(g)[0]; z[g + 'v'] = f(g)[1]; z['c' + g + 'n'] = cls(g + i + 'n', f(g)[0]) + ' t' + (f(g)[0].length > 11 ? ' lg' : ''); z['c' + g + 'v'] = cls(g + i + 'v', f(g)[1]); z[g + 'onN'] = (e) => this.setAd(g, i, 0, e.target.value); z[g + 'onV'] = (e) => this.setAd(g, i, 1, e.target.value); }); return { ...z, k: String(i), no: String(i + 1), adj: i < 7, sub: i === 7 }; }),
+      adI: w(D.adj.i), adO: w(D.adj.o), adNet: w(D.adj.net), adC: w(D.adj.c), adBad: D.adj.bad, adCls: D.adj.bad ? 'diff' : '', adMsg: '공제/감면 합계 ' + w(D.adj.c) + '원이 3번의 당해년도 공제/감면 ' + w(rpN(S.b.credit)) + '원과 다릅니다. 항목이나 금액을 확인하세요.',
+      cfRows: [{ k: 'l', n: '이월결손금', q: S.cf.l, used: S.cf.l[2], memo: '합계 제외', loss: true, on: (j) => (e) => this.setCf(-1, j, e.target.value), at: 'l', ix: [0, 1, 3] }].concat(D.adj.rows.map((x, i) => ({ k: String(i), n: x.n, q: x.q, used: x.used === null ? '' : w(x.used), memo: x.memo, loss: false, on: (j) => (e) => this.setCf(i, j, e.target.value), at: 'r' + i, ix: [0, 1, 2] }))).map((x) => { const v = (j) => x.q[x.ix[j]] || '', c = (j) => cls(x.at + x.ix[j], v(j)); return { k: x.k, n: x.n, lab: x.n || (Number(x.k) + 1) + '번째 줄', v0: v(0), v1: v(1), v2: v(2), c0: c(0), c1: c(1), c2: c(2), on0: x.on(x.ix[0]), on1: x.on(x.ix[1]), on2: x.on(x.ix[2]), loss: x.loss, item: !x.loss, used: x.used, cu: x.loss ? cls('l2', x.used) : '', onU: x.on(2), memo: x.memo }; }),
+      cfT0: w(D.adj.tot[0]), cfT1: w(D.adj.tot[1]), cfT2: w(D.adj.tot[2]), cfT3: w(D.adj.tot[3]),
       hiSteps: [['own', '내 사업장 소득(연)'], ['ownPay', '내 사업장 보수월액'], ['h1', '건강보험(전액)'], ['c1', '장기요양(전액)'], ['wage', '급여 보수월액'], ['h2', '건강보험(절반)'], ['c2', '장기요양(절반)'], ['month', '보수외 · 지역 소득월액'], ['h3', '건강보험'], ['c3', '장기요양']].map(([k, n]) => ({ n, a: w(Math.floor(pa[k])), b: w(Math.floor(pb[k])) })),
       hasWarn: !!(pa.warn || pb.warn), warn: [pa.warn && '직전년도: ' + pa.warn, pb.warn && '당해년도: ' + pb.warn].filter(Boolean).join(' / '),
       fsRows: RP_FS.map((f) => { const v = S.fs[f.k] || []; return { k: f.k, n: f.n, g: f.g || '', v0: v[0] || '', v1: v[1] || '', v2: v[2] || '', c0: cls('s0' + f.k, v[0]), c1: cls('s1' + f.k, v[1]), c2: cls('s2' + f.k, v[2]), pp: !!f.pp, np: !f.pp, on0: (e) => this.setFs(f.k, 0, e.target.value), on1: (e) => this.setFs(f.k, 1, e.target.value), on2: (e) => this.setFs(f.k, 2, e.target.value) }; }), fsWarn: t(S.fsNote),
