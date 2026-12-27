@@ -63,17 +63,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#F6F4EF;word-break:keep-all}
+body{margin:0;background:#FFFFFF;word-break:keep-all}
 a{color:#1B2230}a:hover{color:#9A5512}
 button,select,input,textarea{font-family:inherit}
 button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #9A5512;outline-offset:1px}
-.card{min-width:0;background:#FFFFFF;border:1px solid #E3DED3;border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:14px}
+.card{min-width:0;background:#FFFFFF;border:1px solid #CDD3DA;border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:14px}
 .card h2{margin:0;font-family:'IBM Plex Sans KR',sans-serif;font-size:20px}
 .card p{margin:0;font-size:14px;line-height:1.7;color:#3F4654}
 .card p.hint,.hint{font-size:13px;line-height:1.6;color:#4B5563}
 .row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-end;min-width:0}
 .btn{min-height:44px;padding:0 14px;border:1px solid #C9C2B4;border-radius:8px;background:#FFFFFF;color:#1B2230;font-size:14px;cursor:pointer}
-.btn.dk{border-color:#1B2230;background:#1B2230;color:#FFFFFF;font-weight:700}
+.btn.dk{border-color:#4A4F57;background:#4A4F57;color:#FFFFFF;font-weight:700}
 .btn.sm{min-height:36px;font-size:13px}
 .btn[disabled]{opacity:.45;cursor:default}
 .f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:#3F4654}
@@ -85,7 +85,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .tab,.side{min-width:0;padding:10px 12px;display:flex;flex-direction:column;gap:2px;text-align:left;border:1px solid #C9C2B4;border-radius:10px;background:#FFFFFF;color:#1B2230;cursor:pointer}
 .tab b{font-family:'IBM Plex Sans KR',sans-serif;font-size:17px}
 .tab small{font-size:13px;color:#4B5563;word-break:keep-all}
-.tab[aria-pressed=true]{background:#1B2230;border-color:#1B2230;color:#F6F4EF}.tab[aria-pressed=true] small{color:#D5D9E0}
+.tab[aria-pressed=true]{background:#4A4F57;border-color:#4A4F57;color:#F6F4EF}.tab[aria-pressed=true] small{color:#D5D9E0}
 .sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .side b{font-size:17px}.side span{font-size:13px;color:#4B5563}
 .side[aria-pressed=true]{border:2px solid #9A5512;padding:9px 11px;background:#FBEBD3}
@@ -122,7 +122,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .info{margin:0;padding:10px 14px;border-radius:8px;background:#EEF1F5;color:#262F40 !important;font-size:14px;line-height:1.7}
 .ask{padding:14px 18px;border:2px solid #9A5512;border-radius:10px;background:#FFFFFF;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}.ask p{margin:0;flex:1 1 320px;font-size:15px;line-height:1.6}
 .ck{min-height:44px;display:flex;align-items:center;gap:6px;font-size:14px}.ck input{width:20px;height:20px}.sts{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px 14px}.ck .nm{width:100%;min-width:0;height:44px;box-sizing:border-box;padding:0 10px;border:1px solid #1B2230;border-radius:4px;background:#FFFFCC;color:#1B2230;font-size:15px}
-.top{display:flex;flex-wrap:wrap;gap:8px}.top button,.top label{position:relative;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;border:1px solid #AEB6C2;border-radius:8px;background:transparent;color:#F6F4EF;font:700 14px 'Noto Sans KR',sans-serif;cursor:pointer;overflow:hidden}.top label{background:#F6F4EF;color:#1B2230;border-color:#F6F4EF}.top input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}.top button:focus-visible,.top label:focus-within{outline:3px solid #E3A04A;outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;gap:8px}.top button,.top label{position:relative;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;border:1px solid #8A93A3;border-radius:8px;background:#FFFFFF;color:#1B2230;font:700 14px 'Noto Sans KR',sans-serif;cursor:pointer;overflow:hidden}.top label{background:#DCEBFA;color:#1B2230;border-color:#DCEBFA}.top input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}.top button:focus-visible,.top label:focus-within{outline:3px solid #FFD84D;outline-offset:2px}
 .ck .nm::placeholder{color:#4B5563;opacity:1}
 .mv{flex:none;width:32px;height:44px;border:1px solid #C9C3B5;border-radius:4px;background:#FFFFFF;color:#1B2230;font-size:13px;cursor:pointer}.mv:disabled{color:#9AA0AB;cursor:default}
 .file{position:relative;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;border:1px solid #1B2230;border-radius:8px;background:#FFFFFF;color:#1B2230;font-size:14px;font-weight:700;cursor:pointer;overflow:hidden}
@@ -136,22 +136,22 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 <div id="dc-root"></div>
 <template id="dc-tpl">
 
-<div style="min-height: 100vh; background: #F6F4EF; color: #1B2230; font-family: 'Noto Sans KR', system-ui, sans-serif">
+<div style="min-height: 100vh; background: #FFFFFF; color: #1B2230; font-family: 'Noto Sans KR', system-ui, sans-serif">
 
-<div style="background: #1B2230; color: #F6F4EF">
+<div style="background: #4A4F57; color: #FFFFFF">
   <div style="max-width: 1240px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
-    <a href="index.html#list" aria-label="야근의 서식저장소 · 서식 목록으로" style="display: flex; align-items: center; gap: 12px; color: #F6F4EF; text-decoration: none">
-      <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="#E3A04A" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h11l5 5v19H8z"></path><path d="M19 4v5h5"></path><path d="M12 15h8M12 19h8M12 23h5"></path></svg>
+    <a href="index.html#list" aria-label="야근의 서식저장소 · 서식 목록으로" style="display: flex; align-items: center; gap: 12px; color: #FFFFFF; text-decoration: none">
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="#F2BE73" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h11l5 5v19H8z"></path><path d="M19 4v5h5"></path><path d="M12 15h8M12 19h8M12 23h5"></path></svg>
       <span style="font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 17px">야근의 서식저장소</span>
-      <span style="flex: none; padding: 2px 8px; border-radius: 999px; border: 1px solid #E3A04A; color: #E3A04A; font-size: 11px; font-weight: 700; letter-spacing: 0.06em">BETA</span>
+      <span style="flex: none; padding: 2px 8px; border-radius: 999px; border: 1px solid #F2BE73; color: #F2BE73; font-size: 11px; font-weight: 700; letter-spacing: 0.06em">BETA</span>
     </a>
-    <span style="display: flex; flex-wrap: wrap; gap: 18px"><a href="filing-list-manual.html" style="color: #F6F4EF; font-size: 14px; text-decoration: none">사용방법</a><a href="filing-list.html" style="color: #F6F4EF; font-size: 14px; text-decoration: none">신고리스트 안내로</a></span>
+    <span style="display: flex; flex-wrap: wrap; gap: 18px"><a href="filing-list-manual.html" style="color: #FFFFFF; font-size: 14px; text-decoration: none">사용방법</a><a href="filing-list.html" style="color: #FFFFFF; font-size: 14px; text-decoration: none">신고리스트 안내로</a></span>
   </div>
   <div style="max-width: 1240px; margin: 0 auto; padding: 16px 24px 32px; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px 24px">
    <div style="min-width: 0; flex: 1 1 420px; display: flex; flex-direction: column; gap: 8px">
-    <span style="font-size: 13px; color: #AEB6C2">원천세 · 부가세 · 면세현황 · 종합소득세 · 법인세</span>
+    <span style="font-size: 13px; color: #E3E6EA">원천세 · 부가세 · 면세현황 · 종합소득세 · 법인세</span>
     <h1 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 34px; line-height: 1.3">신고리스트</h1>
-    <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #D5D9E0">거래처마다 어느 단계까지 끝났는지 표시하고, 법정기한과 내부마감일까지 남은 날을 함께 봅니다.</p>
+    <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #E3E6EA">거래처마다 어느 단계까지 끝났는지 표시하고, 법정기한과 내부마감일까지 남은 날을 함께 봅니다.</p>
    </div>
    <div class="top" role="group" aria-label="모든 목록 파일">
     <button type="button" id="fl-pdfall" onClick="{{dlPdfAll}}">모두 내려받기(PDF)</button>
@@ -326,13 +326,13 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 </div>
 
 <div class="noprint" style="max-width: 1240px; margin: 0 auto; padding: 0 32px 32px">
-<div class="fb noprint" style="padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; background: #FFFFFF; border: 1px solid #E3DED3; border-radius: 14px">
+<div class="fb noprint" style="padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; background: #F4F5F7; border: 1px solid #CDD3DA; border-radius: 14px">
   <div style="flex: 1 1 300px; min-width: 0"><p style="margin: 0; font-size: 16px; font-weight: 700; color: #1B2230">써 보니 어떠셨나요?</p><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.7; color: #4B5563">블로그 글의 댓글로 이어집니다. 누구나 볼 수 있으니 <b>개인정보와 거래처 자료는 적지 마세요.</b> 자료를 보여 줘야 하는 오류는 <a href="versions.html#ask-filing-list" target="_blank" rel="noopener">오류 제보</a>로 알려 주세요.</p></div>
-  <a href="https://blog.naver.com/jeno7304/223770546301" target="_blank" rel="noopener" style="flex: none; min-height: 48px; padding: 0 22px; display: inline-flex; align-items: center; gap: 8px; border-radius: 10px; background: #E3A04A; color: #1B2230; font-size: 15px; font-weight: 700; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"></path><path d="M5 4h13l-3 4 3 4H5"></path></svg>댓글 달기</a>
+  <a href="https://blog.naver.com/jeno7304/223770546301" target="_blank" rel="noopener" style="flex: none; box-sizing: border-box; min-height: 44px; padding: 0 18px; display: inline-flex; align-items: center; gap: 8px; border-radius: 10px; border: 2px solid #03C75A; background: #FFFFFF; color: #1B2230; font-size: 15px; font-weight: 700; text-decoration: none"><svg class="nblog" width="31" height="22" viewBox="0 0 62 44" fill="none" style="flex: none" aria-hidden="true"><path fill="#03C75A" d="M9 1h44a8 8 0 0 1 8 8v19a8 8 0 0 1-8 8H37l-6 7-6-7H9a8 8 0 0 1-8-8V9a8 8 0 0 1 8-8z"></path><g stroke="#FFFFFF" stroke-width="4.4" stroke-linecap="round"><path d="M10 8v16"></path><circle cx="14.6" cy="20" r="4.6"></circle><path d="M25.5 8v16.6"></path><circle cx="35.2" cy="20" r="4.6"></circle><circle cx="48.4" cy="20" r="4.6"></circle><path d="M53 15.4v10.4c0 3-2 4.4-4.6 4.4-1.700 0-3-.5-3.900-1.400"></path></g></svg>댓글 달기</a>
 </div>
 </div>
 
-<div style="border-top: 1px solid #E3DED3">
+<div style="border-top: 1px solid #CDD3DA">
   <div style="max-width: 1240px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #4B5563">
     <span>야근의 서식저장소 · 신고리스트</span>
     <span style="display: flex; flex-wrap: wrap; gap: 6px 18px"><a href="https://blog.naver.com/jeno7304">blog.naver.com/jeno7304</a><a href="mailto:jeno7304@naver.com">메일 jeno7304@naver.com</a><a href="https://open.kakao.com/o/sSGli6jg" target="_blank" rel="noopener">오픈카톡 문의</a></span>
@@ -541,7 +541,7 @@ function dgBox(title, html, buttons) {
     + '<h2 id="' + id + '" style="margin:0;font-size:17px;font-weight:700">' + dgEsc(title) + '</h2></div>'
     + '<div style="font-size:14px;line-height:1.65">' + html + '</div>'
     + '<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px">' + buttons.map((b, i) => '<button type="button" data-i="' + i + '" style="min-width:88px;height:38px;padding:0 14px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;'
-      + (b.main ? 'border:1px solid #1B2230;background:#1B2230;color:#F6F4EF' : 'border:1px solid #C9C2B4;background:#FFFFFF;color:#1B2230') + '">' + dgEsc(b.label) + '</button>').join('') + '</div></div>';
+      + (b.main ? 'border:1px solid #4A4F57;background:#4A4F57;color:#F6F4EF' : 'border:1px solid #C9C2B4;background:#FFFFFF;color:#1B2230') + '">' + dgEsc(b.label) + '</button>').join('') + '</div></div>';
   const btns = Array.prototype.slice.call(back.querySelectorAll('button'));
   const box = { el: back, close() { if (DG_OPEN !== box) return; DG_OPEN = null; doc.removeEventListener('keydown', key, true); back.remove(); } };
   const pick = (i) => { box.close(); buttons[i].run && buttons[i].run(); };
