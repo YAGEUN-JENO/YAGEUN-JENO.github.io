@@ -226,18 +226,21 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
     </div>
     <p>여기에 한 번 등록하면 세목별 {{regSide}} 목록에 자동으로 들어갑니다. 상호를 적고 <b>부가세 구분</b>을 고르면 바로 반영됩니다.</p>
     <p class="warn" id="fl-need" style="display: {{needD}}">{{need}}</p>
-    <div class="row"><label class="f">찾기<input id="fl-rq" value="{{rq}}" onChange="{{onRq}}" placeholder="상호 · 대표자" autocomplete="off"></label></div>
-    <div class="tw"><div role="table" aria-label="등록 거래처" class="g" style="min-width: 1080px">
-      <div class="gr h" role="row" style="grid-template-columns: {{rcols}}"><span role="columnheader">번호</span><span role="columnheader" class="st">상호</span><span role="columnheader">대표자</span><span role="columnheader">부가세 구분</span><span role="columnheader">원천세</span><span role="columnheader">소득 · 법인세</span><span role="columnheader">보내는 곳</span><span role="columnheader">거래종료</span><span role="columnheader">삭제</span></div>
+    <div class="row"><label class="f">찾기<input id="fl-rq" value="{{rq}}" onChange="{{onRq}}" placeholder="상호 · 대표자 · 사업자번호" autocomplete="off"></label></div>
+    <div class="tw"><div role="table" aria-label="등록 거래처" class="g" style="min-width: 1570px">
+      <div class="gr h" role="row" style="grid-template-columns: {{rcols}}"><span role="columnheader">번호</span><span role="columnheader" class="st">상호</span><span role="columnheader">대표자</span><span role="columnheader">사업자번호(선택)</span><span role="columnheader">부가세 구분</span><span role="columnheader">원천세</span><span role="columnheader">소득 · 법인세</span><span role="columnheader">보내는 곳</span><span role="columnheader">전화번호(선택)</span><span role="columnheader">주소(선택)</span><span role="columnheader">거래종료</span><span role="columnheader">삭제</span></div>
       <sc-for list="{{regRows}}" as="r" hint-placeholder-count="3">
         <div class="gr {{r.cls}}" role="row" style="grid-template-columns: {{rcols}}">
           <span role="cell" class="no">{{r.no}}</span>
           <span role="cell" class="in st"><input aria-label="{{r.no}}번 등록 상호" value="{{r.name}}" onChange="{{r.onName}}" autocomplete="off"></span>
           <span role="cell" class="in"><input aria-label="{{r.no}}번 등록 대표자" value="{{r.rep}}" onChange="{{r.onRep}}" autocomplete="off"></span>
+          <span role="cell" class="in"><input aria-label="{{r.no}}번 등록 사업자번호" value="{{r.biz}}" onChange="{{r.onBiz}}" inputmode="numeric" placeholder="000-00-00000" autocomplete="off"></span>
           <span role="cell" class="in"><select aria-label="{{r.no}}번 부가세 구분" value="{{r.vat}}" disabled="{{r.noName}}" onChange="{{r.onVat}}"><option value="">{{r.ask}}</option><sc-for list="{{rvat}}" as="k"><option value="{{k.v}}">{{k.v}}</option></sc-for></select></span>
           <span role="cell" class="in"><select aria-label="{{r.no}}번 원천세" value="{{r.wht}}" onChange="{{r.onWht}}"><sc-for list="{{rwht}}" as="k"><option value="{{k.v}}">{{k.v}}</option></sc-for></select></span>
           <span role="cell" class="in"><select aria-label="{{r.no}}번 소득 · 법인세" value="{{r.it}}" onChange="{{r.onIt}}"><sc-for list="{{rit}}" as="k"><option value="{{k.v}}">{{k.v}}</option></sc-for></select></span>
           <span role="cell" class="chips"><sc-for list="{{r.to}}" as="t"><button type="button" class="chip" aria-pressed="{{t.on}}" aria-label="{{r.no}}번 {{t.name}} 보내기" onClick="{{t.hit}}">{{t.name}}</button></sc-for></span>
+          <span role="cell" class="in"><input aria-label="{{r.no}}번 등록 전화번호" value="{{r.tel}}" onChange="{{r.onTel}}" inputmode="tel" autocomplete="off"></span>
+          <span role="cell" class="in"><input aria-label="{{r.no}}번 등록 주소" value="{{r.addr}}" onChange="{{r.onAddr}}" autocomplete="off"></span>
           <span role="cell"><input type="checkbox" aria-label="{{r.no}}번 거래종료" checked="{{r.end}}" onChange="{{r.onEnd}}" style="width: 20px; height: 20px"></span>
           <span role="cell"><button type="button" class="x" aria-label="{{r.no}}번 등록 지우기" onClick="{{r.del}}">×</button></span>
         </div>
@@ -247,14 +250,15 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
     <div class="row"><button type="button" class="btn dk" onClick="{{regAdd}}">+ 거래처 등록</button><button type="button" class="btn" onClick="{{toggleReg}}" aria-expanded="{{regOpen}}">엑셀에서 붙여넣기</button><sc-if value="{{canCollect}}" hint-placeholder-val="{{false}}"><button type="button" class="btn" onClick="{{regCollect}}">이미 넣은 거래처 {{collectN}}곳 모으기</button></sc-if></div>
     <sc-if value="{{regOpen}}" hint-placeholder-val="{{false}}">
       <div class="box">
-        <label class="f" for="fl-regpaste">엑셀에서 상호 · 대표자 · 부가세 구분 · 원천세 · 소득/법인세 순서로 복사해 붙여넣으세요(한 줄에 하나).</label>
-        <textarea id="fl-regpaste" rows="5" value="{{regPaste}}" onChange="{{onRegPaste}}" placeholder="가상상사	홍길동	법인	매월	일반"></textarea>
+        <label class="f" for="fl-regpaste">엑셀에서 상호 · 대표자 · 부가세 구분 · 원천세 · 소득/법인세 · 사업자번호 · 주소 · 전화번호 순서로 복사해 붙여넣으세요(한 줄에 하나). 뒤의 세 칸은 없어도 됩니다.</label>
+        <textarea id="fl-regpaste" rows="5" value="{{regPaste}}" onChange="{{onRegPaste}}" placeholder="가상상사	홍길동	법인	매월	일반	000-00-00000	가상시 견본로 1	02-000-0000"></textarea>
         <div class="row"><button type="button" class="btn dk" onClick="{{addRegPaste}}">등록하기</button></div>
-        <p class="hint">부가세 구분은 법인 · 개인 · 간이 · 면세(개인) · 면세(법인)로 적습니다. 비우거나 '면세'만 적으면 화면에서 골라야 합니다. 원천세와 소득/법인세를 비우면 매월 · 일반입니다. 상호와 대표자가 모두 같으면 건너뜁니다.</p>
+        <p class="hint">부가세 구분은 법인 · 개인 · 간이 · 면세(개인) · 면세(법인)로 적습니다. 비우거나 '면세'만 적으면 화면에서 골라야 합니다. 원천세와 소득/법인세를 비우면 매월 · 일반입니다. 사업자번호는 숫자 10자리일 때만 들어갑니다. 상호와 대표자가 모두 같으면 새로 넣지 않고, 비어 있던 사업자번호 · 주소 · 전화번호만 채웁니다.</p>
       </div>
     </sc-if>
     <ul class="hint" style="margin: 0; padding-left: 18px">
       <li>법인은 부가세 · 법인세, 개인은 부가세 · 종합소득세, 면세(개인)은 면세현황 · 종합소득세, 면세(법인)은 법인세로 갑니다. 원천세는 '없음'이 아니면 갑니다.</li>
+      <li>사업자번호 · 전화번호 · 주소는 넣지 않아도 됩니다. 넣어 두면 신고 결과서에서 거래처를 찾아 기초정보를 채울 수 있습니다. 주민등록번호는 넣지 마세요.</li>
       <li>맡지 않는 세목은 '보내는 곳'에서 눌러 끕니다. 예: 종합소득세만 맡는 거래처.</li>
       <li>거래종료를 표시하면 지금 목록에는 남고, 다음 신고부터 빠집니다.</li>
       <li>등록 거래처는 맨 위의 [모두 내려받기] 파일에 함께 담깁니다.</li>
@@ -1090,7 +1094,8 @@ const flNext = (tax, L, cs) => ({ ...L, per: flStep(tax, L.per, 1), ov: {}, rows
 
 // ---- 거래처 등록: 기장 · 신고대리마다 한 벌. 등록한 거래처가 세목별 목록에 자동으로 들어감
 const FL_RVAT = ['법인', '개인(일반)', '개인(간이)', '면세(개인)', '면세(법인)'], FL_RWHT = ['매월', '반기', '없음'], FL_RIT = ['일반', '성실신고', '없음'];
-const flClient = (o) => ({ id: 'c' + Date.now().toString(36) + (FL_SEQ++).toString(36) + Math.random().toString(36).slice(2, 6), name: '', rep: '', vat: '', wht: '매월', it: '일반', end: false, no: {}, ...(o || {}) });
+const flClient = (o) => ({ id: 'c' + Date.now().toString(36) + (FL_SEQ++).toString(36) + Math.random().toString(36).slice(2, 6), name: '', rep: '', biz: '', addr: '', tel: '', vat: '', wht: '매월', it: '일반', end: false, no: {}, ...(o || {}) });   // biz · addr · tel은 선택 입력: 신고 결과서가 가져다 씀
+const flBiz = (v) => { const d = String(v == null ? '' : v).replace(/\D/g, '').slice(0, 10); return d.length > 5 ? d.slice(0, 3) + '-' + d.slice(3, 5) + '-' + d.slice(5) : d.length > 3 ? d.slice(0, 3) + '-' + d.slice(3) : d; };
 const flRegNew = () => ({ book: [], agent: [] });
 // 이 거래처가 갈 수 있는 세목이면 그 목록의 구분, 아니면 null. 부가세 구분을 고르기 전에는 아무 데도 보내지 않음
 function flFit(c, tax) {
@@ -1141,12 +1146,22 @@ function flCollect(lists, side, cs) {
     return flClient({ name: g.name, rep: g.rep, vat: on.vat || ('exempt' in on ? '면세(개인)' : ''), wht: on.wht || '없음', it: on.inc || on.corp || '일반', no });
   });
 }
-// 붙여넣기: 상호 · 대표자 · 부가세 구분 · 원천세 · 소득/법인세. '면세'만 적혀 있으면 법인 · 개인을 알 수 없어 비워 둠
+// 붙여넣기: 상호 · 대표자 · 부가세 구분 · 원천세 · 소득/법인세 · 사업자번호 · 주소 · 전화번호. 사업자번호는 숫자 10자리일 때만 넣음(주민번호가 들어오지 않게).
+// '면세'만 적혀 있으면 법인 · 개인을 알 수 없어 비워 둠
 function flRegPaste(text) {
   const vat = (v) => { v = String(v || '').replace(/\s+/g, ''); return !v ? '' : /면세/.test(v) ? (/법인/.test(v) ? '면세(법인)' : /개인/.test(v) ? '면세(개인)' : '') : /간이/.test(v) ? '개인(간이)' : /법인/.test(v) ? '법인' : /개인|^일반$/.test(v) ? '개인(일반)' : ''; };
   const none = (v) => /^(없음|x|-|해당\s*없음)$/i.test(String(v || '').trim());
   return String(text || '').split(/\r?\n/).map((l) => l.split('\t').map((c) => c.replace(/^"|"$/g, '').trim())).map((c) => (c.length > 1 && /^\d{1,4}$/.test(c[0]) ? c.slice(1) : c)).filter((c) => c[0] && c[0] !== '상호' && c[0] !== '번호')
-    .map((c) => flClient({ name: c[0].slice(0, 60), rep: (c[1] || '').slice(0, 30), vat: vat(c[2]), wht: none(c[3]) ? '없음' : /반기/.test(c[3] || '') ? '반기' : '매월', it: none(c[4]) ? '없음' : /성실/.test(c[4] || '') ? '성실신고' : '일반' }));
+    .map((c) => flClient({ name: c[0].slice(0, 60), rep: (c[1] || '').slice(0, 30), vat: vat(c[2]), wht: none(c[3]) ? '없음' : /반기/.test(c[3] || '') ? '반기' : '매월', it: none(c[4]) ? '없음' : /성실/.test(c[4] || '') ? '성실신고' : '일반', biz: String(c[5] || '').replace(/\D/g, '').length === 10 ? flBiz(c[5]) : '', addr: (c[6] || '').slice(0, 100), tel: (c[7] || '').slice(0, 20) }));
+}
+// 등록에 더하기: 상호 · 대표자가 같으면 새로 넣지 않고 비어 있던 사업자번호 · 주소 · 전화번호만 채움. 사업자번호가 서로 다르면 다른 사업장으로 봄
+function flRegMerge(cs, items) {
+  const list = cs.filter((c) => c.name.trim() || c.rep.trim()), add = []; let fill = 0, dup = 0;
+  items.forEach((n) => {
+    const i = list.findIndex((c) => flKey(c) === flKey(n) && (!c.biz || !n.biz || c.biz === n.biz)); if (i < 0) { list.push(n); add.push(n); return; }
+    const p = {}; ['biz', 'addr', 'tel'].forEach((k) => { if (!list[i][k] && n[k]) p[k] = n[k]; }); if (Object.keys(p).length) { list[i] = { ...list[i], ...p }; fill++; } else dup++;
+  });
+  return { list, add, fill, dup };
 }
 function flRegClean(x) {
   const out = flRegNew(), s = (v, n) => (v == null ? '' : String(v)).slice(0, n), pick = (v, a, d) => (a.indexOf(v) >= 0 ? v : d);
@@ -1155,7 +1170,7 @@ function flRegClean(x) {
     (x && Array.isArray(x[d.id]) ? x[d.id] : []).slice(0, 1000).forEach((c) => {
       if (!c || typeof c !== 'object' || !/^c[a-z0-9]{1,30}$/.test(c.id) || seen[c.id]) return; seen[c.id] = 1;
       const no = {}; FL_TAX.forEach((t) => { if (c.no && c.no[t.id] === true) no[t.id] = true; });
-      out[d.id].push({ id: c.id, name: s(c.name, 60), rep: s(c.rep, 30), vat: pick(c.vat, FL_RVAT, ''), wht: pick(c.wht, FL_RWHT, '매월'), it: pick(c.it, FL_RIT, '일반'), end: c.end === true, no });
+      out[d.id].push({ id: c.id, name: s(c.name, 60), rep: s(c.rep, 30), biz: flBiz(s(c.biz, 20)), addr: s(c.addr, 100), tel: s(c.tel, 20), vat: pick(c.vat, FL_RVAT, ''), wht: pick(c.wht, FL_RWHT, '매월'), it: pick(c.it, FL_RIT, '일반'), end: c.end === true, no });
     });
   });
   return out;
@@ -1189,6 +1204,103 @@ function flClean(tax, x, today) {
   });
   return L;
 }
+// ===== 신고리스트 저장과 결과서 연동 =====
+// 신고리스트 화면과 신고 결과서 화면(종소세 · 법인세 …)이 함께 씁니다. 쓰는 부품: filing/engine
+// 저장은 이 PC의 이 브라우저에만 남습니다. 이름을 바꾸면 저장된 목록이 사라지므로 바꾸지 않습니다.
+const FL_KEY = 'yg-filing-list-v1', FL_OFF = 'yg-filing-list-off';
+const flStore = {
+  get(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { window.localStorage.setItem(k, v); return window.localStorage.getItem(k) === v; } catch (e) { return false; } },
+  del(k) { try { window.localStorage.removeItem(k); } catch (e) {} }
+};
+function flLoad(text, today) {
+  const lists = flEmpty(today); let cur = 'vat.book', reg = flRegNew(), bad = false;
+  try { const o = JSON.parse(text || 'null'); if (o && o.lists) { Object.keys(lists).forEach((k) => { if (o.lists[k]) lists[k] = flClean(k.split('.')[0], o.lists[k], today); }); if (lists[o.cur]) cur = o.cur; reg = flRegClean(o.reg); } else bad = !!text; } catch (e) { bad = true; }
+  return { lists, cur, reg, bad };
+}
+const flDump = (d) => JSON.stringify({ v: 1, cur: d.cur, lists: d.lists, reg: d.reg });
+
+// 결과서 쪽: 저장된 신고리스트 열기. err가 있으면 쓰지 않음(깨진 자료나 꺼 둔 저장을 덮어쓰지 않게)
+const FL_ERR = {
+  blocked: '이 화면에서는 브라우저 저장이 막혀 있어 신고리스트와 연결할 수 없습니다. 공개 사이트(yageun-jeno.github.io)에서 여세요.',
+  off: '신고리스트의 \'이 브라우저에 저장해 두고 이어서 쓰기\'가 꺼져 있습니다. 신고리스트에서 켠 뒤 다시 누르세요.',
+  bad: '저장된 신고리스트를 읽지 못했습니다. 신고리스트를 열어 확인하세요.'
+};
+function flOpen(today) {
+  const t = 'yg-filing-list-test'; if (!flStore.set(t, '1')) return { err: 'blocked' }; flStore.del(t);
+  if (flStore.get(FL_OFF) === '1') return { err: 'off' };
+  const text = flStore.get(FL_KEY), d = flLoad(text, today); return d.bad ? { err: 'bad' } : { ...d, empty: !text };
+}
+// 상호 비교: 띄어쓰기 · 법인 표시 · 문장부호를 뺌
+const flCo = (s) => String(s || '').replace(/\(주\)|㈜|주식회사|\(유\)|유한회사|[\s().,·\-_]/g, '').toLowerCase();
+const flNo = (s) => { const d = String(s || '').replace(/\D/g, ''); return d.length === 10 ? d : ''; };
+// 등록 거래처와, 등록하지 않고 그 세목 목록에 직접 넣은 거래처
+function flPeople(d, tax) {
+  const out = [];
+  FL_SIDES.forEach((s) => {
+    d.reg[s.id].forEach((c) => { if (c.name.trim()) out.push({ side: s.id, c, row: d.lists[tax + '.' + s.id].rows.find((r) => r.cid === c.id) || null, name: c.name, rep: c.rep, biz: c.biz, addr: c.addr, tel: c.tel, end: c.end }); });
+    d.lists[tax + '.' + s.id].rows.forEach((r) => { if (r.name.trim() && !d.reg[s.id].some((c) => c.id === r.cid)) out.push({ side: s.id, c: null, row: r, name: r.name, rep: r.rep, biz: '', addr: '', tel: '', end: false }); });
+  });
+  return out;
+}
+const flPid = (x) => x.side + '.' + (x.c ? x.c.id : 'row' + flKey(x.row));
+// 찾기: 상호 · 대표자 · 사업자번호 일부. 이 세목 목록에 있는 거래처를 먼저 보임
+function flFind(d, tax, q) {
+  const t = String(q || '').replace(/\s+/g, '').toLowerCase(), n = /^[\d-]+$/.test(t) ? t.replace(/-/g, '') : '', co = flCo(q);
+  return flPeople(d, tax).filter((x) => !t || (n && x.biz.replace(/-/g, '').indexOf(n) >= 0) || (x.name + '|' + x.rep).replace(/\s+/g, '').toLowerCase().indexOf(t) >= 0 || (co && flCo(x.name).indexOf(co) >= 0))
+    .sort((a, b) => (a.end - b.end) || (!a.row - !b.row) || a.name.localeCompare(b.name, 'ko'));
+}
+// 결과서의 거래처가 신고리스트의 누구인지. pid: 찾기에서 고른 거래처(상호가 그대로일 때만 믿음)
+function flWho(d, tax, info, pid) {
+  const all = flPeople(d, tax), co = flCo(info.name), no = flNo(info.biz), rep = String(info.rep || '').replace(/\s+/g, '');
+  const clash = (x) => no && flNo(x.biz) && flNo(x.biz) !== no;   // 사업자번호가 둘 다 있는데 다르면 다른 곳
+  const p = pid && all.find((x) => flPid(x) === pid); if (p && flCo(p.name) === co && !clash(p)) return { hit: p };
+  let l = no ? all.filter((x) => flNo(x.biz) === no) : [];
+  if (!l.length && co) { l = all.filter((x) => flCo(x.name) === co && !clash(x)); const r = rep ? l.filter((x) => x.rep.replace(/\s+/g, '') === rep) : []; if (r.length) l = r; else if (rep) l = l.filter((x) => !x.rep.trim()); }
+  if (l.length > 1) { const live = l.filter((x) => x.row && !x.end); if (live.length === 1) l = live; }
+  return l.length === 1 ? { hit: l[0] } : l.length ? { many: l.length } : {};
+}
+// '신고서' 단계에 날짜 넣기. 거래처와 신고 기간이 모두 맞을 때만, 비어 있는 칸에만. 결재 · 전송은 건드리지 않음
+// → { ok, msg, reg } reg: 등록된 거래처가 아니라 등록 단추를 보임
+function flMark(tax, per, info, pid, today) {
+  const T = flTax(tax), no = (msg, reg) => ({ ok: false, msg, reg });
+  if (!String(info.name || '').trim()) return no('상호를 먼저 넣으세요.');
+  if (!flPerOk(tax, per)) return no('신고 기간을 먼저 확인하세요.');
+  const d = flOpen(today); if (d.err) return no(FL_ERR[d.err]);
+  const w = flWho(d, tax, info, pid), want = flPerName(tax, per);
+  if (w.many) return no('신고리스트에 같은 거래처가 ' + w.many + '곳 있습니다. 위의 [신고리스트에서 찾기]로 거래처를 고른 뒤 다시 누르세요.');
+  if (!w.hit) return no('신고리스트에서 이 거래처를 찾지 못했습니다. 등록했다면 상호 · 대표자 · 사업자번호가 같은지 확인하세요.', true);
+  const { side, row, c, name } = w.hit, key = tax + '.' + side, L = d.lists[key], where = T.name + ' ' + flSide(side).name + ' 목록';
+  if (!row) return no(name + '은(는) 등록돼 있지만 ' + where + '에는 없습니다. ' + (c && !c.vat ? '거래처 등록에서 부가세 구분을 고르세요.' : '거래처 등록의 구분과 [보내는 곳]을 확인하세요.'));
+  if (L.per !== per) return no('신고 기간이 다릅니다. 이 결과서는 ' + want + ', ' + where + '은 ' + flPerName(tax, L.per) + '입니다. 신고리스트의 기간을 맞춘 뒤 다시 누르세요.');
+  if (flRowInfo(tax, L, row, today).off) return no(name + '은(는) ' + where + '에서 이번 신고 대상이 아닙니다(제외 또는 신고 없음).');
+  const st = flAll(L).find((s) => s.id === 'ret'), v = row.st.ret; if ((L.hide || []).indexOf('ret') >= 0) return no(where + '에서 \'' + st.name + '\' 단계를 쓰지 않고 있습니다. 신고리스트의 단계 설정에서 켜세요.');
+  if (v === 'na') return no(name + '의 \'' + st.name + '\' 칸이 해당없음입니다. 신고리스트에서 확인하세요.');
+  if (v) return { ok: true, msg: name + '은(는) 이미 ' + v + '에 \'' + st.name + '\' 완료로 표시돼 있어 그대로 두었습니다.' };
+  const rows = L.rows.map((r) => (r === row ? { ...r, st: { ...r.st, ret: today } } : r));
+  if (!flStore.set(FL_KEY, flDump({ ...d, lists: { ...d.lists, [key]: { ...L, rows } } }))) return no('신고리스트에 저장하지 못했습니다. 브라우저 저장 공간을 확인하세요.');
+  return { ok: true, msg: want + ' ' + where + '의 ' + name + '에 \'' + st.name + '\' 완료(' + today + ')를 표시했습니다.' };
+}
+// 신고리스트에 없는 거래처 등록. 부가세 구분은 짐작하지 않고 신고리스트에서 고르게 함
+function flJoin(side, info, today) {
+  const d = flOpen(today); if (d.err) return { ok: false, msg: FL_ERR[d.err] };
+  const c = flClient({ name: String(info.name || '').trim().slice(0, 60), rep: String(info.rep || '').trim().slice(0, 30), biz: flNo(info.biz) ? flBiz(info.biz) : '', addr: String(info.addr || '').slice(0, 100), tel: String(info.tel || '').slice(0, 20) });
+  const reg = { ...d.reg, [side]: d.reg[side].concat([c]) };
+  if (!flStore.set(FL_KEY, flDump({ ...d, reg }))) return { ok: false, msg: '신고리스트에 저장하지 못했습니다. 브라우저 저장 공간을 확인하세요.' };
+  return { ok: true, pid: side + '.' + c.id, msg: c.name + '을(를) ' + flSide(side).name + ' 거래처로 등록했습니다. 신고리스트의 거래처 등록에서 부가세 구분을 고르면 목록에 들어가고, 그 뒤 완료 표시를 할 수 있습니다.' };
+}
+// 결과서 화면값(link-find.html · link-mark.html과 짝). me: 화면, o: { tax, per, info, fill(거래처), fills 채우는 칸 이름 }. 상태는 me.state.lk
+function flLinkVals(me, o) {
+  const S = me.state.lk || {}, set = (p) => me.setState({ lk: { ...(me.state.lk || {}), ...p } }), today = flToday(), sig = [o.info.name, o.info.biz, o.info.rep, o.per].join('|');
+  const say = (r) => set({ res: { ...r, sig }, ...(r.pid ? { pid: r.pid } : {}) }), d = S.open ? flOpen(today) : null, l = !d || d.err ? [] : flFind(d, o.tax, S.q), R = S.res && (S.res.sig === sig) ? S.res : null;   // 거래처나 기간을 바꾸면 앞 안내를 지움
+  return {
+    lkFill: o.fills || '상호 · 대표자 · 사업자번호', lkOpen: !!S.open, lkToggle: () => set({ open: !S.open, q: '' }), lkQ: S.q || '', onLkQ: (e) => set({ q: e.target.value }),
+    lkList: l.slice(0, 20).map((x) => ({ k: flPid(x), name: x.name, sub: [x.rep, x.biz, flSide(x.side).name, x.c ? x.c.vat || '구분 안 고름' : '목록에 직접 넣음', x.row ? '' : flTax(o.tax).name + ' 목록에 없음', x.end ? '거래종료' : ''].filter(Boolean).join(' · '), pick: () => { o.fill(x); set({ open: false, q: '', pid: flPid(x), res: null }); } })),
+    lkHasMsg: !!d && (!!d.err || !l.length || l.length > 20), lkMsg: !d ? '' : d.err ? FL_ERR[d.err] : !flPeople(d, o.tax).length ? '신고리스트에 거래처가 없습니다. 신고리스트의 거래처 등록에서 먼저 넣으세요.' : !l.length ? '찾는 거래처가 없습니다.' : l.length + '곳 중 20곳만 보입니다. 상호나 사업자번호를 더 적어 보세요.',
+    lkPer: flPerOk(o.tax, o.per) ? flPerName(o.tax, o.per) + ' ' + flTax(o.tax).name : flTax(o.tax).name, lkMark: () => say(flMark(o.tax, o.per, o.info, S.pid, today)),
+    lkHasRes: !!R, lkRes: R ? R.msg : '', lkCls: R && R.ok ? 'info' : 'note', lkReg: !!R && !!R.reg, lkBook: () => say(flJoin('book', o.info, today)), lkAgent: () => say(flJoin('agent', o.info, today))
+  };
+}
 // ===== 신고리스트 · 엑셀과 PDF 내려받기, 파일 불러오기 =====
 // 쓰는 부품: core/file-io, core/xlsx-writer, core/xlsx-reader, core/pdf-writer, filing/engine
 // 두 파일 모두 담은 목록만 복원 데이터로 넣습니다(다른 목록의 거래처가 함께 나가지 않게).
@@ -1205,8 +1317,8 @@ function flSheetData(key, L, today) {
 }
 const flDueText = (x, today) => (x.k ? x.k + ': ' : '') + '법정기한 ' + x.d.legal + '(' + flWeek(x.d.legal) + ') ' + flLday(x.d.legal, today) + (x.d.inner ? ' / 내부마감 ' + x.d.inner + '(' + flWeek(x.d.inner) + ') ' + flDday(x.d.inner, today) : '');
 // 등록 거래처 한 업무의 표
-const FL_RHEAD = ['번호', '상호', '대표자', '부가세 구분', '원천세', '소득 · 법인세', '보내는 곳'];
-const flRegRows = (cs) => cs.filter((c) => c.name.trim() || c.rep.trim()).map((c, i) => [i + 1, c.name, c.rep, c.vat || '고르지 않음', c.wht, c.it, c.end ? '거래종료' : FL_TAX.filter((t) => flWant(c, t.id) !== null).map((t) => t.name).join(' · ')]);
+const FL_RHEAD = ['번호', '상호', '대표자', '사업자번호', '부가세 구분', '원천세', '소득 · 법인세', '보내는 곳', '전화번호', '주소'];
+const flRegRows = (cs) => cs.filter((c) => c.name.trim() || c.rep.trim()).map((c, i) => [i + 1, c.name, c.rep, c.biz, c.vat || '고르지 않음', c.wht, c.it, c.end ? '거래종료' : FL_TAX.filter((t) => flWant(c, t.id) !== null).map((t) => t.name).join(' · '), c.tel, c.addr]);
 const flRegSides = (reg) => (reg ? FL_SIDES.map((s) => ({ name: s.name, rows: flRegRows(reg[s.id]) })).filter((x) => x.rows.length) : []);
 function flBook(lists, today, reg) {
   const sheets = Object.keys(lists).map((key) => {
@@ -1230,12 +1342,12 @@ function flBook(lists, today, reg) {
     return sh;
   });
   const regs = flRegSides(reg).map((x) => {
-    const sh = new XSheet('거래처(' + x.name + ')', { portrait: true, protect: true, footer: '신고리스트' }); let r = 1;
-    [6, 26, 12, 14, 9.5, 13, 40].forEach((w, i) => sh.w(i + 1, w));
-    sh.box(r, 1, r, 7, '등록 거래처 · ' + x.name, 'title').h(r, 33); r++;
-    sh.box(r, 1, r, 7, '작성일 ' + today + ' · 총 ' + x.rows.length + '곳', 'cap'); r++;
+    const sh = new XSheet('거래처(' + x.name + ')', { protect: true, footer: '신고리스트' }); let r = 1;
+    [6, 24, 11, 15, 13, 9, 12, 30, 16, 42].forEach((w, i) => sh.w(i + 1, w));
+    sh.box(r, 1, r, 10, '등록 거래처 · ' + x.name, 'title').h(r, 33); r++;
+    sh.box(r, 1, r, 10, '작성일 ' + today + ' · 총 ' + x.rows.length + '곳', 'cap'); r++;
     FL_RHEAD.forEach((t, i) => sh.put(r, i + 1, t, 'th')); sh.h(r, 28); sh.opt.titles = [r, r]; r++; sh.opt.freeze = r;
-    x.rows.forEach((v) => { v.forEach((t, i) => sh.put(r, i + 1, t, i === 1 || i === 6 ? 'tdL' : 'td')); sh.h(r, 24); r++; });
+    x.rows.forEach((v) => { v.forEach((t, i) => sh.put(r, i + 1, t, i === 1 || i === 7 || i === 9 ? 'tdL' : 'td')); sh.h(r, 24); r++; });
     return sh;
   });
   return buildBook(sheets.concat(regs, [new XSheet('_복원데이터', { hidden: true, raw: flPack(lists, reg) })]));
@@ -1243,13 +1355,13 @@ function flBook(lists, today, reg) {
 // ---- PDF: A4 세로 한 쪽을 캔버스로 그림
 async function flPdf(lists, today, reg) {
   const W = 1240, H = 1754, K = 1.6, M = 44, FF = '"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif';
-  const datas = Object.keys(lists).map((k) => flSheetData(k, lists[k], today)).concat(flRegSides(reg).map((x) => ({ reg: 1, title: '등록 거래처 · ' + x.name, who: '', stages: [], dues: [], rows: x.rows.map((v) => ({ v: v.map(String), name: v[1], rep: v[2], note: '', kind: v[3] })) })));
+  const datas = Object.keys(lists).map((k) => flSheetData(k, lists[k], today)).concat(flRegSides(reg).map((x) => ({ reg: 1, title: '등록 거래처 · ' + x.name, who: '', stages: [], dues: [], rows: x.rows.map((v) => ({ v: v.map(String), name: v[1], rep: v[2], note: '', kind: v[4] + v[7] + v[8] + v[9] })) })));
   const all = datas.map((D) => D.title + D.who + D.stages.map((s) => s.name).join('') + D.rows.map((r) => r.name + r.rep + r.note + r.kind).join('')).join('') + '신고리스트등록보내는곳부가세원천세소득법인종합면세현황매월반기없음성실거래종료고르지않음일간이제외담당총건남음개수번호상호대표자구분비고법정기한내부마감요청통화자료수거입력서결재전송납부해당없음작성일지남이어쓰기용자료';
   try { await Promise.race([Promise.all([400, 700].map((w) => document.fonts.load(w + ' 20px "Noto Sans KR"', all))), new Promise((r) => setTimeout(r, 6000))]); } catch (e) {}
   const pages = [];
   for (const D of datas) {
     const n = D.stages.length, c0 = n > 8 ? [40, 172, 78, 86] : [44, 196, 92, 104], w0 = c0.reduce((a, b) => a + b, 0), sw = Math.min(72, Math.floor((W - 2 * M - w0 - 116) / n)), fixed = w0 + n * sw;   // 단계가 늘면 칸을 좁혀 비고 자리를 남김
-    const cols = D.reg ? [44, 300, 120, 130, 90, 120, W - 2 * M - 804] : c0.concat(D.stages.map(() => sw), [W - 2 * M - fixed]);
+    const cols = D.reg ? [40, 190, 78, 116, 100, 62, 82, 196, 114, W - 2 * M - 978] : c0.concat(D.stages.map(() => sw), [W - 2 * M - fixed]);
     const headH = 236 + D.dues.length * 30, rh = 38, per = Math.floor((H - headH - 84 - 70) / rh), pn = Math.max(1, Math.ceil(D.rows.length / per));
     for (let p = 0; p < pn; p++) {
       const cv = document.createElement('canvas'); cv.width = Math.round(W * K); cv.height = Math.round(H * K);
@@ -1270,7 +1382,7 @@ async function flPdf(lists, today, reg) {
           const w = cols[i], f = o.fill && o.fill(i); if (f) { g.fillStyle = f; g.fillRect(x, y, w, h); }
           g.strokeStyle = '#1B2230'; g.lineWidth = 1; g.strokeRect(x, y, w, h);
           const last = i === cols.length - 1, left = !o.head && (i === 1 || last), st = !D.reg && i >= 4 && !last;
-          const sz = o.head ? 16 : st && String(v).length > 5 ? 13 : last ? 14 : 16; font(sz, o.head || o.b); if (o.head || (st && sw < 72) || (i === 3 && n > 8)) for (let q = sz; q > (o.head ? 13 : 10) && g.measureText(v).width > w - 6; ) font(--q, o.head || o.b);
+          const sz = o.head ? 16 : st && String(v).length > 5 ? 13 : last ? 14 : 16; font(sz, o.head || o.b); if (o.head || (D.reg && !last) || (st && sw < 72) || (i === 3 && n > 8)) for (let q = sz; q > (o.head ? 13 : 10) && g.measureText(v).width > w - 6; ) font(--q, o.head || o.b);
           if (last && !o.head && g.measureText(v).width > w - 14) { let a = v; while (g.measureText(a).width > w - 14) a = a.slice(0, -1); text(a, x + 7, y + h / 2 - 9, w - 12); text(v.slice(a.length), x + 7, y + h / 2 + 9, w - 14); }
           else if (o.head && i > 3 && !last && g.measureText(v).width > w - 6) { const k = Math.ceil(v.length / 2); for (let q = 14; font(q, 1), q > 10 && Math.max(g.measureText(v.slice(0, k)).width, g.measureText(v.slice(k)).width) > w - 4; ) q--; text(v.slice(0, k), x + w / 2, y + h / 2 - 9, w - 2, 'center'); text(v.slice(k), x + w / 2, y + h / 2 + 9, w - 2, 'center'); }
           else text(v, left ? x + 7 : x + w / 2, y + h / 2, w - (left ? 14 : 6), left ? 'left' : 'center', !o.head && i === 0 && o.late ? '#A31515' : o.off ? '#6B7280' : '');
@@ -1337,18 +1449,6 @@ async function flRead(f, key, cur, today) {
   return { err: '이 서식에서 받은 엑셀이나 엑셀 신고리스트가 아닙니다.' };
 }
 const FL_PUBLIC = 'https://yageun-jeno.github.io/filing-list-calc.html';
-// 브라우저 저장: 이 PC의 이 브라우저에만 남습니다. 이름을 바꾸면 저장된 목록이 사라지므로 바꾸지 않습니다.
-const FL_KEY = 'yg-filing-list-v1', FL_OFF = 'yg-filing-list-off';
-const flStore = {
-  get(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
-  set(k, v) { try { window.localStorage.setItem(k, v); return window.localStorage.getItem(k) === v; } catch (e) { return false; } },
-  del(k) { try { window.localStorage.removeItem(k); } catch (e) {} }
-};
-function flLoad(text, today) {
-  const lists = flEmpty(today); let cur = 'vat.book', reg = flRegNew();
-  try { const o = JSON.parse(text || 'null'); if (o && o.lists) { Object.keys(lists).forEach((k) => { if (o.lists[k]) lists[k] = flClean(flSplit(k)[0], o.lists[k], today); }); if (lists[o.cur]) cur = o.cur; reg = flRegClean(o.reg); } } catch (e) {}
-  return { lists, cur, reg };
-}
 const flHas = (L) => L.rows.some((r) => !flBlank(r));
 // 예시(가짜 거래처)
 function flSample(today) {
@@ -1457,10 +1557,11 @@ class Component extends DCLogic {
     }));
     // 거래처 등록 화면
     const tname = (id) => flTax(id).name, keptMsg = (x, id) => { const k = x.kept.filter((y) => y.cid === id).map((y) => tname(y.tax)); return k.length ? ' 진행 기록이 있는 ' + k.join(' · ') + ' 목록에는 이번 신고까지 남겨 두었습니다.' : ''; };
-    const rq = S.rq.replace(/\s+/g, ''), regRows = !R ? [] : cs.map((c, i) => ({ c, i })).filter(({ c }) => !rq || !c.name.trim() || (c.name + c.rep).replace(/\s+/g, '').indexOf(rq) >= 0).map(({ c, i }) => {
+    const rq = S.rq.replace(/\s+/g, ''), regRows = !R ? [] : cs.map((c, i) => ({ c, i })).filter(({ c }) => !rq || !c.name.trim() || (c.name + c.rep).replace(/\s+/g, '').indexOf(rq) >= 0 || (/^[\d-]+$/.test(rq) && c.biz.replace(/-/g, '').indexOf(rq.replace(/-/g, '')) >= 0)).map(({ c, i }) => {
       const nm = c.name.trim() || '이름 없는 거래처', set = (p) => { const n = { ...c, ...p }, to = FL_TAX.filter((t) => flWant(n, t.id) !== null).map((t) => t.name); this.client(c.id, p, '', (x) => (!n.vat ? '' : nm + ': ' + (to.length ? to.join(' · ') + ' 목록에 반영했습니다.' : '보내는 목록이 없습니다.') + keptMsg(x, c.id))); };
-      return { no: i + 1, name: c.name, rep: c.rep, vat: c.vat, wht: c.wht, it: c.it, end: c.end, noName: !c.name.trim(), ask: c.name.trim() ? '고르세요' : '상호 먼저', cls: c.end ? 'off' : '',
+      return { no: i + 1, name: c.name, rep: c.rep, biz: c.biz, addr: c.addr, tel: c.tel, vat: c.vat, wht: c.wht, it: c.it, end: c.end, noName: !c.name.trim(), ask: c.name.trim() ? '고르세요' : '상호 먼저', cls: c.end ? 'off' : '',
         onName: (e) => this.client(c.id, { name: e.target.value.slice(0, 60) }, 'rn' + c.id), onRep: (e) => this.client(c.id, { rep: e.target.value.slice(0, 30) }, 'rr' + c.id),
+        onBiz: (e) => this.client(c.id, { biz: flBiz(e.target.value) }, 'rb' + c.id), onAddr: (e) => this.client(c.id, { addr: e.target.value.slice(0, 100) }, 'ra' + c.id), onTel: (e) => this.client(c.id, { tel: e.target.value.replace(/[^\d\-+() ]/g, '').slice(0, 20) }, 'rt' + c.id),
         onVat: (e) => set({ vat: e.target.value }), onWht: (e) => set({ wht: e.target.value }), onIt: (e) => set({ it: e.target.value }),
         to: FL_TAX.filter((t) => flFit(c, t.id) !== null).map((t) => ({ name: t.name, on: c.no[t.id] ? 'false' : 'true', hit: () => { const no = { ...c.no }; if (no[t.id]) delete no[t.id]; else no[t.id] = true; set({ no }); } })),
         onEnd: (e) => { const end = e.target.checked; this.client(c.id, { end }, '', () => nm + (end ? ': 거래종료로 표시했습니다. 지금 목록에는 남고 다음 신고부터 빠집니다. 이번 신고도 하지 않으면 그 목록의 이번 신고 칸을 \'제외\'로 바꾸세요.' : ': 거래종료를 풀었습니다.')); },
@@ -1468,9 +1569,8 @@ class Component extends DCLogic {
     });
     const needN = cs.filter((c) => c.name.trim() && !c.vat).length, coll = R ? flCollect(S.lists, side, cs) : [];
     const regIn = (items, extra, tail) => {
-      const seen = {}; cs.forEach((c) => { seen[flKey(c)] = 1; }); const add = items.filter((c) => { const k = flKey(c); if (seen[k]) return false; seen[k] = 1; return true; }), blank = add.filter((c) => !c.vat).length;
-      const list = cs.filter((c) => c.name.trim() || c.rep.trim()).concat(add), x = flSync(S.lists, side, list);
-      this.commit(x.lists, { ...extra, reg: { ...S.reg, [side]: list }, msg: '거래처 ' + add.length + '곳을 등록했습니다.' + (items.length > add.length ? ' 이미 등록한 ' + (items.length - add.length) + '곳은 건너뛰었습니다.' : '') + (blank ? ' 부가세 구분을 골라야 할 곳이 ' + blank + '곳 있습니다.' : '') + (tail || '') });
+      const { list, add, fill, dup } = flRegMerge(cs, items), blank = add.filter((c) => !c.vat).length, x = flSync(S.lists, side, list);
+      this.commit(x.lists, { ...extra, reg: { ...S.reg, [side]: list }, msg: '거래처 ' + add.length + '곳을 등록했습니다.' + (fill ? ' 이미 등록한 ' + fill + '곳은 비어 있던 사업자번호 · 주소 · 전화번호를 채웠습니다.' : '') + (dup ? ' 이미 등록한 ' + dup + '곳은 건너뛰었습니다.' : '') + (blank ? ' 부가세 구분을 골라야 할 곳이 ' + blank + '곳 있습니다.' : '') + (tail || '') });
     };
     const vq = +L.per.slice(5), tips = tax === 'vat' && vq % 2 ? ['예정고지를 받아 예정신고를 하지 않는 법인은 이번 신고 칸을 눌러 \'제외\'로 바꾸고 비고에 적으세요. 예정신고를 하는 개인은 \'포함\'으로 바꾸세요.'] : tax === 'vat' && vq === 2 ? ['7월에 신고하지 않는 간이과세자는 이번 신고 칸을 눌러 \'제외\'로 바꾸세요. 1월 ~ 6월에 세금계산서를 발급한 간이과세자는 신고 대상입니다.'] : ['이번 신고 칸은 누를 때마다 \'포함\'과 \'제외\'가 바뀝니다. \'제외\'로 둔 거래처는 개수와 진행률에서 빠지고, 다음 신고 때 다시 들어옵니다.'];
     if (L.rows.some((r) => r.cid)) tips.push('흰 칸의 상호 · 대표자 · 구분은 거래처 등록에서 고칩니다.');
@@ -1485,7 +1585,7 @@ class Component extends DCLogic {
       saveCls: S.save && !S.bad ? 'info' : 'warn',
       saveMsg: !S.save ? '저장하지 않습니다. 창을 닫으면 사라지니 끝낼 때 PDF나 엑셀로 내려받으세요.' : S.bad ? '이 화면에서는 브라우저 저장이 막혀 있습니다. 창을 닫기 전에 PDF나 엑셀로 내려받으세요.' : (S.at ? S.at + ' 저장됨. ' : '') + '거래처 정보는 서버로 보내지 않고 이 PC의 이 브라우저에만 남습니다. 같이 쓰는 PC라면 저장을 끄세요.',
       isReg: R, isList: !R, regSide: flSide(side).name, regRows, regNone: R && !regRows.length, regNoneMsg: cs.length ? '조건에 맞는 거래처가 없습니다.' : '아직 등록한 거래처가 없습니다. 한 곳씩 등록하거나 엑셀에서 붙여넣으세요.', regSum: '총 ' + nReg(side) + '곳' + (cs.some((c) => c.end) ? ' · 거래종료 ' + cs.filter((c) => c.end).length + '곳' : ''),
-      rcols: '58px minmax(170px,1.3fr) 100px 122px 84px 104px minmax(250px,1.5fr) 72px 44px', rvat: FL_RVAT.map((v) => ({ v })), rwht: FL_RWHT.map((v) => ({ v })), rit: FL_RIT.map((v) => ({ v })),
+      rcols: '58px minmax(170px,1.3fr) 100px 126px 122px 84px 104px minmax(250px,1.5fr) 130px minmax(230px,1.5fr) 72px 44px', rvat: FL_RVAT.map((v) => ({ v })), rwht: FL_RWHT.map((v) => ({ v })), rit: FL_RIT.map((v) => ({ v })),
       needD: needN ? 'block' : 'none', need: '부가세 구분을 고르지 않은 거래처 ' + needN + '곳은 아직 어느 목록에도 들어가지 않았습니다.', rq: S.rq, onRq: (e) => this.setState({ rq: e.target.value }),
       regAdd: () => this.setReg((a) => a.concat([flClient()])), regOpen: S.regOpen, toggleReg: () => this.setState({ regOpen: !S.regOpen }), regPaste: S.regPaste, onRegPaste: (e) => this.setState({ regPaste: e.target.value }),
       addRegPaste: () => { const it = flRegPaste(S.regPaste); if (!it.length) { this.setState({ msg: '붙여넣은 거래처가 없습니다.' }); return; } regIn(it, { regPaste: '' }); },

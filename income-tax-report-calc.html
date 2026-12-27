@@ -175,9 +175,15 @@ div.g{display:table}.g .hd{display:table-header-group}.g .bd{display:table-row-g
   </section>
 
   <section class="card" aria-labelledby="rp-h2">
-    <h2 id="rp-h2">2. 사업장 정보</h2>
+    <div class="row" style="justify-content: space-between"><h2 id="rp-h2">2. 사업장 정보</h2><button type="button" class="btn" onClick="{{lkToggle}}" aria-expanded="{{lkOpen}}">신고리스트에서 찾기</button></div>
+    <sc-if value="{{lkOpen}}" hint-placeholder-val="{{false}}"><div id="lk-find" style="display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border: 1px solid #C9C2B4; border-radius: 10px">
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">상호 · 대표자 · 사업자번호<input id="lk-q" value="{{lkQ}}" onChange="{{onLkQ}}" autocomplete="off" style="box-sizing: border-box; max-width: 420px; width: 100%; height: 42px; padding: 0 10px; border: 1px solid #C9C2B4; border-radius: 8px; background: #FFFFFF; color: #1B2230; font-size: 15px"></label>
+      <div style="display: flex; flex-direction: column; gap: 6px; max-height: 320px; overflow-y: auto"><sc-for list="{{lkList}}" as="r" hint-placeholder-count="2"><button type="button" class="btn lk" onClick="{{r.pick}}" style="padding: 8px 14px; text-align: left; flex: none"><b>{{r.name}}</b> <span class="sm">{{r.sub}}</span></button></sc-for></div>
+      <sc-if value="{{lkHasMsg}}" hint-placeholder-val="{{false}}"><p class="sm" id="lk-msg" role="status">{{lkMsg}}</p></sc-if>
+      <p class="sm">같은 PC의 같은 브라우저에 저장된 신고리스트에서 찾습니다. 고르면 {{lkFill}}를 파란 칸에 채웁니다.</p>
+    </div></sc-if>
     <div class="tw"><table class="g"><tbody>
-      <tr><th>상호</th><td class="{{c_name}}"><input id="rp-name" value="{{name}}" onChange="{{on_name}}" autocomplete="off" aria-label="상호"></td><th>사업자번호</th><td class="{{c_biz}}"><input id="rp-biz" value="{{biz}}" onChange="{{on_biz}}" autocomplete="off" aria-label="사업자번호"></td><th>대표자명</th><td class="in t"><input id="rp-rep" value="{{rep}}" onChange="{{on_rep}}" autocomplete="off" aria-label="대표자명"></td></tr>
+      <tr><th>상호</th><td class="{{c_name}}"><input id="rp-name" value="{{name}}" onChange="{{on_name}}" autocomplete="off" aria-label="상호"></td><th>사업자번호</th><td class="{{c_biz}}"><input id="rp-biz" value="{{biz}}" onChange="{{on_biz}}" autocomplete="off" aria-label="사업자번호"></td><th>대표자명</th><td class="{{c_rep}}"><input id="rp-rep" value="{{rep}}" onChange="{{on_rep}}" autocomplete="off" aria-label="대표자명"></td></tr>
       <tr><th>기장의무</th><td class="{{c_book}}"><select id="rp-book" aria-label="기장의무" value="{{book}}" onChange="{{on_book}}"><sc-for list="{{o_book}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></td><th>신고유형</th><td class="{{c_type}}"><select id="rp-type" aria-label="신고유형" value="{{type}}" onChange="{{on_type}}"><sc-for list="{{o_type}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></td><th>담당자</th><td class="in t"><input id="rp-who" value="{{who}}" onChange="{{on_who}}" autocomplete="off" aria-label="담당자"></td></tr>
       <tr><th>업종코드</th><td class="{{c_code}}"><input id="rp-code" value="{{code}}" onChange="{{on_code}}" autocomplete="off" inputmode="numeric" maxlength="6" aria-label="업종코드"></td><th>단순경비율</th><td class="{{c_simple}}"><input id="rp-simple" value="{{simple}}" onChange="{{on_simple}}" autocomplete="off" aria-label="단순경비율"></td><th>기준경비율</th><td class="{{c_std}}"><input id="rp-std" value="{{std}}" onChange="{{on_std}}" autocomplete="off" aria-label="기준경비율"></td></tr>
       <tr><th>업태</th><td class="{{c_up}}"><input id="rp-up" value="{{up}}" onChange="{{on_up}}" autocomplete="off" aria-label="업태"></td><th>업종</th><td class="{{c_item}}" colspan="3"><input id="rp-item" value="{{item}}" onChange="{{on_item}}" autocomplete="off" aria-label="업종"></td></tr>
@@ -248,6 +254,13 @@ div.g{display:table}.g .hd{display:table-header-group}.g .bd{display:table-row-g
     <ul class="sm"><sc-for list="{{finNotes}}" as="d" hint-placeholder-count="4"><li>{{d.t}}</li></sc-for></ul>
   </section>
   </sc-if>
+  <section class="card" aria-labelledby="lk-h" id="lk-mark">
+    <div class="row" style="justify-content: space-between"><h2 id="lk-h">신고리스트에 표시</h2><span class="row"><button type="button" class="btn dk" onClick="{{lkMark}}">신고서 작성완료 표시</button><a class="btn" href="filing-list-calc.html" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; text-decoration: none">신고리스트 열기</a></span></div>
+    <p>결과서를 다 만들었으면 누르세요. 신고리스트의 <b>{{lkPer}}</b> 목록에서 이 거래처의 '신고서' 칸에 오늘 날짜를 넣습니다. 거래처와 신고 기간이 모두 맞을 때만 넣고, 결재와 전송은 바꾸지 않습니다.</p>
+    <sc-if value="{{lkHasRes}}" hint-placeholder-val="{{false}}"><p class="{{lkCls}}" id="lk-res" role="status">{{lkRes}}</p></sc-if>
+    <sc-if value="{{lkReg}}" hint-placeholder-val="{{false}}"><div class="row" id="lk-reg"><button type="button" class="btn" onClick="{{lkBook}}">기장 거래처로 등록</button><button type="button" class="btn" onClick="{{lkAgent}}">신고대리 거래처로 등록</button><span class="sm">등록하면 {{lkFill}}가 이 브라우저의 신고리스트에 저장됩니다.</span></div></sc-if>
+    <p class="sm">같은 PC의 같은 브라우저에 저장된 신고리스트에만 표시됩니다. 거래처 정보는 서버로 보내지 않습니다.</p>
+  </section>
 </div>
 
 <div class="noprint" style="max-width: 1100px; margin: 0 auto; padding: 0 32px 32px">
@@ -798,6 +811,18 @@ function pdfLines(items) {
   const lines = []; items.slice().sort((a, b) => b.y - a.y || a.x - b.x).forEach((i) => { const L = lines[lines.length - 1]; if (L && Math.abs(L.y - i.y) <= Math.max(1.5, i.s * 0.3)) L.i.push(i); else lines.push({ y: i.y, i: [i] }); });
   return lines.map((L) => { const c = []; L.i.sort((a, b) => a.x - b.x).forEach((i) => { const p = c[c.length - 1]; if (p && i.x - p.e < i.s * 0.45) { p.t += i.t; p.e = Math.max(p.e, i.x + i.w); } else c.push({ x: i.x, e: i.x + i.w, t: i.t }); }); return { y: L.y, c }; });
 }
+// ===== 신고서 · 재무제표 PDF 공통: 파일 확인과 쪽마다 줄 읽기 =====
+// 쓰는 부품: core/pdf-text(pdfText · pdfLines)
+const isPdfHead = (u) => u[0] === 0x25 && u[1] === 0x50 && u[2] === 0x44 && u[3] === 0x46;
+const rpFlat = (t) => t.replace(/[\s\u00A0\u3000·ㆍ․・]/g, '');
+// PDF 한 개 → 쪽마다 줄. 스캔본 · 글꼴 정보 없음 · 암호는 사용자에게 보일 문구로 알림
+async function rpPdfPages(f) {
+  let ps; try { ps = await pdfText(f.u8); } catch (e) { return { err: f.name + ': ' + (e && e.code === 'locked' ? '암호가 걸린 PDF라 읽을 수 없습니다. 암호 없이 저장해 올려 주세요.' : 'PDF 파일을 읽지 못했습니다.') }; }
+  const n = ps.reduce((a, p) => a + p.reduce((b, i) => b + i.t.length, 0), 0), bad = ps.reduce((a, p) => a + p.reduce((b, i) => b + (i.t.match(/\uFFFD/g) || []).length, 0), 0);
+  if (n < 40) return { err: f.name + ': 글자가 없는 PDF(스캔본)라 읽을 수 없습니다. 세무 프로그램에서 저장한 PDF를 올려 주세요.' };
+  if (bad > n * 0.3) return { err: f.name + ': 글꼴 정보가 없어 글자를 읽을 수 없습니다. 다른 방식으로 저장해 올리거나 직접 입력하세요.' };
+  return { pages: ps.map(pdfLines), raw: ps };   // raw: 글자 조각 그대로
+}
 // ===== 엑셀 읽기: 근로자 정보 시트의 노란 칸 =====
 async function unzipMap(u8) {
   const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength); let e = -1;
@@ -1346,6 +1371,7 @@ const RP_BASE = 20000000;   // 직장가입자 보수외 소득에서 빼는 금
 const rpNum = (s) => { const t = String(s == null ? '' : s).replace(/[,\s원]/g, ''); return /^-?\d+$/.test(t) ? Number(t) : null; };
 const rpN = (s) => rpNum(s) || 0;
 const rpComma = (n) => (n == null ? '' : (n < 0 ? '-' : '') + Math.abs(n).toLocaleString('ko-KR'));
+const rpTidy = (s) => { const t = String(s == null ? '' : s), m = /^\s*[-−–△]/.test(t) ? '-' : '', d = t.replace(/[^\d]/g, '').replace(/^0+(?=\d)/, '').slice(0, 13); return m + (d ? Number(d).toLocaleString('ko-KR') : ''); };
 // 5번 당해 세무조정 · 공제감면, 6번 공제감면 이월 현황(배포본 30~52줄). ad: { i · o 7줄, c 8줄: [이름, 금액] }, cf: { l: 이월결손금 [신청, 전기, 적용, 차기], r: 8줄 [신청, 전기, 차기] }, ask: 차기 이월금액을 확인할 줄
 const RP_NOCARRY = '이월 불가능 공제/감면';
 const RP_ROW0 = 8, RP_ROWMAX = 20;   // 공제/감면 줄 수: 처음 · 줄 추가로 늘릴 수 있는 최대(산입 · 불산입은 소계 줄이 있어 한 줄 적음)
@@ -1476,7 +1502,7 @@ const RP_FIN_NOTES = [
   '개인사업자의 자본에는 인출금이 포함돼 있어 부채비율이 실제보다 높거나 낮게 나올 수 있습니다.'
 ];
 // ===== 종소세 신고 결과서 불러오기: 비교식 재무제표(PDF) · 세무조정계산서(종합소득세 신고서 포함, PDF · 엑셀) =====
-// 쓰는 부품: taxest/import(txiReadCells · txiParse · txiRows · txiAmt · txiDates), core/pdf-text(pdfText · pdfLines), income-report/engine
+// 쓰는 부품: taxest/import(txiReadCells · txiParse · txiRows · txiAmt · txiDates), core/pdf-text(pdfText · pdfLines) · pdf-pages(rpPdfPages · isPdfHead · rpFlat), income-report/engine
 // 읽은 값은 화면에서 확인한 뒤에만 반영합니다. 주민등록번호 · 주소는 찾지도 담지도 않습니다.
 
 const RP_CASH = /^현금및현금(성자산|등가물)등?$/;
@@ -1572,14 +1598,6 @@ function rpCoNote(tax, fs) {
   const bad = fs.filter((f) => !tax.some((t) => rpSameCo(t, f))); if (!bad.length) return '';
   return '신고서와 재무제표의 회사가 다릅니다(신고서 상호: ' + tax.join(', ') + ' / 재무제표 회사명: ' + bad.join(', ') + '). 같은 회사의 신고서와 재무제표가 맞는지 확인하세요.';
 }
-// PDF 한 개 → 쪽마다 줄. 스캔본 · 글꼴 정보 없음 · 암호는 사용자에게 보일 문구로 알림
-async function rpPdfPages(f) {
-  let ps; try { ps = await pdfText(f.u8); } catch (e) { return { err: f.name + ': ' + (e && e.code === 'locked' ? '암호가 걸린 PDF라 읽을 수 없습니다. 암호 없이 저장해 올려 주세요.' : 'PDF 파일을 읽지 못했습니다.') }; }
-  const n = ps.reduce((a, p) => a + p.reduce((b, i) => b + i.t.length, 0), 0), bad = ps.reduce((a, p) => a + p.reduce((b, i) => b + (i.t.match(/\uFFFD/g) || []).length, 0), 0);
-  if (n < 40) return { err: f.name + ': 글자가 없는 PDF(스캔본)라 읽을 수 없습니다. 세무 프로그램에서 저장한 PDF를 올려 주세요.' };
-  if (bad > n * 0.3) return { err: f.name + ': 글꼴 정보가 없어 글자를 읽을 수 없습니다. 다른 방식으로 저장해 올리거나 직접 입력하세요.' };
-  return { pages: ps.map(pdfLines) };
-}
 const RP_KIND = { bs: '재무상태표', pl: '손익계산서', mfg: '원가명세서' };
 // 파일들 → { vals, kinds, year, checks, miss }. files: [{ name, u8 }]
 async function rpFsRead(files) {
@@ -1600,12 +1618,10 @@ async function rpFsRead(files) {
   need.forEach((k) => { if (!out.vals[k] || out.vals[k][0] == null) { out.miss.push(k); delete out.vals[k]; } });
   return out;
 }
-const isPdfHead = (u) => u[0] === 0x25 && u[1] === 0x50 && u[2] === 0x44 && u[3] === 0x46;
 
 // ---- 종합소득세 신고서: 서식의 항목 이름을 찾아 같은 줄 오른쪽 금액을 읽음(소득세법 시행규칙 별지 제40호서식(1))
 const RP_TAX = [['name', '상호'], ['biz', '사업자번호'], ['book', '기장의무'], ['type', '신고유형'], ['code', '업종코드'], ['rev', '수입금액'], ['income', '소득금액'], ['ded', '소득공제'], ['calc', '산출세액'], ['credit', '공제/감면'], ['decided', '결정세액(가산세 포함)'], ['paid', '납부세액(농특세 포함)'], ['held', '원천징수 세액'], ['localIn', '지방소득세 신고서 금액'], ['dep', '부양가족 수']];
 const RP_TYPE = { 11: '자기조정', 12: '외부조정', 14: '성실신고확인', 20: '간편장부', 31: '추계(기준율)', 32: '추계(단순율)' };
-const rpFlat = (t) => t.replace(/[\s\u00A0\u3000·ㆍ․・]/g, '');
 // 칸 사이 구분 없이 붙인 줄에서 찾기: 앞뒤 한글이 이름의 글자 간격보다 훨씬 멀리 있으면 다른 칸('④상   호      ○○상사')
 function rpWide(s, xs, re) {
   const rx = new RegExp(re, 'g'); let m;
@@ -1880,7 +1896,8 @@ function rpFinSheet(D, F, pdf) {
 // ---- 시트 모양 그대로 A4 세로 한 쪽에 그림
 const RP_FF = '"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif';
 function rpFmt(v, nf) {
-  if (typeof v !== 'number') return String(v == null ? '' : v); if (nf === '0.00%') return (v * 100).toFixed(2) + '%';
+  if (typeof v !== 'number') return String(v == null ? '' : v); const pc = /^(?:"([^"]*)")?0\.(0+)%/.exec(nf); if (pc) return (pc[1] || '') + (v * 100).toFixed(pc[2].length) + '%';
+  if (/미만/.test(nf)) return rpComma(v) + ' 미만'; if (v < 0 && /환급/.test(nf)) return '(환급) ' + rpComma(-v);
   if (v === 0) return /"-"$/.test(nf) ? '-' : '0'; return v < 0 && /\(/.test(nf) ? '(' + rpComma(-v) + ')' : rpComma(v);
 }
 function rpDraw(sh, W, H, K) {
@@ -1948,16 +1965,400 @@ async function rpPages(D, F, all = rpSheets(D, F, true)) {
   try { await Promise.race([Promise.all([400, 700].map((w) => document.fonts.load(w + ' 20px "Noto Sans KR"', txt))), new Promise((r) => setTimeout(r, 6000))]); } catch (e) { /* 다른 글꼴로 그림 */ }
   return all.map((s) => rpDraw(s, 1240, 1754, 1.6));
 }
-async function rpPdf(D, F) {
-  const pages = []; for (const cv of await rpPages(D, F)) { const b = await new Promise((r) => cv.toBlob(r, 'image/jpeg', 0.9)); pages.push({ w: cv.width, h: cv.height, data: new Uint8Array(await b.arrayBuffer()) }); }
+async function rpPdf(D, F, all) {   // all: 담을 시트(없으면 결과서 전체)
+  const pages = []; for (const cv of await rpPages(D, F, all)) { const b = await new Promise((r) => cv.toBlob(r, 'image/jpeg', 0.9)); pages.push({ w: cv.width, h: cv.height, data: new Uint8Array(await b.arrayBuffer()) }); }
   return pdfBuild(pages);
 }
+// ===== 신고리스트 엔진: 세목별 법정기한 · 내부마감일 · 남은 개수 =====
+// 기한 근거(2026-12-24 확인): 원천세 소득세법 제128조 / 부가세 부가가치세법 제48조 · 제49조 / 면세 사업장현황신고 소득세법 제78조 /
+//   종합소득세 소득세법 제70조 · 제70조의2 / 법인세 법인세법 제60조 / 토 · 일요일이면 다음 월요일 국세기본법 제5조(공휴일 · 기한연장은 반영하지 않음)
+const FL_APP = 'yageun-filing-list';
+const FL_TAX = [
+  { id: 'wht', name: '원천세', per: 'month', perLabel: '지급월', kinds: ['매월', '반기'], one: true, law: '소득세법 제128조: 징수일이 속하는 달의 다음 달 10일(반기별 납부는 반기 마지막 달의 다음 달 10일)' },
+  { id: 'vat', name: '부가세', per: 'vat', perLabel: '신고', kinds: ['법인', '개인(일반)', '개인(간이)'], one: true, law: '부가가치세법 제48조 · 제49조: 예정신고기간 · 과세기간이 끝난 후 25일 이내' },
+  { id: 'exempt', name: '면세현황', per: 'year', perLabel: '귀속연도', kinds: null, law: '소득세법 제78조: 다음 연도 2월 10일(사업장 현황신고)' },
+  { id: 'inc', name: '종합소득세', per: 'year', perLabel: '귀속연도', kinds: ['일반', '성실신고'], law: '소득세법 제70조 · 제70조의2: 다음 연도 5월 31일(성실신고확인서 제출자는 6월 30일)' },
+  { id: 'corp', name: '법인세', per: 'month', perLabel: '사업연도 종료월', kinds: ['일반', '성실신고'], law: '법인세법 제60조: 사업연도 종료일이 속하는 달의 말일부터 3개월(성실신고확인서 제출 법인은 4개월) 이내' }
+];
+// one: 신고하는 구분끼리 기한이 같아 기한을 한 줄로만 둠(구분은 이번에 신고하는지만 가름)
+const FL_SIDES = [{ id: 'book', name: '기장' }, { id: 'agent', name: '신고대리' }];
+const FL_STAGES = [['req', '요청·통화'], ['col', '자료수거'], ['inp', '입력'], ['ret', '신고서'], ['apv', '결재'], ['snd', '전송'], ['pay', '납부서']].map(([id, name]) => ({ id, name }));
+const FL_VAT = { 1: '1기 예정', 2: '1기 확정', 3: '2기 예정', 4: '2기 확정' };
+const flTax = (id) => FL_TAX.find((t) => t.id === id);
+const flP2 = (n) => String(n).padStart(2, '0');
+const flIso = (d) => d.getUTCFullYear() + '-' + flP2(d.getUTCMonth() + 1) + '-' + flP2(d.getUTCDate());
+const flUtc = (iso) => new Date(iso + 'T00:00:00Z');
+const flReal = (s) => { if (!/^\d{4}-\d{2}-\d{2}$/.test(s || '')) return false; const d = flUtc(s); return !isNaN(d) && flIso(d) === s; };
+const flAdd = (iso, n) => { const d = flUtc(iso); d.setUTCDate(d.getUTCDate() + n); return flIso(d); };
+const flToday = () => { const d = new Date(); return d.getFullYear() + '-' + flP2(d.getMonth() + 1) + '-' + flP2(d.getDate()); };
+const flDiff = (a, b) => Math.round((flUtc(a) - flUtc(b)) / 86400000);
+const flWeek = (iso) => '일월화수목금토'[flUtc(iso).getUTCDay()];
+// 토요일이면 +2일, 일요일이면 +1일. 공휴일 · 기한연장은 반영하지 않음(해마다 고칠 표를 두지 않기로 함)
+const flRoll = (iso) => { const w = flUtc(iso).getUTCDay(); return w === 6 ? flAdd(iso, 2) : w === 0 ? flAdd(iso, 1) : iso; };
+const flEom = (y, m) => { const d = new Date(Date.UTC(y, m, 0)); return flIso(d); };   // m: 1~(12를 넘으면 다음 해)
+const flYm = (y, m) => { const k = y * 12 + m - 1; return [Math.floor(k / 12), (k % 12) + 1]; };
+// 신고 대상 기간 글자가 맞는지: month 'YYYY-MM' · vat 'YYYY-1~4' · year 'YYYY'
+function flPerOk(tax, p) {
+  const k = flTax(tax).per, s = String(p || ''), y = +s.slice(0, 4);
+  if (!(y >= 2000 && y <= 2099)) return false;
+  return k === 'month' ? /^\d{4}-(0[1-9]|1[0-2])$/.test(s) : k === 'vat' ? /^\d{4}-[1-4]$/.test(s) : /^\d{4}$/.test(s);
+}
+// 법정기한. 이번 기간에 신고가 없는 구분이면 null (raw: 토 · 일요일을 미루기 전 날짜)
+function flDue(tax, per, kind) {
+  if (!flPerOk(tax, per)) return null;
+  const y = +per.slice(0, 4), n = +per.slice(5); let raw = '';
+  if (tax === 'wht') { if (kind === '반기' && n !== 6 && n !== 12) return null; const [a, b] = flYm(y, n + 1); raw = a + '-' + flP2(b) + '-10'; }
+  else if (tax === 'vat') {
+    if ((kind === '개인(일반)' || kind === '개인(간이)') && n % 2) return null;   // 간이는 7월에도 불러오고, 신고하지 않는 곳은 줄에서 제외
+    raw = [0, y + '-04-25', y + '-07-25', y + '-10-25', (y + 1) + '-01-25'][n];
+  } else if (tax === 'exempt') raw = (y + 1) + '-02-10';
+  else if (tax === 'inc') raw = (y + 1) + (kind === '성실신고' ? '-06-30' : '-05-31');
+  else { const [a, b] = flYm(y, n + (kind === '성실신고' ? 4 : 3)); raw = flEom(a, b); }
+  const iso = flRoll(raw);
+  return { iso, raw, moved: iso !== raw };
+}
+function flStep(tax, per, dir) {
+  const y = +per.slice(0, 4), n = +per.slice(5), k = flTax(tax).per;
+  if (k === 'year') return String(y + dir);
+  if (tax === 'corp') return (y + dir) + per.slice(4);
+  if (k === 'vat') { const v = y * 4 + n - 1 + dir; return Math.floor(v / 4) + '-' + ((v % 4) + 1); }
+  const [a, b] = flYm(y, n + dir); return a + '-' + flP2(b);
+}
+// 오늘 기준으로 아직 법정기한이 지나지 않은 가장 이른 신고
+function flDefault(tax, today) {
+  const y = +today.slice(0, 4), k = flTax(tax).per;
+  let p = k === 'year' ? String(y - 2) : k === 'vat' ? (y - 1) + '-1' : tax === 'corp' ? (y - 2) + '-12' : (y - 1) + '-10';
+  for (let i = 0; i < 40 && flDue(tax, p, null).iso < today; i++) p = flStep(tax, p, 1);
+  return p;
+}
+function flPerName(tax, per) {
+  const y = per.slice(0, 4), n = +per.slice(5);
+  return tax === 'wht' ? y + '년 ' + n + '월 지급분' : tax === 'vat' ? y + '년 ' + FL_VAT[n] : tax === 'corp' ? y + '년 ' + n + '월 결산' : y + '년 귀속';
+}
+const flSide = (id) => FL_SIDES.find((s) => s.id === id);
+const flTitle = (tax, side, per) => flPerName(tax, per) + ' ' + flTax(tax).name + ' ' + flSide(side).name + ' 신고리스트';
+function flDday(iso, today) { const n = flDiff(iso, today); return n === 0 ? 'D-DAY' : n > 0 ? 'D-' + n : -n + '일 지남'; }
+// 법정기한은 공휴일 · 기한연장을 반영하지 않아, 지나면 '지남' 대신 확인하라고 함
+const flLday = (iso, today) => (iso < today ? '기한 확인' : flDday(iso, today));
+
+// ---- 목록
+let FL_SEQ = 0;
+const flId = () => 'r' + Date.now().toString(36) + (FL_SEQ++).toString(36);
+const flRow = (o) => ({ id: flId(), name: '', rep: '', kind: '', note: '', cid: '', inc: '', st: {}, ...(o || {}) });   // cid: 등록 거래처 · inc: 'n' 이번 신고 제외, 'y' 이번 신고 포함
+const flList = (tax, today) => ({ per: flDefault(tax, today), ov: {}, hide: [], names: {}, xs: [], ord: [], who: '', rows: [] });
+const flEmpty = (today) => { const o = {}; FL_TAX.forEach((t) => FL_SIDES.forEach((s) => { o[t.id + '.' + s.id] = flList(t.id, today); })); return o; };
+// 부가세 구분의 옛 이름(2026-12-24 두 번 바꿈): 저장된 목록 · 받아 둔 파일 · 엑셀 배포본 2.0.0을 이어받음
+const FL_OLD = { '예정 · 확정': '법인', '확정만': '개인(일반)', '간이(1월만)': '개인(간이)', '일반(법인)': '법인', '일반(개인)': '개인(일반)', '간이': '개인(간이)' };
+const flKind = (tax, k) => { const ks = flTax(tax).kinds; k = (tax === 'vat' && FL_OLD[k]) || k; return ks ? (ks.indexOf(k) >= 0 ? k : ks[0]) : ''; };
+const flBlank = (r) => !(r.name.trim() || r.rep.trim() || r.note.trim() || Object.keys(r.st).some((k) => r.st[k]));
+// 기한 줄: one이면 첫 구분 하나, 아니면 구분마다
+const flDueKinds = (tax) => { const T = flTax(tax), ks = T.kinds || ['']; return T.one ? ks.slice(0, 1) : ks; };
+const flOvKey = (tax, k) => (flTax(tax).one ? flTax(tax).kinds[0] : k);
+// 구분별 기한 한 벌: 법정기한은 규칙으로만, 내부마감일은 직접 넣은 날짜(ov I…)만. 비면 ''
+function flDates(tax, L, kind) {
+  const k = flKind(tax, kind), auto = flDue(tax, L.per, k); if (!auto) return null;
+  const v = (L.ov || {})['I' + flOvKey(tax, k)], legal = auto.iso, inner = flReal(v) ? v : '';
+  return { kind: k, auto, legal, inner, warn: !inner ? '' : inner > legal ? '법정기한보다 늦습니다' : flDiff(legal, inner) > 31 ? '한 달 넘게 빠릅니다' : '' };
+}
+// 단계 이름은 목록마다 바꿀 수 있음(names). 비우면 원래 이름. id의 뜻은 그대로라 snd는 늘 신고가 끝났는지 정하는 칸
+const FL_NMAX = 8;
+// 추가한 단계는 xs({ id: 'x…', name: 처음 이름 }), 순서를 바꾸면 ord(id 배열)에 둠
+const FL_XMAX = 5;
+function flAll(L) {
+  const all = FL_STAGES.concat(L.xs || []), ord = (L.ord || []).filter((id) => all.some((s) => s.id === id));
+  const ids = ord.concat(all.map((s) => s.id).filter((id) => ord.indexOf(id) < 0));
+  return ids.map((id) => { const s = all.find((x) => x.id === id); return { id, base: s.name, x: FL_STAGES.indexOf(s) < 0, name: String((L.names || {})[id] || '').trim() || s.name }; });
+}
+const flStName = (L, id) => flAll(L).find((s) => s.id === id).name;
+const flStages = (L) => flAll(L).filter((s) => s.id === 'snd' || (L.hide || []).indexOf(s.id) < 0);
+function flStAdd(L) {
+  const xs = L.xs || []; if (xs.length >= FL_XMAX) return L;
+  let n = 1; while (xs.some((s) => s.name === '추가' + n)) n++;
+  const x = { id: 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: '추가' + n };
+  return { ...L, xs: xs.concat([x]), ord: flAll(L).map((s) => s.id).concat([x.id]) };
+}
+function flStMove(L, id, dir) {
+  const ord = flAll(L).map((s) => s.id), i = ord.indexOf(id), j = i + dir; if (i < 0 || j < 0 || j >= ord.length) return L;
+  ord[i] = ord[j]; ord[j] = id; return { ...L, ord };
+}
+// 추가한 단계 지우기: 적어 둔 날짜도 함께 지움
+function flStDel(L, id) {
+  const names = { ...(L.names || {}) }; delete names[id];
+  return { ...L, xs: L.xs.filter((s) => s.id !== id), ord: (L.ord || []).filter((x) => x !== id), hide: L.hide.filter((x) => x !== id), names, rows: L.rows.map((r) => { const st = { ...r.st }; delete st[id]; return { ...r, st }; }) };
+}
+// src의 단계 이름 · 추가 · 순서를 dst에 넣음(켜고 끄기는 그대로). dst에서 따로 추가한 단계는 이름이 같으면 합치고,
+// 날짜가 있으면 남김. 남길 단계가 많아 한도를 넘으면 null
+function flStCopy(src, dst) {
+  const sx = src.xs || [], ids = sx.map((s) => s.id), same = {}, keep = [];
+  flAll(dst).filter((s) => s.x && ids.indexOf(s.id) < 0).forEach((s) => {
+    const m = flAll(src).find((a) => a.x && a.name === s.name);
+    if (m) same[s.id] = m.id; else if (dst.rows.some((r) => r.st[s.id])) keep.push(s);
+  });
+  if (sx.length + keep.length > FL_XMAX) return null;
+  const names = { ...(src.names || {}) }; keep.forEach((s) => { if (s.name !== s.base) names[s.id] = s.name; });
+  const rows = dst.rows.map((r) => { const st = { ...r.st }; Object.keys(same).forEach((k) => { if (st[k] && !st[same[k]]) st[same[k]] = st[k]; delete st[k]; }); return { ...r, st }; });
+  const xs = sx.concat(keep.map((s) => ({ id: s.id, name: s.base }))), known = FL_STAGES.concat(xs).map((s) => s.id);
+  return { ...dst, names, xs, ord: flAll(src).map((s) => s.id).concat(keep.map((s) => s.id)), hide: dst.hide.map((id) => same[id] || id).filter((id, i, a) => known.indexOf(id) >= 0 && a.indexOf(id) === i), rows };
+}
+// 줄 상태: off(이번 신고 없음) · done(쓰는 단계 모두 끝) · sent · late(법정기한 지남) · innerLate(내부마감 지남)
+function flRowInfo(tax, L, r, today) {
+  const d = r.inc === 'n' ? null : flDates(tax, L, r.kind) || (r.inc === 'y' ? flDates(tax, L, '') : null), sent = !!r.st.snd, done = flStages(L).every((s) => r.st[s.id]);
+  return { d, off: !d, sent, done, late: !!d && !sent && today > d.legal, innerLate: !!d && !sent && !!d.inner && today > d.inner && today <= d.legal };
+}
+function flSum(tax, L, today) {
+  const out = { total: 0, off: 0, sent: 0, unsent: 0, late: 0, innerLate: 0, done: 0, todayRet: 0, noName: 0, left: {}, next: null };
+  const all = flAll(L); all.forEach((s) => { out.left[s.id] = 0; });
+  L.rows.forEach((r) => {
+    if (!r.name.trim()) { if (!flBlank(r)) out.noName++; return; }
+    const i = flRowInfo(tax, L, r, today);
+    if (i.off) { out.off++; return; }
+    out.total++; i.sent ? out.sent++ : out.unsent++;
+    if (i.done) out.done++; if (i.late) out.late++; if (i.innerLate) out.innerLate++;
+    if (r.st.ret === today) out.todayRet++;
+    all.forEach((s) => { if (!r.st[s.id]) out.left[s.id]++; });
+    if (!i.sent && (!out.next || i.d.legal < out.next.legal)) out.next = i.d;
+  });
+  return out;
+}
+// 단계별 진행률: 끝난 거래처(완료 · 해당없음) ÷ 이번 신고 거래처. 다 끝나기 전에는 100%로 보이지 않게 버림
+const flRate = (sum, id) => { const d = sum.total - sum.left[id]; return { done: d, total: sum.total, pct: sum.total ? Math.floor(d * 100 / sum.total) : 0 }; };
+const FL_RATE = ['ret', 'apv', 'snd', 'pay'];   // 진행률을 보여 주는 단계
+const flRateText = (stages, sum) => '진행률  ' + stages.filter((g) => FL_RATE.indexOf(g.id) >= 0).map((g) => { const r = flRate(sum, g.id); return g.name + ' ' + (r.total ? r.pct + '%' : '-'); }).join(' · ');
+// 칸 누르기: 미완료 → 완료(날짜) → 해당없음 → 미완료
+const flCycle = (v, day) => (!v ? day : v === 'na' ? '' : 'na');
+
+// ---- 넣기
+// 붙여넣기: 한 줄에 거래처 하나, 탭으로 상호 · 대표자 · 비고. 앞의 번호 칸과 머리 줄은 뺌
+function flPaste(text) {
+  return String(text || '').split(/\r?\n/).map((l) => l.split('\t').map((c) => c.replace(/^"|"$/g, '').trim())).map((c) => (c.length > 1 && /^\d{1,4}$/.test(c[0]) ? c.slice(1) : c))
+    .filter((c) => c[0] && c[0] !== '상호' && c[0] !== '번호').map((c) => ({ name: c[0].slice(0, 60), rep: (c[1] || '').slice(0, 30), note: (c[2] || '').slice(0, 200) }));
+}
+const flKey = (r) => (r.name + '|' + r.rep).replace(/\s+/g, '');
+// 이미 있는 거래처(상호 · 대표자 같음)는 건너뜀
+function flAddRows(L, items) {
+  const seen = {}; L.rows.forEach((r) => { if (r.name.trim()) seen[flKey(r)] = 1; });
+  const add = []; let dup = 0;
+  items.forEach((it) => { const k = flKey(it); if (seen[k]) { dup++; return; } seen[k] = 1; add.push(flRow(it)); });
+  return { list: { ...L, rows: L.rows.filter((r) => !flBlank(r)).concat(add) }, added: add.length, dup };
+}
+// 다음 신고: 거래처 · 구분 · 비고 · 담당은 남기고 진행 상황 · 제외/포함 · 직접 고친 기한은 비움.
+// 등록에서 온 줄은 거래종료했거나 지웠거나 이 세목으로 보내지 않게 된 거래처를 뺌(cs: 그 업무의 등록 거래처)
+const flNext = (tax, L, cs) => ({ ...L, per: flStep(tax, L.per, 1), ov: {}, rows: L.rows.filter((r) => { const c = r.cid && (cs || []).find((x) => x.id === r.cid); return !r.cid || !cs || (c && !c.end && flWant(c, tax) !== null); }).map((r) => ({ ...r, st: {}, inc: '' })) });
+
+// ---- 거래처 등록: 기장 · 신고대리마다 한 벌. 등록한 거래처가 세목별 목록에 자동으로 들어감
+const FL_RVAT = ['법인', '개인(일반)', '개인(간이)', '면세(개인)', '면세(법인)'], FL_RWHT = ['매월', '반기', '없음'], FL_RIT = ['일반', '성실신고', '없음'];
+const flClient = (o) => ({ id: 'c' + Date.now().toString(36) + (FL_SEQ++).toString(36) + Math.random().toString(36).slice(2, 6), name: '', rep: '', biz: '', addr: '', tel: '', vat: '', wht: '매월', it: '일반', end: false, no: {}, ...(o || {}) });   // biz · addr · tel은 선택 입력: 신고 결과서가 가져다 씀
+const flBiz = (v) => { const d = String(v == null ? '' : v).replace(/\D/g, '').slice(0, 10); return d.length > 5 ? d.slice(0, 3) + '-' + d.slice(3, 5) + '-' + d.slice(5) : d.length > 3 ? d.slice(0, 3) + '-' + d.slice(3) : d; };
+const flRegNew = () => ({ book: [], agent: [] });
+// 이 거래처가 갈 수 있는 세목이면 그 목록의 구분, 아니면 null. 부가세 구분을 고르기 전에는 아무 데도 보내지 않음
+function flFit(c, tax) {
+  if (!c.vat) return null;
+  const corp = c.vat.indexOf('법인') >= 0;
+  if (tax === 'wht') return c.wht === '없음' ? null : c.wht;
+  if (tax === 'vat') return c.vat.indexOf('면세') < 0 ? c.vat : null;
+  if (tax === 'exempt') return c.vat === '면세(개인)' ? '' : null;
+  return c.it === '없음' || corp !== (tax === 'corp') ? null : c.it;
+}
+const flWant = (c, tax) => (c.no[tax] ? null : flFit(c, tax));   // no: '보내는 곳'에서 끈 세목
+const flBusy = (r) => Object.keys(r.st).some((k) => r.st[k]);
+// 등록 → 세목별 목록. 상호 · 대표자 · 구분을 맞추고, 없는 줄은 넣고(상호 · 대표자가 같은 줄이 있으면 그 줄에 이음),
+// 더 보내지 않는 줄은 지우되 진행 기록이 있으면 남김(kept). typing: 글자를 치는 중에는 이미 이어진 줄만 고침
+function flSync(lists, side, cs, typing) {
+  const cm = {}, out = { ...lists }, kept = []; cs.forEach((c) => { cm[c.id] = c; });
+  FL_TAX.forEach((t) => {
+    const key = t.id + '.' + side, has = {}, free = {}; let rows = [], diff = false;
+    lists[key].rows.forEach((r) => {
+      const c = cm[r.cid], w = c ? flWant(c, t.id) : null;
+      if (r.cid && w === null) { if (flBusy(r)) { rows.push(r); kept.push({ cid: r.cid, tax: t.id }); if (c) has[r.cid] = 1; } else diff = true; return; }
+      if (c) { has[r.cid] = 1; if (r.name !== c.name || r.rep !== c.rep || r.kind !== w) { diff = true; r = { ...r, name: c.name, rep: c.rep, kind: w }; } }
+      rows.push(r);
+    });
+    if (!typing) {
+      rows.forEach((r, i) => { if (!cm[r.cid] && r.name.trim()) { const k = flKey(r); (free[k] = free[k] || []).push(i); } });
+      const add = [];
+      cs.forEach((c) => {
+        const w = flWant(c, t.id); if (w === null || c.end || has[c.id] || !c.name.trim()) return;
+        const f = free[flKey(c)], p = { cid: c.id, name: c.name, rep: c.rep, kind: w }; diff = true;
+        if (f && f.length) { const i = f.shift(); rows[i] = { ...rows[i], ...p }; } else add.push(flRow(p));
+      });
+      if (add.length) rows = rows.filter((r) => !flBlank(r)).concat(add);
+    }
+    if (diff) out[key] = { ...lists[key], rows };
+  });
+  return { lists: out, kept };
+}
+// 이미 넣은 거래처 모으기: 지금 들어 있는 세목에만 이어지게 등록(원천세 목록에 없으면 '없음', 다른 세목은 보내는 곳에서 끔)
+function flCollect(lists, side, cs) {
+  const got = {}, seen = {}, live = {}; cs.forEach((c) => { seen[flKey(c)] = 1; live[c.id] = 1; });
+  ['vat', 'exempt', 'wht', 'inc', 'corp'].forEach((t) => lists[t + '.' + side].rows.forEach((r) => {
+    const k = flKey(r); if (!r.name.trim() || live[r.cid] || seen[k]) return;
+    const g = got[k] = got[k] || { name: r.name, rep: r.rep, on: {} }; if (!(t in g.on)) g.on[t] = flKind(t, r.kind);
+  }));
+  return Object.keys(got).map((k) => {
+    const g = got[k], on = g.on, no = {}; ['vat', 'exempt', 'inc', 'corp'].forEach((t) => { if (!(t in on)) no[t] = true; });
+    return flClient({ name: g.name, rep: g.rep, vat: on.vat || ('exempt' in on ? '면세(개인)' : ''), wht: on.wht || '없음', it: on.inc || on.corp || '일반', no });
+  });
+}
+// 붙여넣기: 상호 · 대표자 · 부가세 구분 · 원천세 · 소득/법인세 · 사업자번호 · 주소 · 전화번호. 사업자번호는 숫자 10자리일 때만 넣음(주민번호가 들어오지 않게).
+// '면세'만 적혀 있으면 법인 · 개인을 알 수 없어 비워 둠
+function flRegPaste(text) {
+  const vat = (v) => { v = String(v || '').replace(/\s+/g, ''); return !v ? '' : /면세/.test(v) ? (/법인/.test(v) ? '면세(법인)' : /개인/.test(v) ? '면세(개인)' : '') : /간이/.test(v) ? '개인(간이)' : /법인/.test(v) ? '법인' : /개인|^일반$/.test(v) ? '개인(일반)' : ''; };
+  const none = (v) => /^(없음|x|-|해당\s*없음)$/i.test(String(v || '').trim());
+  return String(text || '').split(/\r?\n/).map((l) => l.split('\t').map((c) => c.replace(/^"|"$/g, '').trim())).map((c) => (c.length > 1 && /^\d{1,4}$/.test(c[0]) ? c.slice(1) : c)).filter((c) => c[0] && c[0] !== '상호' && c[0] !== '번호')
+    .map((c) => flClient({ name: c[0].slice(0, 60), rep: (c[1] || '').slice(0, 30), vat: vat(c[2]), wht: none(c[3]) ? '없음' : /반기/.test(c[3] || '') ? '반기' : '매월', it: none(c[4]) ? '없음' : /성실/.test(c[4] || '') ? '성실신고' : '일반', biz: String(c[5] || '').replace(/\D/g, '').length === 10 ? flBiz(c[5]) : '', addr: (c[6] || '').slice(0, 100), tel: (c[7] || '').slice(0, 20) }));
+}
+// 등록에 더하기: 상호 · 대표자가 같으면 새로 넣지 않고 비어 있던 사업자번호 · 주소 · 전화번호만 채움. 사업자번호가 서로 다르면 다른 사업장으로 봄
+function flRegMerge(cs, items) {
+  const list = cs.filter((c) => c.name.trim() || c.rep.trim()), add = []; let fill = 0, dup = 0;
+  items.forEach((n) => {
+    const i = list.findIndex((c) => flKey(c) === flKey(n) && (!c.biz || !n.biz || c.biz === n.biz)); if (i < 0) { list.push(n); add.push(n); return; }
+    const p = {}; ['biz', 'addr', 'tel'].forEach((k) => { if (!list[i][k] && n[k]) p[k] = n[k]; }); if (Object.keys(p).length) { list[i] = { ...list[i], ...p }; fill++; } else dup++;
+  });
+  return { list, add, fill, dup };
+}
+function flRegClean(x) {
+  const out = flRegNew(), s = (v, n) => (v == null ? '' : String(v)).slice(0, n), pick = (v, a, d) => (a.indexOf(v) >= 0 ? v : d);
+  FL_SIDES.forEach((d) => {
+    const seen = {};
+    (x && Array.isArray(x[d.id]) ? x[d.id] : []).slice(0, 1000).forEach((c) => {
+      if (!c || typeof c !== 'object' || !/^c[a-z0-9]{1,30}$/.test(c.id) || seen[c.id]) return; seen[c.id] = 1;
+      const no = {}; FL_TAX.forEach((t) => { if (c.no && c.no[t.id] === true) no[t.id] = true; });
+      out[d.id].push({ id: c.id, name: s(c.name, 60), rep: s(c.rep, 30), biz: flBiz(s(c.biz, 20)), addr: s(c.addr, 100), tel: s(c.tel, 20), vat: pick(c.vat, FL_RVAT, ''), wht: pick(c.wht, FL_RWHT, '매월'), it: pick(c.it, FL_RIT, '일반'), end: c.end === true, no });
+    });
+  });
+  return out;
+}
+const flRegHas = (reg) => FL_SIDES.some((s) => reg[s.id].some((c) => c.name.trim() || c.rep.trim()));
+// 엑셀 신고리스트(25.07.19) 한 칸 → { v: 날짜 · 'na' · '', memo: 완료로 볼 수 없는 글자 }
+function flCell(cell, year) {
+  if (!cell) return { v: '' };
+  const s = String(cell.v == null ? '' : cell.v).trim(); if (!s) return { v: '' };
+  if (cell.num && /^\d+(\.\d+)?$/.test(s) && +s > 20000 && +s < 100000) return { v: flIso(new Date(Date.UTC(1899, 11, 30) + Math.floor(+s) * 86400000)) };
+  if (/^(x|-|–|해당\s*없음|없음|n\/?a)$/i.test(s)) return { v: 'na' };
+  let m = /^(\d{4})\D+(\d{1,2})\D+(\d{1,2})\D*$/.exec(s), t = m && m[1] + '-' + flP2(m[2]) + '-' + flP2(m[3]);
+  if (!m && (m = /^(\d{1,2})\s*[.\/월-]\s*(\d{1,2})\s*[.일]?$/.exec(s))) t = year + '-' + flP2(m[1]) + '-' + flP2(m[2]);
+  return t && flReal(t) ? { v: t } : { v: '', memo: s };
+}
+// 불러온 자료 정리: 모르는 값은 버리고 길이를 제한
+function flClean(tax, x, today) {
+  const L = flList(tax, today), s = (v, n) => (v == null ? '' : String(v)).slice(0, n);
+  if (!x || typeof x !== 'object') return L;
+  if (flPerOk(tax, x.per)) L.per = String(x.per);
+  L.who = s(x.who, 30);
+  (Array.isArray(x.xs) ? x.xs : []).forEach((g) => { const id = g && String(g.id), n = s(g && g.name, FL_NMAX).trim(); if (/^x[a-z0-9]{1,20}$/.test(id) && n && L.xs.length < FL_XMAX && !L.xs.some((q) => q.id === id)) L.xs.push({ id, name: n }); });
+  const all = FL_STAGES.concat(L.xs), ids = all.map((g) => g.id);
+  L.ord = (Array.isArray(x.ord) ? x.ord : []).filter((id, i, a) => ids.indexOf(id) >= 0 && a.indexOf(id) === i);
+  all.forEach((g) => { const v = s(x.names && typeof x.names === 'object' ? x.names[g.id] : '', FL_NMAX).trim(); if (v && v !== g.name) L.names[g.id] = v; });
+  L.hide = ids.filter((g) => g !== 'snd' && Array.isArray(x.hide) && x.hide.indexOf(g) >= 0);
+  flDueKinds(tax).forEach((k) => ['I'].forEach((p) => { const old = tax === 'vat' && x.ov ? Object.keys(FL_OLD).find((o) => FL_OLD[o] === k && x.ov[p + o]) : '', v = x.ov && (x.ov[p + k] || (old && x.ov[p + old])); if (flReal(v)) L.ov[p + k] = v; }));
+  L.rows = (Array.isArray(x.rows) ? x.rows : []).slice(0, 1000).filter((r) => r && typeof r === 'object').map((r) => {
+    const st = {}; all.forEach((g) => { const v = r.st && r.st[g.id]; if (v === 'na' || flReal(v)) st[g.id] = v; });
+    return flRow({ name: s(r.name, 60), rep: s(r.rep, 30), note: s(r.note, 200), kind: r.kind ? flKind(tax, r.kind) : '', cid: /^c[a-z0-9]{1,30}$/.test(r.cid) ? r.cid : '', inc: r.inc === 'n' || r.inc === 'y' ? r.inc : '', st });
+  });
+  return L;
+}
+// ===== 신고리스트 저장과 결과서 연동 =====
+// 신고리스트 화면과 신고 결과서 화면(종소세 · 법인세 …)이 함께 씁니다. 쓰는 부품: filing/engine
+// 저장은 이 PC의 이 브라우저에만 남습니다. 이름을 바꾸면 저장된 목록이 사라지므로 바꾸지 않습니다.
+const FL_KEY = 'yg-filing-list-v1', FL_OFF = 'yg-filing-list-off';
+const flStore = {
+  get(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { window.localStorage.setItem(k, v); return window.localStorage.getItem(k) === v; } catch (e) { return false; } },
+  del(k) { try { window.localStorage.removeItem(k); } catch (e) {} }
+};
+function flLoad(text, today) {
+  const lists = flEmpty(today); let cur = 'vat.book', reg = flRegNew(), bad = false;
+  try { const o = JSON.parse(text || 'null'); if (o && o.lists) { Object.keys(lists).forEach((k) => { if (o.lists[k]) lists[k] = flClean(k.split('.')[0], o.lists[k], today); }); if (lists[o.cur]) cur = o.cur; reg = flRegClean(o.reg); } else bad = !!text; } catch (e) { bad = true; }
+  return { lists, cur, reg, bad };
+}
+const flDump = (d) => JSON.stringify({ v: 1, cur: d.cur, lists: d.lists, reg: d.reg });
+
+// 결과서 쪽: 저장된 신고리스트 열기. err가 있으면 쓰지 않음(깨진 자료나 꺼 둔 저장을 덮어쓰지 않게)
+const FL_ERR = {
+  blocked: '이 화면에서는 브라우저 저장이 막혀 있어 신고리스트와 연결할 수 없습니다. 공개 사이트(yageun-jeno.github.io)에서 여세요.',
+  off: '신고리스트의 \'이 브라우저에 저장해 두고 이어서 쓰기\'가 꺼져 있습니다. 신고리스트에서 켠 뒤 다시 누르세요.',
+  bad: '저장된 신고리스트를 읽지 못했습니다. 신고리스트를 열어 확인하세요.'
+};
+function flOpen(today) {
+  const t = 'yg-filing-list-test'; if (!flStore.set(t, '1')) return { err: 'blocked' }; flStore.del(t);
+  if (flStore.get(FL_OFF) === '1') return { err: 'off' };
+  const text = flStore.get(FL_KEY), d = flLoad(text, today); return d.bad ? { err: 'bad' } : { ...d, empty: !text };
+}
+// 상호 비교: 띄어쓰기 · 법인 표시 · 문장부호를 뺌
+const flCo = (s) => String(s || '').replace(/\(주\)|㈜|주식회사|\(유\)|유한회사|[\s().,·\-_]/g, '').toLowerCase();
+const flNo = (s) => { const d = String(s || '').replace(/\D/g, ''); return d.length === 10 ? d : ''; };
+// 등록 거래처와, 등록하지 않고 그 세목 목록에 직접 넣은 거래처
+function flPeople(d, tax) {
+  const out = [];
+  FL_SIDES.forEach((s) => {
+    d.reg[s.id].forEach((c) => { if (c.name.trim()) out.push({ side: s.id, c, row: d.lists[tax + '.' + s.id].rows.find((r) => r.cid === c.id) || null, name: c.name, rep: c.rep, biz: c.biz, addr: c.addr, tel: c.tel, end: c.end }); });
+    d.lists[tax + '.' + s.id].rows.forEach((r) => { if (r.name.trim() && !d.reg[s.id].some((c) => c.id === r.cid)) out.push({ side: s.id, c: null, row: r, name: r.name, rep: r.rep, biz: '', addr: '', tel: '', end: false }); });
+  });
+  return out;
+}
+const flPid = (x) => x.side + '.' + (x.c ? x.c.id : 'row' + flKey(x.row));
+// 찾기: 상호 · 대표자 · 사업자번호 일부. 이 세목 목록에 있는 거래처를 먼저 보임
+function flFind(d, tax, q) {
+  const t = String(q || '').replace(/\s+/g, '').toLowerCase(), n = /^[\d-]+$/.test(t) ? t.replace(/-/g, '') : '', co = flCo(q);
+  return flPeople(d, tax).filter((x) => !t || (n && x.biz.replace(/-/g, '').indexOf(n) >= 0) || (x.name + '|' + x.rep).replace(/\s+/g, '').toLowerCase().indexOf(t) >= 0 || (co && flCo(x.name).indexOf(co) >= 0))
+    .sort((a, b) => (a.end - b.end) || (!a.row - !b.row) || a.name.localeCompare(b.name, 'ko'));
+}
+// 결과서의 거래처가 신고리스트의 누구인지. pid: 찾기에서 고른 거래처(상호가 그대로일 때만 믿음)
+function flWho(d, tax, info, pid) {
+  const all = flPeople(d, tax), co = flCo(info.name), no = flNo(info.biz), rep = String(info.rep || '').replace(/\s+/g, '');
+  const clash = (x) => no && flNo(x.biz) && flNo(x.biz) !== no;   // 사업자번호가 둘 다 있는데 다르면 다른 곳
+  const p = pid && all.find((x) => flPid(x) === pid); if (p && flCo(p.name) === co && !clash(p)) return { hit: p };
+  let l = no ? all.filter((x) => flNo(x.biz) === no) : [];
+  if (!l.length && co) { l = all.filter((x) => flCo(x.name) === co && !clash(x)); const r = rep ? l.filter((x) => x.rep.replace(/\s+/g, '') === rep) : []; if (r.length) l = r; else if (rep) l = l.filter((x) => !x.rep.trim()); }
+  if (l.length > 1) { const live = l.filter((x) => x.row && !x.end); if (live.length === 1) l = live; }
+  return l.length === 1 ? { hit: l[0] } : l.length ? { many: l.length } : {};
+}
+// '신고서' 단계에 날짜 넣기. 거래처와 신고 기간이 모두 맞을 때만, 비어 있는 칸에만. 결재 · 전송은 건드리지 않음
+// → { ok, msg, reg } reg: 등록된 거래처가 아니라 등록 단추를 보임
+function flMark(tax, per, info, pid, today) {
+  const T = flTax(tax), no = (msg, reg) => ({ ok: false, msg, reg });
+  if (!String(info.name || '').trim()) return no('상호를 먼저 넣으세요.');
+  if (!flPerOk(tax, per)) return no('신고 기간을 먼저 확인하세요.');
+  const d = flOpen(today); if (d.err) return no(FL_ERR[d.err]);
+  const w = flWho(d, tax, info, pid), want = flPerName(tax, per);
+  if (w.many) return no('신고리스트에 같은 거래처가 ' + w.many + '곳 있습니다. 위의 [신고리스트에서 찾기]로 거래처를 고른 뒤 다시 누르세요.');
+  if (!w.hit) return no('신고리스트에서 이 거래처를 찾지 못했습니다. 등록했다면 상호 · 대표자 · 사업자번호가 같은지 확인하세요.', true);
+  const { side, row, c, name } = w.hit, key = tax + '.' + side, L = d.lists[key], where = T.name + ' ' + flSide(side).name + ' 목록';
+  if (!row) return no(name + '은(는) 등록돼 있지만 ' + where + '에는 없습니다. ' + (c && !c.vat ? '거래처 등록에서 부가세 구분을 고르세요.' : '거래처 등록의 구분과 [보내는 곳]을 확인하세요.'));
+  if (L.per !== per) return no('신고 기간이 다릅니다. 이 결과서는 ' + want + ', ' + where + '은 ' + flPerName(tax, L.per) + '입니다. 신고리스트의 기간을 맞춘 뒤 다시 누르세요.');
+  if (flRowInfo(tax, L, row, today).off) return no(name + '은(는) ' + where + '에서 이번 신고 대상이 아닙니다(제외 또는 신고 없음).');
+  const st = flAll(L).find((s) => s.id === 'ret'), v = row.st.ret; if ((L.hide || []).indexOf('ret') >= 0) return no(where + '에서 \'' + st.name + '\' 단계를 쓰지 않고 있습니다. 신고리스트의 단계 설정에서 켜세요.');
+  if (v === 'na') return no(name + '의 \'' + st.name + '\' 칸이 해당없음입니다. 신고리스트에서 확인하세요.');
+  if (v) return { ok: true, msg: name + '은(는) 이미 ' + v + '에 \'' + st.name + '\' 완료로 표시돼 있어 그대로 두었습니다.' };
+  const rows = L.rows.map((r) => (r === row ? { ...r, st: { ...r.st, ret: today } } : r));
+  if (!flStore.set(FL_KEY, flDump({ ...d, lists: { ...d.lists, [key]: { ...L, rows } } }))) return no('신고리스트에 저장하지 못했습니다. 브라우저 저장 공간을 확인하세요.');
+  return { ok: true, msg: want + ' ' + where + '의 ' + name + '에 \'' + st.name + '\' 완료(' + today + ')를 표시했습니다.' };
+}
+// 신고리스트에 없는 거래처 등록. 부가세 구분은 짐작하지 않고 신고리스트에서 고르게 함
+function flJoin(side, info, today) {
+  const d = flOpen(today); if (d.err) return { ok: false, msg: FL_ERR[d.err] };
+  const c = flClient({ name: String(info.name || '').trim().slice(0, 60), rep: String(info.rep || '').trim().slice(0, 30), biz: flNo(info.biz) ? flBiz(info.biz) : '', addr: String(info.addr || '').slice(0, 100), tel: String(info.tel || '').slice(0, 20) });
+  const reg = { ...d.reg, [side]: d.reg[side].concat([c]) };
+  if (!flStore.set(FL_KEY, flDump({ ...d, reg }))) return { ok: false, msg: '신고리스트에 저장하지 못했습니다. 브라우저 저장 공간을 확인하세요.' };
+  return { ok: true, pid: side + '.' + c.id, msg: c.name + '을(를) ' + flSide(side).name + ' 거래처로 등록했습니다. 신고리스트의 거래처 등록에서 부가세 구분을 고르면 목록에 들어가고, 그 뒤 완료 표시를 할 수 있습니다.' };
+}
+// 결과서 화면값(link-find.html · link-mark.html과 짝). me: 화면, o: { tax, per, info, fill(거래처), fills 채우는 칸 이름 }. 상태는 me.state.lk
+function flLinkVals(me, o) {
+  const S = me.state.lk || {}, set = (p) => me.setState({ lk: { ...(me.state.lk || {}), ...p } }), today = flToday(), sig = [o.info.name, o.info.biz, o.info.rep, o.per].join('|');
+  const say = (r) => set({ res: { ...r, sig }, ...(r.pid ? { pid: r.pid } : {}) }), d = S.open ? flOpen(today) : null, l = !d || d.err ? [] : flFind(d, o.tax, S.q), R = S.res && (S.res.sig === sig) ? S.res : null;   // 거래처나 기간을 바꾸면 앞 안내를 지움
+  return {
+    lkFill: o.fills || '상호 · 대표자 · 사업자번호', lkOpen: !!S.open, lkToggle: () => set({ open: !S.open, q: '' }), lkQ: S.q || '', onLkQ: (e) => set({ q: e.target.value }),
+    lkList: l.slice(0, 20).map((x) => ({ k: flPid(x), name: x.name, sub: [x.rep, x.biz, flSide(x.side).name, x.c ? x.c.vat || '구분 안 고름' : '목록에 직접 넣음', x.row ? '' : flTax(o.tax).name + ' 목록에 없음', x.end ? '거래종료' : ''].filter(Boolean).join(' · '), pick: () => { o.fill(x); set({ open: false, q: '', pid: flPid(x), res: null }); } })),
+    lkHasMsg: !!d && (!!d.err || !l.length || l.length > 20), lkMsg: !d ? '' : d.err ? FL_ERR[d.err] : !flPeople(d, o.tax).length ? '신고리스트에 거래처가 없습니다. 신고리스트의 거래처 등록에서 먼저 넣으세요.' : !l.length ? '찾는 거래처가 없습니다.' : l.length + '곳 중 20곳만 보입니다. 상호나 사업자번호를 더 적어 보세요.',
+    lkPer: flPerOk(o.tax, o.per) ? flPerName(o.tax, o.per) + ' ' + flTax(o.tax).name : flTax(o.tax).name, lkMark: () => say(flMark(o.tax, o.per, o.info, S.pid, today)),
+    lkHasRes: !!R, lkRes: R ? R.msg : '', lkCls: R && R.ok ? 'info' : 'note', lkReg: !!R && !!R.reg, lkBook: () => say(flJoin('book', o.info, today)), lkAgent: () => say(flJoin('agent', o.info, today))
+  };
+}
 // ===== 신고 결과서 화면 공용(종소세 · 법인세): 파일 불러오기, 세무조정 · 이월 표, 재무제표 · 재무분석, 내려받기 =====
-// 쓰는 부품: income-report/engine · import · draw. 서식마다 calc.js에서 이어받아 씁니다(class Component extends RpBase).
+// 쓰는 부품: income-report/engine · import · draw, filing/engine · link(신고리스트 연동). 서식마다 calc.js에서 이어받아 씁니다(class Component extends RpBase).
 // 이어받는 쪽이 정하는 것: state, picks [[칸, 이름, 고를 값들]], RP_ADN(세무조정 표 이름), data(), renderVals(), 필요하면 fsYear() · yearName · say()
 const RP_CFH = ['당기 신청금액', '전기 이월금액', '당기 적용금액', '차기 이월금액'];   // 공제감면 이월 현황의 칸
 const RP_TXT = [['diag', 'diag', 70], ['pl', 'plText', 36], ['bs', 'bsText', 36]];   // 고칠 수 있는 평가 문구: 상태 이름, rpFin 이름, 화면 한 줄 글자 수
-const rpTidy = (s) => { const t = String(s == null ? '' : s), m = /^\s*[-−–△]/.test(t) ? '-' : '', d = t.replace(/[^\d]/g, '').replace(/^0+(?=\d)/, '').slice(0, 13); return m + (d ? Number(d).toLocaleString('ko-KR') : ''); };
 class RpBase extends DCLogic {
   constructor(props) { super(props); this.yearName = '귀속연도'; this.picks = []; }
   fsYear() { return this.state.year; }   // 당기 재무제표의 결산연도
@@ -1967,6 +2368,13 @@ class RpBase extends DCLogic {
   setAd(g, i, j, v) { const l = this.state.ad[g].map((x) => x.slice()); l[i][j] = j ? rpTidy(v) : v.slice(0, 24); this.put({ ad: { ...this.state.ad, [g]: l } }); }   // 5번 표
   setCf(i, j, v) { const cf = { l: this.state.cf.l.slice(), r: this.state.cf.r.map((x) => x.slice()) }; (i < 0 ? cf.l : cf.r[i])[j] = rpTidy(v); this.put({ cf }); }   // 6번 표. i < 0: 이월결손금
   addRow() { this.put(rpAdjAdd(this.state.ad, this.state.cf)); }   // 줄 추가: 5번 표에 더하면 6번 표에도 생김
+  // 신고리스트에서 고른 거래처로 기초정보를 채움(auto 2: 파일이 아니라 신고리스트에서 온 값). 같은 곳이면 신고리스트가 빈 칸은 그대로 둠
+  fillWho(x) {
+    const info = { ...this.state.info }, auto = { ...this.state.auto }, same = flCo(info.name) === flCo(x.name);
+    ['name', 'rep', 'biz'].forEach((k) => { if (x[k]) { info[k] = x[k]; auto['i' + k] = 2; } else if (!same) { info[k] = ''; delete auto['i' + k]; } }); this.put({ info, auto });
+  }
+  // 파일의 상호가 신고리스트에서 고른 곳과 다르면 신고리스트에서 온 값도 비움(다른 회사 정보가 섞이지 않게)
+  dropWho(V, info, auto) { if (V.name !== undefined && flCo(V.name) !== flCo(info.name)) ['name', 'rep', 'biz'].forEach((k) => { if (auto['i' + k] === 2) { info[k] = ''; delete auto['i' + k]; } }); }
   adj() { const S = this.state, ask = {}; S.cf.r.forEach((q, i) => { if (S.red['r' + i + '2']) ask[i] = 1; }); return rpAdj(S.ad, S.cf, S.b.credit, ask); }
   setFs(k, i, v) { const a = (this.state.fs[k] || []).slice(); while (a.length < 3) a.push(''); a[i] = rpTidy(v); this.put({ fs: { ...this.state.fs, [k]: a } }); }
   // 평가 문구: 고친 문구(v)와 고칠 때의 자동 문구(base)를 함께 둠. 자동 문구와 같아지면 고친 것이 아님
@@ -2114,7 +2522,7 @@ const RP_BOOKS = ['복식부기의무자', '간편장부대상자', '비사업�
 const RP_ROWS = [['rev', '수입금액'], ['income', '소득금액'], ['ded', '소득공제'], ['dep', '부양가족 수'], ['calc', '산출세액'], ['credit', '공제/감면'], ['decided', '결정세액(가산세 포함)'], ['paid', '납부세액(농특세 포함)'], ['held', '원천징수 세액(기납부)'], ['localIn', '지방소득세 신고서 금액(원천징수분 빼기 전 · 선택)']];
 const RP_ADN = { i: '총수입금액산입 · 필요경비불산입', o: '필요경비산입 · 총수입금액불산입', c: '공제/감면' };   // 5 · 6번 표
 const RP_HI = [['jik', '직장가입 소득'], ['pen', '연금소득'], ['top', '직원 최고 보수(월)'], ['avg', '직원 평균 보수(월)'], ['gross', '근로소득 총급여(연)'], ['inc', '근로소득금액(연)']];
-const rpBlank = () => ({ year: 2025, info: { name: '', biz: '', rep: '', who: '', code: '', simple: '', std: '', up: '', item: '', book: '', type: '' }, a: {}, b: {}, ...rpAdjBlank(), fs: {}, red: {}, auto: {}, fsNote: [], co: {}, txt: {}, pend: null, msg: '', dl: '', pv: null });
+const rpBlank = () => ({ year: 2025, info: { name: '', biz: '', rep: '', who: '', code: '', simple: '', std: '', up: '', item: '', book: '', type: '' }, a: {}, b: {}, ...rpAdjBlank(), lk: null, fs: {}, red: {}, auto: {}, fsNote: [], co: {}, txt: {}, pend: null, msg: '', dl: '', pv: null });
 // 가상 예시: 신고 현황은 배포본 2.1.0 예시, 재무제표는 시험용 견본과 같은 금액
 function rpSample() {
   const c = (o) => { const r = {}; Object.keys(o).forEach((k) => { r[k] = rpComma(o[k]); }); return r; }, fs = {};
@@ -2153,7 +2561,7 @@ class Component extends RpBase {
     if (P.kind === 'tax') {
       const side = { ...S[P.side] }, info = { ...S.info };
       RP_ROWS.forEach(([k]) => { if (P.vals[k] !== undefined) { side[k] = rpComma(P.vals[k]); auto[P.side + k] = 1; delete red[P.side + k]; } else if (k !== 'localIn') red[P.side + k] = 1; });
-      if (P.side === 'b') { ['name', 'biz', 'book', 'type', 'code'].forEach((k) => { if (P.vals[k] !== undefined) { info[k] = P.vals[k]; auto['i' + k] = 1; delete red['i' + k]; } else { if (auto['i' + k]) { info[k] = ''; delete auto['i' + k]; } if (k === 'book' || k === 'type') red['i' + k] = 1; } }); if (info.code.length === 6) this.fillRate(info, S.year); }
+      if (P.side === 'b') { this.dropWho(P.vals, info, auto); ['name', 'biz', 'book', 'type', 'code'].forEach((k) => { if (P.vals[k] !== undefined) { info[k] = P.vals[k]; auto['i' + k] = 1; delete red['i' + k]; } else { if (auto['i' + k] === 1) { info[k] = ''; delete auto['i' + k]; } if (k === 'book' || k === 'type') red['i' + k] = 1; } }); if (info.code.length === 6) this.fillRate(info, S.year); }
       const { ad, cf } = this.applyAd(P.ad, red, auto);
       return this.put({ co: { ...S.co, [P.side]: P.co }, [P.side]: side, info, red, auto, ad, cf, pend: null, msg: '반영했습니다. 빨간 칸은 읽지 못한 항목이니 직접 넣으세요. 건강보험의 직장가입 소득과 직원 보수도 직접 넣어야 합니다. ' + (P.ad ? ' 6번 표의 공제감면 신청 · 이월금액은 세액공제액조정명세서가 있을 때만 채워집니다. 빈칸은 직접 넣으세요.' : '') });
     }
@@ -2171,7 +2579,7 @@ class Component extends RpBase {
     const row = ([k, n]) => ({ k, n, a: S.a[k] || '', b: S.b[k] || '', onA: (e) => this.setCell('a', k, e.target.value), onB: (e) => this.setCell('b', k, e.target.value), ca: cls('a' + k, S.a[k]), cb: cls('b' + k, S.b[k]), m: S.a[k] || S.b[k] ? rpMark(rpN(S.a[k]), rpN(S.b[k])) : '' });
     const pct2 = (x) => (x === null ? '' : (x * 100).toFixed(2) + '%'), diff = (a, b) => (b - a ? rpMark(a, b) + ' ' + w(Math.abs(b - a)) : '-');
     const rate = (r) => '건강보험 ' + r.r / 100 + '% · 장기요양 ' + r.q / 100 + '%', ci = S.info.code.length === 6 ? bkInfo(Number(S.info.code), S.year) : null;
-    return { ...o, ...this.common(D, F, cls), ver: RP_VER, yearS: String(S.year), years: RP_YEARS.map((y) => ({ v: String(y) })), onYear: (e) => this.setYear(Number(e.target.value)), yA: String(S.year - 1), yB: String(S.year), yP: String(S.year - 2),
+    return { ...o, ...this.common(D, F, cls), ...flLinkVals(this, { tax: 'inc', per: String(S.year), info: S.info, fill: (x) => this.fillWho(x) }), ver: RP_VER, yearS: String(S.year), years: RP_YEARS.map((y) => ({ v: String(y) })), onYear: (e) => this.setYear(Number(e.target.value)), yA: String(S.year - 1), yB: String(S.year), yP: String(S.year - 2),
       rateText: '직전년도 보험료는 ' + S.year + '년 요율(' + rate(R[0]) + '), 당해년도 보험료는 ' + (S.year + 1) + '년 요율(' + rate(R[1]) + ')로 계산합니다. 귀속연도를 바꾸면 함께 바뀝니다.', hasTmp: !!R[1].tmp, tmp: R[1].tmp || '',
       upA: '전기(' + (S.year - 1) + '년) 올리기', upB: '당기(' + S.year + '년) 올리기', up1: '당기 · 전기(' + S.year + ' · ' + (S.year - 1) + ') 올리기', up2: '전기 · 전전기(' + (S.year - 1) + ' · ' + (S.year - 2) + ') 올리기',
       codeMsg: !S.info.code ? '업종코드 6자리를 넣으면 경비율과 업종 이름을 채웁니다.' : S.info.code.length < 6 ? '업종코드는 6자리입니다.' : !ci ? '표에 없는 업종코드입니다. 노란 칸으로 바뀐 경비율과 업종을 직접 넣으세요.' : ci.tableYear + '년 귀속 경비율입니다' + (ci.tableYear !== S.year ? '(' + S.year + '년 귀속 고시 전). ' : '. ') + (ci.simpleOver ? '단순경비율의 초과율은 수입금액 4천만원을 넘는 부분에 씁니다. ' : '') + '업태와 업종은 고칠 수 있습니다.',
