@@ -239,7 +239,7 @@ div.g{display:table}.g .hd{display:table-header-group}.g .bd{display:table-row-g
     <div class="tw"><div role="table" class="g r" id="vr-card"><div role="rowgroup" class="hd"><div role="row" class="tr"><span role="columnheader" class="th" style="width: 150px">구분</span><sc-for list="{{cols}}" as="h" hint-placeholder-count="7"><span role="columnheader" class="th" id="vr-kh{{h.c}}">{{h.n}}</span></sc-for></div></div><div role="rowgroup" class="bd"><sc-for list="{{krows}}" as="r" hint-placeholder-count="18"><div role="row" class="{{r.tr}}"><span role="rowheader" class="th">{{r.n}}</span><sc-for list="{{r.cells}}" as="c" hint-placeholder-count="7"><sc-if value="{{c.inp}}" hint-placeholder-val="{{true}}"><span role="cell" class="{{c.cls}}"><input id="{{c.id}}" aria-label="{{c.label}}" value="{{c.v}}" onChange="{{c.on}}" inputmode="numeric" autocomplete="off"></span></sc-if><sc-if value="{{c.no}}" hint-placeholder-val="{{false}}"><span role="cell" class="{{c.out}}"><output id="{{c.id}}">{{c.v}}</output></span></sc-if></sc-for></div></sc-for></div></div></div>
     <sc-if value="{{hasInv}}" hint-placeholder-val="{{false}}"><p class="note red" id="vr-inv" role="status">{{inv}}</p></sc-if>
     <p class="sm">매출은 과세 · 영세 · 면세 매출의 합계입니다. 매입은 신고서의 매입세액 합계 줄 금액이라 의제매입이 아닌 면세 매입이 빠져 있으니, 있으면 그외 경비에 넣으세요. 납부세액은 예정고지 · 예정신고 미환급세액을 빼기 전 금액입니다. 파란 칸을 고친 뒤 비우면 이번 신고는 자동 금액으로 돌아갑니다.</p>
-    <p class="sm">추정 손익 = 매출 − 매입 + 고정자산 − 불공제 세액 + 의제매입 세액 + 경감.공제세액 + 재고매입세액 − 대손금 − 인건비 − (기초재고 − 기말재고) − 임차료 − 그외 경비. 감가상각비는 넣지 않은 추정치이며 결산 이익과 다릅니다. 간이과세자였던 기간은 매출과 매입이 공급대가라, 불공제 · 의제매입 · 경감.공제 · 재고매입세액 대신 납부세액(재고납부세액 포함)을 뺍니다. 대손금은 떼인 돈에서 공제받은 대손세액을 뺀 금액이고, 6-1번 대손세액으로 채웁니다. 세액을 공제받지 못한 대손은 떼인 돈 전부를 더해 고치고, 그외 경비에 또 넣지 마세요. 인건비는 신고한 금액만, 임차료는 세금계산서로 받지 않은 것만 넣습니다.</p>
+    <p class="sm">추정 손익 = 매출 − 매입 + 고정자산 − 불공제 세액 + 의제매입 세액 + 경감.공제세액 + 재고매입세액 − 대손금 − 인건비 − (기초재고 − 기말재고) − 임차료 − 그외 경비. 감가상각비는 넣지 않은 추정치이며 결산 이익과 다릅니다. 간이과세자였던 기간은 매출과 매입이 공급대가라, 불공제 · 의제매입 · 경감.공제 · 재고매입세액 대신 납부세액(재고납부세액 포함)을 뺍니다. 대손금은 떼인 돈에서 공제받은 대손세액을 뺀 금액이고, 6-1번 대손세액으로 채웁니다. 세액을 공제받지 못한 대손은 떼인 돈 전부를 더해 고치고, 그외 경비에 또 넣지 마세요. 인건비는 신고한 금액만, 임차료는 세금계산서로 받지 않은 것만 넣습니다. 퇴직금은 퇴직연금 가입자는 회사가 낸 부담금, 미가입자는 퇴직소득으로 신고한 금액을 넣고, 부담금을 넘어 회사가 직접 준 금액도 더합니다. 퇴직연금에서 지급된 퇴직금은 부담금과 겹치므로 넣지 않습니다.</p>
     <h3 style="margin: 0; font-size: 16px">신고 특이사항</h3>
     <sc-for list="{{memos}}" as="m" hint-placeholder-count="3"><div style="display: flex; flex-direction: column; gap: 4px"><label for="{{m.id}}" style="font-size: 14px; font-weight: 700">{{m.n}}</label><textarea id="{{m.id}}" class="{{m.cls}}" rows="3" maxlength="3000" onChange="{{m.on}}" value="{{m.v}}"></textarea></div></sc-for>
     <p class="sm">한 칸에 20줄까지 적을 수 있습니다. 해가 바뀌면 지난해 내용을 새 카드에 옮겨 적어 두니, 끝난 일은 지우세요.</p>
@@ -1644,9 +1644,9 @@ function flLinkVals(me, o) {
     lkHasRes: !!R, lkRes: R ? R.msg : '', lkCls: R && R.ok ? 'info' : 'note', lkReg: !!R && !!R.reg, lkBook: () => say(flJoin('book', o.info, today)), lkAgent: () => say(flJoin('agent', o.info, today))
   };
 }
-// ===== 부가세 신고결과서 계산: 신고 내용 · 차기 예정고지 · 예정신고 가능 여부 · 거래처관리카드(배포본 3.0.0 수식과 같음) · 다음 신고로 이어받기 =====
+// ===== 부가세 신고결과서 계산: 신고 내용 · 차기 예정고지 · 예정신고 가능 여부 · 거래처관리카드(배포본 3.0.1 수식과 같음) · 다음 신고로 이어받기 =====
 // 쓰는 부품: income-report/engine(rpNum · rpN · rpComma · rpTidy)
-const VR_VER = 'ver.3.0.0', VR_KINDS = ['개인', '법인', '간이'], VR_EARLY = ['없음', '있음'], VR_NONE = '예정고지 없음 (납부세액 없음)';
+const VR_VER = 'ver.3.0.1', VR_KINDS = ['개인', '법인', '간이'], VR_EARLY = ['없음', '있음'], VR_NONE = '예정고지 없음 (납부세액 없음)';
 // [번호, 이름, 세액 칸이 있는지]
 const VR_ROWS = [['1', '세금계산서(영세율제외)', 1], ['2', '매입자발행세금계산서', 1], ['3', '신용카드매출(현금영수증포함)', 1], ['4', '현금매출(간주임대료포함)', 1], ['5', '영세율(면장,구매확인서등)', 0], ['6', '면세수입(계산서발행 및 현금)', 0],
   ['7', '세금계산서(과세,영세율포함)', 1], ['8', '신용카드매입(과세, 현금영수증포함)', 1], ['9', '고정자산 매입분(세금계산서, 카드등)', 1], ['10', '계산서 없는 의제매입(농어민, 폐자원)', 1], ['11', '계산서(면세) 매입(카드, 현금영수증)', 1]];
@@ -1696,8 +1696,8 @@ function vrCalc(S) {
 }
 // ---- 거래처관리카드(한 해에 한 장): 배포본 두 번째 시트와 같은 칸 · 식. 엑셀은 모두 직접 입력이고, 웹은 이번 신고의 부가세 칸만 신고 내용으로 채움
 // S.c: { 'YYYY-1~4': { 항목: 글자 } } 직접 넣었거나 지난 신고에서 온 값(이번 신고 칸에서는 자동 값보다 먼저), S.base: 같은 칸에 먼저 신고한 조기환급분, S.adj: PDF에서 읽은 신고서 금액과 결과서로 계산한 금액의 차이
-const VC_VAT = ['s', 'b', 'fa', 'nd', 'dm', 'ex', 'bd', 'st', 'pay'], VC_OWN = ['p1', 'p2', 'p3', 'p4', 'i0', 'i1', 'rent', 'etc'], VC_IN = VC_VAT.concat(VC_OWN), VC_INFO = ['type', 'item', 'mail', 'mgr', 'mtel'];
-const VC_ROWS = [['s', '매출', '부가세'], ['b', '매입', '부가세'], ['fa', '고정자산 매입', '부가세'], ['nd', '불공제 세액', '부가세'], ['dm', '의제매입 세액', '부가세'], ['ex', '경감.공제세액', '부가세'], ['bd', '대손금(세액 제외)', '부가세'], ['st', '재고매입/납부세액', '부가세'], ['rate', '부가율', '부가세'], ['pay', '납부세액', '부가세'], ['gap', '매출 − 매입', '부가세'], ['p1', '상용직', '인건비'], ['p2', '일용직', '인건비'], ['p3', '사업소득', '인건비'], ['p4', '기타소득', '인건비'], ['i0', '기초재고', '재고자산'], ['i1', '기말재고', '재고자산'], ['rent', '임차료(세금계산서X)', ''], ['etc', '그외 경비', ''], ['net', '추정 손익', '']];
+const VC_VAT = ['s', 'b', 'fa', 'nd', 'dm', 'ex', 'bd', 'st', 'pay'], VC_OWN = ['p1', 'p5', 'p2', 'p3', 'p4', 'i0', 'i1', 'rent', 'etc'], VC_IN = VC_VAT.concat(VC_OWN), VC_INFO = ['type', 'item', 'mail', 'mgr', 'mtel'];
+const VC_ROWS = [['s', '매출', '부가세'], ['b', '매입', '부가세'], ['fa', '고정자산 매입', '부가세'], ['nd', '불공제 세액', '부가세'], ['dm', '의제매입 세액', '부가세'], ['ex', '경감.공제세액', '부가세'], ['bd', '대손금(세액 제외)', '부가세'], ['st', '재고매입/납부세액', '부가세'], ['rate', '부가율', '부가세'], ['pay', '납부세액', '부가세'], ['gap', '매출 − 매입', '부가세'], ['p1', '상용직', '인건비'], ['p5', '퇴직금', '인건비'], ['p2', '일용직', '인건비'], ['p3', '사업소득', '인건비'], ['p4', '기타소득', '인건비'], ['i0', '기초재고', '재고자산'], ['i1', '기말재고', '재고자산'], ['rent', '임차료(세금계산서X)', ''], ['etc', '그외 경비', ''], ['net', '추정 손익', '']];
 const VC_COLS = [['1', '1기 예정'], ['2', '1기 확정'], ['G', '소계'], ['3', '2기 예정'], ['4', '2기 확정'], ['M', '소계'], ['O', '총 계']], VC_MON = [['통장', '수거'], ['통장', '입력'], ['카드 등 증빙', '수거'], ['카드 등 증빙', '입력']], VC_MEMO = [['v', '부가세/면세현황'], ['w', '원천세'], ['i', '종소세/법인세']], VC_LINES = 20;
 const VC_INV = '기초재고와 기말재고를 함께 넣어 주세요(없으면 0). 총계의 기초재고는 1기 것만 씁니다. 하반기에 개업했으면 1기 확정의 두 칸에 0을 넣습니다.';
 // 신고 기간이 들어갈 칸. 조기환급은 1~3월(7~9월)이면 예정, 그 뒤면 확정 칸
@@ -1717,7 +1717,7 @@ function vrCard(S, R) {
   const half = (a, b) => ({ ...add(a, b), i0: a.i0 !== null ? a.i0 : has(a, ['s', 'b']) ? null : b.i0, i1: last(a, b) }); V.G = half(V[1], V[2]); V.M = half(V[3], V[4]); V.O = { ...add(V.G, V.M), i0: V.G.i0, i1: last(V.G, V.M) };   // 총계의 기초는 1기 것만
   const cut = (c) => (lite[c] ? -n(V[c].pay) : n(V[c].dm) + n(V[c].ex) - n(V[c].nd) + n(V[c].st)), SUB = { G: ['1', '2'], M: ['3', '4'], O: ['1', '2', '3', '4'] };   // 간이였던 칸은 이 세액들 대신 납부세액(재고납부세액 포함)을 뺌
   Object.keys(V).forEach((c) => { const o = V[c]; o.rate = n(o.s) > 0 ? (o.s - n(o.b) + n(o.fa)) / o.s : null; o.gap = has(o, ['s', 'b']) ? n(o.s) - n(o.b) : null;
-    o.net = has(o, VC_IN.filter((k) => k !== 'pay')) ? n(o.s) - n(o.b) + n(o.fa) + (SUB[c] || [c]).reduce((s, q) => s + cut(q), 0) - n(o.p1) - n(o.p2) - n(o.p3) - n(o.p4) - (o.i0 !== null && o.i1 !== null ? o.i0 - o.i1 : 0) - n(o.rent) - n(o.etc) - n(o.bd) : null; });
+    o.net = has(o, VC_IN.filter((k) => k !== 'pay')) ? n(o.s) - n(o.b) + n(o.fa) + (SUB[c] || [c]).reduce((s, q) => s + cut(q), 0) - n(o.p1) - n(o.p5) - n(o.p2) - n(o.p3) - n(o.p4) - (o.i0 !== null && o.i1 !== null ? o.i0 - o.i1 : 0) - n(o.rent) - n(o.etc) - n(o.bd) : null; });
   const years = [y, y0].concat([S.c, S.mon, S.memo].flatMap((m) => Object.keys(m).map((k) => Number(k.slice(0, 4))))).filter((v, i, l) => v && l.indexOf(v) === i).sort();
   const sw = vrSw(S.info); return { y, y0, key, lite, type: lite[4] ? '간이' : '일반', sw: sw.slice(0, 4) === String(y) ? sw : '', cur: key.slice(0, 4) === String(y) ? key.slice(5) : '', V, auto, years, inv: Object.values(V).some((o) => (o.i0 === null) !== (o.i1 === null)) ? VC_INV : '' };
 }
@@ -1764,7 +1764,7 @@ function vrCarry(S, today) {
   z.hint = R.pre ? (R.pay > 0 ? '지난 7월 예정신고의 납부세액이 ' + rpComma(R.pay) + '원입니다. 13번에 넣고, 이번에는 1년 전체 금액을 넣으세요.' : '') : P.key && P.half === Q.half && R.pay < 0 ? '지난 예정신고의 환급세액이 ' + rpComma(-R.pay) + '원입니다. 조기환급을 받지 않았으면 13번에 넣으세요.' : typeof R.mid === 'number' && vrFull(vrDate(N.end)) && P.half !== Q.half ? '지난 신고에서 계산한 예정고지 예상액은 ' + rpComma(R.mid) + '원입니다. 고지서의 금액을 확인해 13번에 넣으세요.' : '';
   return z;
 }
-// 가상 예시: 배포본 3.0.0의 예시와 같음
+// 가상 예시: 배포본 3.0.1의 예시와 같음
 function vrSample(today) {
   const z = vrBlank(today), c = (o) => { const r = {}; Object.keys(o).forEach((k) => { r[k] = rpComma(o[k]); }); return r; };
   const six = Array.from({ length: 12 }, (_, i) => (i < 6 ? 'O' : ''));
@@ -1915,7 +1915,7 @@ function vrPdfPut(S, P) {
 }
 // ===== 부가세 신고결과서 · 내려받기: 같은 표 모양(XSheet)으로 엑셀(값만)과 PDF를 함께 만듦 =====
 // 쓰는 부품: core/xlsx-writer(XSheet) · file-io(packState) · xlsx-reader(unzipMap), income-report/engine · draw, vat-report/engine
-// 결과서(거래처용)와 거래처관리카드(사무실에서만 씀)는 배포본 ver.3.0.0의 두 시트와 같은 칸 배치입니다. PDF는 따로 받고, 엑셀에는 둘 다와 이어받기 자료(_복원데이터)가 들어갑니다.
+// 결과서(거래처용)와 거래처관리카드(사무실에서만 씀)는 배포본 ver.3.0.1의 두 시트와 같은 칸 배치입니다. PDF는 따로 받고, 엑셀에는 둘 다와 이어받기 자료(_복원데이터)가 들어갑니다.
 const RP_DOC = { name: '부가세 신고결과서', ver: VR_VER, pub: 'https://yageun-jeno.github.io/vat-report-calc.html' }, VR_APP = 'yageun-vat-report';
 const VR_G = 'F2F2F2', VR_B = 'DDEBF7', VR_N = '#,##0;-#,##0;"-"', VR_PAY = '#,##0;"(환급) "#,##0;0';
 const vrV = (s) => { const v = rpNum(s); return v === null ? '' : v; };
@@ -1959,12 +1959,12 @@ function vrCardSheet(S, R, C, day) {
   p(5, 1, 5, 2, '거래처 메일주소', G); p(5, 3, 5, 8, I.mail); p(5, 9, 5, 10, '담당자 명', G); p(5, 11, 5, 12, I.mgr); p(5, 13, 5, 14, '담당자 전화번호', G); p(5, 15, 5, 15, I.mtel); [3, 4, 5].forEach((r) => sh.h(r, 30)); sh.h(6, 7);
   const yr = C.y ? ' (' + C.y + '년)' : '', mon = S.mon[C.y] || { m: [], memo: [] }; cap(7, '1. 입력사항' + yr); p = put([8, 9], [8, 12]); p(8, 1, 8, 2, '구분', GB); for (let i = 0; i < 12; i++) p(8, 3 + i, 8, 3 + i, i + 1 + '월', GB); p(8, 15, 8, 15, '비고', GB); p(9, 1, 10, 1, '통장', G); p(11, 1, 12, 1, '카드 등\n증빙', { ...G, wrap: 1, sz: 10 });
   VC_MON.forEach((x, i) => { p(9 + i, 2, 9 + i, 2, x[1], G); for (let j = 0; j < 12; j++) { const v = (mon.m[i] || [])[j] || ''; p(9 + i, 3 + j, 9 + i, 3 + j, v, v === 'X' ? { c: 'C00000', b: 1 } : {}); } p(9 + i, 15, 9 + i, 15, mon.memo[i], { wrap: 1, sz: 9 }); }); for (let r = 8; r <= 12; r++) sh.h(r, 27); sh.h(13, 8);
-  sh.box(14, 1, 14, 8, '2. 부가세 신고 현황' + yr, rpSt({ sz: 13, b: 1, bd: 0, h: 'left' })).box(14, 9, 14, 10, '과세유형', rpSt({ sz: 11, bd: 0, h: 'right' })).box(14, 11, 14, 12, C.type, rpSt({ sz: 11, bd: 0 })).box(14, 13, 14, 14, '전환일', rpSt({ sz: 11, bd: 0, h: 'right' })).box(14, 15, 14, 15, C.sw, rpSt({ sz: 11, bd: 0 })).h(14, 20.1); p = put([15, 16, 18, 21, 27, 31, 33, 35], [15, 17, 20, 26, 30, 32, 34, 35]); p(15, 1, 15, 2, '구분', GB); const at = { 1: 3, 2: 5, G: 7, 3: 9, 4: 11, M: 13, O: 15 }; VC_COLS.forEach(([c, n]) => p(15, at[c], 15, c === 'O' ? 15 : at[c] + 1, n, GB));
-  p(16, 1, 26, 1, '부\n가\n세', { ...G, wrap: 1 }); p(27, 1, 30, 1, '인\n건\n비', { ...G, wrap: 1 }); p(31, 1, 32, 1, '재고\n자산', { ...G, wrap: 1, sz: 10 });
+  sh.box(14, 1, 14, 8, '2. 부가세 신고 현황' + yr, rpSt({ sz: 13, b: 1, bd: 0, h: 'left' })).box(14, 9, 14, 10, '과세유형', rpSt({ sz: 11, bd: 0, h: 'right' })).box(14, 11, 14, 12, C.type, rpSt({ sz: 11, bd: 0 })).box(14, 13, 14, 14, '전환일', rpSt({ sz: 11, bd: 0, h: 'right' })).box(14, 15, 14, 15, C.sw, rpSt({ sz: 11, bd: 0 })).h(14, 20.1); p = put([15, 16, 18, 21, 27, 32, 34, 36], [15, 17, 20, 26, 31, 33, 35, 36]); p(15, 1, 15, 2, '구분', GB); const at = { 1: 3, 2: 5, G: 7, 3: 9, 4: 11, M: 13, O: 15 }; VC_COLS.forEach(([c, n]) => p(15, at[c], 15, c === 'O' ? 15 : at[c] + 1, n, GB));
+  p(16, 1, 26, 1, '부\n가\n세', { ...G, wrap: 1 }); p(27, 1, 31, 1, '인\n건\n비', { ...G, wrap: 1 }); p(32, 1, 33, 1, '재고\n자산', { ...G, wrap: 1, sz: 10 });
   VC_ROWS.forEach(([k, n, g], i) => { const r = 16 + i, net = k === 'net', b = net || ['s', 'b', 'pay'].indexOf(k) >= 0 ? 1 : 0, f = net ? { fill: 'E2EFDA', b: 1 } : {}; p(r, g ? 2 : 1, r, 2, n, { ...G, b, ...f, sz: g ? 11 : 10.5 }); VC_COLS.forEach(([c]) => { const v = C.V[c][k]; p(r, at[c], r, c === 'O' ? 15 : at[c] + 1, v, { h: 'right', nf: k === 'rate' ? '0.0%' : '#,##0;-#,##0;0', b, ...f, ...(net && v < 0 ? { c: 'C00000' } : {}) }); }); });
-  for (let r = 15; r <= 35; r++) sh.h(r, 24.95);
-  const nt = (r, t, h, c) => sh.box(r, 1, r, 15, t, rpSt({ sz: 10, bd: 0, h: 'left', wrap: 1, ...(c ? { c } : {}) })).h(r, h); nt(36, '※ 매출은 과세 · 영세 · 면세 매출의 합계, 매입은 신고서의 매입세액 합계 줄에 적힌 금액, 납부세액은 예정고지 · 예정신고 미환급세액을 빼기 전 금액입니다. 의제매입이 아닌 면세 매입은 매입에 없으니 그외 경비에 넣습니다. 부가율 = (매출 − 매입 + 고정자산) ÷ 매출. 추정 손익 = 매출 − 매입 + 고정자산 − 불공제 세액 + 의제매입 세액 + 경감.공제세액 + 재고매입세액 − 대손금(공제받은 세액 제외) − 인건비 − (기초재고 − 기말재고) − 임차료 − 그외 경비.' + (C.sw || C.type === '간이' ? ' 간이과세자 기간은 매출 · 매입이 공급대가이고, 추정 손익에서 불공제 · 의제매입 · 경감.공제 · 재고매입세액 대신 납부세액(재고납부세액 포함)을 뺍니다.' : ''), 60 + (C.sw || C.type === '간이' ? 14 : 0)); nt(37, C.inv, 14.1, 'C00000');
-  cap(38, '3. 신고 특이사항' + yr); let r = 39; const memo = S.memo[C.y] || {}, L = VC_MEMO.map(([k, n]) => { const l = String(memo[k] || '').split('\n').slice(0, VC_LINES); while (l.length < 7) l.push(''); return [n, l]; }), end = 38 + L.reduce((a, [, l]) => a + l.length, 0); p = put([39], [end]);
+  for (let r = 15; r <= 36; r++) sh.h(r, 24.95);
+  const nt = (r, t, h, c) => sh.box(r, 1, r, 15, t, rpSt({ sz: 10, bd: 0, h: 'left', wrap: 1, ...(c ? { c } : {}) })).h(r, h); nt(37, '※ 매출은 과세 · 영세 · 면세 매출의 합계, 매입은 신고서의 매입세액 합계 줄에 적힌 금액, 납부세액은 예정고지 · 예정신고 미환급세액을 빼기 전 금액입니다. 의제매입이 아닌 면세 매입은 매입에 없으니 그외 경비에 넣습니다. 부가율 = (매출 − 매입 + 고정자산) ÷ 매출. 추정 손익 = 매출 − 매입 + 고정자산 − 불공제 세액 + 의제매입 세액 + 경감.공제세액 + 재고매입세액 − 대손금(공제받은 세액 제외) − 인건비 − (기초재고 − 기말재고) − 임차료 − 그외 경비.' + (C.sw || C.type === '간이' ? ' 간이과세자 기간은 매출 · 매입이 공급대가이고, 추정 손익에서 불공제 · 의제매입 · 경감.공제 · 재고매입세액 대신 납부세액(재고납부세액 포함)을 뺍니다.' : ''), 60 + (C.sw || C.type === '간이' ? 14 : 0)); nt(38, C.inv, 14.1, 'C00000');
+  cap(39, '3. 신고 특이사항' + yr); let r = 40; const memo = S.memo[C.y] || {}, L = VC_MEMO.map(([k, n]) => { const l = String(memo[k] || '').split('\n').slice(0, VC_LINES); while (l.length < 6) l.push(''); return [n, l]; }), end = 39 + L.reduce((a, [, l]) => a + l.length, 0); p = put([40], [end]);
   L.forEach(([n, l]) => { p(r, 1, r + l.length - 1, 2, n, { ...G, sz: 10 }); l.forEach((t, i) => { const w = Array.from(t).reduce((a, q) => a + (q > '\u00ff' ? 2 : 1), 0), k = Math.max(1, Math.ceil(w / 125)); p(r + i, 3, r + i, 15, t, { h: 'left', sz: 9.5, wrap: 1 }); sh.h(r + i, 4 + 16.1 * k); }); r += l.length; });
   return sh;
 }
