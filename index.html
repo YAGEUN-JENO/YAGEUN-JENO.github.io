@@ -63,9 +63,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#F6F4EF;word-break:keep-all}
+body{margin:0;background:#FFFFFF;word-break:keep-all}
 a{color:#1B2230}a:hover{color:#9A5512}
-input::placeholder{color:#6B7280}
+input::placeholder{color:#5B6472}
 button{font-family:inherit}
 </style>
 
@@ -75,26 +75,26 @@ button{font-family:inherit}
 <div id="dc-root"></div>
 <template id="dc-tpl">
 
-<div style="min-height: 100vh; background: #F6F4EF; color: #1B2230; font-family: 'Noto Sans KR', system-ui, sans-serif">
+<div style="min-height: 100vh; background: #FFFFFF; color: #1B2230; font-family: 'Noto Sans KR', system-ui, sans-serif">
 
-<div style="background: #1B2230; color: #F6F4EF">
+<div style="background: #4A4F57; color: #FFFFFF">
   <div style="max-width: 1200px; margin: 0 auto; padding: 20px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
     <div style="display: flex; flex-direction: column; gap: 4px">
-    <a href="#list" onClick="{{goList}}" aria-label="야근의 서식저장소 · 서식 목록으로" style="display: flex; align-items: center; gap: 12px; color: #F6F4EF; text-decoration: none">
+    <a href="#list" onClick="{{goList}}" aria-label="야근의 서식저장소 · 서식 목록으로" style="display: flex; align-items: center; gap: 12px; color: #FFFFFF; text-decoration: none">
       <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="{{accent}}" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h11l5 5v19H8z"></path><path d="M19 4v5h5"></path><path d="M12 15h8M12 19h8M12 23h5"></path></svg>
       <span style="font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 20px">야근의 서식저장소</span>
-      <span style="flex: none; padding: 2px 8px; border-radius: 999px; border: 1px solid #E3A04A; color: #E3A04A; font-size: 11px; font-weight: 700; letter-spacing: 0.06em">BETA</span>
+      <span style="flex: none; padding: 2px 8px; border-radius: 999px; border: 1px solid #F2BE73; color: #F2BE73; font-size: 11px; font-weight: 700; letter-spacing: 0.06em">BETA</span>
     </a>
       <sc-if value="{{hasVisits}}" hint-placeholder-val="{{false}}">
-      <p id="visits" title="같은 브라우저는 한국 시간 기준 하루 한 번만 셉니다" style="margin: 0; padding-left: 44px; font-size: 12px; letter-spacing: 0.06em; color: #AEB6C2">TODAY <b style="font-weight: 700; color: #F6F4EF">{{visToday}}</b><span aria-hidden="true" style="margin: 0 8px; color: #5B6577">·</span>TOTAL <b style="font-weight: 700; color: #F6F4EF">{{visTotal}}</b><span style="margin-left: 8px; font-size: 11px; letter-spacing: 0.02em; color: #8A93A3">since {{visSince}}</span></p>
+      <p id="visits" title="같은 브라우저는 한국 시간 기준 하루 한 번만 셉니다" style="margin: 0; padding-left: 44px; font-size: 12px; letter-spacing: 0.06em; color: #E3E6EA">TODAY <b style="font-weight: 700; color: #FFFFFF">{{visToday}}</b><span aria-hidden="true" style="margin: 0 8px; color: #E3E6EA">·</span>TOTAL <b style="font-weight: 700; color: #FFFFFF">{{visTotal}}</b><span style="margin-left: 8px; font-size: 11px; letter-spacing: 0.02em; color: #E3E6EA">since {{visSince}}</span></p>
       </sc-if>
     </div>
     <nav style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px">
-      <a href="#list" style="color: #F6F4EF; text-decoration: none">전체 서식</a>
-      <a href="#situation" style="color: #F6F4EF; text-decoration: none">상황별 찾기</a>
-      <a href="versions.html" style="color: #F6F4EF; text-decoration: none">수정 이력</a>
-      <a href="#notice" style="color: #F6F4EF; text-decoration: none">이용 안내</a>
-      <a href="https://blog.naver.com/jeno7304" style="color: #F6F4EF; text-decoration: none">블로그 바로가기</a>
+      <a href="#list" style="color: #FFFFFF; text-decoration: none">전체 서식</a>
+      <a href="#situation" style="color: #FFFFFF; text-decoration: none">상황별 찾기</a>
+      <a href="versions.html" style="color: #FFFFFF; text-decoration: none">수정 이력</a>
+      <a href="#notice" style="color: #FFFFFF; text-decoration: none">이용 안내</a>
+      <a href="https://blog.naver.com/jeno7304" style="color: #FFFFFF; text-decoration: none">블로그 바로가기</a>
     </nav>
   </div>
 
@@ -103,27 +103,27 @@ button{font-family:inherit}
     <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
       <p style="margin: 0; font-size: 14px; font-weight: 500; letter-spacing: 0.04em; color: {{accent}}">세무실무자를 위한 세무 서식</p>
       <h1 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 48px; line-height: 1.3">필요한 서식을,<br>쓰는 방법까지 한 번에</h1>
-      <p style="margin: 0; max-width: 560px; font-size: 17px; line-height: 1.7; color: #D5D9E0">서식마다 준비자료, 입력 순서, 주의사항을 함께 정리했습니다. 지금 하려는 업무를 고르거나 서식 이름으로 찾아보세요.</p>
+      <p style="margin: 0; max-width: 560px; font-size: 17px; line-height: 1.7; color: #E3E6EA">서식마다 준비자료, 입력 순서, 주의사항을 함께 정리했습니다. 지금 하려는 업무를 고르거나 서식 이름으로 찾아보세요.</p>
       <div style="max-width: 560px; margin-top: 8px">
         <label for="q" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">서식 검색</label>
-        <input id="q" type="search" value="{{q}}" onChange="{{onQ}}" placeholder="예: 통합고용, 상시근로자" style="box-sizing: border-box; width: 100%; height: 56px; padding: 0 20px; border: 0; border-radius: 12px; background: #FFFFCC; color: #1B2230; font-size: 16px; font-family: inherit">
+        <input id="q" type="search" value="{{q}}" onChange="{{onQ}}" placeholder="예: 통합고용, 상시근로자" style="box-sizing: border-box; width: 100%; height: 56px; padding: 0 20px; border: 1px solid #5B6472; border-radius: 12px; background: #FFFFFF; color: #1B2230; font-size: 16px; font-family: inherit">
       </div>
-      <p style="margin: 0; font-size: 14px; color: #AEB6C2">등록 서식 {{total}}종 · 최근 업데이트 {{updated}}</p>
+      <p style="margin: 0; font-size: 14px; color: #E3E6EA">등록 서식 {{total}}종 · 최근 업데이트 {{updated}}</p>
     </div>
 
-    <div style="flex: 1 1 320px; box-sizing: border-box; background: #262F40; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 20px">
+    <div style="flex: 1 1 320px; box-sizing: border-box; color: #1B2230; background: #F4F5F7; border: 1px solid #CDD3DA; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 20px">
       <p style="margin: 0; font-weight: 700; font-size: 16px">처음 오셨나요?</p>
       <div style="display: flex; gap: 14px">
-        <span style="flex: none; width: 28px; height: 28px; border-radius: 50%; background: {{accent}}; color: #1B2230; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">1</span>
-        <div><p style="margin: 0; font-weight: 500; font-size: 15px">상황 또는 서식 고르기</p><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.6; color: #C3C9D3">지금 하려는 업무를 아래에서 선택하세요.</p></div>
+        <span style="flex: none; width: 28px; height: 28px; border-radius: 50%; background: #FFD84D; color: #1B2230; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">1</span>
+        <div><p style="margin: 0; font-weight: 500; font-size: 15px">상황 또는 서식 고르기</p><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.6; color: #4B5563">지금 하려는 업무를 아래에서 선택하세요.</p></div>
       </div>
       <div style="display: flex; gap: 14px">
-        <span style="flex: none; width: 28px; height: 28px; border-radius: 50%; background: {{accent}}; color: #1B2230; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">2</span>
-        <div><p style="margin: 0; font-weight: 500; font-size: 15px">사용법 먼저 확인</p><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.6; color: #C3C9D3">준비자료와 입력 순서를 보고 내 상황에 맞는지 판단하세요.</p></div>
+        <span style="flex: none; width: 28px; height: 28px; border-radius: 50%; background: #BFE6C8; color: #1B2230; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">2</span>
+        <div><p style="margin: 0; font-weight: 500; font-size: 15px">사용법 먼저 확인</p><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.6; color: #4B5563">준비자료와 입력 순서를 보고 내 상황에 맞는지 판단하세요.</p></div>
       </div>
       <div style="display: flex; gap: 14px">
-        <span style="flex: none; width: 28px; height: 28px; border-radius: 50%; background: {{accent}}; color: #1B2230; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">3</span>
-        <div><p style="margin: 0; font-weight: 500; font-size: 15px">사용하기</p><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.6; color: #C3C9D3">새 창에서 바로 입력하고 결과를 확인하세요.</p></div>
+        <span style="flex: none; width: 28px; height: 28px; border-radius: 50%; background: #B9D7F5; color: #1B2230; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">3</span>
+        <div><p style="margin: 0; font-weight: 500; font-size: 15px">사용하기</p><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.6; color: #4B5563">새 창에서 바로 입력하고 결과를 확인하세요.</p></div>
       </div>
     </div>
   </div>
@@ -136,7 +136,7 @@ button{font-family:inherit}
   <p style="margin: 6px 0 20px; font-size: 15px; color: #4B5563">상황을 고르면 관련 서식만 보여드립니다. 한 번 더 누르면 해제됩니다.</p>
   <div style="display: flex; flex-wrap: wrap; gap: 10px">
     <sc-for list="{{sits}}" as="s" hint-placeholder-count="6">
-      <button type="button" onClick="{{s.pick}}" aria-pressed="{{s.pressed}}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid {{s.border}}; background: {{s.bg}}; color: {{s.fg}}; font-size: 15px; font-weight: 500; cursor: pointer">{{s.label}}</button>
+      <button type="button" onClick="{{s.pick}}" aria-pressed="{{s.pressed}}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid {{s.border}}; background: {{s.bg}}; color: {{s.fg}}; font-size: 15px; font-weight: {{s.weight}}; cursor: pointer">{{s.label}}</button>
     </sc-for>
   </div>
 </div>
@@ -148,7 +148,7 @@ button{font-family:inherit}
       <p style="margin: 6px 0 0; font-size: 15px; color: #4B5563">{{countText}}</p>
       <p style="margin: 6px 0 0; font-size: 13px; color: #9A5512">베타 버전이라 서식을 계속 고치고 있습니다. 엑셀을 받아 두셨다면 <a href="versions.html" style="color: #9A5512; font-weight: 700">수정 이력과 오류 안내</a>에서 버전을 확인하세요.</p>
     </div>
-    <div style="display: flex; gap: 4px; padding: 4px; background: #FFFFFF; border: 1px solid #E3DED3; border-radius: 10px">
+    <div style="display: flex; gap: 4px; padding: 4px; background: #FFFFFF; border: 1px solid #CDD3DA; border-radius: 10px">
       <sc-for list="{{cats}}" as="c" hint-placeholder-count="3">
         <button type="button" onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="min-height: 44px; padding: 0 18px; border: 0; border-radius: 8px; background: {{c.bg}}; color: {{c.fg}}; font-size: 15px; font-weight: 500; cursor: pointer">{{c.label}}</button>
       </sc-for>
@@ -157,23 +157,23 @@ button{font-family:inherit}
 
   <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px">
     <sc-for list="{{items}}" as="it" hint-placeholder-count="8">
-      <div style="background: #FFFFFF; border: 1px solid #E3DED3; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+      <div style="background: #F4F5F7; border: 1px solid #CDD3DA; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
           <span style="font-size: 13px; font-weight: 500; padding: 4px 10px; border-radius: 6px; background: {{it.catBg}}; color: {{it.catFg}}">{{it.cat}}</span>
-          <span style="font-size: 13px; color: #6B7280">{{it.ver}}</span>
+          <span style="font-size: 13px; color: #5B6472">{{it.ver}}</span>
         </div>
         <h3 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 18px; line-height: 1.4">{{it.name}}</h3>
         <p style="margin: 0; flex-grow: 1; font-size: 14px; line-height: 1.6; color: #4B5563">{{it.desc}}</p>
         <div style="display: flex; gap: 8px; margin-top: 4px">
-          <button type="button" onClick="{{it.openGuide}}" style="flex: 1; min-height: 44px; border: 1px solid #C9C2B4; border-radius: 8px; background: #FFFFFF; color: #1B2230; font-size: 14px; font-weight: 500; cursor: pointer">사용법 보기</button>
-          <a href="{{it.href}}" target="_blank" rel="noopener" style="flex: 1; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 6px; border-radius: 8px; background: #1B2230; font-size: 14px; font-weight: 500; text-decoration: none; color: #F6F4EF">사용하기<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+          <button type="button" onClick="{{it.openGuide}}" style="flex: 1; min-height: 44px; border-radius: 8px; border: 1px solid #8CC79A; background: #E3F4E6; color: #1B5E2E; font-size: 14px; font-weight: 700; cursor: pointer">사용법 보기</button>
+          <a href="{{it.href}}" target="_blank" rel="noopener" style="flex: 1; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 6px; border-radius: 8px; box-sizing: border-box; border: 2px solid #1F5A9C; background: #DCEBFA; color: #1B2230; font-size: 14px; font-weight: 700; text-decoration: none">사용하기<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
         </div>
       </div>
     </sc-for>
   </div>
 
   <sc-if value="{{empty}}" hint-placeholder-val="{{false}}">
-    <div style="padding: 48px 24px; display: flex; flex-direction: column; align-items: center; gap: 16px; background: #FFFFFF; border: 1px dashed #C9C2B4; border-radius: 14px; font-size: 15px; color: #4B5563">
+    <div style="padding: 48px 24px; display: flex; flex-direction: column; align-items: center; gap: 16px; background: #FFFFFF; border: 1px dashed #AEB6C2; border-radius: 14px; font-size: 15px; color: #4B5563">
       <p style="margin: 0">조건에 맞는 서식이 없습니다.</p>
       <button type="button" onClick="{{reset}}" style="min-height: 44px; padding: 0 20px; border: 1px solid #1B2230; border-radius: 8px; background: #FFFFFF; color: #1B2230; font-size: 14px; font-weight: 500; cursor: pointer">필터 초기화</button>
     </div>
@@ -182,21 +182,21 @@ button{font-family:inherit}
 </sc-if>
 
 <sc-if value="{{isDetail}}" hint-placeholder-val="{{false}}">
-<div style="background: #1B2230; color: #F6F4EF">
+<div style="position: relative; margin-top: -2px; background: #4A4F57; color: #FFFFFF">
   <div style="max-width: 1200px; margin: 0 auto; padding: 8px 32px 56px; display: flex; flex-direction: column; gap: 16px">
-    <button type="button" onClick="{{goHome}}" style="align-self: flex-start; min-height: 44px; padding: 0 16px 0 10px; display: flex; align-items: center; gap: 6px; border: 1px solid #4A5568; border-radius: 8px; background: transparent; color: #F6F4EF; font-size: 14px; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>서식 목록으로</button>
+    <button type="button" onClick="{{goHome}}" style="align-self: flex-start; min-height: 44px; padding: 0 16px 0 10px; display: flex; align-items: center; gap: 6px; border: 1px solid #AEB6C2; border-radius: 8px; background: transparent; color: #FFFFFF; font-size: 14px; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>서식 목록으로</button>
     <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px">
       <span style="font-size: 13px; font-weight: 500; padding: 4px 10px; border-radius: 6px; background: {{cur.catBg}}; color: {{cur.catFg}}">{{cur.cat}}</span>
-      <span style="font-size: 13px; color: #AEB6C2">{{cur.ver}}</span>
+      <span style="font-size: 13px; color: #E3E6EA">{{cur.ver}}</span>
     </div>
     <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
       <div style="flex: 999 1 520px; min-width: 0">
         <h1 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 40px; line-height: 1.3">{{cur.name}}</h1>
-        <p style="margin: 12px 0 0; font-size: 17px; line-height: 1.7; color: #D5D9E0">{{cur.desc}}</p>
+        <p style="margin: 12px 0 0; font-size: 17px; line-height: 1.7; color: #E3E6EA">{{cur.desc}}</p>
       </div>
-      <div style="flex: none; display: flex; flex-wrap: wrap; gap: 10px">
-        <sc-if value="{{hasPost}}" hint-placeholder-val="{{true}}"><a class="fbhead" href="{{postHref}}" target="_blank" rel="noopener" style="flex: none; min-height: 52px; padding: 0 22px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; border: 1px solid #E3A04A; border-radius: 10px; color: #F6F4EF; font-size: 16px; font-weight: 700; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"></path><path d="M5 4h13l-3 4 3 4H5"></path></svg>댓글 달기</a></sc-if><sc-if value="{{noPost}}" hint-placeholder-val="{{false}}"><a class="fbhead" href="{{askHref}}" target="_blank" rel="noopener" style="flex: none; min-height: 52px; padding: 0 22px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; border: 1px solid #E3A04A; border-radius: 10px; color: #F6F4EF; font-size: 16px; font-weight: 700; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"></path><path d="M5 4h13l-3 4 3 4H5"></path></svg>오류 제보</a></sc-if>
-        <a href="{{cur.href}}" target="_blank" rel="noopener" style="flex: none; min-height: 52px; padding: 0 28px; display: flex; align-items: center; gap: 8px; border-radius: 10px; background: {{accent}}; color: #1B2230; font-size: 16px; font-weight: 700; text-decoration: none">사용하기<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+      <div style="flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+        <sc-if value="{{hasPost}}" hint-placeholder-val="{{true}}"><a class="fbhead" href="{{postHref}}" target="_blank" rel="noopener" style="flex: none; min-height: 44px; padding: 0 16px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; border-radius: 10px; border: 2px solid #03C75A; background: #FFFFFF; color: #1B2230; font-size: 14px; font-weight: 700; text-decoration: none"><svg class="nblog" width="31" height="22" viewBox="0 0 62 44" fill="none" style="flex: none" aria-hidden="true"><path fill="#03C75A" d="M9 1h44a8 8 0 0 1 8 8v19a8 8 0 0 1-8 8H37l-6 7-6-7H9a8 8 0 0 1-8-8V9a8 8 0 0 1 8-8z"></path><g stroke="#FFFFFF" stroke-width="4.4" stroke-linecap="round"><path d="M10 8v16"></path><circle cx="14.6" cy="20" r="4.6"></circle><path d="M25.5 8v16.6"></path><circle cx="35.2" cy="20" r="4.6"></circle><circle cx="48.4" cy="20" r="4.6"></circle><path d="M53 15.4v10.4c0 3-2 4.4-4.6 4.4-1.700 0-3-.5-3.900-1.400"></path></g></svg>댓글 달기</a></sc-if><sc-if value="{{noPost}}" hint-placeholder-val="{{false}}"><a class="fbhead" href="{{askHref}}" target="_blank" rel="noopener" style="flex: none; min-height: 44px; padding: 0 16px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; border-radius: 10px; border: 1px solid #8A93A3; background: #FFFFFF; color: #1B2230; font-size: 14px; font-weight: 700; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"></path><path d="M5 4h13l-3 4 3 4H5"></path></svg>오류 제보</a></sc-if>
+        <a href="{{cur.href}}" target="_blank" rel="noopener" style="flex: none; min-height: 52px; padding: 0 28px; display: flex; align-items: center; gap: 8px; border-radius: 10px; box-sizing: border-box; border: 2px solid #1F5A9C; background: #DCEBFA; color: #1B2230; font-size: 16px; font-weight: 700; text-decoration: none">사용하기<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
       </div>
     </div>
   </div>
@@ -206,9 +206,9 @@ button{font-family:inherit}
   <p style="margin: 6px 0 20px; font-size: 15px; color: #4B5563">사용하기 전에 준비자료와 입력 순서를 확인하세요. 사용하기를 누르면 새 창에서 열립니다.</p>
   <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px">
     <sc-for list="{{guide}}" as="g" hint-placeholder-count="6">
-      <div style="background: #FFFFFF; border: 1px solid #E3DED3; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+      <div style="background: #F4F5F7; border: 1px solid #CDD3DA; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
         <div style="display: flex; align-items: center; gap: 10px">
-          <span style="flex: none; width: 28px; height: 28px; border-radius: 50%; background: #1B2230; color: #F6F4EF; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{g.no}}</span>
+          <span style="flex: none; width: 28px; height: 28px; border-radius: 50%; background: #4A4F57; color: #F6F4EF; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{g.no}}</span>
           <h3 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 17px">{{g.title}}</h3>
         </div>
         <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #4B5563">{{g.body}}</p>
@@ -216,20 +216,20 @@ button{font-family:inherit}
     </sc-for>
   </div>
   <sc-if value="{{hasManual}}" hint-placeholder-val="{{true}}">
-  <a href="{{manualHref}}" style="margin-top: 16px; min-height: 48px; padding: 0 22px; display: inline-flex; align-items: center; border: 1px solid #1B2230; border-radius: 10px; background: #FFFFFF; color: #1B2230; font-size: 15px; font-weight: 700; text-decoration: none">화면별 사용방법 자세히 보기 →</a>
+  <a href="{{manualHref}}" style="margin-top: 16px; min-height: 48px; padding: 0 22px; display: inline-flex; align-items: center; border-radius: 10px; border: 1px solid #8CC79A; background: #E3F4E6; color: #1B5E2E; font-size: 15px; font-weight: 700; text-decoration: none">화면별 사용방법 자세히 보기 →</a>
   </sc-if>
-  <p style="margin: 16px 0 0; font-size: 15px; color: #4B5563">엑셀을 받아 두셨나요? <a href="{{versionHref}}" style="font-weight: 700">내 엑셀 버전 확인하기 →</a><span aria-hidden="true" style="margin: 0 10px; color: #C9C2B4">|</span><a href="{{askHref}}" style="font-weight: 700">오류 제보하기 →</a></p>
+  <p style="margin: 16px 0 0; font-size: 15px; color: #4B5563">엑셀을 받아 두셨나요? <a href="{{versionHref}}" style="font-weight: 700">내 엑셀 버전 확인하기 →</a><span aria-hidden="true" style="margin: 0 10px; color: #AEB6C2">|</span><a href="{{askHref}}" style="font-weight: 700">오류 제보하기 →</a></p>
   <div id="comments" style="margin-top: 24px">
   <sc-if value="{{hasPost}}" hint-placeholder-val="{{true}}">
-<div class="fb noprint" style="padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; background: #FFFFFF; border: 1px solid #E3DED3; border-radius: 14px">
+<div class="fb noprint" style="padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; background: #F4F5F7; border: 1px solid #CDD3DA; border-radius: 14px">
   <div style="flex: 1 1 300px; min-width: 0"><p style="margin: 0; font-size: 16px; font-weight: 700; color: #1B2230">써 보니 어떠셨나요?</p><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.7; color: #4B5563">블로그 글의 댓글로 이어집니다. 누구나 볼 수 있으니 <b>개인정보와 거래처 자료는 적지 마세요.</b> 자료를 보여 줘야 하는 오류는 <a href="{{askHref}}" target="_blank" rel="noopener">오류 제보</a>로 알려 주세요.</p></div>
-  <a href="{{postHref}}" target="_blank" rel="noopener" style="flex: none; min-height: 48px; padding: 0 22px; display: inline-flex; align-items: center; gap: 8px; border-radius: 10px; background: #E3A04A; color: #1B2230; font-size: 15px; font-weight: 700; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"></path><path d="M5 4h13l-3 4 3 4H5"></path></svg>댓글 달기</a>
+  <a href="{{postHref}}" target="_blank" rel="noopener" style="flex: none; box-sizing: border-box; min-height: 44px; padding: 0 18px; display: inline-flex; align-items: center; gap: 8px; border-radius: 10px; border: 2px solid #03C75A; background: #FFFFFF; color: #1B2230; font-size: 15px; font-weight: 700; text-decoration: none"><svg class="nblog" width="31" height="22" viewBox="0 0 62 44" fill="none" style="flex: none" aria-hidden="true"><path fill="#03C75A" d="M9 1h44a8 8 0 0 1 8 8v19a8 8 0 0 1-8 8H37l-6 7-6-7H9a8 8 0 0 1-8-8V9a8 8 0 0 1 8-8z"></path><g stroke="#FFFFFF" stroke-width="4.4" stroke-linecap="round"><path d="M10 8v16"></path><circle cx="14.6" cy="20" r="4.6"></circle><path d="M25.5 8v16.6"></path><circle cx="35.2" cy="20" r="4.6"></circle><circle cx="48.4" cy="20" r="4.6"></circle><path d="M53 15.4v10.4c0 3-2 4.4-4.6 4.4-1.700 0-3-.5-3.900-1.400"></path></g></svg>댓글 달기</a>
 </div>
   </sc-if>
   <sc-if value="{{noPost}}" hint-placeholder-val="{{false}}">
-<div class="fb noprint" style="padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; background: #FFFFFF; border: 1px solid #E3DED3; border-radius: 14px">
+<div class="fb noprint" style="padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; background: #F4F5F7; border: 1px solid #CDD3DA; border-radius: 14px">
   <div style="flex: 1 1 300px; min-width: 0"><p style="margin: 0; font-size: 16px; font-weight: 700; color: #1B2230">써 보니 어떠셨나요?</p><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.7; color: #4B5563">계산이 이상하거나 틀린 곳을 찾으셨다면 알려 주세요. <b>개인정보와 거래처 자료는 적지 마세요.</b></p></div>
-  <a href="{{askHref}}" target="_blank" rel="noopener" style="flex: none; min-height: 48px; padding: 0 22px; display: inline-flex; align-items: center; gap: 8px; border-radius: 10px; background: #E3A04A; color: #1B2230; font-size: 15px; font-weight: 700; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"></path><path d="M5 4h13l-3 4 3 4H5"></path></svg>오류 제보</a>
+  <a href="{{askHref}}" target="_blank" rel="noopener" style="flex: none; box-sizing: border-box; min-height: 44px; padding: 0 18px; display: inline-flex; align-items: center; gap: 8px; border-radius: 10px; border: 1px solid #8A93A3; background: #FFFFFF; color: #1B2230; font-size: 15px; font-weight: 700; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"></path><path d="M5 4h13l-3 4 3 4H5"></path></svg>오류 제보</a>
 </div>
   </sc-if>
   </div>
@@ -237,7 +237,7 @@ button{font-family:inherit}
 </sc-if>
 
 <div id="notice" style="max-width: 1200px; margin: 0 auto; padding: 56px 32px">
-  <div style="background: #EFEAE0; border-radius: 16px; padding: 28px 32px; display: flex; flex-wrap: wrap; gap: 32px">
+  <div style="background: #F4F5F7; border-radius: 16px; padding: 28px 32px; display: flex; flex-wrap: wrap; gap: 32px">
     <div style="flex: 1 1 300px">
       <h2 style="margin: 0 0 8px; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 17px">참고용 서식입니다</h2>
       <p style="margin: 0; font-size: 14px; line-height: 1.7; color: #3F4654">모든 서식은 업무 검토를 돕는 참고 자료입니다. 최종 판단과 신고는 담당자 또는 세무대리인이 확인해 주세요.</p>
@@ -257,7 +257,7 @@ button{font-family:inherit}
   </div>
 </div>
 
-<div style="border-top: 1px solid #E3DED3">
+<div style="border-top: 1px solid #CDD3DA">
   <div style="max-width: 1200px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #4B5563">
     <span>야근의 서식저장소</span>
     <span style="display: flex; flex-wrap: wrap; gap: 6px 18px"><a href="https://blog.naver.com/jeno7304">blog.naver.com/jeno7304</a><a href="mailto:jeno7304@naver.com">메일 jeno7304@naver.com</a><a href="https://open.kakao.com/o/sSGli6jg" target="_blank" rel="noopener">오픈카톡 문의</a></span>
@@ -407,7 +407,7 @@ class Component extends DCLogic {
     setTimeout(() => { try { const h = (window.location.hash || '').slice(1); const el = h && document.getElementById(h); if (el) el.scrollIntoView(); } catch (e) {} }, 300);
   }
   renderVals() {
-    const accent = this.props.accent ?? '#E3A04A';
+    const accent = this.props.accent ?? '#F2BE73';
     // 베타 공개 서식: 여기에 id를 추가하면 목록·상황별 찾기에 나타납니다.
     const BETA = ['employment-credit', 'bookkeeping', 'tax-estimate', 'trip-fx', 'car-mileage', 'cost-rate', 'startup-exemption', 'construction-split', 'filing-list', 'interest-rate', 'income-tax-report', 'corp-tax-report', 'vat-report'];
     const all = [
@@ -566,21 +566,20 @@ class Component extends DCLogic {
     const verOf = (d) => (d.ver ? d.ver + (d.asOf ? ' · ' + d.asOf + ' 기준' : '') : '준비 중');
     // 분류 색: 세무는 원래 색, 회계는 파랑, 인사 · 노무는 빨강(카드는 밝은 바탕, 상세 화면 머리는 어두운 바탕)
     const CAT_CARD = { '세무': ['#F1ECE2', '#5B4A2E'], '회계': ['#E3EDF9', '#1F4E8C'], '인사·노무': ['#FBE4E4', '#9A1B1B'] };
-    const CAT_HEAD = { '세무': ['#262F40', '#E5E7EB'], '회계': ['#1E3A5F', '#D6E6FA'], '인사·노무': ['#5A1F24', '#FBDADA'] };
     const catOf = (map, c) => map[c] || map['세무'];
     const items = filtered.map((d) => ({ ...d, ver: verOf(d), href: hrefOf(d.id), openGuide: () => open(d.id), catBg: catOf(CAT_CARD, d.cat)[0], catFg: catOf(CAT_CARD, d.cat)[1] }));
     const found = data.find((d) => d.id === this.state.view);
-    const cur = found ? { ...found, ver: verOf(found), href: hrefOf(found.id), catBg: catOf(CAT_HEAD, found.cat)[0], catFg: catOf(CAT_HEAD, found.cat)[1] } : { name: '', cat: '', ver: '', desc: '', href: '#', catBg: CAT_HEAD['세무'][0], catFg: CAT_HEAD['세무'][1] };
+    const cur = found ? { ...found, ver: verOf(found), href: hrefOf(found.id), catBg: catOf(CAT_CARD, found.cat)[0], catFg: catOf(CAT_CARD, found.cat)[1] } : { name: '', cat: '', ver: '', desc: '', href: '#', catBg: CAT_CARD['세무'][0], catFg: CAT_CARD['세무'][1] };
     const guide = (found && found.guide ? found.guide : [['사용법', '이 서식의 사용법은 준비 중입니다.']]).map(([title, body], k) => ({ no: String(k + 1), title, body }))
       .concat(found && found.id === 'employment-credit' ? [{ no: '7', title: '저장 · 제출', body: '저장은 전체(저장용)로, 제출은 현재 화면(제출용)으로 받으세요. 전체(저장용) 엑셀은 다시 올리면 이어서 작업할 수 있고 엑셀에서 고친 노란 칸도 반영됩니다. 현재 화면(제출용)은 지금 보는 화면만 담기며 다시 올려 불러올 수 없습니다.' }] : []);
     const updated = data.map((d) => d.asOf || '').sort().pop() || '';
     const cats = ['전체', '세무', '회계', '인사·노무'].filter((c) => c === '전체' || data.some((d) => d.cat === c)).map((c) => {
       const on = c === cat;
-      return { label: c, pick: () => this.setState({ cat: c }), pressed: on ? 'true' : 'false', bg: on ? '#1B2230' : '#FFFFFF', fg: on ? '#F6F4EF' : '#1B2230' };
+      return { label: c, pick: () => this.setState({ cat: c }), pressed: on ? 'true' : 'false', bg: on ? '#FFD84D' : '#FFFFFF', fg: '#1B2230' };
     });
     const sits = ['일상업무', '신고기간', '신고완료', '가결산기간', '출장비 정산', '퇴사자 발생', '법인전환·급여설계', '공제감면 검토', '근태·인력관리'].filter((s) => data.some((d) => d.sits.indexOf(s) >= 0)).map((s) => {
       const on = s === sit;
-      return { label: s, pick: () => this.setState({ sit: on ? '' : s }), pressed: on ? 'true' : 'false', bg: on ? '#1B2230' : '#FFFFFF', fg: on ? '#F6F4EF' : '#1B2230', border: on ? '#1B2230' : '#C9C2B4' };
+      return { label: s, pick: () => this.setState({ sit: on ? '' : s }), pressed: on ? 'true' : 'false', bg: on ? '#FFD84D' : '#FFF6D1', fg: '#1B2230', border: on ? '#8A6500' : '#E0C872', weight: on ? '700' : '500' };
     });
     const filteredNow = cat !== '전체' || sit || qq;
     const vis = this.state.visits;
@@ -619,6 +618,6 @@ class Component extends DCLogic {
 }
 
 </script>
-<script>DCStart(Component, {"accent": "#E3A04A"});</script>
+<script>DCStart(Component, {"accent": "#F2BE73"});</script>
 </body>
 </html>

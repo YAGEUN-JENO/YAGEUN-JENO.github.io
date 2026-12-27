@@ -63,16 +63,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#F6F4EF;word-break:keep-all}
+body{margin:0;background:#FFFFFF;word-break:keep-all}
 a{color:#1B2230}a:hover{color:#9A5512}
 button,select,input,textarea{font-family:inherit}
-.card{min-width:0;background:#FFFFFF;border:1px solid #E3DED3;border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.card{min-width:0;background:#FFFFFF;border:1px solid #CDD3DA;border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
 .card h2{margin:0;font-family:'IBM Plex Sans KR',sans-serif;font-size:19px}
 .card h3{margin:4px 0 0;font-family:'IBM Plex Sans KR',sans-serif;font-size:16px}
 .card p{margin:0;font-size:14px;line-height:1.7;color:#3F4654}
 .card ul{margin:0;padding-left:20px;font-size:14px;line-height:1.8;color:#3F4654}
 .btn{min-height:40px;padding:0 14px;border:1px solid #C9C2B4;border-radius:8px;background:#FFFFFF;color:#1B2230;font-size:14px;cursor:pointer}
-.btn.dk{border-color:#1B2230;background:#1B2230;color:#FFFFFF;font-weight:700}
+.btn.dk{border-color:#4A4F57;background:#4A4F57;color:#FFFFFF;font-weight:700}
 .xs{display:grid;grid-template-columns:repeat(3,minmax(110px,0.8fr) minmax(130px,1fr));border-top:1px solid #1B2230;border-left:1px solid #1B2230}
 .xs>*{box-sizing:border-box;min-width:0;min-height:54px;display:flex;align-items:center;justify-content:center;padding:6px 8px;border-right:1px solid #1B2230;border-bottom:1px solid #1B2230;font-size:14px;text-align:center;color:#1B2230}
 .xs .lb{background:#F2F2F2;font-weight:700;line-height:1.35}
@@ -81,7 +81,7 @@ button,select,input,textarea{font-family:inherit}
 .xs .in input,.xs .in select{box-sizing:border-box;width:100%;height:52px;padding:0 10px;border:0;background:transparent;color:#1B2230;font-size:15px;text-align:center;text-align-last:center}
 .xs .in input:focus,.xs .in select:focus{outline:2px solid #9A5512;outline-offset:-2px}
 .xs .out{background:#FFFFFF;font-weight:700;font-variant-numeric:tabular-nums}
-.xs .res{background:#1B2230;color:#F6F4EF;font-family:'IBM Plex Sans KR',sans-serif;font-size:18px;font-weight:700}
+.xs .res{background:#4A4F57;color:#F6F4EF;font-family:'IBM Plex Sans KR',sans-serif;font-size:18px;font-weight:700}
 .xs .sub{font-size:12px;font-weight:400;color:#4B5563}
 @media (max-width:760px){.xs{grid-template-columns:minmax(104px,0.8fr) 1fr}.xs .s3,.xs .s5{grid-column:auto}}
 .note{margin:0;padding:10px 14px;border-radius:8px;background:#FBEBD3;color:#5B3A0C;font-size:14px;line-height:1.7}
@@ -104,10 +104,10 @@ button,select,input,textarea{font-family:inherit}
 .tw{overflow-x:auto}
 .t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;color:#1B2230}
 .t th,.t td{padding:9px 10px;border-bottom:1px solid #E3DED3;text-align:left;vertical-align:top;line-height:1.55}
-.t thead th{font-size:13px;font-weight:500;color:#F6F4EF;background:#1B2230}
+.t thead th{font-size:13px;font-weight:500;color:#F6F4EF;background:#4A4F57}
 .t tbody th{font-weight:700;white-space:nowrap;background:#FAF8F3}
 .gr{display:grid;align-items:center;column-gap:10px;padding:8px 10px;border-bottom:1px solid #E3DED3;font-size:14px;line-height:1.5}
-.gr.hd{background:#1B2230;color:#F6F4EF;font-size:13px;font-weight:500;border-radius:8px 8px 0 0;border-bottom:0}
+.gr.hd{background:#4A4F57;color:#F6F4EF;font-size:13px;font-weight:500;border-radius:8px 8px 0 0;border-bottom:0}
 .g-find{grid-template-columns:76px minmax(240px,1fr) 64px 64px 80px;min-width:620px}
 .g-ind{grid-template-columns:48px minmax(160px,0.8fr) minmax(240px,1.6fr);min-width:560px}
 .g-path{grid-template-columns:72px 80px minmax(0,1fr)}
@@ -122,21 +122,21 @@ button,select,input,textarea{font-family:inherit}
 <div id="dc-root"></div>
 <template id="dc-tpl">
 
-<div style="min-height: 100vh; background: #F6F4EF; color: #1B2230; font-family: 'Noto Sans KR', system-ui, sans-serif">
+<div style="min-height: 100vh; background: #FFFFFF; color: #1B2230; font-family: 'Noto Sans KR', system-ui, sans-serif">
 
-<div style="background: #1B2230; color: #F6F4EF">
+<div style="background: #4A4F57; color: #FFFFFF">
   <div style="max-width: 1180px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
-    <a href="index.html#list" aria-label="야근의 서식저장소 · 서식 목록으로" style="display: flex; align-items: center; gap: 12px; color: #F6F4EF; text-decoration: none">
-      <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="#E3A04A" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h11l5 5v19H8z"></path><path d="M19 4v5h5"></path><path d="M12 15h8M12 19h8M12 23h5"></path></svg>
+    <a href="index.html#list" aria-label="야근의 서식저장소 · 서식 목록으로" style="display: flex; align-items: center; gap: 12px; color: #FFFFFF; text-decoration: none">
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="#F2BE73" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h11l5 5v19H8z"></path><path d="M19 4v5h5"></path><path d="M12 15h8M12 19h8M12 23h5"></path></svg>
       <span style="font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 17px">야근의 서식저장소</span>
-      <span style="flex: none; padding: 2px 8px; border-radius: 999px; border: 1px solid #E3A04A; color: #E3A04A; font-size: 11px; font-weight: 700; letter-spacing: 0.06em">BETA</span>
+      <span style="flex: none; padding: 2px 8px; border-radius: 999px; border: 1px solid #F2BE73; color: #F2BE73; font-size: 11px; font-weight: 700; letter-spacing: 0.06em">BETA</span>
     </a>
-    <span style="display: flex; flex-wrap: wrap; gap: 18px"><a href="startup-exemption-manual.html" style="color: #F6F4EF; font-size: 14px; text-decoration: none">사용방법</a><a href="startup-exemption.html" style="color: #F6F4EF; font-size: 14px; text-decoration: none">창업중소기업감면 안내로</a></span>
+    <span style="display: flex; flex-wrap: wrap; gap: 18px"><a href="startup-exemption-manual.html" style="color: #FFFFFF; font-size: 14px; text-decoration: none">사용방법</a><a href="startup-exemption.html" style="color: #FFFFFF; font-size: 14px; text-decoration: none">창업중소기업감면 안내로</a></span>
   </div>
   <div style="max-width: 1180px; margin: 0 auto; padding: 16px 32px 32px; display: flex; flex-direction: column; gap: 8px">
-    <span style="font-size: 13px; color: #AEB6C2">조세특례제한법 제6조 · 같은 법 시행령 제5조</span>
+    <span style="font-size: 13px; color: #E3E6EA">조세특례제한법 제6조 · 같은 법 시행령 제5조</span>
     <h1 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 34px; line-height: 1.3">창업중소기업감면 체크리스트</h1>
-    <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #D5D9E0">기본정보만으로 먼저 판정하고, 확인 질문에 답하면 창업 요건 · 청년 · 지역 · 생계형까지 반영해 감면 가능 여부와 감면율(참고)을 보여 줍니다.</p>
+    <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #E3E6EA">기본정보만으로 먼저 판정하고, 확인 질문에 답하면 창업 요건 · 청년 · 지역 · 생계형까지 반영해 감면 가능 여부와 감면율(참고)을 보여 줍니다.</p>
   </div>
 </div>
 
@@ -215,7 +215,7 @@ button,select,input,textarea{font-family:inherit}
         <div class="gr g-find hd" role="row"><span role="columnheader">코드</span><span role="columnheader">업종 · 표준산업분류</span><span role="columnheader">창중감</span><span role="columnheader">중특감</span><span role="columnheader"></span></div>
         <sc-for list="{{found}}" as="f" hint-placeholder-count="3">
         <div class="gr g-find" role="row" style="background: #FFFFFF"><span role="cell" class="k">{{f.code}}</span><span role="cell"><b>{{f.name}}</b><br><span style="font-size: 12px; color: #6B7280">{{f.ksic}}</span></span><span role="cell"><span class="ox">{{f.st}}</span></span><span role="cell"><span class="ox">{{f.sme}}</span></span>
-          <span role="cell"><button type="button" onClick="{{f.pick}}" aria-label="{{f.code}} {{f.name}} 고르기" style="min-height: 34px; padding: 0 10px; border: 0; border-radius: 6px; background: #1B2230; color: #FFFFFF; font-size: 13px; font-weight: 700; cursor: pointer">고르기</button></span></div>
+          <span role="cell"><button type="button" onClick="{{f.pick}}" aria-label="{{f.code}} {{f.name}} 고르기" style="min-height: 34px; padding: 0 10px; border: 0; border-radius: 6px; background: #4A4F57; color: #FFFFFF; font-size: 13px; font-weight: 700; cursor: pointer">고르기</button></span></div>
         </sc-for>
       </div>
     </div>
@@ -345,13 +345,13 @@ button,select,input,textarea{font-family:inherit}
 </div>
 
 <div class="noprint" style="max-width: 1180px; margin: 0 auto; padding: 0 32px 32px">
-<div class="fb noprint" style="padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; background: #FFFFFF; border: 1px solid #E3DED3; border-radius: 14px">
+<div class="fb noprint" style="padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; background: #F4F5F7; border: 1px solid #CDD3DA; border-radius: 14px">
   <div style="flex: 1 1 300px; min-width: 0"><p style="margin: 0; font-size: 16px; font-weight: 700; color: #1B2230">써 보니 어떠셨나요?</p><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.7; color: #4B5563">블로그 글의 댓글로 이어집니다. 누구나 볼 수 있으니 <b>개인정보와 거래처 자료는 적지 마세요.</b> 자료를 보여 줘야 하는 오류는 <a href="versions.html#ask-startup-exemption" target="_blank" rel="noopener">오류 제보</a>로 알려 주세요.</p></div>
-  <a href="https://blog.naver.com/jeno7304/223665197711" target="_blank" rel="noopener" style="flex: none; min-height: 48px; padding: 0 22px; display: inline-flex; align-items: center; gap: 8px; border-radius: 10px; background: #E3A04A; color: #1B2230; font-size: 15px; font-weight: 700; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"></path><path d="M5 4h13l-3 4 3 4H5"></path></svg>댓글 달기</a>
+  <a href="https://blog.naver.com/jeno7304/223665197711" target="_blank" rel="noopener" style="flex: none; box-sizing: border-box; min-height: 44px; padding: 0 18px; display: inline-flex; align-items: center; gap: 8px; border-radius: 10px; border: 2px solid #03C75A; background: #FFFFFF; color: #1B2230; font-size: 15px; font-weight: 700; text-decoration: none"><svg class="nblog" width="31" height="22" viewBox="0 0 62 44" fill="none" style="flex: none" aria-hidden="true"><path fill="#03C75A" d="M9 1h44a8 8 0 0 1 8 8v19a8 8 0 0 1-8 8H37l-6 7-6-7H9a8 8 0 0 1-8-8V9a8 8 0 0 1 8-8z"></path><g stroke="#FFFFFF" stroke-width="4.4" stroke-linecap="round"><path d="M10 8v16"></path><circle cx="14.6" cy="20" r="4.6"></circle><path d="M25.5 8v16.6"></path><circle cx="35.2" cy="20" r="4.6"></circle><circle cx="48.4" cy="20" r="4.6"></circle><path d="M53 15.4v10.4c0 3-2 4.4-4.6 4.4-1.700 0-3-.5-3.900-1.400"></path></g></svg>댓글 달기</a>
 </div>
 </div>
 
-<div style="border-top: 1px solid #E3DED3">
+<div style="border-top: 1px solid #CDD3DA">
   <div style="max-width: 1180px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #4B5563">
     <span>야근의 서식저장소 · 창업중소기업감면 체크리스트 (배포본 {{ver}} 기반 · 법령 {{asOf}} 기준)</span>
     <span style="display: flex; flex-wrap: wrap; gap: 6px 18px"><a href="https://blog.naver.com/jeno7304">blog.naver.com/jeno7304</a><a href="mailto:jeno7304@naver.com">메일 jeno7304@naver.com</a><a href="https://open.kakao.com/o/sSGli6jg" target="_blank" rel="noopener">오픈카톡 문의</a></span>
@@ -560,7 +560,7 @@ function dgBox(title, html, buttons) {
     + '<h2 id="' + id + '" style="margin:0;font-size:17px;font-weight:700">' + dgEsc(title) + '</h2></div>'
     + '<div style="font-size:14px;line-height:1.65">' + html + '</div>'
     + '<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px">' + buttons.map((b, i) => '<button type="button" data-i="' + i + '" style="min-width:88px;height:38px;padding:0 14px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;'
-      + (b.main ? 'border:1px solid #1B2230;background:#1B2230;color:#F6F4EF' : 'border:1px solid #C9C2B4;background:#FFFFFF;color:#1B2230') + '">' + dgEsc(b.label) + '</button>').join('') + '</div></div>';
+      + (b.main ? 'border:1px solid #4A4F57;background:#4A4F57;color:#F6F4EF' : 'border:1px solid #C9C2B4;background:#FFFFFF;color:#1B2230') + '">' + dgEsc(b.label) + '</button>').join('') + '</div></div>';
   const btns = Array.prototype.slice.call(back.querySelectorAll('button'));
   const box = { el: back, close() { if (DG_OPEN !== box) return; DG_OPEN = null; doc.removeEventListener('keydown', key, true); back.remove(); } };
   const pick = (i) => { box.close(); buttons[i].run && buttons[i].run(); };
@@ -2926,7 +2926,7 @@ class Component extends DCLogic {
         no: d.no, key: d.key, text, cls: st ? 'off' : '', txCls: st ? 'st' : '',
         isOX: !st && (d.kind === 'ox' || d.kind === 'oxText'), isYear: !st && d.kind === 'year', isAssets: !st && d.kind === 'assets', isAddr: !st && d.kind === 'addr', isText: !st && d.kind === 'oxText',
         oP: ans === 'O' ? 'true' : 'false', xP: ans === 'X' ? 'true' : 'false',
-        oBg: ans === 'O' ? '#1B2230' : 'transparent', oFg: ans === 'O' ? '#FFFFFF' : '#1B2230', xBg: ans === 'X' ? '#1B2230' : 'transparent', xFg: ans === 'X' ? '#FFFFFF' : '#1B2230',
+        oBg: ans === 'O' ? '#4A4F57' : 'transparent', oFg: ans === 'O' ? '#FFFFFF' : '#1B2230', xBg: ans === 'X' ? '#1B2230' : 'transparent', xFg: ans === 'X' ? '#FFFFFF' : '#1B2230',
         setO: pick('O'), setX: pick('X'),
         yearLabel: d.yearLabel || '', yearVal: d.field ? S[d.field] : '', onYear: d.field ? set(d.field, (v) => seDigits(v, 4)) : null,
         textLabel: d.textLabel || '', textVal: d.field ? S[d.field] : '', onText: d.field ? set(d.field, (v) => v.slice(0, 60)) : null,
