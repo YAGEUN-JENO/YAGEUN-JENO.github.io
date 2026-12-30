@@ -154,6 +154,11 @@ button,select,input,textarea{font-family:inherit}
   </div>
 </sc-if>
 
+<sc-if value="{{wait}}" hint-placeholder-val="{{false}}">
+  <div id="hc-wait" role="status" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; border-radius: 10px; background: #FBEBD3; color: #5B3A0C; font-size: 14px; line-height: 1.6"><span><b>근로자 정보</b>를 입력하면 결과가 나옵니다. 처음이면 [예시 불러오기]를 눌러 보세요.</span>
+    <button type="button" onClick="{{loadSample}}" style="min-height: 40px; padding: 0 14px; border: 1px solid #C9C2B4; border-radius: 8px; background: #FFFFFF; color: #1B2230; font-size: 13px; font-weight: 500; cursor: pointer">예시 불러오기</button>
+  </div>
+</sc-if>
 <sc-if value="{{isInput}}" hint-placeholder-val="{{true}}">
   <div role="group" aria-label="입력 화면 구분" style="display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 2px solid #1B2230">
     <sc-for list="{{inTabs}}" as="it" hint-placeholder-count="2">
@@ -1086,7 +1091,7 @@ function calcYear(workers, reg, y, ov) {
 
 
 
-// 이 서식의 예시 근로자 (처음 열 때 보이는 값)
+// 이 서식의 예시 근로자 ([예시 불러오기]를 누르면 채우는 값. 처음에는 공란)
 const SAMPLE = [{"name": "test1", "rrn": "910215-1", "hire": "20250331", "leave": "", "cat": "상시근로자", "milIn": "", "milOut": "", "svc": "", "spec": "", "lvS": "", "lvE": ""}, {"name": "test2", "rrn": "510517-2", "hire": "20211013", "leave": "", "cat": "상시근로자", "milIn": "", "milOut": "", "svc": "", "spec": "", "lvS": "", "lvE": ""}, {"name": "test3", "rrn": "890912-1", "hire": "20251010", "leave": "", "cat": "상시근로자", "milIn": "", "milOut": "", "svc": "", "spec": "", "lvS": "", "lvE": ""}, {"name": "test4", "rrn": "890912-1", "hire": "20251010", "leave": "", "cat": "상시근로자", "milIn": "", "milOut": "", "svc": "", "spec": "", "lvS": "", "lvE": ""}, {"name": "test5", "rrn": "890912-1", "hire": "20251010", "leave": "", "cat": "상시근로자", "milIn": "", "milOut": "", "svc": "", "spec": "", "lvS": "", "lvE": ""}, {"name": "test6", "rrn": "890912-1", "hire": "20251010", "leave": "", "cat": "상시근로자", "milIn": "", "milOut": "", "svc": "", "spec": "", "lvS": "", "lvE": ""}, {"name": "test7", "rrn": "890912-1", "hire": "20251010", "leave": "", "cat": "상시근로자", "milIn": "", "milOut": "", "svc": "", "spec": "", "lvS": "", "lvE": ""}, {"name": "test8", "rrn": "890912-1", "hire": "20251016", "leave": "", "cat": "상시근로자", "milIn": "", "milOut": "", "svc": "", "spec": "", "lvS": "", "lvE": ""}, {"name": "test9", "rrn": "960101-1", "hire": "20251020", "leave": "", "cat": "상시근로자", "milIn": "", "milOut": "", "svc": "", "spec": "", "lvS": "", "lvE": ""}, {"name": "test10", "rrn": "890912-1", "hire": "20260121", "leave": "", "cat": "상시근로자", "milIn": "", "milOut": "", "svc": "", "spec": "", "lvS": "", "lvE": ""}];
 // 이 서식(모듈)의 메뉴와 저장 파일 표시
 const SECTIONS = [['input', '1. 근로자 정보 입력'], ['calc', '2. 상시근로자 계산내역'], ['stmt', '3. 상시근로자 명세서'], ['credit', '4. 통합고용(고용증대) 세액공제'], ['crcalc', '5. 통합고용(고용증대) 계산내역']];
@@ -2808,7 +2813,7 @@ saveReady('https://yageun-jeno.github.io/headcount.html');
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { shareUnit: 'pct', section: 'input', inTab: 'form', stPart: 'cur', reg: 't26', stReg: 't26', stYear: 2026, company: '야근컴퍼니', baseYear: 2026, fyM: 12, size: '중소기업', metro: 'N', rows: SAMPLE.map((r, i) => ({ ...r, id: 's' + i, no: String(i + 1) })), selYear: 2026, showPaste: false, paste: '', ov: {}, expMsg: '', bizNo: '', dlStep: '', crTab: 'sum', crMode: 'calc', crDirect: {}, crAble: {}, crShare: '', crChoice: 't', yuga: [] };
+    this.state = { shareUnit: 'pct', section: 'input', inTab: 'form', stPart: 'cur', reg: 't26', stReg: 't26', stYear: 2026, company: '', baseYear: 2026, fyM: 12, size: '중소기업', metro: 'N', rows: [blank(1)], selYear: 2026, showPaste: false, paste: '', ov: {}, expMsg: '', bizNo: '', dlStep: '', crTab: 'sum', crMode: 'calc', crDirect: {}, crAble: {}, crShare: '', crChoice: 't', yuga: [] };
     try { const hs = window.location.hash || ''; if (hs === '#credit') this.state.section = 'credit'; else if (hs === '#crcalc') this.state.section = 'crcalc'; } catch (e) {}
   }
   viewWith(patch) { const saved = this.state; this.state = { ...saved, ...patch }; try { return this.renderVals(); } finally { this.state = saved; } }
@@ -3515,6 +3520,7 @@ class Component extends DCLogic {
     if (!this._saveProbe) { this._saveProbe = true; setTimeout(() => { saveMode().then((m) => { if (m !== this.state.dlMode) this.setState({ dlMode: m }); }); }, 0); }
     out.dlNoSave = S.dlMode === 'none'; out.dlCanSave = S.dlMode !== 'none'; out.publicUrl = PUBLIC_URL + 'headcount.html';
     out.dlAll = () => this.downloadAs('all'); out.dlCur = () => this.setState({ dlStep: 'confirm' }); out.dlCurGo = () => this.downloadAs('cur');
+    const filled = S.rows.filter((r) => r.name || r.rrn || r.hire).length; // 빈 행은 세지 않음
     return Object.assign(out, {
       company: S.company, onCompany: (e) => this.setState({ company: e.target.value }),
       baseYearStr: String(by + (fm < 12 ? 1 : 0)), onBaseYear: (e) => this.setFy(parseInt(e.target.value, 10), fm),
@@ -3522,10 +3528,11 @@ class Component extends DCLogic {
       fyMonths: Array.from({ length: 12 }, (_, i) => ({ v: String(12 - i), t: (12 - i) + '월 말' })),
       bizNo: S.bizNo || '', onBiz: (e) => { const t = String(e.target.value || '').replace(/[^0-9]/g, '').slice(0, 10); this.setState({ bizNo: t.length > 5 ? t.slice(0, 3) + '-' + t.slice(3, 5) + '-' + t.slice(5) : t.length > 3 ? t.slice(0, 3) + '-' + t.slice(3) : t }); },
       size: S.size, onSize: (e) => this.setState({ size: e.target.value }),
-      rowCountText: '입력 ' + S.rows.length + '명' + (prepared.some(milOver) ? ' · 복무기간 6년 초과 ' + prepared.filter(milOver).length + '명(6년까지만 차감)' : '') + (prepared.some((w) => w.milBad) ? ' · 입대일 · 제대일 확인 ' + prepared.filter((w) => w.milBad).length + '명(고치기 전까지 계산에서 빠짐)' : '') + (noDupCount ? ' · 번호(사번) 중복 ' + noDupCount + '명(빨간 테두리)' : '') + (dupCount ? ' · 성명·생년월일이 같은 근로자 ' + dupCount + '명(주황 테두리) — 성명에 구분 표시를 넣어 주세요' : ''),
+      rowCountText: '입력 ' + filled + '명' + (filled ? '' : ' · 처음이면 [예시 불러오기]를 눌러 보세요') + (prepared.some(milOver) ? ' · 복무기간 6년 초과 ' + prepared.filter(milOver).length + '명(6년까지만 차감)' : '') + (prepared.some((w) => w.milBad) ? ' · 입대일 · 제대일 확인 ' + prepared.filter((w) => w.milBad).length + '명(고치기 전까지 계산에서 빠짐)' : '') + (noDupCount ? ' · 번호(사번) 중복 ' + noDupCount + '명(빨간 테두리)' : '') + (dupCount ? ' · 성명·생년월일이 같은 근로자 ' + dupCount + '명(주황 테두리) — 성명에 구분 표시를 넣어 주세요' : ''),
       addRow: () => this.setState({ rows: S.rows.concat([blank(nextNo(S.rows))]) }),
-      loadSample: () => this.setState({ ov: {}, rows: SAMPLE.map((r, i) => ({ ...r, id: 's' + i, no: String(i + 1) })), baseYear: 2026, fyM: 12, selYear: 2026, stYear: 2026, size: '중소기업' }),
-      clearAll: () => this.setState({ rows: [blank(1)], ov: {} }),
+      loadSample: () => this.setState({ ov: {}, company: '야근컴퍼니', bizNo: '', rows: SAMPLE.map((r, i) => ({ ...r, id: 's' + i, no: String(i + 1) })), baseYear: 2026, fyM: 12, selYear: 2026, stYear: 2026, size: '중소기업', metro: 'N' }),
+      clearAll: () => this.setState({ company: '', bizNo: '', rows: [blank(1)], ov: {} }),
+      wait: !filled && S.crMode !== 'direct' && !(S.section === 'input' && S.inTab === 'form'), // 입력 화면에서는 상자가 사라지며 칸의 커서가 풀리므로 띄우지 않음
       showPaste: S.showPaste, togglePaste: () => this.setState({ showPaste: !S.showPaste }),
       paste: S.paste, onPaste: (e) => this.setState({ paste: e.target.value }),
       applyPasteAdd: () => { const add = this.parsePaste(); if (add.length) { this.setState({ rows: S.rows.filter((r) => r.name || r.rrn).concat(add), paste: '', showPaste: false }); hcDateReport(add, '붙여넣은 내용에 없는 날짜가 있습니다'); } },
