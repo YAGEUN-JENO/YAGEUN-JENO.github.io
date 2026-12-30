@@ -977,7 +977,7 @@ async function pdfText(u8, maxPages) {
     }
   };
   const out = [];
-  for (const p of pages.slice(0, maxPages || 200)) {
+  for (const p of pages.slice(0, maxPages || 1000)) {
     const items = [], c = get(p.d.Contents); let txt = ''; for (const r of Array.isArray(c) ? c : [p.d.Contents]) { try { txt += (await data(objs[r.r])) + '\n'; } catch (e) { /* 깨진 조각은 건너뜀 */ } }
     const rot = get(p.d.Rotate) || 0; await run(txt, p.R, rot === 90 ? [0, -1, 1, 0, 0, 0] : rot === 270 ? [0, 1, -1, 0, 0, 0] : [1, 0, 0, 1, 0, 0], items, 0); out.push(items);
   }
