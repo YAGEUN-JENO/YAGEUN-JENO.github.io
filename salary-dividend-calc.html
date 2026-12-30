@@ -1,0 +1,1355 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="yageun-templates beta">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%231B2230%22/%3E%3Cpath d=%22M9 6h10l5 5v15H9z%22 fill=%22none%22 stroke=%22%23E3A04A%22 stroke-width=%222%22/%3E%3C/svg%3E">
+<title>주주 급여 배당 분산 세금 시뮬레이션 · 야근의 서식저장소 (BETA)</title>
+<meta name="claude:search" content="주주 급여 배당 분산 세금 시뮬레이션 계산기 화면입니다. 회사와 주주 입력, 결론, 사람별 결과, 회사, 배당 금액별 그래프와 표가 있습니다.">
+<meta name="description" content="주주 급여 배당 분산 세금 시뮬레이션: 주주 다섯 명까지 급여와 배당을 넣어 사람별 · 회사별 절감액과 배당 금액별 결과를 비교합니다. PDF 내려받기. 입력 정보는 서버로 전송되지 않습니다. (베타)">
+<script>
+/* 방문자 수(TODAY · TOTAL) — 공개 주소(yageun-jeno.github.io)에서만 셉니다.
+   - GitHub Pages는 숫자를 저장할 곳이 없어 무료 카운터 Abacus(abacus.jasoncameron.dev)를 씁니다.
+   - 같은 브라우저는 한국 시간 하루 한 번만 셉니다(그 날 처음 연 페이지에서 +1, 그다음은 읽기만).
+   - TOTAL = 하루 방문자 수의 누적, TODAY = 오늘(한국 시간 0시부터) 방문자 수. 키는 total, d20261218 처럼 날짜별.
+   - 주소 뒤 ?nocount 로 한 번 열면 그 브라우저는 이후 세지 않습니다(관리자 본인용). ?count 로 되돌립니다.
+   - 계산 입력값은 보내지 않습니다. 실패하면 null(허브는 칸을 숨김).
+   결과: window.YG_VISITS = Promise<{ today, total } | null> */
+(function () {
+  var HOST = 'yageun-jeno.github.io';
+  var API = 'https://abacus.jasoncameron.dev';
+  var NS = 'yageunjenohub';
+  function done(v) { window.YG_VISITS = Promise.resolve(v); }
+  try {
+    if (location.hostname !== HOST || typeof fetch !== 'function' || typeof Promise !== 'function') return done(null);
+  } catch (e) { return done(null); }
+
+  var day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, '');
+  function getMark(k) {
+    try { return window.localStorage.getItem(k); } catch (e) {}
+    var m = document.cookie.match(new RegExp('(?:^|; )' + k + '=([^;]*)'));
+    return m ? m[1] : null;
+  }
+  function setMark(k, v) {
+    try { if (v === null) window.localStorage.removeItem(k); else window.localStorage.setItem(k, v); return; } catch (e) {}
+    try { document.cookie = k + '=' + (v === null ? '' : v) + '; path=/; max-age=' + (v === null ? 0 : 400 * 86400) + '; SameSite=Lax'; } catch (e) {}
+  }
+  try {
+    var q = location.search || '';
+    if (/[?&]nocount(?:[=&]|$)/.test(q)) setMark('yg-nocount', '1');
+    else if (/[?&]count(?:[=&]|$)/.test(q)) setMark('yg-nocount', null);
+  } catch (e) {}
+
+  var hit = getMark('yg-nocount') !== '1' && getMark('yg-visit-day') !== day;
+  if (hit) setMark('yg-visit-day', day);   // 보내기 전에 표시: 다시 열어도 두 번 세지 않음
+  function call(key) {
+    var ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, 6000) : 0;
+    return fetch(API + '/' + (hit ? 'hit' : 'get') + '/' + NS + '/' + key, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', signal: ctl ? ctl.signal : undefined })
+      .then(function (r) {
+        clearTimeout(timer);
+        if (r.status === 404) return 0;               // 아직 아무도 안 센 날
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json().then(function (j) { var n = Number(j && j.value); if (!isFinite(n) || n < 0) throw new Error('bad'); return n; });
+      });
+  }
+  window.YG_VISITS = Promise.all([call('d' + day), call('total')])
+    .then(function (v) { return { today: v[0], total: v[1] }; })
+    .catch(function () { return null; });
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF;word-break:keep-all}
+a{color:#1B2230}a:hover{color:#9A5512}
+button,select,input{font-family:inherit}
+.card{min-width:0;background:#FFFFFF;border:1px solid #CDD3DA;border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.card h2{margin:0;font-family:'IBM Plex Sans KR',sans-serif;font-size:19px}
+.card p{margin:0;font-size:14px;line-height:1.7;color:#3F4654}
+.card ul{margin:0;padding-left:20px;font-size:14px;line-height:1.8;color:#3F4654}
+.btn{min-height:40px;padding:0 14px;border:1px solid #C9C2B4;border-radius:8px;background:#FFFFFF;color:#1B2230;font-size:14px;cursor:pointer}
+.btn.dk{border-color:#4A4F57;background:#4A4F57;color:#FFFFFF;font-weight:700}
+.in{padding:0 !important;background:#FFFFCC !important}
+.in.au{background:#DDEBF7 !important}
+.in input,.in select{box-sizing:border-box;width:100%;height:44px;padding:0 10px;border:0;background:transparent;color:#1B2230;font-size:15px;font-variant-numeric:tabular-nums}
+.in input.r{text-align:right}
+.in input:focus,.in select:focus{outline:2px solid #9A5512;outline-offset:-2px}
+.fs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.f{display:flex;flex-direction:column;gap:5px;min-width:0}
+.f label,.f .lb{font-size:14px;font-weight:700}
+.f .in{border:1px solid #1B2230;border-radius:6px;overflow:hidden}
+.f small,.sm{font-size:13px !important;line-height:1.6 !important;color:#4B5563 !important}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tw{overflow-x:auto}
+.gt{border-top:1px solid #1B2230;border-left:1px solid #1B2230;min-width:560px}
+.gt .tr{display:grid}.g3 .tr{grid-template-columns:1.6fr 1fr 1fr 1fr}.g2 .tr{grid-template-columns:1.4fr 1.4fr 1fr}
+.g5 .tr{grid-template-columns:minmax(170px,1.2fr);grid-auto-columns:minmax(118px,1fr);grid-auto-flow:column}
+.gt .tr>*{box-sizing:border-box;min-width:0;min-height:38px;display:flex;align-items:center;padding:6px 10px;border-right:1px solid #1B2230;border-bottom:1px solid #1B2230;font-size:14px;line-height:1.5;font-variant-numeric:tabular-nums}
+.gt .hd>*{justify-content:center;text-align:center;background:#F2F2F2;font-weight:700;font-size:13px}
+.gt .num{justify-content:flex-end}.gt .mid{justify-content:center;text-align:center}
+.gt .s>*{background:#F2F2F2;font-weight:700}.gt .k>*{background:#FDF3E3;font-weight:700}
+.red{color:#C0261D !important}
+.ck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.men{display:flex;flex-direction:column;gap:10px}
+.man{display:flex;flex-direction:column;gap:12px;padding:12px;border:1px solid #CDD3DA;border-radius:10px;background:#F4F5F7}
+.mr{display:grid;grid-template-columns:1.1fr .9fr 1.25fr 1.15fr 1.25fr auto;gap:10px;align-items:end}
+.ro{box-sizing:border-box;min-height:46px;padding:4px 10px;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;border:1px solid #CDD3DA;border-radius:6px;background:#FFFFFF;font-size:15px;line-height:1.35;font-variant-numeric:tabular-nums}
+.ro small{line-height:1.2 !important}
+.mb{display:flex;gap:6px}.mb .btn{min-height:46px}
+.det{padding-top:12px;border-top:1px solid #CDD3DA}
+.pr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 8px}.pr output{font-size:19px}
+.gp .tr{grid-template-columns:minmax(150px,1.3fr);grid-auto-columns:minmax(104px,1fr);grid-auto-flow:column}
+.gv .tr{grid-template-columns:minmax(150px,1.4fr) repeat(5,minmax(104px,1fr))}
+@media (max-width:860px){.mr{grid-template-columns:1fr 1fr}}
+.ck>div{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid #CDD3DA;border-radius:10px;background:#F4F5F7}
+.ck span{font-size:13px;line-height:1.6;color:#4B5563}
+.ck output{font-family:'IBM Plex Sans KR',sans-serif;font-size:21px;font-weight:700;line-height:1.35;color:#1B2230;font-variant-numeric:tabular-nums}
+.ck b{font-size:14px}
+.rd{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:8px}
+.rd>div{display:flex;flex-direction:column;gap:2px;font-size:13px;color:#4B5563}
+.rd output{font-size:16px;font-weight:700;color:#1B2230;font-variant-numeric:tabular-nums}
+@media (max-width:760px){.ck{grid-template-columns:1fr}}
+.note{margin:0;padding:10px 14px;border-radius:8px;background:#FBEBD3;color:#5B3A0C;font-size:14px;line-height:1.7}
+.info{margin:0;padding:10px 14px;border-radius:8px;background:#EEF1F5;color:#262F40;font-size:14px;line-height:1.7}
+.kv{display:grid;grid-template-columns:minmax(170px,max-content) 1fr;gap:6px 14px;margin:0;font-size:14px;line-height:1.6}
+.kv dt{color:#4B5563}.kv dd{margin:0;color:#1B2230;font-variant-numeric:tabular-nums}
+@media (max-width:520px){.kv{grid-template-columns:1fr}.kv dd{margin-bottom:6px}}
+</style>
+
+</head>
+<body>
+
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div style="min-height: 100vh; background: #FFFFFF; color: #1B2230; font-family: 'Noto Sans KR', system-ui, sans-serif">
+
+<div style="background: #4A4F57; color: #FFFFFF">
+  <div style="max-width: 1100px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+    <a href="index.html#list" aria-label="야근의 서식저장소 · 서식 목록으로" style="display: flex; align-items: center; gap: 12px; color: #FFFFFF; text-decoration: none">
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="#F2BE73" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h11l5 5v19H8z"></path><path d="M19 4v5h5"></path><path d="M12 15h8M12 19h8M12 23h5"></path></svg>
+      <span style="font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 17px">야근의 서식저장소</span>
+      <span style="flex: none; padding: 2px 8px; border-radius: 999px; border: 1px solid #F2BE73; color: #F2BE73; font-size: 11px; font-weight: 700; letter-spacing: 0.06em">BETA</span>
+    </a>
+    <span style="display: flex; flex-wrap: wrap; gap: 18px"><a href="salary-dividend-manual.html" style="color: #FFFFFF; font-size: 14px; text-decoration: none">사용방법</a><a href="salary-dividend.html" style="color: #FFFFFF; font-size: 14px; text-decoration: none">주주 급여 배당 분산 세금 시뮬레이션 안내로</a></span>
+  </div>
+  <div style="max-width: 1100px; margin: 0 auto; padding: 16px 32px 32px; display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 13px; color: #E3E6EA">가족회사 · 중소기업의 급여와 배당 설계</span>
+    <h1 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 34px; line-height: 1.3">주주 급여 배당 분산 세금 시뮬레이션</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #E3E6EA">급여 일부를 배당으로 바꾸면 세금과 4대보험이 얼마나 달라지는지 계산합니다. 주주를 다섯 명까지 넣고, 사람마다의 결과와 회사까지 합친 금액을 함께 봅니다.</p>
+  </div>
+</div>
+
+<div style="max-width: 1100px; margin: 0 auto; padding: 24px 32px 0; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between">
+  <p style="margin: 0; padding: 8px 16px; border: 1px solid #C9C2B4; border-radius: 10px; background: #FFFFCC; font-size: 14px; font-weight: 700">노란 칸에 입력하세요</p>
+  <p data-blue style="margin: 0; padding: 8px 16px; border: 1px solid #C9C2B4; border-radius: 10px; background: #DDEBF7; font-size: 14px; font-weight: 700">파란 칸은 자동으로 채워지고 고칠 수 있습니다</p>
+  <p style="margin: 0 0 0 auto; padding: 8px 16px; border-radius: 10px; background: #FBEBD3; color: #5B3A0C; font-size: 14px; font-weight: 700">참고용 · 입력 정보는 저장되지 않고 이 브라우저 안에서만 계산합니다</p>
+</div>
+
+<div style="max-width: 1100px; margin: 0 auto; padding: 20px 32px 56px; display: flex; flex-direction: column; gap: 20px">
+
+  <section class="card" aria-labelledby="sd-h1">
+    <div class="row" style="justify-content: space-between"><h2 id="sd-h1">1. 입력</h2><div class="row"><button type="button" class="btn" onClick="{{loadSample}}">예시 불러오기</button><button type="button" class="btn" onClick="{{clearAll}}">전체 지우기</button></div></div>
+    <div class="fs">
+      <div class="f"><label for="sd-year">귀속연도</label><span class="in"><select id="sd-year" value="{{year}}" onChange="{{on_year}}"><sc-for list="{{o_year}}" as="o" hint-placeholder-count="2"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></span><small>고른 해의 세율과 보험 요율로 계산합니다.</small></div>
+      <div class="f"><label for="sd-cb">법인 과세표준</label><span class="in"><input id="sd-cb" class="r" value="{{cb}}" onChange="{{on_cb}}" inputmode="numeric" placeholder="원" autocomplete="off"></span><small>지금 급여를 비용으로 뺀 금액입니다. 손실이면 −를 붙이세요.</small></div>
+      <div class="f"><label for="sd-dps0">현재 1주당 배당액</label><span class="{{d0C}}"><input id="sd-dps0" class="r" value="{{dps0}}" onChange="{{on_dps0}}" inputmode="numeric" placeholder="원" autocomplete="off"></span><small>현재 배당 총액 <output id="sd-div0">{{div0T}}</output>. 배당이 없으면 0원으로 둡니다.</small></div>
+      <div class="f"><label for="sd-dps">바꿀 1주당 배당액</label><span class="in"><input id="sd-dps" class="r" value="{{dps}}" onChange="{{on_dps}}" inputmode="numeric" placeholder="원" autocomplete="off"></span><small>바꿀 배당 총액 <output id="sd-div">{{divT}}</output></small></div>
+      <div class="f"><label for="sd-g">법인 감면율</label><span class="{{gC}}"><select id="sd-g" value="{{g}}" onChange="{{on_g}}"><sc-for list="{{o_g}}" as="o" hint-placeholder-count="2"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></span><small>감면 한도와 최저한세 7%를 적용합니다.</small></div>
+      <div class="f"><label for="sd-small">부동산임대업 등 소규모 법인</label><span class="{{smC}}"><select id="sd-small" value="{{small}}" onChange="{{on_small}}"><sc-for list="{{o_yn}}" as="o" hint-placeholder-count="2"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></span><small>제조업 등 일반 법인은 '아니오'입니다.</small></div>
+      <div class="f"><label for="sd-name">상호(선택)</label><span class="in"><input id="sd-name" value="{{name}}" onChange="{{on_name}}" maxlength="40" autocomplete="off"></span><small>PDF에 표시합니다.</small></div>
+    </div>
+    <div class="row" style="justify-content: space-between; margin-top: 4px"><h3 style="margin: 0; font-size: 16px">주주</h3><span class="sm">{{cnt}}</span></div>
+    <p class="sm">급여를 받지 않는 주주도 모두 넣으세요. 바꿀 급여는 '지금 급여 − 늘어나는 배당'으로 채워지고, 직접 고칠 수 있습니다. 주주마다 1주당 배당액이 다른 차등배당 회사는 계산할 수 없습니다.</p>
+    <div class="men"><sc-for list="{{men}}" as="m" hint-placeholder-count="1"><div class="man" role="group" aria-label="{{m.who}}">
+      <div class="mr">
+        <div class="f"><label for="{{m.i_w}}">이름</label><span class="in"><input id="{{m.i_w}}" value="{{m.w}}" onChange="{{m.onW}}" placeholder="{{m.ph}}" autocomplete="off"></span></div>
+        <div class="f"><label for="{{m.i_sh}}">주식 수</label><span class="in"><input id="{{m.i_sh}}" class="r" value="{{m.sh}}" onChange="{{m.onSh}}" inputmode="numeric" placeholder="주" autocomplete="off"></span></div>
+        <div class="f"><label for="{{m.i_pay}}">지금 급여(1년)</label><span class="in"><input id="{{m.i_pay}}" class="r" value="{{m.pay}}" onChange="{{m.onPay}}" inputmode="numeric" placeholder="원" autocomplete="off"></span></div>
+        <div class="f"><span class="lb">바꿀 배당</span><span class="ro"><output id="{{m.i_d}}">{{m.d}}</output><small>지분 {{m.share}}</small><sc-if value="{{m.hasD0}}" hint-placeholder-val="{{false}}"><small>{{m.d0}}</small></sc-if></span></div>
+        <div class="f"><label for="{{m.i_to}}">바꿀 급여(1년)</label><span class="{{m.toC}}"><input id="{{m.i_to}}" class="r" value="{{m.to}}" onChange="{{m.onTo}}" inputmode="numeric" placeholder="원" autocomplete="off"></span></div>
+        <div class="mb"><button type="button" class="btn" id="{{m.i_more}}" onClick="{{m.tOpen}}" aria-expanded="{{m.open}}" aria-label="{{m.lMore}}">{{m.openT}}</button><sc-if value="{{m.canDel}}" hint-placeholder-val="{{false}}"><button type="button" class="btn" id="{{m.i_del}}" onClick="{{m.del}}" aria-label="{{m.lDel}}">삭제</button></sc-if></div>
+      </div>
+      <sc-if value="{{m.open}}" hint-placeholder-val="{{false}}"><div class="fs det" id="{{m.i_det}}">
+        <div class="f"><label for="{{m.i_birth}}">생년월일</label><span class="in"><input type="date" id="{{m.i_birth}}" value="{{m.birth}}" onChange="{{m.onBirth}}" min="1920-01-01" max="2020-12-31"></span><small>국민연금은 60세가 되는 달까지 계산합니다. 비우면 12개월입니다.</small></div>
+        <div class="f"><label for="{{m.i_ei}}">고용보험 가입</label><span class="{{m.eiC}}"><select id="{{m.i_ei}}" value="{{m.ei}}" onChange="{{m.onEi}}"><sc-for list="{{o_yn}}" as="o" hint-placeholder-count="2"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></span><small>임원은 보통 가입하지 않습니다.</small></div>
+        <div class="f"><label for="{{m.i_fam}}">부양가족(본인 포함)</label><span class="{{m.famC}}"><select id="{{m.i_fam}}" value="{{m.fam}}" onChange="{{m.onFam}}"><sc-for list="{{o_fam}}" as="o" hint-placeholder-count="2"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></span><small>한 가족을 두 사람이 겹쳐 넣지 마세요.</small></div>
+        <div class="f"><label for="{{m.i_other}}">타 소득금액</label><span class="in"><input id="{{m.i_other}}" class="r" value="{{m.other}}" onChange="{{m.onOther}}" inputmode="numeric" placeholder="원" autocomplete="off"></span><small>필요경비나 근로소득공제를 뺀 금액입니다.</small></div>
+        <div class="f"><label for="{{m.i_fin}}">다른 이자 · 배당소득</label><span class="in"><input id="{{m.i_fin}}" class="r" value="{{m.fin}}" onChange="{{m.onFin}}" inputmode="numeric" placeholder="원" autocomplete="off"></span><small>이 회사 배당은 빼고 넣습니다. 함께 넣으면 두 번 계산됩니다. 세전 금액입니다.</small></div>
+        <div class="f"><label for="{{m.i_cr}}">세액공제</label><span class="in"><input id="{{m.i_cr}}" class="r" value="{{m.cr}}" onChange="{{m.onCr}}" inputmode="numeric" placeholder="원" autocomplete="off"></span><small>자녀 · 보험료 등. 근로소득세액공제는 자동입니다.</small></div>
+        <div class="f"><label for="{{m.i_hi}}">급여가 없을 때 건강보험</label><span class="{{m.hiC}}"><select id="{{m.i_hi}}" value="{{m.hi}}" onChange="{{m.onHi}}"><sc-for list="{{o_hi}}" as="o" hint-placeholder-count="2"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></span><small>급여를 받으면 이 회사 직장가입자로 봅니다.</small></div>
+        <div class="f"><label for="{{m.i_wk}}">퇴직금 기준</label><span class="{{m.wkC}}"><select id="{{m.i_wk}}" value="{{m.wk}}" onChange="{{m.onWk}}"><sc-for list="{{o_wk}}" as="o" hint-placeholder-count="2"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></span><small>지금 기준: {{m.wkA}}</small></div>
+        <sc-if value="{{m.noWk}}" hint-placeholder-val="{{true}}"><div class="f"><label for="{{m.i_mul}}">임원 퇴직금 배수</label><span class="{{m.mulC}}"><input id="{{m.i_mul}}" class="r" value="{{m.mul}}" onChange="{{m.onMul}}" inputmode="decimal" autocomplete="off"></span><small>정관에 규정이 없으면 1을 넣으세요.</small></div></sc-if>
+        <div class="f"><label for="{{m.i_yrs}}">퇴직할 때까지 근속연수</label><span class="{{m.yrsC}}"><input id="{{m.i_yrs}}" class="r" value="{{m.yrs}}" onChange="{{m.onYrs}}" inputmode="decimal" autocomplete="off"></span><small>임원은 2020년 이후 근무분만 넣으세요.</small></div>
+      </div></sc-if>
+    </div></sc-for></div>
+    <sc-if value="{{canAdd}}" hint-placeholder-val="{{true}}"><div><button type="button" class="btn" id="sd-add" onClick="{{addMan}}">+ 사람 추가</button></div></sc-if>
+  </section>
+
+  <section class="card" aria-labelledby="sd-h2">
+    <h2 id="sd-h2">2. 먼저 읽어 주세요</h2>
+    <ul><sc-for list="{{nTop}}" as="x" hint-placeholder-count="3"><li>{{x.t}}</li></sc-for></ul>
+    <div><button type="button" class="btn" id="sd-notes" onClick="{{tNotes}}" aria-expanded="{{notesOn}}">{{notesT}}</button></div>
+    <sc-if value="{{notesOn}}" hint-placeholder-val="{{false}}"><div id="sd-nx" style="display: flex; flex-direction: column; gap: 10px"><b>계산에 쓴 가정</b><ul><sc-for list="{{nMore}}" as="x" hint-placeholder-count="4"><li>{{x.t}}</li></sc-for></ul><b>계산에 넣지 않은 것(정하기 전에 따로 확인하세요)</b><ul><sc-for list="{{nEx}}" as="x" hint-placeholder-count="4"><li>{{x.t}}</li></sc-for></ul></div></sc-if>
+  </section>
+
+  <sc-if value="{{wait}}" hint-placeholder-val="{{true}}"><p class="note" id="sd-wait" role="status"><b>{{needT}}</b> 칸을 채우면 결과가 나옵니다. 처음이면 [예시 불러오기]를 눌러 보세요.</p></sc-if>
+  <sc-if value="{{hasDl}}" hint-placeholder-val="{{false}}"><p role="status" class="info" id="sd-dl">{{dl}}</p></sc-if>
+  <sc-if value="{{ready}}" hint-placeholder-val="{{false}}">
+  <section class="card" aria-labelledby="sd-h3">
+    <div class="row" style="justify-content: space-between"><h2 id="sd-h3">3. 결론</h2><button type="button" class="btn dk" onClick="{{dlPdf}}">PDF 내려받기</button></div>
+    <div class="ck" role="group" aria-label="결론"><sc-for list="{{sums}}" as="x" hint-placeholder-count="3"><div><span>{{x.k}}</span><sc-if value="{{x.one}}" hint-placeholder-val="{{true}}"><output id="{{x.id}}" class="{{x.c}}">{{x.v}}</output></sc-if><sc-if value="{{x.two}}" hint-placeholder-val="{{false}}"><sc-for list="{{x.pair}}" as="p" hint-placeholder-count="2"><div class="pr"><b>{{p.n}}</b><output id="{{p.id}}" class="{{p.c}}">{{p.v}}</output></div></sc-for></sc-if><span>{{x.sub}}</span></div></sc-for></div>
+    <p class="sm">1년 금액입니다. ＋는 부담이 줄어드는 것, －는 늘어나는 것입니다.</p>
+    <sc-if value="{{hasFlip}}" hint-placeholder-val="{{false}}"><div class="info" id="sd-flip"><sc-for list="{{flips}}" as="x" hint-placeholder-count="1"><div>{{x.t}}</div></sc-for></div></sc-if>
+    <sc-if value="{{hasWarn}}" hint-placeholder-val="{{false}}"><div class="note" id="sd-warn" role="status"><sc-for list="{{warns}}" as="x" hint-placeholder-count="1"><div>· {{x.t}}</div></sc-for></div></sc-if>
+  </section>
+
+  <section class="card" aria-labelledby="sd-h4">
+    <h2 id="sd-h4">4. 사람별 결과</h2>
+    <div class="tw"><div role="table" aria-label="사람별 결과" class="gt gp"><div role="row" class="tr hd"><span role="columnheader">항목</span><sc-for list="{{heads}}" as="h" hint-placeholder-count="5"><span role="columnheader">{{h.t}}</span></sc-for></div><sc-for list="{{rows}}" as="x" hint-placeholder-count="6"><div role="row" class="tr {{x.cls}}"><span role="rowheader">{{x.n}}</span><sc-for list="{{x.cells}}" as="c" hint-placeholder-count="5"><span role="cell" class="{{c.c}}"><output id="{{c.id}}">{{c.v}}</output></span></sc-for></div></sc-for></div></div>
+    <p class="sm">단위는 원입니다. 법인세는 모든 사람의 변화를 합쳐 한 번 계산해 회사 칸에 넣었습니다. 국민연금을 덜 내면 나중에 받을 연금도 줄어듭니다.</p>
+    <sc-if value="{{hasSev}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-direction: column; gap: 10px"><h3 style="margin: 0; font-size: 16px">줄어드는 퇴직금(참고)</h3>
+    <div class="tw"><div role="table" aria-label="줄어드는 퇴직금" class="gt g5"><div role="row" class="tr hd"><span role="columnheader">주주</span><span role="columnheader">기준</span><span role="columnheader">근속연수</span><span role="columnheader">1년분</span><span role="columnheader">퇴직할 때까지</span></div><sc-for list="{{sev}}" as="x" hint-placeholder-count="1"><div role="row" class="tr"><span role="rowheader">{{x.n}}</span><span role="cell" class="mid">{{x.t}}</span><span role="cell" class="mid">{{x.y}}</span><span role="cell" class="num">{{x.a}}</span><span role="cell" class="num"><output id="{{x.id}}">{{x.b}}</output></span></div></sc-for></div></div>
+    <p class="sm">절감액에 넣지 않은 금액입니다. 회사에 남지만, 나중에 배당으로 꺼내면 세금이 붙습니다.</p></div></sc-if>
+  </section>
+
+  <section class="card" aria-labelledby="sd-h5">
+    <h2 id="sd-h5">5. 회사</h2>
+    <div class="tw"><div role="table" aria-label="회사" class="gt g3"><div role="row" class="tr hd"><span role="columnheader">항목</span><span role="columnheader">지금</span><span role="columnheader">바꾼 뒤</span><span role="columnheader">늘어난 금액</span></div><sc-for list="{{comp}}" as="x" hint-placeholder-count="8"><div role="row" class="tr {{x.cls}}"><span role="rowheader">{{x.n}}</span><span role="cell" class="num">{{x.x}}</span><span role="cell" class="num"><output id="{{x.id}}">{{x.y}}</output></span><span role="cell" class="num">{{x.d}}</span></div></sc-for></div></div>
+    <p class="sm">단위는 원입니다. 급여와 회사 부담 4대보험이 줄어든 만큼 과세표준이 늘어납니다.</p>
+  </section>
+
+  <section class="card" aria-labelledby="sd-h6">
+    <h2 id="sd-h6">6. 배당 금액별 비교</h2>
+    <p>다른 조건은 그대로 두고 바꿀 1주당 배당액만 달리했을 때입니다. 0원 선 위쪽이면 절감, 아래쪽이면 부담이 늘어납니다. 바꿀 급여를 직접 넣은 사람은 그 급여 그대로 계산합니다.</p>
+    <div class="rd" id="sd-read" role="group" aria-label="고른 배당의 절감액"><div><span>배당 총액(1주당 {{atDps}})</span><output id="sd-at">{{atDiv}}</output></div><sc-for list="{{read}}" as="x" hint-placeholder-count="2"><div><span><svg width="30" height="10" aria-hidden="true" style="vertical-align: 1px; margin-right: 6px"><path d="M0 5H30" stroke="{{x.c}}" stroke-width="2.5" stroke-dasharray="{{x.ds}}"></path></svg>{{x.n}}</span><output id="{{x.id}}">{{x.v}}</output></div></sc-for></div>
+    <div class="tw"><svg id="sd-chart" viewBox="0 0 900 360" role="img" aria-label="배당 총액에 따른 절감액 그래프. 같은 금액이 아래 표에 있습니다." style="display: block; width: 100%; min-width: 620px; font-size: 13px">
+      <rect x="0" y="0" width="900" height="360" fill="#FFFFFF"></rect>
+      <sc-for list="{{yt}}" as="t" hint-placeholder-count="5"><g><path d="M86 {{t.y}}H882" stroke="{{t.c}}" stroke-width="{{t.w}}"></path><text x="78" y="{{t.ty}}" text-anchor="end" fill="#4B5563">{{t.t}}</text></g></sc-for><sc-for list="{{xt}}" as="t" hint-placeholder-count="5"><text x="{{t.x}}" y="334" text-anchor="middle" fill="#4B5563">{{t.t}}</text></sc-for><text x="484" y="354" text-anchor="middle" fill="#4B5563">배당 총액</text>
+      <sc-if value="{{hasCur}}" hint-placeholder-val="{{false}}"><path id="sd-cur" d="M{{curX}} 14V314" stroke="#9AA3AF" stroke-width="1.5"></path></sc-if><path d="M{{nowX}} 14V314" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="3 4"></path><path d="M{{atX}} 14V314" stroke="#1B2230" stroke-width="1"></path>
+      <sc-for list="{{lines}}" as="l" hint-placeholder-count="2"><path d="{{l.d}}" fill="none" stroke="{{l.c}}" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="{{l.ds}}"></path></sc-for><sc-for list="{{dots}}" as="d" hint-placeholder-count="2"><circle cx="{{d.x}}" cy="{{d.y}}" r="5" fill="{{d.c}}" stroke="#FFFFFF" stroke-width="2"></circle></sc-for>
+    </svg></div>
+    <label style="display: flex; flex-direction: column; gap: 4px; font-size: 14px">배당을 움직여 보기<input type="range" id="sd-range" min="0" max="{{atMax}}" step="1" value="{{at}}" onChange="{{onAt}}" aria-valuetext="{{atDiv}}" style="width: 100%; accent-color: #4A4F57"></label>
+    <p class="sm">회색 점선 세로줄은 바꿀 배당입니다.<sc-if value="{{hasCur}}" hint-placeholder-val="{{false}}"> 옅은 실선 세로줄은 현재 배당입니다. 그 왼쪽은 배당을 줄이고 급여를 늘리는 경우입니다.</sc-if></p>
+    <h3 style="margin: 0; font-size: 16px">절감액이 가장 큰 배당 총액</h3>
+    <div class="tw"><div role="table" aria-label="절감액이 가장 큰 배당 총액" class="gt g2"><div role="row" class="tr hd"><span role="columnheader">기준</span><span role="columnheader">배당 총액</span><span role="columnheader">절감액</span></div><sc-for list="{{best}}" as="x" hint-placeholder-count="2"><div role="row" class="tr"><span role="rowheader">{{x.n}}</span><span role="cell" class="mid"><output id="{{x.id}}">{{x.d}}</output></span><span role="cell" class="num">{{x.v}}</span></div></sc-for></div></div>
+    <p class="sm">그래프에 나온 범위 안에서 찾은 값입니다. 법인 과세표준이나 다른 소득이 달라지면 함께 달라지니, 배당을 정하는 답이 아니라 살펴볼 기준으로 보세요.</p>
+    <h3 style="margin: 0; font-size: 16px">배당 총액별 금액</h3>
+    <div class="tw"><div role="table" aria-label="배당 총액별 금액" class="gt gv" id="sd-divs"><div role="row" class="tr hd"><span role="columnheader">배당 총액</span><span role="columnheader">1주당 배당액</span><span role="columnheader">전체 절감액</span><span role="columnheader">국민연금 차액을 뺀 절감액</span><span role="columnheader">주주 돈의 변화</span><span role="columnheader">회사 돈의 변화</span></div><sc-for list="{{divs}}" as="x" hint-placeholder-count="10"><div role="row" class="tr {{x.cls}}"><span role="rowheader" class="num">{{x.d}}</span><span role="cell" class="num">{{x.p}}</span><sc-for list="{{x.cells}}" as="c" hint-placeholder-count="4"><span role="cell" class="{{c.c}}">{{c.v}}</span></sc-for></div></sc-for></div></div>
+  </section>
+
+  <section class="card" aria-labelledby="sd-h7">
+    <div class="row" style="justify-content: space-between"><h2 id="sd-h7">7. 계산 과정</h2><button type="button" class="btn" id="sd-how" onClick="{{tHow}}" aria-expanded="{{how}}">{{howT}}</button></div>
+    <sc-if value="{{how}}" hint-placeholder-val="{{false}}"><dl class="kv" id="sd-steps"><sc-for list="{{steps}}" as="s" hint-placeholder-count="4"><dt>{{s.k}}</dt><dd>{{s.v}}</dd></sc-for></dl></sc-if>
+    <p class="sm">현재 배당이 0원이고 급여를 받는 사람이 한 명이면 엑셀 배포본(급여 · 배당 분산 {{ver}})과 같은 결과가 나옵니다. 현재 배당 입력, 여러 사람 설계, 배당 금액별 비교는 웹에만 있습니다.</p>
+  </section>
+  </sc-if>
+</div>
+
+<div class="noprint" style="max-width: 1100px; margin: 0 auto; padding: 0 32px 32px">
+<div class="fb noprint" style="padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; background: #F4F5F7; border: 1px solid #CDD3DA; border-radius: 14px">
+  <div style="flex: 1 1 300px; min-width: 0"><p style="margin: 0; font-size: 16px; font-weight: 700; color: #1B2230">써 보니 어떠셨나요?</p><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.7; color: #4B5563">블로그 글의 댓글로 이어집니다. 누구나 볼 수 있으니 <b>개인정보와 거래처 자료는 적지 마세요.</b> 자료를 보여 줘야 하는 오류는 <a href="versions.html#ask-salary-dividend" target="_blank" rel="noopener">오류 제보</a>로 알려 주세요.</p></div>
+  <a href="https://blog.naver.com/jeno7304/224226377419" target="_blank" rel="noopener" style="flex: none; box-sizing: border-box; min-height: 44px; padding: 0 18px; display: inline-flex; align-items: center; gap: 8px; border-radius: 10px; border: 2px solid #03C75A; background: #FFFFFF; color: #1B2230; font-size: 15px; font-weight: 700; text-decoration: none"><svg class="nblog" width="31" height="22" viewBox="0 0 62 44" fill="none" style="flex: none" aria-hidden="true"><path fill="#03C75A" d="M9 1h44a8 8 0 0 1 8 8v19a8 8 0 0 1-8 8H37l-6 7-6-7H9a8 8 0 0 1-8-8V9a8 8 0 0 1 8-8z"></path><g stroke="#FFFFFF" stroke-width="4.4" stroke-linecap="round"><path d="M10 8v16"></path><circle cx="14.6" cy="20" r="4.6"></circle><path d="M25.5 8v16.6"></path><circle cx="35.2" cy="20" r="4.6"></circle><circle cx="48.4" cy="20" r="4.6"></circle><path d="M53 15.4v10.4c0 3-2 4.4-4.6 4.4-1.700 0-3-.5-3.900-1.400"></path></g></svg>댓글 달기</a>
+</div>
+</div>
+
+<div style="border-top: 1px solid #CDD3DA">
+  <div style="max-width: 1100px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #4B5563">
+    <span>야근의 서식저장소 · 주주 급여 배당 분산 세금 시뮬레이션 (배포본 {{ver}} 기반)</span>
+    <span style="display: flex; flex-wrap: wrap; gap: 6px 18px"><a href="https://blog.naver.com/jeno7304">blog.naver.com/jeno7304</a><a href="https://cafe.naver.com/jeno7304" target="_blank" rel="noopener">cafe.naver.com/jeno7304</a><a href="mailto:jeno7304@naver.com">메일 jeno7304@naver.com</a><a href="https://open.kakao.com/o/sSGli6jg" target="_blank" rel="noopener">오픈카톡 문의</a></span>
+  </div>
+</div>
+
+</div>
+</template>
+<noscript><p style="padding:24px">이 페이지는 자바스크립트가 필요합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</p></noscript>
+<script>
+/* 야근의 서식저장소 · 독립 실행기 (Claude 없이 일반 브라우저에서 계산기 화면을 그립니다)
+   - <template id="dc-tpl"> 안의 화면 정의를 읽어 {{값}}을 채우고, <sc-for>(반복) · <sc-if>(조건)을 처리합니다.
+   - 상태가 바뀌면 화면을 다시 만들되, 기존 요소를 최대한 재사용해 입력 중인 칸의 커서가 튀지 않게 합니다. */
+(function () {
+  'use strict';
+  var HOLE = /\{\{\s*([\w.$]+)\s*\}\}/g;
+  var PURE = /^\{\{\s*([\w.$]+)\s*\}\}$/;
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var comp = null, root = null, tpl = null, pending = false;
+
+  function lookup(path, scope) {
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    var ks = path.split('.'), v = scope[ks[0]];
+    for (var i = 1; i < ks.length; i++) { if (v == null) return undefined; v = v[ks[i]]; }
+    return v;
+  }
+  function fill(str, scope) {
+    return str.replace(HOLE, function (_, p) { var v = lookup(p, scope); return v == null || typeof v === 'function' ? '' : String(v); });
+  }
+  function child(scope, name, val) { var s = Object.create(scope); s[name] = val; return s; }
+
+  function buildList(nodes, scope, svg, out) {
+    for (var i = 0; i < nodes.length; i++) build(nodes[i], scope, svg, out);
+    return out;
+  }
+  function build(node, scope, svg, out) {
+    if (node.nodeType === 3) { out.push(document.createTextNode(fill(node.data, scope))); return; }
+    if (node.nodeType !== 1) return;
+    var tag = node.localName;
+    if (tag === 'sc-for') {
+      var m = PURE.exec(node.getAttribute('list') || ''); var list = m ? lookup(m[1], scope) : null; var as = node.getAttribute('as') || 'item';
+      (list || []).forEach(function (it, idx) { var s = child(scope, as, it); s.$index = idx; buildList(node.childNodes, s, svg, out); });
+      return;
+    }
+    if (tag === 'sc-if') {
+      var mv = PURE.exec(node.getAttribute('value') || '');
+      if (mv && lookup(mv[1], scope)) buildList(node.childNodes, scope, svg, out);
+      return;
+    }
+    var isSvg = svg || tag === 'svg';
+    var el = isSvg ? document.createElementNS(SVG_NS, node.nodeName.toLowerCase() === node.localName ? node.localName : node.nodeName) : document.createElement(tag);
+    var h = {}, val, hasVal = false;
+    for (var a = 0; a < node.attributes.length; a++) {
+      var at = node.attributes[a], name = at.name, raw = at.value;
+      if (name.indexOf('hint-') === 0) continue;
+      var pm = PURE.exec(raw);
+      if (/^on(click|change|input)$/.test(name)) {
+        var fn = pm ? lookup(pm[1], scope) : null; if (typeof fn !== 'function') continue;
+        var ev = name.slice(2);
+        if (ev === 'change' && (tag === 'textarea' || (tag === 'input' && !/^(checkbox|radio|file)$/i.test(node.getAttribute('type') || '')))) ev = 'input';
+        h[ev] = fn; continue;
+      }
+      if (name === 'value' && (tag === 'input' || tag === 'select' || tag === 'textarea')) { val = pm ? lookup(pm[1], scope) : fill(raw, scope); hasVal = true; continue; }
+      if (pm && (name === 'disabled' || name === 'checked' || name === 'selected' || name === 'readonly' || name === 'hidden')) {
+        if (lookup(pm[1], scope)) el.setAttribute(name, ''); continue;
+      }
+      el.setAttribute(name, pm ? (function (v) { return v == null ? '' : String(v); })(lookup(pm[1], scope)) : fill(raw, scope));
+    }
+    el.__h = h;
+    var kids = buildList((tag === 'template' ? node.content : node).childNodes, scope, isSvg && tag !== 'foreignObject', []);
+    for (var k = 0; k < kids.length; k++) el.appendChild(kids[k]);
+    if (hasVal) { el.__v = val; setVal(el, val); }
+    out.push(el);
+  }
+  function setVal(el, v) {
+    if (el.type === 'file') return;
+    var s = v == null ? '' : String(v);
+    if (el.value !== s) el.value = s;
+  }
+
+  function same(o, n) {
+    if (o.nodeType !== n.nodeType) return false;
+    if (o.nodeType !== 1) return true;
+    return o.nodeName === n.nodeName && (o.getAttribute('type') || '') === (n.getAttribute('type') || '');
+  }
+  function patch(o, n) {
+    if (o.nodeType === 3) { if (o.data !== n.data) o.data = n.data; return; }
+    var i, at;
+    for (i = o.attributes.length - 1; i >= 0; i--) { at = o.attributes[i]; if (!n.hasAttribute(at.name)) o.removeAttribute(at.name); }
+    for (i = 0; i < n.attributes.length; i++) { at = n.attributes[i]; if (o.getAttribute(at.name) !== at.value) o.setAttribute(at.name, at.value); }
+    o.__h = n.__h;
+    morph(o, Array.prototype.slice.call(n.childNodes));
+    if ('__v' in n) { o.__v = n.__v; setVal(o, n.__v); }
+  }
+  function morph(parent, kids) {
+    for (var i = 0; i < kids.length; i++) {
+      var o = parent.childNodes[i], n = kids[i];
+      if (!o) parent.appendChild(n);
+      else if (same(o, n)) patch(o, n);
+      else parent.replaceChild(n, o);
+    }
+    while (parent.childNodes.length > kids.length) parent.removeChild(parent.lastChild);
+  }
+
+  function render() {
+    pending = false;
+    var vals = comp.renderVals();
+    morph(root, buildList(tpl.content.childNodes, vals, false, []));
+  }
+  function schedule() { if (!pending) { pending = true; Promise.resolve().then(render); } }
+
+  window.DCLogic = function DCLogic(props) { this.props = props || {}; this.state = {}; };
+  window.DCLogic.prototype.setState = function (p) {
+    var next = typeof p === 'function' ? p(this.state) : p;
+    this.state = Object.assign({}, this.state, next);
+    if (comp === this) schedule();
+  };
+
+  function dispatch(type) {
+    return function (e) {
+      for (var el = e.target; el && el !== root.parentNode; el = el.parentNode) {
+        if (el.__h && el.__h[type]) { el.__h[type].call(null, e); return; }
+      }
+    };
+  }
+
+  window.DCStart = function (Component, props) {
+    tpl = document.getElementById('dc-tpl');
+    root = document.getElementById('dc-root');
+    comp = new Component(props || {}); window.__dc = comp;
+    ['click', 'change', 'input'].forEach(function (t) { root.addEventListener(t, dispatch(t)); });
+    render();
+  };
+})();
+
+</script>
+<script>
+
+// ===== 저장 도움: 앱 안에서 열린 화면이나 태블릿 · 휴대폰에서 파일이 저장되지 않을 때의 안내 =====
+// 쓰는 법: 서식 스크립트 끝에서 saveReady(공개 주소)를 한 번 부릅니다. saveFile(core/file-io)과 savePrint가 안내 상자를 띄웁니다.
+const SAVE = { url: '', blob: '', box: null, tm: 0 };
+const saveInClaude = () => !!(window.claude && typeof window.claude.use === 'function');
+// 앱 안의 화면: 안드로이드 웹뷰(; wv) · 이름이 드러나는 앱 · 아이폰과 아이패드의 앱 안 화면(Safari 표시 없음)
+function saveInApp() {
+  const u = navigator.userAgent || '';
+  return /; wv\)|NAVER\(inapp|KAKAOTALK|DaumApps|FBAN|FBAV|Instagram|\bLine\//i.test(u) || (/iPhone|iPad|iPod/.test(u) && !/Safari\//.test(u) && !navigator.standalone);
+}
+const saveTouch = () => !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+function saveEl(tag, css, text) { const e = document.createElement(tag); e.style.cssText = css; if (text) e.textContent = text; return e; }
+const SAVE_BTN = 'box-sizing:border-box;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;border:1px solid #1B2230;border-radius:8px;background:#FFFFFF;color:#1B2230;font:700 14px/1.4 inherit;font-family:inherit;text-decoration:none;cursor:pointer';
+// 주소와 [주소 복사]. 복사가 막힌 앱에서는 주소를 골라 두고 길게 눌러 복사하도록 알림
+function saveAddr() {
+  const row = saveEl('div', 'display:flex;flex-wrap:wrap;gap:8px;align-items:center'), inp = saveEl('input', 'box-sizing:border-box;flex:1 1 240px;min-width:0;height:44px;padding:0 10px;border:1px solid #C9C2B4;border-radius:8px;background:#FFFFFF;color:#1B2230;font-size:14px;font-family:inherit'), b = saveEl('button', SAVE_BTN, '주소 복사');
+  inp.readOnly = true; inp.value = SAVE.url; inp.setAttribute('aria-label', '크롬에서 열 주소'); b.type = 'button';
+  b.onclick = async () => {
+    let ok = false; try { await navigator.clipboard.writeText(SAVE.url); ok = true; } catch (e) { /* 아래 방법으로 */ }
+    if (!ok) { inp.focus(); inp.select(); inp.setSelectionRange(0, inp.value.length); try { ok = document.execCommand('copy'); } catch (e) { ok = false; } }
+    b.textContent = ok ? '복사했습니다' : '주소를 길게 눌러 복사하세요';
+  };
+  row.append(inp, b); return row;
+}
+function saveBox(id, text, css) {
+  const box = saveEl('div', 'box-sizing:border-box;padding:14px 16px;display:flex;flex-direction:column;gap:10px;border:2px solid #9A5512;background:#FBEBD3;color:#1B2230;font-family:"Noto Sans KR",system-ui,sans-serif;font-size:15px;line-height:1.6;' + css), top = saveEl('div', 'display:flex;gap:10px;align-items:flex-start;justify-content:space-between'), x = saveEl('button', SAVE_BTN + ';flex:none', '닫기');
+  box.id = id; box.className = 'noprint save-help'; box.setAttribute('role', 'status'); x.type = 'button'; x.onclick = () => box.remove(); top.append(saveEl('span', 'min-width:0', text), x); box.append(top);
+  if (!document.getElementById('save-help-css')) { const s = document.createElement('style'); s.id = 'save-help-css'; s.textContent = '@media print{.save-help{display:none !important}}'; document.head.append(s); }
+  return box;
+}
+function saveHide() { clearTimeout(SAVE.tm); if (SAVE.box) SAVE.box.remove(); SAVE.box = null; }
+// 화면 아래에 붙는 상자. o.addr 주소와 복사, o.file 다시 저장 · 공유
+function saveShow(text, o) {
+  saveHide(); const box = SAVE.box = saveBox('save-help', text, 'position:fixed;left:12px;right:12px;bottom:12px;max-width:760px;margin:0 auto;z-index:9999;border-radius:12px;box-shadow:0 6px 24px rgba(27,34,48,.25)');
+  if (o && o.file) {
+    const row = saveEl('div', 'display:flex;flex-wrap:wrap;gap:8px'), a = saveEl('a', SAVE_BTN, '다시 저장'); a.href = SAVE.blob; a.download = o.file.name; row.append(a);
+    let can = false; try { can = !!(navigator.canShare && navigator.canShare({ files: [o.file] })); } catch (e) { can = false; }
+    if (can) { const s = saveEl('button', SAVE_BTN, '공유'); s.type = 'button'; s.onclick = () => { navigator.share({ files: [o.file], title: o.file.name }).catch((e) => { if (!e || e.name !== 'AbortError') s.textContent = '이 기기에서는 공유할 수 없습니다'; }); }; row.append(s); }
+    box.append(row);
+  }
+  if (o && o.addr && SAVE.url) box.append(saveAddr());
+  document.body.append(box);
+}
+const SAVE_MOVE = '크롬이나 삼성 인터넷(아이패드 · 아이폰은 사파리) 앱을 직접 열고 아래 주소로 들어가세요. 입력한 내용은 옮겨지지 않습니다.';
+const saveFail = () => saveShow('이 화면에서는 파일이 저장되지 않습니다. ' + SAVE_MOVE, { addr: 1 });
+// Claude 화면: 바로 준비 중이라고 알리고, 5초 안에 끝나지 않으면 다른 브라우저로 여는 방법을 보여 줌
+function saveWait() {
+  saveShow('파일을 준비하고 있습니다. 저장 확인 창이 뜨면 [Save file]을 눌러 주세요.');
+  SAVE.tm = setTimeout(() => saveShow('저장 확인 창이 보이지 않으면 이 앱에서는 저장되지 않는 것입니다. ' + SAVE_MOVE, { addr: 1 }), 5000);
+}
+// 일반 브라우저에서 저장을 요청한 뒤. PC에서는 띄우지 않음
+function saveDone(blob, fname) {
+  const app = saveInApp(); if (!app && !saveTouch()) return;
+  const file = typeof File === 'function' ? new File([blob], fname, { type: blob.type }) : { name: fname };
+  saveShow(fname + ' 저장을 요청했습니다. ' + (app ? '파일이 없으면 이 앱에서는 저장되지 않는 것입니다. ' + SAVE_MOVE : '파일이 보이지 않으면 [다시 저장]을 누르세요.'), { file, addr: app });
+}
+function savePrint() {
+  if (saveInApp()) saveShow('인쇄 창이 뜨지 않으면 이 앱에서는 인쇄와 PDF 저장이 되지 않는 것입니다. ' + SAVE_MOVE, { addr: 1 });
+  try { window.print(); } catch (e) { /* 막힌 화면 */ }
+}
+// 앱 안에서 열렸으면 입력하기 전에 화면 맨 위에 알림
+function saveReady(url) {
+  SAVE.url = url; if (!saveInApp() || document.getElementById('save-top')) return;
+  const box = saveBox('save-top', '앱 안에서 열린 화면입니다. 파일 저장이나 인쇄가 안 될 수 있으니, 입력하기 전에 크롬이나 삼성 인터넷(아이패드 · 아이폰은 사파리) 앱에서 아래 주소로 여세요.', 'border-width:0 0 2px'); box.append(saveAddr()); document.body.prepend(box);
+}
+// ===== 내보내기(엑셀 전용) · 불러오기 =====
+const XE = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
+const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(b) { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC_T[(c ^ b[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function zipStore(files) { // files: [{name, data:Uint8Array}] → Uint8Array (무압축 zip)
+  const enc = new TextEncoder(); const chunks = []; const cen = []; let off = 0;
+  const u16 = (v) => [v & 255, (v >>> 8) & 255], u32 = (v) => [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255];
+  files.forEach((f) => {
+    const nm = enc.encode(f.name), crc = crc32(f.data), sz = f.data.length;
+    const lh = new Uint8Array([0x50, 0x4B, 3, 4, ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(sz), ...u32(sz), ...u16(nm.length), ...u16(0)]);
+    chunks.push(lh, nm, f.data);
+    cen.push(new Uint8Array([0x50, 0x4B, 1, 2, ...u16(20), ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(sz), ...u32(sz), ...u16(nm.length), ...u16(0), ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(off)]), nm);
+    off += lh.length + nm.length + sz;
+  });
+  const cenLen = cen.reduce((a, b) => a + b.length, 0);
+  const end = new Uint8Array([0x50, 0x4B, 5, 6, 0, 0, 0, 0, ...u16(files.length), ...u16(files.length), ...u32(cenLen), ...u32(off), 0, 0]);
+  const all = chunks.concat(cen, [end]); const out = new Uint8Array(all.reduce((a, b) => a + b.length, 0)); let p = 0; all.forEach((b) => { out.set(b, p); p += b.length; }); return out;
+}
+const colName = (i) => { let s = ''; i++; while (i) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
+function packState(obj) { const u = new TextEncoder().encode(JSON.stringify(obj)); let b = ''; for (let i = 0; i < u.length; i += 8192) b += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); b = btoa(b); const n = Math.max(1, Math.ceil(b.length / 30000)); const out = []; for (let i = 0; i < n; i++) out.push('YGD|' + i + '|' + n + '|' + b.slice(i * 30000, (i + 1) * 30000)); return out; }
+const MIME = { pdf: 'application/pdf', xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' };
+// 이 화면에서 파일로 저장할 수 있는지: 'claude'(Claude 저장 확인 창) · 'browser'(일반 브라우저 내려받기) · 'none'(Claude 공유 링크에 로그인 안 함 등)
+async function saveMode() {
+  if (!(window.claude && typeof window.claude.use === 'function')) return 'browser';
+  try { const d = await window.claude.use('downloads'); return d && typeof d.save === 'function' ? 'claude' : 'none'; } catch (e) { return 'none'; }
+}
+// 저장이 안 되는 화면의 안내 상자는 core/save-help(함께 넣어야 함)
+async function saveFile(fname, data) {
+  const inClaude = saveInClaude();
+  if (inClaude) {
+    let dl = null; saveWait();
+    try { dl = await window.claude.use('downloads'); } catch (e) { dl = null; }
+    // Claude 화면 안인데 저장 기능이 없으면 브라우저 다운로드도 막혀 있으므로, 성공한 것처럼 안내하지 않습니다.
+    if (!dl) { saveFail(); const err = new Error('unavailable'); err.code = 'unavailable'; throw err; }
+    try { await dl.save({ filename: fname, data }); saveHide(); return 'claude'; } catch (e) { if (e && (e.code === 'declined' || e.code === 'rate_limited')) saveHide(); else saveFail(); throw e; }
+  }
+  const ext = fname.split('.').pop().toLowerCase();
+  const blob = new Blob([data], { type: MIME[ext] || 'application/octet-stream' });
+  if (SAVE.blob) URL.revokeObjectURL(SAVE.blob);
+  SAVE.blob = URL.createObjectURL(blob); const a = document.createElement('a');   // 주소는 [다시 저장]에 쓰므로 다음 저장 때 지움
+  a.href = SAVE.blob; a.download = fname; a.rel = 'noopener'; a.style.display = 'none'; document.body.appendChild(a); a.click();
+  setTimeout(() => a.remove(), 4000); saveDone(blob, fname);
+  return 'browser';
+}
+const safeName = (s) => String(s || '').replace(/[^0-9A-Za-zㄱ-ㆎ가-힣 ._-]/g, '').trim() || '회사';
+const pDate = (d) => (d ? d.getUTCFullYear() + '.' + String(d.getUTCMonth() + 1).padStart(2, '0') + '.' + String(d.getUTCDate()).padStart(2, '0') : '');
+// ===== 엑셀(.xlsx) 작성기: 서식·병합·보호·드롭다운·인쇄 설정까지 직접 만듭니다 (외부 라이브러리 없음) =====
+const XN = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+// 스타일 이름 → 속성. fill: 배경색, b: 굵게, sz: 글자 크기, col: 글자색, h: 가로 정렬, wrap, bd: 테두리, nf: 숫자 서식, un: 잠금 해제(입력칸)
+const XST = {
+  base: {},
+  title: { b: 1, sz: 16, h: 'center' },
+  sub: { sz: 9, col: '1F3B8C' },
+  brand: { sz: 8, col: '1F3B8C' },
+  warn: { b: 1, sz: 10, col: 'C00000' },
+  note: { sz: 9, col: '555555', wrap: 1 },
+  noteBox: { b: 1, sz: 10, col: 'C00000', h: 'center', bd: 1 },
+  cap: { b: 1, sz: 10 },
+  th: { b: 1, fill: 'F2F2F2', h: 'center', wrap: 1, bd: 1 },
+  thG: { b: 1, fill: 'C6E0B4', h: 'center', wrap: 1, bd: 1 },
+  td: { h: 'center', bd: 1 },
+  tdL: { h: 'left', bd: 1 },
+  tdN: { h: 'right', bd: 1, nf: '0.00' },
+  tdD: { h: 'right', bd: 1, nf: '0.00;-0.00;"-"' },
+  sumD: { b: 1, h: 'right', bd: 1, fill: 'FDF6EA', nf: '0.00;-0.00;"-"' },
+  tdB: { h: 'center', bd: 1, b: 1 },
+  inp: { h: 'center', bd: 1, fill: 'FFFFCC', un: 1, nf: '@' },
+  inpL: { h: 'left', bd: 1, fill: 'FFFFCC', un: 1, nf: '@' },
+  blue: { h: 'center', bd: 1, fill: 'DDEBF7' },
+  yel: { h: 'center', bd: 1, fill: 'FFFFCC' },
+  sum: { b: 1, h: 'center', bd: 1, fill: 'FDF6EA' },
+  sumN: { b: 1, h: 'right', bd: 1, fill: 'FDF6EA', nf: '0.00' },
+};
+class XSheet {
+  constructor(name, opt) { this.name = name; this.opt = opt || {}; this.cells = {}; this.widths = {}; this.heights = {}; this.merges = []; this.vals = []; this.breaks = []; this.maxR = 0; this.maxC = 0; }
+  // r, c 는 1부터. v: 문자열·숫자·{f:수식}. st: XST 이름
+  put(r, c, v, st) { this.cells[r + ',' + c] = { r, c, v, st: st || 'base' }; if (r > this.maxR) this.maxR = r; if (c > this.maxC) this.maxC = c; return this; }
+  // 병합 범위 전체에 같은 스타일(테두리)을 깔고 왼쪽 위에 값
+  box(r1, c1, r2, c2, v, st) { for (let r = r1; r <= r2; r++) for (let c = c1; c <= c2; c++) this.put(r, c, r === r1 && c === c1 ? v : '', st); if (r1 !== r2 || c1 !== c2) this.merges.push([r1, c1, r2, c2]); return this; }
+  w(c, wd) { this.widths[c] = wd; return this; }
+  h(r, ht) { this.heights[r] = ht; return this; }
+  list(r1, c1, r2, c2, items) { this.vals.push({ ref: colName(c1 - 1) + r1 + ':' + colName(c2 - 1) + r2, items }); return this; }
+  brk(r) { this.breaks.push(r); return this; }
+}
+const ref = (r, c) => colName(c - 1) + r;
+function buildBook(sheets) {
+  const enc = new TextEncoder();
+  // 스타일 등록
+  const fonts = ['<font><sz val="10"/><name val="맑은 고딕"/><family val="2"/></font>'], fills = ['<fill><patternFill patternType="none"/></fill>', '<fill><patternFill patternType="gray125"/></fill>'];
+  const borders = ['<border><left/><right/><top/><bottom/><diagonal/></border>', '<border><left style="thin"><color rgb="FF000000"/></left><right style="thin"><color rgb="FF000000"/></right><top style="thin"><color rgb="FF000000"/></top><bottom style="thin"><color rgb="FF000000"/></bottom><diagonal/></border>'];
+  const numFmts = []; const xfs = ['<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>']; const xfIdx = { base: 0 };
+  const idxOf = (arr, x) => { let i = arr.indexOf(x); if (i < 0) { arr.push(x); i = arr.length - 1; } return i; };
+  Object.keys(XST).forEach((k) => {
+    if (k === 'base') return; const s = XST[k];
+    const fid = idxOf(fonts, `<font>${s.b ? '<b/>' : ''}<sz val="${s.sz || 10}"/>${s.col ? `<color rgb="FF${s.col}"/>` : ''}<name val="맑은 고딕"/><family val="2"/></font>`);
+    const flid = s.fill ? idxOf(fills, `<fill><patternFill patternType="solid"><fgColor rgb="FF${s.fill}"/><bgColor indexed="64"/></patternFill></fill>`) : 0;
+    let nf = 0; if (s.nf === '@') nf = 49; else if (s.nf === '0.00') nf = 2; else if (s.nf) nf = 164 + idxOf(numFmts, s.nf);
+    const al = `<alignment horizontal="${s.h || 'general'}" vertical="center"${s.wrap ? ' wrapText="1"' : ''}/>`;
+    xfs.push(`<xf numFmtId="${nf}" fontId="${fid}" fillId="${flid}" borderId="${s.bd ? 1 : 0}" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1" applyNumberFormat="1" applyProtection="1">${al}<protection locked="${s.un ? 0 : 1}"/></xf>`);
+    xfIdx[k] = xfs.length - 1;
+  });
+  // 계산내역 시트: 칸마다 정한 스타일(글꼴·채우기·테두리·표시 형식, un: 잠금 해제)
+  sheets.forEach((sh) => Object.values(sh.cells || {}).forEach((c) => {
+    const s = c.st; if (!s || typeof s !== 'object' || xfIdx[s.k] != null) return;
+    const fid = idxOf(fonts, s.font); const flid = s.fill ? idxOf(fills, s.fill) : 0; const bid = s.border ? idxOf(borders, s.border) : 0;
+    const nf = !s.nf || s.nf === 'General' ? 0 : s.nf === '0.00' ? 2 : 164 + idxOf(numFmts, s.nf);
+    xfs.push(`<xf numFmtId="${nf}" fontId="${fid}" fillId="${flid}" borderId="${bid}" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1" applyNumberFormat="1" applyProtection="1">${s.al}<protection locked="${s.un ? 0 : 1}"/></xf>`);
+    xfIdx[s.k] = xfs.length - 1;
+  }));
+  const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="${XN}">${numFmts.length ? `<numFmts count="${numFmts.length}">${numFmts.map((f, i) => `<numFmt numFmtId="${164 + i}" formatCode="${XE(f)}"/>`).join('')}</numFmts>` : ''}<fonts count="${fonts.length}">${fonts.join('')}</fonts><fills count="${fills.length}">${fills.join('')}</fills><borders count="${borders.length}">${borders.join('')}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${xfs.length}">${xfs.join('')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  const sheetXml = (sh) => {
+    if (sh.opt.raw) return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="${XN}"><sheetData>${sh.opt.raw.map((t, i) => `<row r="${i + 1}"><c r="A${i + 1}" t="inlineStr"><is><t>${XE(t)}</t></is></c></row>`).join('')}</sheetData></worksheet>`;
+    const rows = {}; Object.values(sh.cells).forEach((c) => { (rows[c.r] = rows[c.r] || []).push(c); });
+    const data = Object.keys(rows).map(Number).sort((a, b) => a - b).map((r) => {
+      const cs = rows[r].sort((a, b) => a.c - b.c).map((c) => {
+        const s = (c.st && typeof c.st === 'object' ? xfIdx[c.st.k] : xfIdx[c.st]) || 0, rf = ref(c.r, c.c), v = c.v;
+        if (v && typeof v === 'object' && v.f) return `<c r="${rf}" s="${s}" t="str"><f>${XE(v.f)}</f><v></v></c>`;
+        if (typeof v === 'number' && isFinite(v)) return `<c r="${rf}" s="${s}"><v>${v}</v></c>`;
+        if (v === '' || v == null) return `<c r="${rf}" s="${s}"/>`;
+        return `<c r="${rf}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${XE(v)}</t></is></c>`;
+      }).join('');
+      return `<row r="${r}"${sh.heights[r] ? ` ht="${sh.heights[r]}" customHeight="1"` : ''}>${cs}</row>`;
+    }).join('');
+    const cols = Object.keys(sh.widths).map(Number).sort((a, b) => a - b).map((c) => `<col min="${c}" max="${c}" width="${sh.widths[c]}" customWidth="1"/>`).join('');
+    const o = sh.opt;
+    const pane = o.freeze ? `<pane ySplit="${o.freeze - 1}" topLeftCell="A${o.freeze}" activePane="bottomLeft" state="frozen"/>` : '';
+    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="${XN}" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">`
+      + `<sheetPr>${o.tab ? `<tabColor rgb="FF${o.tab}"/>` : ''}<pageSetUpPr fitToPage="1"/></sheetPr>`
+      + `<dimension ref="A1:${ref(Math.max(1, sh.maxR), Math.max(1, sh.maxC))}"/>`
+      + `<sheetViews><sheetView workbookViewId="0" zoomScale="90">${pane}</sheetView></sheetViews><sheetFormatPr defaultRowHeight="16.5"/>`
+      + (cols ? `<cols>${cols}</cols>` : '') + `<sheetData>${data}</sheetData>`
+      + (o.protect ? '<sheetProtection sheet="1" objects="1" scenarios="1" formatColumns="0" formatRows="0"/>' : '')
+      + (sh.merges.length ? `<mergeCells count="${sh.merges.length}">${sh.merges.map(([a, b, c, d]) => `<mergeCell ref="${ref(a, b)}:${ref(c, d)}"/>`).join('')}</mergeCells>` : '')
+      + (sh.vals.length ? `<dataValidations count="${sh.vals.length}">${sh.vals.map((v) => `<dataValidation type="list" allowBlank="1" showErrorMessage="1" errorTitle="목록에서 고르세요" error="목록에 있는 값만 입력할 수 있습니다." sqref="${v.ref}"><formula1>"${XE(v.items.join(','))}"</formula1></dataValidation>`).join('')}</dataValidations>` : '')
+      + '<printOptions horizontalCentered="1"/><pageMargins left="0.3" right="0.3" top="0.4" bottom="0.5" header="0.2" footer="0.25"/>'
+      + `<pageSetup paperSize="9" orientation="${o.portrait ? 'portrait' : 'landscape'}" fitToWidth="1" fitToHeight="${o.onePage ? 1 : 0}"/>`
+      + `<headerFooter><oddFooter>${XE('&L&8야근의 서식저장소 · ' + (o.footer || '상시근로자 수 계산기') + ' (BETA)&R&8&P / &N')}</oddFooter></headerFooter>`
+      + (sh.breaks.length ? `<rowBreaks count="${sh.breaks.length}" manualBreakCount="${sh.breaks.length}">${sh.breaks.map((r) => `<brk id="${r}" max="16383" man="1"/>`).join('')}</rowBreaks>` : '')
+      + '</worksheet>';
+  };
+  const used = {};
+  const names = sheets.map((s) => { let n = String(s.name).replace(/[\[\]:*?\/\\]/g, ' ').slice(0, 31) || 'Sheet'; let k = n, i = 2; while (used[k]) k = n.slice(0, 28) + ' ' + i++; used[k] = 1; return k; });
+  const defined = sheets.map((s, i) => (s.opt.titles ? `<definedName name="_xlnm.Print_Titles" localSheetId="${i}">'${names[i].replace(/'/g, "''")}'!$${s.opt.titles[0]}:$${s.opt.titles[1]}</definedName>` : '')).join('');
+  const files = [
+    { name: '[Content_Types].xml', s: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>` },
+    { name: '_rels/.rels', s: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>` },
+    { name: 'xl/workbook.xml', s: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="${XN}" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView activeTab="0"/></bookViews><sheets>${names.map((n, i) => `<sheet name="${XE(n)}" sheetId="${i + 1}"${sheets[i].opt.hidden ? ' state="veryHidden"' : ''} r:id="rId${i + 1}"/>`).join('')}</sheets>${defined ? `<definedNames>${defined}</definedNames>` : ''}<calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>` },
+    { name: 'xl/_rels/workbook.xml.rels', s: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>` },
+    { name: 'xl/styles.xml', s: styles },
+  ].concat(sheets.map((sh, i) => ({ name: `xl/worksheets/sheet${i + 1}.xml`, s: sheetXml(sh) })));
+  return zipStore(files.map((f) => ({ name: f.name, data: enc.encode(f.s) })));
+}
+
+// ===== PDF 만들기 · 이어쓰기 자료 읽기 (모든 서식 공통, 외부 라이브러리 없음) =====
+// 쪽마다 캔버스로 그린 JPEG 한 장을 넣고, 복원 데이터(core/file-io의 packState 줄)를 PDF 안에 따로 담습니다.
+// 한글 글꼴을 파일에 넣지 않아도 되지만, 글자는 그림이라 PDF에서 검색 · 복사되지 않습니다.
+// 다른 프로그램에서 다시 저장 · 인쇄한 PDF는 복원 데이터가 빠질 수 있습니다.
+// pages: [{ w, h, data: Uint8Array(JPEG) }] (w · h는 그림 픽셀), size: 쪽 크기(pt, 기본 A4 세로)
+function pdfBuild(pages, pack, size) {
+  const [PW, PH] = size || [595.28, 841.89], enc = new TextEncoder(), chunks = [], off = []; let pos = 0;
+  const put = (d) => { const b = typeof d === 'string' ? enc.encode(d) : d; chunks.push(b); pos += b.length; };
+  const obj = (n, head, stream) => {
+    off[n] = pos; put(n + ' 0 obj\n' + head + '\n');
+    if (stream) { put('stream\n'); put(stream); put('\nendstream\n'); }
+    put('endobj\n');
+  };
+  put('%PDF-1.4\n'); put(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+  const data = enc.encode((pack || []).join('\n') + '\n'), first = 4;
+  obj(1, '<< /Type /Catalog /Pages 2 0 R /YGData 3 0 R >>');
+  obj(2, '<< /Type /Pages /Count ' + pages.length + ' /Kids [' + pages.map((_, i) => (first + i * 3) + ' 0 R').join(' ') + '] >>');
+  obj(3, '<< /Length ' + data.length + ' >>', data);
+  pages.forEach((p, i) => {
+    const n = first + i * 3, c = enc.encode('q ' + PW + ' 0 0 ' + PH + ' 0 0 cm /Im0 Do Q');
+    obj(n, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + PW + ' ' + PH + '] /Resources << /XObject << /Im0 ' + (n + 2) + ' 0 R >> >> /Contents ' + (n + 1) + ' 0 R >>');
+    obj(n + 1, '<< /Length ' + c.length + ' >>', c);
+    obj(n + 2, '<< /Type /XObject /Subtype /Image /Width ' + p.w + ' /Height ' + p.h + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + p.data.length + ' >>', p.data);
+  });
+  const total = first + pages.length * 3, x = pos;
+  put('xref\n0 ' + total + '\n0000000000 65535 f \n');
+  for (let n = 1; n < total; n++) put(String(off[n]).padStart(10, '0') + ' 00000 n \n');
+  put('trailer\n<< /Size ' + total + ' /Root 1 0 R >>\nstartxref\n' + x + '\n%%EOF\n');
+  const out = new Uint8Array(pos); let q = 0; chunks.forEach((b) => { out.set(b, q); q += b.length; });
+  return out;
+}
+// packState로 담은 줄(YGD|순서|개수|내용)을 글에서 찾아 되살립니다. 없으면 null, 깨졌으면 오류
+function unpackState(text) {
+  const parts = {}, re = /YGD\|(\d+)\|(\d+)\|([A-Za-z0-9+\/=]+)/g; let total = 0, m;
+  while ((m = re.exec(text))) { parts[+m[1]] = m[3]; total = +m[2]; }
+  if (!total) return null;
+  let b64 = ''; for (let i = 0; i < total; i++) { if (parts[i] == null) throw new Error('broken'); b64 += parts[i]; }
+  return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))));
+}
+const isPdf = (u8) => u8[0] === 0x25 && u8[1] === 0x50 && u8[2] === 0x44 && u8[3] === 0x46;
+const pdfState = (u8) => unpackState(new TextDecoder('latin1').decode(u8));
+// ===== 세율 · 요율 찾기 =====
+// 표 하나: { name 이름, by 고르는 기준일, from0 · until 이 표로 확인한 기간, rows [적용 시작일이 늦은 줄이 아래] }
+// 줄 하나: { from 적용 시작일, v 값, law 근거(공포 · 고시 번호), read 원문을 읽은 날, tmp 임시 값이면 화면에 보일 안내 }
+// 기준일(YYYY-MM-DD)에 적용되는 줄. 표 밖의 날짜는 가장 가까운 줄을 주고 out: true를 붙입니다(화면에서 고를 수 있는 연도가 표 안인지는 tests/unit_rates.js가 검사).
+function rtAt(T, date) {
+  let row = T.rows[0];
+  T.rows.forEach((r) => { if (r.from <= date) row = r; });
+  return date < T.rows[0].from || date > T.until ? { ...row, out: true } : row;
+}
+const rtYear = (T, y) => rtAt(T, y + '-01-01');   // 귀속연도 · 1월분 보험료 · 1월 1일 개시 사업연도
+// 종합소득세율(소득세법 제55조 제1항): [과세표준 상한(이하), 세율, 누진공제]
+const RT_INCOME_TAX = { name: '종합소득세율', by: '귀속연도', until: '2027-12-31', rows: [
+  { from: '2023-01-01', v: [[14e6, 0.06, 0], [5e7, 0.15, 1.26e6], [8.8e7, 0.24, 5.76e6], [1.5e8, 0.35, 15.44e6],
+    [3e8, 0.38, 19.94e6], [5e8, 0.40, 25.94e6], [1e9, 0.42, 35.94e6], [Infinity, 0.45, 65.94e6]], read: '2026-12-30',
+    law: '소득세법 제55조 제1항(2022.12.31 개정, 2027.1.1 시행본 법률 제22151호도 같음)' }
+] };
+// 법인세율(법인세법 제55조 제1항 제1호, 부동산임대업 등 소규모 법인은 제외): [과세표준 상한(이하), 세율, 누진공제]
+const RT_CORP_TAX = { name: '법인세율', by: '사업연도 개시일', until: '2027-12-31', rows: [
+  { from: '2023-01-01', v: [[2e8, 0.09, 0], [2e10, 0.19, 2e7], [3e11, 0.21, 4.2e8], [Infinity, 0.24, 9.42e9]], read: '2026-12-30',
+    law: '법인세법 제55조 제1항 제1호(2025.3.14 시행본 법률 제20775호로 확인)' },
+  { from: '2026-01-01', v: [[2e8, 0.10, 0], [2e10, 0.20, 2e7], [3e11, 0.22, 4.2e8], [Infinity, 0.25, 9.42e9]], read: '2026-12-30',
+    law: '법인세법 제55조 제1항 제1호(2025.12.23 개정, 2027.1.1 시행본 법률 제22148호도 같음)' }
+] };
+// 부동산임대업 등 소규모 법인(법인세법 제60조의2 제1항 제1호)
+const RT_CORP_TAX_SMALL = { name: '법인세율(부동산임대업 등 소규모 법인)', by: '사업연도 개시일', until: '2027-12-31', rows: [
+  { from: '2025-01-01', v: [[2e10, 0.19, 0], [3e11, 0.21, 4e8], [Infinity, 0.24, 9.4e9]], read: '2026-12-30',
+    law: '법인세법 제55조 제1항 제2호(2025.3.14 시행본 법률 제20775호로 확인)' },
+  { from: '2026-01-01', v: [[2e10, 0.20, 0], [3e11, 0.22, 4e8], [Infinity, 0.25, 9.4e9]], read: '2026-12-30',
+    law: '법인세법 제55조 제1항 제2호(2025.12.23 개정, 2027.1.1 시행본 법률 제22148호도 같음)' }
+] };
+// 건강보험 · 장기요양. r 건강보험료율(만분율), ltc 장기요양보험료율(백만분율, 보수 대비), lo 월 하한, cap 직장 보수월액보험료 상한, cap2 보수외 · 지역 상한(월, 원)
+const RT_HEALTH = { name: '건강보험 · 장기요양', by: '보험료를 매기는 달', until: '2027-12-31', rows: [
+  { from: '2024-01-01', v: { r: 709, ltc: 9182, lo: 19780, cap: 8481420, cap2: 4240710 }, read: '2026-12-30',
+    law: '건강보험법 시행령 제44조 · 장기요양보험법 시행령 제4조(대통령령 제34001호) · 보건복지부고시 제2023-267호(2024년 1월분부터)' },
+  { from: '2025-01-01', v: { r: 709, ltc: 9182, lo: 19780, cap: 9008340, cap2: 4504170 }, read: '2026-12-30',
+    law: '요율은 2024년과 같음 · 보건복지부고시 제2024-289호(2025년 1월분부터)' },
+  { from: '2026-01-01', v: { r: 719, ltc: 9448, lo: 20160, cap: 9183480, cap2: 4591740 }, read: '2026-12-30',
+    law: '건강보험법 시행령 제44조(대통령령 제35931호) · 장기요양보험법 시행령 제4조(대통령령 제35987호) · 보건복지부고시 제2025-222호(2026년 1월분부터)' },
+  { from: '2027-01-01', v: { r: 719, ltc: 9994, lo: 20160, cap: 9431580, cap2: 4715790 }, read: '2026-12-30',
+    law: '건강보험법 시행령 제44조(대통령령 제36675호) · 장기요양보험법 시행령 제4조(대통령령 제37003호) · 보건복지부고시 제2026-280호(2027년 1월분부터)' }
+] };
+// 국민연금 보험료율(천분율, 본인 + 회사 합계). 사업장가입자는 본인 · 회사가 절반씩, 지역가입자는 전액
+const RT_PENSION_RATE = { name: '국민연금 보험료율', by: '보험료를 매기는 달', until: '2027-12-31', rows: [
+  { from: '2026-01-01', v: 95, read: '2026-12-30', law: '국민연금법 제88조 · 법률 제20903호 부칙 제4조(2026년 9.5%, 국민연금공단 안내의 해마다 0.5%p 인상과 같음)' },
+  { from: '2027-01-01', v: 100, read: '2026-12-30', law: '국민연금법 제88조 · 법률 제20903호 부칙 제4조(2027년 10.0%, 국민연금공단 안내의 해마다 0.5%p 인상과 같음)' }
+] };
+// 국민연금 기준소득월액 상한 · 하한(원). 7월분부터 다음 해 6월분까지
+const RT_PENSION_BASE = { name: '국민연금 기준소득월액 상한 · 하한', by: '보험료를 매기는 달(7월분부터 바뀜)', until: '2027-12-31', rows: [
+  { from: '2025-07-01', v: { cap: 6370000, lo: 400000 }, read: '2026-12-30', law: '보건복지부고시 제2025-24호(2025년 7월분 ~ 2026년 6월분)' },
+  { from: '2026-07-01', v: { cap: 6590000, lo: 410000 }, read: '2026-12-30', law: '보건복지부고시 제2026-31호(2026년 7월분 ~ 2027년 6월분)' },
+  { from: '2027-07-01', v: { cap: 6590000, lo: 410000 }, read: '2026-12-30', law: '새 고시 전이라 보건복지부고시 제2026-31호의 금액',
+    tmp: '2027년 7월분부터의 국민연금 기준소득월액 상한 · 하한은 고시 전이라 2027년 6월분까지의 금액으로 계산합니다.' }
+] };
+// 배당가산율(배당소득 총수입금액에 더하는 비율, 소득세법 제17조 제3항)
+const RT_GROSS_UP = { name: '배당가산율', by: '배당을 지급받은 날', until: '2027-12-31', rows: [
+  { from: '2024-01-01', v: 0.10, read: '2026-12-30', law: '소득세법 제17조 제3항(2026.1.2 시행본 법률 제21065호로 확인)' },
+  { from: '2027-01-01', v: 0.11, read: '2026-12-30', law: '소득세법 제17조 제3항(법률 제21221호, 2027.1.1 시행. 부칙 제14조: 2026.12.31 이전에 지급받은 배당은 10%)' }
+] };
+// 고용보험료율(만분율). emp 근로자 부담(실업급여의 절반), er 회사 부담(실업급여의 절반 + 고용안정 · 직업능력개발, 상시근로자 150명 미만)
+const RT_EMPLOYMENT = { name: '고용보험료율(150명 미만)', by: '보험료를 매기는 달', until: '2027-12-31', rows: [
+  { from: '2026-01-01', v: { emp: 90, er: 115 }, read: '2026-12-30', law: '보험료징수법 시행령 제12조 제1항(대통령령 제35935호, 2026.12.30에 2027.1.1 기준으로도 같은 조문임을 확인)' }
+] };
+// ===== 종소세 신고 결과서 계산: 신고 현황 · 건강보험(배포본 2.1.0 수식과 같음) · 재무분석 =====
+const RP_VER = 'ver.2.1.0';
+// 연도별 건강보험은 parts/rates/health.js. 귀속연도 y의 '직전'은 y, '당해'는 y + 1 요율입니다(엑셀과 같음). q: 장기요양(건강보험료 대비, 만분율)
+const rpRate = (y) => { const x = rtYear(RT_HEALTH, y); return { ...x.v, q: Math.round(x.v.ltc / x.v.r * 100), tmp: x.tmp }; };
+const RP_YEARS = []; for (let y = Number(RT_HEALTH.rows[0].from.slice(0, 4)); y < Number(RT_HEALTH.until.slice(0, 4)); y++) RP_YEARS.push(y);
+const RP_BASE = 20000000;   // 직장가입자 보수외 소득에서 빼는 금액(연)
+const rpNum = (s) => { const t = String(s == null ? '' : s).replace(/[,\s원]/g, ''); return /^-?\d+$/.test(t) ? Number(t) : null; };
+const rpN = (s) => rpNum(s) || 0;
+const rpComma = (n) => (n == null ? '' : (n < 0 ? '-' : '') + Math.abs(n).toLocaleString('ko-KR'));
+const rpTidy = (s) => { const t = String(s == null ? '' : s), m = /^\s*[-−–△]/.test(t) ? '-' : '', d = t.replace(/[^\d]/g, '').replace(/^0+(?=\d)/, '').slice(0, 13); return m + (d ? Number(d).toLocaleString('ko-KR') : ''); };
+// 5번 당해 세무조정 · 공제감면, 6번 공제감면 이월 현황(배포본 30~52줄). ad: { i · o 7줄, c 8줄: [이름, 금액] }, cf: { l: 이월결손금 [신청, 전기, 적용, 차기], r: 8줄 [신청, 전기, 차기] }, ask: 차기 이월금액을 확인할 줄
+const RP_NOCARRY = '이월 불가능 공제/감면';
+const RP_ROW0 = 8, RP_ROWMAX = 20;   // 공제/감면 줄 수: 처음 · 줄 추가로 늘릴 수 있는 최대(산입 · 불산입은 소계 줄이 있어 한 줄 적음)
+const rpAdjBlank = (n = RP_ROW0) => { const l = (k, w) => Array.from({ length: k }, () => Array(w).fill('')); return { ad: { i: l(n - 1, 2), o: l(n - 1, 2), c: l(n, 2) }, cf: { l: ['', '', '', ''], r: l(n, 3) } }; };
+// 줄 추가: 세무조정 · 공제감면 표와 이월 표에 같은 줄을 함께 더함
+function rpAdjAdd(ad, cf) { return ad.c.length >= RP_ROWMAX ? { ad, cf } : { ad: { i: ad.i.concat([['', '']]), o: ad.o.concat([['', '']]), c: ad.c.concat([['', '']]) }, cf: { l: cf.l, r: cf.r.concat([['', '', '']]) } }; }
+// 내려받는 결과서에 나갈 줄: 이름과 금액이 모두 빈 줄은 뺌(0은 넣은 값). adj: rpAdj 결과. loss: 이월결손금 줄이 있는지
+function rpAdjShow(ad, cf, adj) {
+  const has = (v) => rpNum(v) !== null, l = (g) => ad[g].filter(([n, v]) => n.trim() || has(v));
+  const r = { i: l('i'), o: l('o'), c: l('c'), loss: cf.l.some(has), rows: adj.rows.filter((x) => x.n || x.used !== null || x.q.some(has)) };
+  return { ...r, on: !!(r.i.length + r.o.length + r.rows.length) || r.loss };
+}
+function rpAdj(ad, cf, credit, ask) {
+  const sum = (l) => l.reduce((a, x) => a + rpN(x[1]), 0), i = sum(ad.i), o = sum(ad.o), c = sum(ad.c), tot = [0, 0, 0, 0];
+  const rows = ad.c.map(([n, v], k) => { const q = cf.r[k], nm = n.trim(), used = rpNum(v); [q[0], q[1], v, q[2]].forEach((x, j) => { tot[j] += rpN(x); }); return { n: nm, used, q, memo: !nm || (used === null && q.every((x) => rpNum(x) === null)) || rpNum(q[2]) !== null ? '' : ask && ask[k] ? '차기 이월금액 확인' : RP_NOCARRY }; });
+  return { i, o, net: i - o, c, bad: c !== rpN(credit), rows, tot };
+}
+const rpTen = (n, d) => Math.floor(n / d / 10) * 10;   // n ÷ d, 10원 미만 버림
+
+// 보험료(월). o: { total 종합소득금액, jik 직장가입 소득, pen 연금소득, top · avg 직원 최고 · 평균 보수(월), gross 총급여, inc 근로소득금액 }
+function rpPremium(o, year) {
+  const R = rpRate(year), own = rpN(o.jik) - rpN(o.inc), top = rpN(o.top), avg = rpN(o.avg), pen = rpN(o.pen);
+  const pay = (base, div) => { const h = rpTen(Math.min(Math.max(base * R.r, R.lo * 10000), R.cap * 10000), 10000 * div); return [h, rpTen(h * R.q, 10000)]; };
+  const ownPay = own > 0 ? Math.max(Math.floor(own / 12), top) : own < 0 || top > 0 || avg > 0 ? avg : 0, wage = Math.floor(rpN(o.gross) / 12);
+  const [h1, c1] = ownPay > 0 ? pay(ownPay, 1) : [0, 0], [h2, c2] = wage > 0 ? pay(wage, 2) : [0, 0];
+  const emp = own !== 0 || ownPay > 0 || wage > 0, etc = rpN(o.total) - rpN(o.jik) - pen, extra = pen + etc;
+  let h3 = 0, month = 0;
+  if (extra > 0 || (!emp && rpNum(o.total) !== null)) {
+    const amt = Math.max(extra - (emp ? RP_BASE : 0), 0), p = Math.min(Math.max(pen, 0), Math.max(extra, 0));   // 연금은 절반만
+    const num = extra > 0 ? BigInt(amt) * BigInt(2 * extra - p) : 0n, den = extra > 0 ? BigInt(24 * extra) : 1n;
+    month = Number(num) / Number(den); h3 = Number(num * BigInt(R.r) / (den * 100000n)) * 10;
+    h3 = Math.min(emp ? h3 : Math.max(h3, R.lo), Math.floor(R.cap2 / 10) * 10);   // 직장가입자의 보수외에는 하한 없음
+  }
+  const c3 = rpTen(h3 * R.q, 10000), work = h1 + c1 + h2 + c2, area = h3 + c3;
+  let warn = '';
+  if ((rpN(o.gross) > 0) !== (rpN(o.inc) > 0)) warn = '총급여와 근로소득금액을 함께 넣으세요';
+  else if (rpN(o.inc) > rpN(o.gross)) warn = '근로소득금액이 총급여보다 큽니다';
+  else if (avg > top) warn = '평균 보수가 최고 보수보다 큽니다';
+  else if (own <= 0 && (own < 0 || top > 0) && !avg) warn = '직원 평균 보수를 넣으세요';
+  else if (etc < 0 && own >= 0) warn = '소득금액이 직장가입 소득 · 연금보다 작습니다';
+  return { own, ownPay, h1, c1, wage, h2, c2, etc, extra, month, h3, c3, work, area, sum: work + area, emp, warn };
+}
+// 신고 현황 한 해. o: { rev, income, dep, ded, calc, credit, decided, paid, localIn, held }
+// 지방소득세(local · localIn)는 원천징수분을 빼기 전 금액이고, 총 납부액에서 원천징수분(localHeld)을 뺌
+function rpYear(o) {
+  const rev = rpNum(o.rev), inc = rpNum(o.income), dec = rpN(o.decided), held = rpN(o.held), half = dec - held;
+  const manual = rpNum(o.localIn) !== null, local = manual ? rpNum(o.localIn) : Math.trunc(dec / 100) * 10, localHeld = Math.trunc(held / 100) * 10;
+  return { ratio: rev ? Math.trunc((inc || 0) * 10000 / rev) / 10000 : null, local, manual, localHeld, total: rpN(o.paid) + local - localHeld, mid: half < 1000000 ? 0 : Math.floor(half / 2000) * 1000 };
+}
+const rpMark = (a, b) => (b > a ? '▲' : b < a ? '▽' : '-');   // 직전 a → 당해 b
+
+// ---- 재무분석. F: { 항목: [당기, 전기, 전전기] } 금액(원) 또는 null
+const RP_FS = [
+  { g: '재무상태표', k: 'curA', n: '유동자산' }, { k: 'quick', n: '당좌자산' }, { k: 'cash', n: '현금 · 예금' }, { k: 'ar', n: '매출채권(대손충당금 차감)', pp: 1 }, { k: 'inv', n: '재고자산', pp: 1, zero: 1 },
+  { k: 'asset', n: '자산총계', pp: 1 }, { k: 'curL', n: '유동부채' }, { k: 'debt', n: '부채총계' }, { k: 'loan', n: '차입금(단기 · 장기 · 유동성장기)', zero: 1 }, { k: 'cap', n: '자본총계', neg: 1 },
+  { g: '손익계산서', k: 'rev', n: '매출액' }, { k: 'cogs', n: '매출원가', zero: 1 }, { k: 'sga', n: '판매비와관리비' }, { k: 'depS', n: '감가상각비(판관비)', zero: 1 }, { k: 'nonI', n: '영업외수익', zero: 1 }, { k: 'nonE', n: '영업외비용', zero: 1 },
+  { k: 'int', n: '이자비용', zero: 1 }, { k: 'tax', n: '소득세등', zero: 1 },
+  { g: '원가명세서(없으면 비워 두세요)', k: 'mat', n: '원재료비', opt: 1 }, { k: 'lab', n: '노무비', opt: 1 }, { k: 'exp', n: '경비(외주비 포함)', opt: 1 }, { k: 'out', n: '외주가공비(경비 중)', opt: 1 }, { k: 'depC', n: '감가상각비(원가)', opt: 1 }
+];
+const rpPct = (x, d) => (x * 100).toFixed(d == null ? 1 : d) + '%';
+const rpMil = (n) => rpComma(Math.round(n / 1000000)) + '백만원';
+const RP_NA = '자료 없음', RP_NO = '비교불가';
+function rpFin(F, corp) {   // corp: 법인이면 개인사업자 문장 대신 법인 문장
+  const v = (k, i) => { const x = (F[k] || [])[i]; return x === undefined ? null : x; };
+  const calc = (f, ...a) => (a.some((x) => x === null) ? null : f(...a)), div = (a, b) => calc((x, y) => (y ? x / y : null), a, b), z = (x) => (x === null ? 0 : x);
+  const Y = [0, 1].map((i) => {
+    const rev = v('rev', i), on = rev !== null, y = { rev, on };
+    y.gross = on ? rev - z(v('cogs', i)) : null; y.sga = on ? z(v('sga', i)) : null; y.op = on ? y.gross - y.sga : null;
+    y.non = on ? z(v('nonI', i)) - z(v('nonE', i)) : null; y.pre = on ? y.op + y.non : null; y.net = on ? y.pre - z(v('tax', i)) : null;
+    y.ebitda = on ? y.op + z(v('depS', i)) + z(v('depC', i)) : null; y.int = on ? z(v('int', i)) : null;
+    ['gross', 'sga', 'op', 'net', 'ebitda'].forEach((k) => { y[k + 'R'] = div(y[k], rev); });
+    y.icr = !on ? RP_NA : !y.int ? '이자비용 없음' : y.op < y.int ? '미충당' : y.op / y.int;
+    ['asset', 'curA', 'quick', 'debt', 'curL', 'cap', 'cash', 'loan', 'inv', 'ar'].forEach((k) => { y[k] = v(k, i); });
+    y.wc = calc((a, b) => a - b, y.curA, y.curL); y.cur = div(y.curA, y.curL); y.qr = div(y.quick, y.curL); y.net0 = calc((a, b) => a - b, y.loan, y.cash);
+    y.debtR = y.cap === null || y.debt === null ? RP_NA : y.cap <= 0 ? RP_NO : y.debt / y.cap;
+    y.debtS = div(y.debt, y.asset); y.capS = div(y.cap, y.asset); y.loanS = div(y.loan, y.asset);
+    const avg = (k) => calc((a, b) => (a + b) / 2, v(k, i), v(k, i + 1));
+    y.roa = div(y.net, avg('asset')); y.arT = div(rev, avg('ar')); y.invT = v('cogs', i) && avg('inv') ? v('cogs', i) / avg('inv') : avg('inv') === null ? null : '재고 없음';
+    return y;
+  });
+  const [c, p] = Y, has = (y) => y.on || y.asset !== null;
+  // 표 줄: t 금액 'won' · 비율 'pct' · 배수 'x'
+  const row = (n, k, t) => {
+    const a = c[k], b = p[k], num = typeof a === 'number' && typeof b === 'number', show = (x) => (x === null ? RP_NA : typeof x === 'string' ? x : t === 'pct' ? rpPct(x) : t === 'x' ? x.toFixed(2) + (k === 'icr' ? '배' : '회') : x);
+    return { n, t, c: show(a), p: show(b), d: !num ? '-' : t === 'pct' ? ((a - b) * 100).toFixed(1) + '%p' : t === 'x' ? (a - b).toFixed(2) : a - b,
+      r: t !== 'won' ? '' : !num ? '-' : b === 0 ? (a === 0 ? '-' : RP_NO) : rpPct((a - b) / Math.abs(b)) };
+  };
+  const pl = [['매출액', 'rev', 'won'], ['매출총이익', 'gross', 'won'], ['매출총이익률', 'grossR', 'pct'], ['판매비와관리비', 'sga', 'won'], ['판관비율', 'sgaR', 'pct'], ['영업손익', 'op', 'won'], ['영업이익률', 'opR', 'pct'], ['영업외손익', 'non', 'won'],
+    [corp ? '법인세차감전손익' : '소득세차감전손익', 'pre', 'won'], ['당기순손익', 'net', 'won'], ['당기순이익률', 'netR', 'pct'], ['EBITDA(근사치)', 'ebitda', 'won'], ['EBITDA 마진', 'ebitdaR', 'pct'], ['이자비용', 'int', 'won'], ['이자보상배율', 'icr', 'x']].map((a) => row(...a));
+  const bs = [['총자산', 'asset', 'won'], ['유동자산', 'curA', 'won'], ['부채총계', 'debt', 'won'], ['유동부채', 'curL', 'won'], ['자본총계', 'cap', 'won'], ['운전자본', 'wc', 'won'], ['부채비율', 'debtR', 'pct'], ['유동비율', 'cur', 'pct'], ['당좌비율', 'qr', 'pct'],
+    ['부채비중', 'debtS', 'pct'], ['자기자본비율', 'capS', 'pct'], ['총차입금', 'loan', 'won'], ['순차입금', 'net0', 'won'], ['차입금의존도', 'loanS', 'pct'], ['ROA', 'roa', 'pct'], ['재고자산회전율', 'invT', 'x'], ['매출채권회전율', 'arT', 'x']].map((a) => row(...a));
+  // 문장
+  const upDown = (a, b, w) => (b === 0 ? ' 증감률은 비교불가입니다.' : a === b ? ' 전기와 같습니다.' : ' 전기보다 ' + rpPct(Math.abs((a - b) / b)) + (a > b ? ' ' + w[0] : ' ' + w[1]) + '했습니다.');
+  const pp = (a, b) => (a === null || b === null ? '' : Math.abs(a - b) < 0.0005 ? ', 전기와 같습니다' : ', 전기(' + rpPct(b) + ')보다 ' + (Math.abs(a - b) * 100).toFixed(1) + '%p ' + (a > b ? '높아졌습니다' : '낮아졌습니다'));
+  const inc = ['증가', '감소'], diag = [], plText = [], bsText = [];
+  if (c.on) {
+    diag.push('매출은 ' + rpMil(c.rev) + (p.on ? '으로' + upDown(c.rev, p.rev, inc) : '입니다.') + (c.grossR !== null ? ' 매출총이익률은 ' + rpPct(c.grossR) + (p.grossR !== null ? pp(c.grossR, p.grossR) : '입니다') + '.' : ''));
+    if (p.on) plText.push('판관비는' + upDown(c.sga, p.sga, inc) + (c.sgaR !== null ? ' 판관비율은 ' + rpPct(c.sgaR) + (p.sgaR !== null ? pp(c.sgaR, p.sgaR) : '입니다') + '.' : ''));
+    plText.push('영업손익은 ' + rpMil(c.op) + (c.opR !== null ? '(영업이익률 ' + rpPct(c.opR) + ')' : '') + '입니다. ' + (c.op < 0 ? '영업손실이므로 원가와 판관비 구조를 먼저 점검해야 합니다.' : c.icr === '미충당' ? '영업이익으로 이자비용을 감당하지 못하고 있습니다.' : typeof c.icr === 'number' ? '영업이익이 이자비용의 ' + c.icr.toFixed(1) + '배입니다.' : ''));
+    if (!corp) plText.push('개인사업자는 대표자 급여가 비용에 없어 이익률이 법인보다 높게 나옵니다.');
+  }
+  if (c.cur !== null) {
+    diag.push('유동비율은 ' + rpPct(c.cur) + (p.cur !== null ? pp(c.cur, p.cur) : '입니다') + '. ' + (c.cur < 1 ? '유동자산이 유동부채보다 적어 단기 자금과 만기를 점검해야 합니다.' : '유동자산이 유동부채 이상이지만 매출채권 회수와 부채 만기는 함께 점검하세요.'));
+  }
+  const neg = c.cap !== null && c.cap <= 0;
+  if (neg) diag.push('자본이 ' + (c.cap < 0 ? '마이너스(' + rpMil(c.cap) + ')' : '0원') + '라 부채비율은 비교불가입니다. ' + (corp ? '누적 결손이 자본금을 넘은 상태(완전자본잠식)입니다.' : '인출금 때문인지 누적 결손 때문인지 확인이 필요합니다.'));
+  if (c.asset !== null) {
+    if (c.wc !== null) bsText.push('운전자본은 ' + rpMil(c.wc) + (typeof c.debtR === 'number' ? ', 부채비율은 ' + rpPct(c.debtR) : '') + '입니다.');
+    if (c.loan !== null) bsText.push('총차입금은 ' + rpMil(c.loan) + (c.net0 !== null ? ', 순차입금은 ' + rpMil(c.net0) : '') + '입니다.');
+    const bad = (c.wc !== null && c.wc < 0) || (typeof c.debtR === 'number' && c.debtR > 1);
+    bsText.push(neg ? '자본이 마이너스이거나 0원이라 안정성 확인이 필요합니다.' + (bad ? ' 단기 유동성도 함께 점검해야 합니다.' : '') : c.wc === null || typeof c.debtR !== 'number' ? '자료가 빠져 안정성을 판단하지 않았습니다.' : bad ? '단기 유동성 확보와 차입금 축소를 먼저 관리할 필요가 있습니다.' : '유동성과 부채비율은 양호한 편입니다.');
+  }
+  // 원가 구조
+  let cost = null; const tot = (i) => (['mat', 'lab', 'exp'].every((k) => v(k, i) === null) ? null : z(v('mat', i)) + z(v('lab', i)) + z(v('exp', i))), t0 = tot(0), t1 = tot(1);
+  if (t0) {
+    cost = [['원재료비', 'mat'], ['노무비', 'lab'], ['경비', 'exp'], ['당기총제조비용', ''], ['외주가공비(경비 중)', 'out']].map(([n, k]) => { const a = k ? z(v(k, 0)) : t0, b = t1 === null ? null : k ? z(v(k, 1)) : t1;
+      return { n, c: a, p: b === null ? RP_NA : b, cs: rpPct(a / t0), ps: b === null || !t1 ? '-' : rpPct(b / t1), r: b === null ? '-' : b === 0 ? (a ? RP_NO : '-') : rpPct((a - b) / Math.abs(b)), b: !k }; });
+  }
+  const chart = (list) => list.map(([n, k]) => ({ n, c: typeof c[k] === 'number' ? c[k] : null, p: typeof p[k] === 'number' ? p[k] : null }));
+  return { on: has(c), notes: corp ? RP_FIN_NOTES.slice(0, 3) : RP_FIN_NOTES, c, p, pl, bs, diag, plText, bsText, cost, prev2: v('asset', 2) !== null,
+    kpi: [['매출액', c.rev, p.rev, 'won'], ['매출총이익률', c.grossR, p.grossR], ['영업이익률', c.opR, p.opR], ['순이익률', c.netR, p.netR], ['유동비율', c.cur, p.cur], ['부채비율', c.debtR, p.debtR]].map(([n, a, b, t]) => { const f = (x) => (x === null ? '-' : typeof x === 'string' ? (x === RP_NA ? '-' : x) : t ? rpMil(x) : rpPct(x)); return { n, c: f(a), p: f(b) }; }),
+    ch1: chart([['매출총이익률', 'grossR'], ['판관비율', 'sgaR'], ['영업이익률', 'opR'], ['당기순이익률', 'netR'], ['EBITDA 마진', 'ebitdaR']]), ch2: chart([['유동비율', 'cur'], ['당좌비율', 'qr'], ['부채비율', 'debtR'], ['자기자본비율', 'capS'], ['차입금의존도', 'loanS']]) };
+}
+const RP_FIN_NOTES = [
+  '손익은 당기와 전기의 1년 금액을, 재무상태는 당기말과 전기말 잔액을 비교했습니다(본결산 기준, 연환산 없음).',
+  'ROA · 회전율은 기초와 기말 잔액의 평균으로 계산했습니다. 전전기 자료가 없으면 전기 값은 자료 없음입니다. 재고자산회전율은 매출원가 기준입니다.',
+  'EBITDA는 영업손익에 판관비와 원가의 감가상각비를 더한 근사치입니다. 부채비율은 부채 ÷ 자본이고, 자본이 0원 이하이면 비교불가입니다.',
+  '개인사업자의 자본에는 인출금이 포함돼 있어 부채비율이 실제보다 높거나 낮게 나올 수 있습니다.'
+];
+// ===== 신고 결과서 공용(종소세 · 법인세): 표 모양(XSheet)으로 재무분석 보고서와 PDF 그리기 =====
+// 쓰는 부품: core/file-io, core/xlsx-writer(XSheet · buildBook), core/pdf-writer(pdfBuild), income-report/engine
+// 서식마다 book.js에서 RP_DOC = { name 서식 이름, ver, pub 공개 주소, file 파일 이름 뒷부분, blank 상호가 없을 때 이름, sheet 결과서 시트 함수, adj 세무조정 · 이월 쪽(rpAdjSheet, 없으면 안 나옴), corp, noFs · noFin 카드 번호 }를 정합니다.
+const RP_ACC = '#,##0;-#,##0;"-"', RP_COL = ['#2a5f9e', '#d98324'];   // 차트 색: 당기 · 전기
+const RP_STS = {};
+// 스타일: sz 크기 · b 굵게 · it 기울임 · c 글자색 · fill 바탕 · h 가로 맞춤 · wrap · nf 숫자 모양 · bd 테두리(왼 · 오 · 위 · 아래, 0 없음)
+function rpSt(o) {
+  const k = 'rp_' + JSON.stringify(o); if (RP_STS[k]) return RP_STS[k];
+  const bd = o.bd === 0 ? null : o.bd || ['thin', 'thin', 'thin', 'thin'], side = (n, s) => (s ? `<${n} style="${s}"><color rgb="FF000000"/></${n}>` : `<${n}/>`);
+  return (RP_STS[k] = { k, o: { ...o, bd }, un: 0, nf: o.nf || '', font: `<font>${o.b ? '<b/>' : ''}${o.it ? '<i/>' : ''}<sz val="${o.sz || 11}"/><color rgb="FF${o.c || '000000'}"/><name val="맑은 고딕"/><family val="3"/><charset val="129"/></font>`,
+    fill: o.fill ? `<fill><patternFill patternType="solid"><fgColor rgb="FF${o.fill}"/><bgColor indexed="64"/></patternFill></fill>` : '', border: bd ? `<border>${side('left', bd[0])}${side('right', bd[1])}${side('top', bd[2])}${side('bottom', bd[3])}<diagonal/></border>` : '',
+    al: `<alignment horizontal="${o.h || 'center'}" vertical="center"${o.wrap ? ' wrapText="1"' : ''}/>` });
+}
+// F: rpFin 결과, pdf: 차트 자리를 둠(엑셀은 값만이라 차트를 넣지 않음)
+function rpFinSheet(D, F, pdf) {
+  const sh = new XSheet('재무분석 보고서', { portrait: true, onePage: true, protect: true, footer: RP_DOC.name + ' ' + RP_DOC.ver + ' 재무분석(값)' }), G = 'F2F2F2', K = (v) => (typeof v === 'number' ? Math.round(v / 1000) : v);
+  [15, 11.5, 11.5, 11.5, 9.5, 1.5, 15, 11.5, 11.5, 11.5, 9.5].forEach((w, i) => sh.w(i + 1, w)); let r = 1; const none = (o) => rpSt({ bd: 0, h: 'left', ...o });
+  sh.box(r, 1, r, 11, D.finT, rpSt({ sz: 14, b: 1, bd: 0 })).h(r, 28); r++;
+  sh.box(r, 1, r, 7, (D.name || '상호 미입력') + ' | ' + D.finP + ' | 본결산 기준', none({ sz: 9 })).box(r, 8, r, 11, (D.who ? '작성자 ' + D.who + ' · ' : '') + D.day, none({ sz: 9, h: 'right' })).h(r, 18); r += 2; sh.h(r - 1, 6);
+  const kc = [[1, 1], [2, 3], [4, 5], [7, 7], [8, 9], [10, 11]];
+  F.kpi.forEach((k, i) => { const [a, b] = kc[i]; sh.box(r, a, r, b, k.n, rpSt({ sz: 9, b: 1, fill: G })).box(r + 1, a, r + 1, b, k.c, rpSt({ sz: 12, b: 1 })).box(r + 2, a, r + 2, b, '전기 ' + k.p, rpSt({ sz: 8.5, c: '4B5563' })); });
+  sh.h(r, 18).h(r + 1, 24).h(r + 2, 17); r += 3; sh.h(r, 6); r++;
+  const nl = (t, n) => Math.max(1, Math.ceil(t.length / n));   // 줄 수 어림
+  sh.box(r, 1, r, 11, '핵심 진단', none({ b: 1, sz: 10.5 })).h(r, 18); r++; F.diag.forEach((t) => { sh.box(r, 1, r, 11, '· ' + t, none({ sz: 9, wrap: 1 })).h(r, 5 + 11 * nl(t, 78)); r++; }); sh.h(r, 6); r++;
+  sh.box(r, 1, r, 3, '1. 손익 및 수익성', none({ b: 1, sz: 10.5 })).box(r, 4, r, 5, '(단위: 천원)', none({ sz: 8.5, h: 'right' })).box(r, 7, r, 9, '2. 재무상태 및 안정성', none({ b: 1, sz: 10.5 })).box(r, 10, r, 11, '(단위: 천원)', none({ sz: 8.5, h: 'right' })).h(r, 20); r++;
+  const top = r, H = rpSt({ sz: 9, b: 1, fill: G }), tab = (list, c, h2) => { ['항목', h2[0], h2[1], '증감', '증감률'].forEach((t, i) => sh.put(top, c + i, t, H)); list.forEach((x, i) => { const q = top + 1 + i, s = { sz: 9, h: 'right', nf: '#,##0;-#,##0;0' }; sh.put(q, c, x.n, rpSt({ sz: 9, h: 'left', b: x.t === 'won' ? 1 : 0 })).put(q, c + 1, K(x.c), rpSt(s)).put(q, c + 2, K(x.p), rpSt(s)).put(q, c + 3, K(x.d), rpSt(s)).put(q, c + 4, x.r, rpSt(s)); }); };
+  tab(F.pl, 1, ['당기', '전기']); tab(F.bs, 7, ['당기말', '전기말']); for (let i = 0; i <= 17; i++) sh.h(top + i, 17);
+  r = top + F.pl.length + 1; sh.box(r, 1, top + F.bs.length, 5, '', rpSt({ bd: 0 })); r = top + F.bs.length + 1; sh.h(r, 5); r++;
+  sh.box(r, 1, r, 5, '※ 손익 평가\n' + F.plText.join('\n'), rpSt({ sz: 8.5, h: 'left', wrap: 1 })).box(r, 7, r, 11, '※ 안정성 평가\n' + F.bsText.join('\n'), rpSt({ sz: 8.5, h: 'left', wrap: 1 })).h(r, Math.max(92, F.edited ? 20 + 12 * Math.max(...[F.plText, F.bsText].map((l) => l.reduce((s, t) => s + nl(t, 34), 0))) : 0)); r++;   // 고친 문구가 길면 칸을 늘림
+  if (pdf) { sh.h(r, 6); r++; sh.charts = [[1, 5, '3. 수익성 지표 비교', F.ch1], [7, 11, '안정성 · 유동성 지표 비교', F.ch2]].map(([a, b, t, d]) => { sh.box(r, a, r, b, t, none({ b: 1, sz: 10.5 })).box(r + 1, a, r + 1, b, '', rpSt({ sz: 9 })); return { r: r + 1, a, b, d }; }); sh.h(r, 20).h(r + 1, 142); r += 2; }
+  if (F.cost) {
+    sh.h(r, 6); r++; sh.box(r, 1, r, 5, (pdf ? '4' : '3') + '. 원가 구조', none({ b: 1, sz: 10.5 })).box(r, 8, r, 11, '(단위: 천원)', none({ sz: 8.5, h: 'right' })).h(r, 20); r++;
+    const cs = [[1, 2], [3, 3], [4, 5], [6, 7], [8, 9], [10, 11]], line = (v, h, b) => { v.forEach((t, i) => sh.box(r, cs[i][0], r, cs[i][1], t, h ? H : rpSt({ sz: 9, b: b ? 1 : 0, h: i ? 'right' : 'left', nf: '#,##0;-#,##0;0' }))); sh.h(r, 17); r++; };
+    line(['항목', '당기', '전기', '당기 구성비', '전기 구성비', '증감률'], 1); F.cost.forEach((x) => line([x.n, K(x.c), K(x.p), x.cs, x.ps, x.r], 0, x.b));
+  }
+  sh.h(r, 6); r++; sh.box(r, 1, r, 11, '분석 기준', none({ b: 1, sz: 9.5 })).h(r, 16); r++; F.notes.forEach((t) => { sh.box(r, 1, r, 11, '· ' + t, none({ sz: 8, wrap: 1 })).h(r, t.length > 88 ? 23 : 13); r++; });
+  return sh;
+}
+// ---- 시트 모양 그대로 A4 세로 한 쪽에 그림
+const RP_FF = '"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif';
+function rpFmt(v, nf) {
+  if (typeof v !== 'number') return String(v == null ? '' : v); const pc = /^(?:"([^"]*)")?0\.(0+)%/.exec(nf); if (pc) return (pc[1] || '') + (v * 100).toFixed(pc[2].length) + '%';
+  if (/미만/.test(nf)) return rpComma(v) + ' 미만'; if (v < 0 && /환급/.test(nf)) return '(환급) ' + rpComma(-v);
+  if (v === 0) return /"-"$/.test(nf) ? '-' : '0'; return v < 0 && /\(/.test(nf) ? '(' + rpComma(-v) + ')' : rpComma(v);
+}
+function rpDraw(sh, W, H, K) {
+  const cv = document.createElement('canvas'); cv.width = Math.round(W * K); cv.height = Math.round(H * K); const g = cv.getContext('2d'); g.scale(K, K); g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, W, H);
+  const X = [0], Y = [0]; for (let c = 1; c <= sh.maxC; c++) X.push(X[c - 1] + (sh.widths[c] || 9) * 7 + 5); for (let r = 1; r <= sh.maxR; r++) Y.push(Y[r - 1] + (sh.heights[r] || 16.5) * 4 / 3);
+  const M = 50, z = Math.min((W - 2 * M) / X[sh.maxC], (H - 2 * M - 24) / Y[sh.maxR]), ox = (W - X[sh.maxC] * z) / 2, oy = M, mg = {}, hide = {};
+  sh.merges.forEach(([a, b, c, d]) => { mg[a + ',' + b] = [c, d]; for (let r = a; r <= c; r++) for (let q = b; q <= d; q++) if (r !== a || q !== b) hide[r + ',' + q] = 1; });
+  const px = (pt) => pt * 4 / 3 * z, font = (s, b, it) => { g.font = (it ? 'italic ' : '') + (b ? 700 : 400) + ' ' + s + 'px ' + RP_FF; }, at = (c) => { const [r2, c2] = mg[c.r + ',' + c.c] || [c.r, c.c]; return [ox + X[c.c - 1] * z, oy + Y[c.r - 1] * z, ox + X[c2] * z, oy + Y[r2] * z]; };
+  const cells = Object.values(sh.cells); g.textBaseline = 'middle';
+  cells.forEach((c) => { const o = c.st.o; if (o && o.fill && !hide[c.r + ',' + c.c]) { const [x, y, x2, y2] = at(c); g.fillStyle = '#' + o.fill; g.fillRect(x, y, x2 - x, y2 - y); } });
+  cells.forEach((c) => { const o = c.st.o; if (!o || !o.bd) return; const x = ox + X[c.c - 1] * z, y = oy + Y[c.r - 1] * z, x2 = ox + X[c.c] * z, y2 = oy + Y[c.r] * z, inn = (dr, dc) => { const k = Object.keys(mg).find((m) => { const [a, b] = m.split(',').map(Number), [e, f] = mg[m]; return c.r >= a && c.r <= e && c.c >= b && c.c <= f; }); if (!k) return false; const [a, b] = k.split(',').map(Number), [e, f] = mg[k], r = c.r + dr, q = c.c + dc; return r >= a && r <= e && q >= b && q <= f; };
+    [[0, x, y, x, y2, 0, -1], [1, x2, y, x2, y2, 0, 1], [2, x, y, x2, y, -1, 0], [3, x, y2, x2, y2, 1, 0]].forEach(([i, a, b, d, e, dr, dc]) => { if (!o.bd[i] || inn(dr, dc)) return; g.strokeStyle = '#1B2230'; g.lineWidth = o.bd[i] === 'medium' ? 2 : 0.9; g.beginPath(); g.moveTo(a, b); g.lineTo(d, e); g.stroke(); }); });
+  cells.forEach((c) => {
+    if (hide[c.r + ',' + c.c] || c.v === '' || c.v == null) return; const o = c.st.o || {}, [x, y, x2, y2] = at(c), w = x2 - x - 8 * z; let s = px(o.sz || 11), t = rpFmt(c.v, o.nf || ''), ls = t.split('\n'); font(s, o.b, o.it);
+    // 띄어쓰기 없이 긴 이름(프로그램 PDF에서 읽은 항목)은 글자 사이에서 줄을 나눔(엑셀과 같음)
+    const wrap = () => (o.wrap ? ls.flatMap((l) => { const out = []; let q = ''; l.split(/(?<= )/).flatMap((p) => (p.length > 8 && /[가-힣]/.test(p) && g.measureText(p.trimEnd()).width > w ? [...p] : [p])).forEach((p) => { if (q && g.measureText((q + p).trimEnd()).width > w) { out.push(q); q = p; } else q += p; }); out.push(q); return out; }) : ls);
+    let li = wrap(); while (s > 5 && (li.some((l) => g.measureText(l.trimEnd()).width > w) || li.length * s * 1.35 > y2 - y + 2)) { s -= 0.5; font(s, o.b, o.it); li = wrap(); }
+    g.fillStyle = '#' + (o.c || '1B2230'); g.textAlign = o.h === 'left' ? 'left' : o.h === 'right' ? 'right' : 'center'; const tx = o.h === 'left' ? x + 5 * z : o.h === 'right' ? x2 - 5 * z : (x + x2) / 2, lh = s * 1.35, y0 = (y + y2) / 2 - (li.length - 1) * lh / 2;
+    li.forEach((l, i) => g.fillText(l.trimEnd(), tx, y0 + i * lh));
+  });
+  (sh.charts || []).forEach((h) => (h.f || rpChart)(g, ox + X[h.a - 1] * z, oy + Y[h.r - 1] * z, (X[h.b] - X[h.a - 1]) * z, (Y[h.r] - Y[h.r - 1]) * z, h.d));
+  font(13); g.fillStyle = '#4B5563'; g.textAlign = 'left'; g.fillText('야근의 서식저장소 · ' + RP_DOC.name + '(BETA)', M, H - 30);
+  return cv;
+}
+// 가로 막대: 지표마다 당기 · 전기 두 줄, 값은 막대 끝에 적음. 기준선 0
+function rpScale(d) { const v = d.flatMap((x) => [x.c, x.p]).filter((x) => x !== null), hi = Math.max(0, ...v), lo = Math.min(0, ...v); return { lo, span: hi - lo || 1 }; }
+function rpChart(g, x, y, w, h, d) {
+  const lab = 104, vw = 58, S = rpScale(d), bw = w - lab - vw - 16 - (S.lo < 0 ? vw : 0), x0 = x + lab + (S.lo < 0 ? vw : 0), zero = x0 - S.lo / S.span * bw, top = y + 28, rh = (h - 36) / d.length;
+  const f = (s, b) => { g.font = (b ? 700 : 400) + ' ' + s + 'px ' + RP_FF; }; g.textBaseline = 'middle'; f(12);
+  ['당기', '전기'].forEach((t, i) => { const lx = x + w - 104 + i * 52; g.fillStyle = RP_COL[i]; g.fillRect(lx, y + 10, 10, 10); g.fillStyle = '#1B2230'; g.textAlign = 'left'; g.fillText(t, lx + 14, y + 15.5); });
+  d.forEach((k, i) => {
+    const cy = top + rh * (i + 0.5), bh = Math.min(11, rh / 2 - 3); f(12.5); g.fillStyle = '#1B2230'; g.textAlign = 'right'; g.fillText(k.n, x + lab - 6, cy);
+    [k.c, k.p].forEach((v, j) => { const by = cy + (j ? 1 : -bh - 1); f(11); if (v === null) { g.fillStyle = '#4B5563'; g.textAlign = 'left'; g.fillText('자료 없음 · 비교불가', zero + 6, by + bh / 2); return; } const len = v / S.span * bw; g.fillStyle = RP_COL[j]; g.fillRect(Math.min(zero, zero + len), by, Math.max(Math.abs(len), 0.8), bh); g.fillStyle = '#1B2230'; g.textAlign = v < 0 ? 'right' : 'left'; g.fillText(rpPct(v), zero + len + (v < 0 ? -5 : 5), by + bh / 2 + 0.5); });
+  });
+  g.strokeStyle = '#6B7280'; g.lineWidth = 1; g.beginPath(); g.moveTo(zero, top); g.lineTo(zero, top + rh * d.length); g.stroke();
+}
+// 세무조정 · 공제감면 현황과 이월 현황을 한 쪽에. RP_DOC.adj = { title(D) 제목, sub(D) 제목 아래 줄, nos [두 표 번호], heads [산입, 불산입 칸 이름], notes }가 있는 서식만 나옴. 빈 줄은 빼고, 넣은 것이 없으면 쪽을 만들지 않음
+function rpAdjSheet(D) {
+  const C = RP_DOC.adj, J = D.adj, S = rpAdjShow(D.ad, D.cf, J); if (!S.on) return null;
+  const sh = new XSheet('세무조정 · 공제감면', { portrait: true, onePage: true, protect: true, footer: RP_DOC.name + ' ' + RP_DOC.ver + ' 세무조정 · 공제감면(값)' }), G = 'F2F2F2', T = 'thin', M = 'medium', n0 = (s) => { const v = rpNum(s); return v === null ? '' : v; };
+  [19, 18, 19, 18, 18, 18].forEach((w, i) => sh.w(i + 1, w)); const none = (o) => rpSt({ bd: 0, h: 'left', ...o });
+  sh.box(1, 1, 1, 6, C.title(D), none({ sz: 14, b: 1, h: 'center' })).h(1, 30).box(2, 1, 2, 4, C.sub(D), none({ sz: 9 })).box(2, 5, 2, 6, (D.who ? '작성자 ' + D.who + ' · ' : '') + D.day, none({ sz: 9, h: 'right' })).h(2, 18).h(3, 6);
+  const k = Math.max(S.i.length + 1, S.o.length + 1, S.c.length), rh = k + S.rows.length > 22 ? 20 : 25;   // k: 첫 표의 줄 수(소계 포함)
+  let r1, r2; const st = (r, l, rt, o) => rpSt({ bd: [l ? M : T, rt ? M : T, r === r1 ? M : T, r === r2 ? M : T], ...o });   // 표 바깥은 굵은 선
+  const hd = (r, c, t) => sh.put(r, c, t, st(r, c % 2 === 1, c === 6, { b: 1, fill: G, wrap: 1, sz: /\n/.test(t) ? 9 : 11 })), nm = (t) => ({ b: 1, wrap: 1, sz: t.length > 16 ? 8.5 : 10 }), am = (r, c, v, o) => sh.put(r, c, v, st(r, 0, c === 6, { h: 'right', nf: RP_ACC, ...o }));
+  const red = (bad) => (bad ? { c: 'C00000' } : {}), NEG = '#,##0;(#,##0);"-"';
+  sh.box(4, 1, 4, 6, C.nos[0] + '. 당해 세무조정 · 공제감면 현황', none({ b: 1 })).h(4, 27); r1 = 5; r2 = 6 + k; sh.h(5, 30);
+  ['구분', C.heads[0], '구분', C.heads[1], '공제/감면', '금액'].forEach((t, i) => hd(5, i + 1, t));
+  [[S.i, 1, k - 1], [S.o, 3, k - 1], [S.c, 5, k]].forEach(([l, c, n]) => {
+    l.forEach(([a, v], i) => { sh.put(6 + i, c, a, st(6 + i, 1, 0, nm(a))); am(6 + i, c + 1, n0(v)); });
+    if (l.length < n) sh.box(6 + l.length, c, 5 + n, c + 1, '', st(6 + l.length, 1, c === 5, {}));   // 짧은 쪽의 남는 자리는 칸을 나누지 않음
+  });
+  hd(5 + k, 1, '소계'); am(5 + k, 2, J.i, { b: 1 }); hd(5 + k, 3, '소계'); am(5 + k, 4, J.o, { b: 1 });
+  hd(r2, 1, '합계'); sh.box(r2, 2, r2, 4, J.net, st(r2, 0, 0, { b: 1, nf: NEG, ...red(J.net < 0 || D.netBad) })); hd(r2, 5, '합계'); am(r2, 6, J.c, { b: 1, ...red(J.bad) }); for (let r = 6; r <= r2; r++) sh.h(r, rh);
+  let r = r2 + 1; sh.h(r, 9); r++; sh.box(r, 1, r, 6, C.nos[1] + '. 공제감면 이월 현황', none({ b: 1 })).h(r, 27); r++;
+  const body = (S.loss ? [['이월결손금', D.cf.l.map(n0), '합계 제외']] : []).concat(S.rows.map((x) => [x.n, [n0(x.q[0]), n0(x.q[1]), x.used === null ? '' : x.used, n0(x.q[2])], x.memo])); r1 = r; r2 = r + body.length + 1;
+  ['구분', ...RP_CFH, '비고'].forEach((t, i) => sh.put(r, i + 1, t, st(r, i === 0, i === 5, { b: 1, fill: G }))); sh.h(r, 27); r++;
+  body.concat([['합계', J.tot, '', 1]]).forEach(([n, v, memo, b]) => { sh.put(r, 1, n, st(r, 1, 0, { ...nm(n), fill: G, ...(b ? { sz: 11 } : {}) })); v.forEach((x, i) => sh.put(r, i + 2, x, st(r, 0, 0, { h: 'right', nf: RP_ACC, b: b ? 1 : 0 }))); sh.put(r, 6, memo, st(r, 0, 1, { sz: 9 })).h(r, rh); r++; });
+  sh.h(r, 9); r++; C.notes.forEach((t) => { sh.box(r, 1, r, 6, t, none({ sz: 9 })).h(r, 16.5); r++; });
+  return sh;
+}
+const rpSheets = (D, F, pdf) => [RP_DOC.sheet(D), RP_DOC.adj ? rpAdjSheet(D) : null].filter(Boolean).concat(F.on ? [rpFinSheet(D, F, pdf)] : []);
+async function rpPages(D, F, all = rpSheets(D, F, true)) {
+  const txt = all.map((s) => Object.values(s.cells).map((c) => (typeof c.v === 'string' ? c.v : '')).join('')).join('') + '0123456789당기전기자료없음비교불가야근의서식저장소' + RP_DOC.name;
+  try { await Promise.race([Promise.all([400, 700].map((w) => document.fonts.load(w + ' 20px "Noto Sans KR"', txt))), new Promise((r) => setTimeout(r, 6000))]); } catch (e) { /* 다른 글꼴로 그림 */ }
+  return all.map((s) => rpDraw(s, 1240, 1754, 1.6));
+}
+async function rpPdf(D, F, all) {   // all: 담을 시트(없으면 결과서 전체)
+  const pages = []; for (const cv of await rpPages(D, F, all)) { const b = await new Promise((r) => cv.toBlob(r, 'image/jpeg', 0.9)); pages.push({ w: cv.width, h: cv.height, data: new Uint8Array(await b.arrayBuffer()) }); }
+  return pdfBuild(pages);
+}
+// ===== 법인전환 시뮬레이션이 쓰는 연도별 값: parts/rates(세율 · 요율 데이터베이스)에서 꺼내 씁니다. 여기에는 연도별 숫자를 적지 않습니다 =====
+// 쓰는 부품: rates/lookup · income-tax · corp-tax · health · pension · dividend. 연도를 더하려면 표에 줄을 더한 뒤 IC_YEARS를 늘립니다.
+// inc 소득세율표 · corp 법인세율표 [초과 금액, 세율], pen 국민연금 요율(본인 + 회사) · penLo · penHi 기준소득월액, h 건강보험료율, q 장기요양(건강보험료 대비, 엑셀처럼 소수 넷째 자리까지),
+// lo 월 하한, cap 직장 상한, cap2 지역 · 보수 외 상한, up 배당가산율, tmp 임시값 안내
+const IC_YEARS = [2026, 2027];
+const icOver = (T) => T.map((x, i) => [i ? T[i - 1][0] : 0, x[1]]);   // [상한, 세율, 누진공제] → [초과 금액, 세율]
+const icUp = (y) => rtAt(RT_GROSS_UP, y + '-12-31').v;   // 마지막 해가 표에 없는 연도면 가장 늦은 줄
+// 국민연금 기준소득월액은 7월에 바뀜: 엑셀 배포본과 같이 그해 7월분부터의 금액으로 1년을 계산
+const IC_RATES = Object.fromEntries(IC_YEARS.map((y) => {
+  const H = rtYear(RT_HEALTH, y).v, B = rtAt(RT_PENSION_BASE, y + '-07-01');
+  return [y, { inc: icOver(rtYear(RT_INCOME_TAX, y).v), corp: icOver(rtYear(RT_CORP_TAX, y).v), pen: rtYear(RT_PENSION_RATE, y).v / 1000, penLo: B.v.lo, penHi: B.v.cap,
+    h: H.r / 10000, q: Math.round(H.ltc / H.r * 100) / 10000, lo: H.lo, cap: H.cap, cap2: H.cap2, up: icUp(y), tmp: B.tmp }];
+}));
+// ===== 법인전환 세금 비교 계산: 엑셀 배포본 ver.2.0.0 수식과 같음(괄호 안은 엑셀 칸) =====
+// 웹에만 있는 것: 창업감면 남은 기간(해마다 다른 감면율), 대표자 급여별 비교
+const IC_VER = 'ver.2.0.0';
+const IC_E = 1e-4;
+const icInt = (x) => (x < 0 ? -Math.floor(-x + IC_E) : Math.floor(x + IC_E));   // 원 미만 버림(부동소수 오차 보정)
+const icDn = (x, u) => icInt(x / u) * u;
+const icMx0 = (x) => Math.max(0, x);
+const icGraded = (T, x) => T.reduce((a, [u, r], i) => (x > u ? a + (Math.min(x, i + 1 < T.length ? T[i + 1][0] : Infinity) - u) * r : a), 0);
+const icTax = (T, x) => icInt(icGraded(T, x));
+const icStartup = (g) => [0.25, 0.5, 0.75, 1].indexOf(g) >= 0;   // 창업감면율. 나머지는 중소기업특별세액감면으로 봄
+const icLimit = (g, y) => (g && !icStartup(g) ? 1e8 : icStartup(g) && y > 2024 ? 5e8 : Infinity);
+
+// 근로소득금액 · 근로소득세액공제 · 노란우산 한도
+function icEarned(p) {
+  return p - (p <= 5e6 ? icInt(p * 0.7) : p <= 15e6 ? 3.5e6 + (p - 5e6) * 0.4 : p <= 45e6 ? 7.5e6 + (p - 15e6) * 0.15 : p <= 1e8 ? 12e6 + (p - 45e6) * 0.05 : Math.min(14.75e6 + (p - 1e8) * 0.02, 2e7));
+}
+const icWageCap = (p) => (!p ? 0 : p <= 33e6 ? 740000 : p <= 7e7 ? Math.max(660000, 740000 - (p - 33e6) * 0.008) : p <= 1.2e8 ? Math.max(500000, 660000 - (p - 7e7) * 0.5) : Math.max(200000, 500000 - (p - 1.2e8) * 0.5));
+const icWageCredit = (p, t) => icInt(Math.min(icWageCap(p), Math.min(1300000, t) * 0.55 + icMx0(t - 1300000) * 0.3));
+const icYellow = (paid, inc) => icMx0(Math.min(paid, inc, inc <= 4e7 ? 6e6 : inc <= 6e7 ? 5e6 : inc <= 1e8 ? 4e6 : 2e6));
+const icRepYellow = (paid, pay) => (pay && pay <= 8e7 ? icYellow(paid, icEarned(pay)) : 0);
+
+// 보험료(1년)
+const icPen = (R, x) => icInt(Math.min(Math.max(icDn(x / 12, 1000), R.penLo), R.penHi) * R.pen * 12);
+const icHealth = (R, x, cap) => Math.min(Math.max(icInt(x * R.h), R.lo * 12), cap * 12);
+const icCare = (R, h) => icDn(h * R.q, 10);
+// 배당에 붙는 건강보험료(장기요양 포함). up 배당가산액, work: 급여를 받는 직장가입자인지
+function icDivHealth(R, d, up, work) {
+  if (d <= (work ? 2e7 : 1e7)) return 0;
+  const h = Math.min(R.cap2, Math.max(work ? 0 : R.lo, icDn(icInt((d + up - (work ? 2e7 : 0)) / 12) * R.h, 10))) * 12;
+  return h + icCare(R, h);
+}
+// 급여를 받는 대표자의 4대보험(고용 · 산재 제외)
+function icWageIns(R, p) { if (!p) return { p: 0, h: 0, c: 0, sum: 0 }; const a = icPen(R, p), h = icHealth(R, p, R.cap), c = icCare(R, h); return { p: a, h, c, sum: a + h + c }; }
+
+// 개인사업자 1년 부담(소득세 시트 · 비교표 B열)
+function icPerson(R, I, g) {
+  const p = icPen(R, I.inc), h = icHealth(R, I.inc, I.typ === '직장가입자' ? R.cap : R.cap2), c = icCare(R, h);
+  const tot = I.inc + I.other, y = icYellow(I.yel, I.inc), ded = 1500000 + p + y, base = tot - ded, t = icTax(R.inc, base), share = tot <= 0 ? 0 : Math.min(1, icMx0(I.inc / tot));
+  const t0 = icInt(icTax(R.inc, base + y) * share), min = icInt(Math.min(3e7, t0) * 0.35) + icInt(icMx0(t0 - 3e7) * 0.45), biz = icInt(t * share);
+  let red = tot <= 0 ? 0 : Math.min(icInt(t * icMx0(tot - I.other - I.exc) / tot * g), icLimit(g, I.year));
+  if (g < 1) red = Math.min(red, icMx0(biz - min));
+  red = icMx0(red);
+  const cr = icMx0(Math.min(70000 + icMx0(biz - min - (g === 1 ? 0 : red)), t - red, I.pc + 70000)), due = t - red - cr, tax = due + icInt(due * 0.1);
+  return { p, h, c, ins: p + h + c, ded, y, base: icMx0(base), t, red, cr, tax, sum: tax + p + h + c };
+}
+// 법인 1년(법인세 시트). left: 추정 세후이익(손실이면 음수)
+function icCorp(R, I, g0, W, P) {
+  const g = I.small ? 0 : g0, prof = I.inc - I.pay - W.sum / 2 + P.h + P.c, m = I.mon || 12, base = m === 12 ? prof : icInt(prof / m * 12), real = icInt(base / 12 * m);
+  const T = I.small ? R.corp.slice(1).map((x, i) => (i ? x : [0, x[1]])) : R.corp;
+  const t = base <= 0 ? 0 : icInt(icTax(T, base) * m / 12), mr = I.small ? 0.1 : I.min, r0 = icMx0(real);
+  const min = mr < 0.1 ? icInt(r0 * mr) : icInt(Math.min(r0, 1e10) * 0.1) + icInt(icMx0(Math.min(r0, 1e11) - 1e10) * 0.12) + icInt(icMx0(r0 - 1e11) * 0.17);
+  let red = base <= 0 ? 0 : Math.min(icInt(t * icMx0(real - I.excC) / real * g), icLimit(g, I.year));
+  if (g < 1) red = Math.min(red, t - min);
+  red = icMx0(red);
+  const cr = icMx0(Math.min(I.c2 + t - min - (g === 1 ? 0 : red), t - red, I.c1 + I.c2)), tax = t - cr - red + icInt(t * 0.1) + I.farm;
+  return { g, prof, t, min, red, cr, tax, left: prof - tax, P: icMx0(prof - tax) };
+}
+// 배당을 받은 사람의 종합소득세. e 근로소득금액, o 타 소득금액, d 배당, up 가산액, ded 소득공제, pay 총급여
+function icDividend(R, e, o, d, up, ded, pay) {
+  const over = icMx0(d - 2e7), all = e + o + over + up, t1 = icTax(R.inc, icMx0(all - ded)), t2 = icTax(R.inc, icMx0(e + o - ded)), a = t1 + Math.min(d, 2e7) * 0.14, b = t2 + d * 0.14, s = Math.max(a, b);
+  const dc = Math.min(up, icMx0(a - b)), wt = e <= 0 ? 0 : a >= b ? (all ? icInt(t1 * e / all) : 0) : icInt(t2 * e / (e + o)), wc = pay ? icWageCredit(pay, wt) : 0, due = icMx0(s - dc - wc);
+  return { s, dc, wc, due, tax: icInt(due) + icInt(due * 0.1), tax11: icInt(due * 1.1), whole: a >= b };
+}
+
+// 입력 정리: 빠진 값의 기본값
+function icFill(I) { return { year: 2026, inc: 0, pay: 0, div: 0, g: 0, typ: '지역가입자', other: 0, exc: 0, excC: 0, yel: 0, pc: 0, small: false, c1: 0, c2: 0, farm: 0, min: 0.07, gC: null, S: [1], n: 5, fin: 3e7, remain: null, after: 0, keep: false, ...I }; }
+// 해마다 쓰는 감면율: [{ y 햇수, gi 개인, gc 법인 }]. 창업감면이면 개인은 남은 기간까지만, 법인은 처음부터 '끝난 뒤 감면율'(승계하면 남은 기간까지 창업감면율)
+function icSegs(I) {
+  if (!icStartup(I.g)) { const gc = I.gC === null ? I.g : I.gC; return [{ y: I.n, gi: I.g, gc }]; }
+  const k = Math.min(I.n, I.remain), gc = I.keep ? I.g : I.after;
+  return [{ y: k, gi: I.g, gc }].concat(k < I.n ? [{ y: I.n - k, gi: I.after, gc: I.after }] : []);
+}
+const icErrs = (I) => ({
+  n: !(Number.isInteger(I.n) && I.n >= 1 && I.n <= 10), fin: !(typeof I.fin === 'number' && I.fin >= 0), remain: icStartup(I.g) && !(Number.isInteger(I.remain) && I.remain >= 1 && I.remain <= 5),
+  share: Math.abs(I.S.reduce((a, b) => a + b, 0) - 1) > 1e-6 || I.S.some((s) => s < 0)
+});
+
+// 임원 퇴직소득세(지방소득세 포함)
+function icSevere(R, t, y) {
+  const w = icInt((t - Math.min(t, y <= 5 ? 1e6 * y : 5e6 + 2e6 * (y - 5))) * 12 / y), d = icInt(Math.min(w, 8e6) + icMx0(Math.min(w, 7e7) - 8e6) * 0.6 + icMx0(Math.min(w, 1e8) - 7e7) * 0.55 + icMx0(Math.min(w, 3e8) - 1e8) * 0.45 + icMx0(w - 3e8) * 0.35);
+  const x = icInt(icTax(R.inc, w - d) * y / 12); return x + icInt(x * 0.1);
+}
+const IC_CASES = [{ k: 'a1', nm: '대표자 100%', way: '해마다 나눠 받기' }, { k: 'b1', nm: '입력한 지분', way: '해마다 나눠 받기' }, { k: 'a2', nm: '대표자 100%', way: '모아서 한 번에' }, { k: 'b2', nm: '입력한 지분', way: '모아서 한 번에' }];
+
+function icCalc(I0) {
+  const I = icFill(I0), R = IC_RATES[I.year], bad = icErrs(I), W = icWageIns(R, I.pay), e = I.pay ? icEarned(I.pay) : 0, yel = icRepYellow(I.yel, I.pay);
+  const segs = bad.remain ? [{ y: 1, gi: I.g, gc: I.after }] : icSegs({ ...I, n: bad.n ? 1 : I.n });
+  segs.forEach((s) => { s.P = icPerson(R, I, s.gi); s.C = icCorp(R, I, s.gc, W, s.P); });
+  const P = segs[0].P, C = segs[0].C;
+  // 올해 1년(비교표): 입력한 배당 기준
+  const up = icMx0(I.div - 2e7) * R.up, dh = icDivHealth(R, I.div, up, I.pay > 0), ded = 1500000 + W.p / 2 + Math.min(e, (W.h + W.c) / 2 + (I.pay ? dh : 0)) + yel;
+  const Y = icDividend(R, e, I.other, I.div, up, ded, I.pay), over = I.div > C.P;
+  const one = { over, person: P, corp: C, wage: W, dh, rep: Y, tax: C.tax + Y.tax, ins: W.sum + dh, left: C.left - I.div };
+  one.sum = one.tax + one.ins; one.dTax = P.tax - one.tax; one.dIns = P.ins - one.ins; one.save = P.sum - one.sum;
+  // 배당이 없을 때 대표자 종합소득세(배당 시나리오 K13)
+  const rep0 = icDividend(R, e, I.other, 0, 0, 1500000 + W.p / 2 + Math.min(e, (W.h + W.c) / 2) + yel, I.pay).tax;
+  segs.forEach((s) => { s.save = s.P.sum - (s.C.tax + W.sum + rep0); });
+  one.save0 = segs[0].save;
+  const out = { I, R, bad, segs, one, cases: null };
+  if (bad.n || bad.fin || bad.remain) return out;
+
+  // 마지막 해(무실적)
+  const n = I.n, yrs = n + 1, fin = Math.min(I.fin, I.pay), F = icWageIns(R, fin), fe = fin ? icEarned(fin) : 0, fy = icRepYellow(I.yel, fin), eco = fin + F.sum / 2, m = Math.min(3, yrs), gx = icUp(I.year + n);
+  const T0 = icInt((I.pay * (m - 1) + fin) / m * 0.1 * yrs * 2), keep = Math.ceil((T0 + eco) / n - IC_E), fded = (hx) => 1500000 + F.p / 2 + Math.min(fe, (F.h + F.c) / 2 + (fin ? hx : 0)) + fy;
+  const fTax = icDividend(R, fe, I.other, 0, 0, fded(0), fin).tax11, fAlone = icInt(icTax(R.inc, icMx0(I.other - 1500000)) * 1.1), fCost = fin ? fTax - fAlone + F.sum : 0;
+  const pre = segs.reduce((a, s) => a + s.save * s.y, 0), penGap = (P.p - W.p) * n - F.p, SH = { a: [1], b: I.S };
+  const split = (tot, S) => { let c = 0, o = 0; return S.map((s) => { c += s; const x = Math.round(tot * c - 1e-9) - o; o += x; return x; }); };   // 끝수는 뒤 주주에게
+  // 연말 배당의 세금 · 건강보험료
+  const last = (S, rest) => split(rest, S).map((d, i) => {
+    const u = icMx0(d - 2e7) * gx;
+    if (i) { const h = icDivHealth(R, d, u, false); return { d, h, t: icDividend(R, 0, 0, d, u, 1500000, 0).tax11 }; }
+    const h = icDivHealth(R, d, u, fin > 0); return { d, h, t: icDividend(R, fe, I.other, d, u, fded(h), fin).tax11 - (fin ? fTax : fAlone) };
+  });
+  const add = (L, k) => L.reduce((a, x) => a + x[k], 0);
+  out.exit = { n, last: I.year + n, fin, F, eco, T0, keep, fCost, gx, penGap };
+  out.cases = IC_CASES.map(({ k }) => {
+    const S = SH[k[0]]; if (k[0] === 'b' && bad.share) return null;
+    const mx = Math.max(...S), yr = segs.map((s) => { const D = k[1] === '1' ? icMx0(Math.min(s.C.P - keep, icInt(2e7 / mx))) : 0, L = split(D, S); return { y: s.y, D, t: L.reduce((a, d) => a + icInt(d * 0.154), 0), h: I.pay ? 0 : L.reduce((a, d) => a + icDivHealth(R, d, 0, false), 0) }; });
+    const sum = (q) => yr.reduce((a, x) => a + x[q] * x.y, 0), left = segs.reduce((a, s, i) => a + (s.C.P - yr[i].D) * s.y, 0), T = Math.min(T0, icMx0(left - eco)), rest = icMx0(left - eco - T);
+    const L = last(S, rest), N = last(S, icMx0(left - eco)), r = { k, D: sum('D'), t: sum('t'), h: sum('h'), left, eco, T, tT: T ? icSevere(R, T, yrs) : 0, rest, fCost, L, lt: add(L, 't'), lh: add(L, 'h'), pre };
+    r.fin = r.pre - r.t - r.h - r.tT - r.fCost - r.lt - r.lh; r.avg = Math.round(r.fin / n); r.noPen = r.fin - penGap; r.sev = add(N, 't') + add(N, 'h') - r.lt - r.lh - r.tT;
+    return r;
+  });
+  out.short = segs.reduce((a, s) => a + s.C.P * s.y, 0) < eco;
+  return out;
+}
+
+// 대표자 급여별 비교: 0원부터 법인이 손실이 되기 전까지 step 간격. v: 네 경우의 최종 절감액, y1: 올해 1년(배당 0원)
+function icSweep(I0, step = 1e6) {
+  const I = icFill(I0), L = [];
+  for (let pay = 0; pay <= Math.max(I.inc, 0) && L.length <= 400; pay += step) { const r = icCalc({ ...I, pay, div: 0 }); if (!r.cases || r.segs.some((s) => s.C.prof < 0)) break; L.push({ pay, y1: r.one.save0, v: r.cases.map((c) => (c ? c.fin : null)) }); }
+  // 유리한 구간: 가장 큰 값과의 차이가 1년에 50만원 이내인 급여(가장 유리한 급여에서 이어진 곳까지)
+  const best = [0, 1, 2, 3].map((j) => {
+    if (!L.length || L[0].v[j] === null) return null;
+    let b = 0; L.forEach((x, i) => { if (x.v[j] > L[b].v[j]) b = i; });
+    const ok = (i) => i >= 0 && i < L.length && L[i].v[j] >= L[b].v[j] - 5e5 * I.n; let a = b, z = b; while (ok(a - 1)) a--; while (ok(z + 1)) z++;
+    return { pay: L[b].pay, v: L[b].v[j], from: L[a].pay, to: L[z].pay };
+  });
+  return { L, best, step };
+}
+const icStep = (inc) => { const s = icMx0(inc) / 150; return s <= 1e6 ? 1e6 : s <= 2e6 ? 2e6 : s <= 5e6 ? 5e6 : Math.ceil(s / 1e7) * 1e7; };
+// ===== 주주 급여 · 배당 분산 계산: 엑셀 배포본 ver.2.0.0 수식과 같음(괄호 안은 '비교표' 시트의 칸) =====
+// 엑셀은 급여를 받는 한 사람, 웹은 최대 다섯 사람. 법인세는 모두 합쳐 한 번만 계산합니다.
+// 쓰는 부품: rates/*(employment 포함), incorporation/rates(IC_RATES) · engine(세율 · 근로소득금액 · 배당 건강보험료)
+const SD_VER = 'ver.2.0.0';
+const sdEmp = (y) => rtYear(RT_EMPLOYMENT, y).v;
+// 국민연금을 내는 달 수: 60세가 되는 달까지(H8). birth 'YYYY-MM-DD'
+const sdMonths = (birth, y) => { const m = /^(\d{4})-(\d\d)-\d\d$/.exec(birth || ''); return m ? Math.max(0, Math.min(12, (Number(m[1]) + 60 - y) * 12 + Number(m[2]))) : 12; };
+
+// 한 사람의 1년. p 급여, d 이 회사 배당, c 사람 정보, dep: 급여가 없을 때 건강보험(true면 2천만원 기준의 피부양자)
+function sdPerson(R, y, c, p, d, dep) {
+  const T = d + c.fin, up = Math.min(d, icMx0(T - 2e7)) * R.up, e = p > 0 ? icEarned(p) : 0, o = c.other, E = sdEmp(y);
+  const pn = p > 0 ? icInt(Math.min(Math.max(icDn(p / 12, 1000), R.penLo), R.penHi) * R.pen / 2 * sdMonths(c.birth, y)) : 0;
+  const hh = p > 0 ? Math.min(Math.max(icInt(p * R.h / 2), R.lo * 6), R.cap * 6) : 0, h = hh + icCare(R, hh);
+  const ei = c.ei && p > 0 ? icInt(p * E.emp / 1e4) : 0, er = c.ei && p > 0 ? icInt(p * E.er / 1e4) : 0;
+  // 배당에 붙는 건강보험료: 직장가입자는 2천만원 초과분, 피부양자는 2천만원을 넘으면 전액, 지역가입자는 1천만원을 넘으면 전액
+  const work = p > 0 || c.hi === 'job', x = !work && dep && c.hi !== 'reg' && T <= 2e7 ? 0 : icDivHealth(R, T, up, work);
+  const ded = pn + Math.min(e, h + ei + (p > 0 ? x : 0)) + c.fam * 1.5e6, all = e + o + icMx0(T - 2e7) + up;
+  const t1 = icTax(R.inc, icMx0(all - ded)), t2 = icTax(R.inc, icMx0(e + o - ded)), a = t1 + Math.min(T, 2e7) * 0.14, b = t2 + T * 0.14, joint = a >= b;
+  const dc = Math.min(up, icMx0(a - b)), wt = p <= 0 ? 0 : joint ? (all > 0 ? icInt(t1 * e / all) : 0) : icInt(t2 * e / (e + o)), wc = p > 0 ? icWageCredit(p, wt) : 0;
+  const cr = dc + icMx0(Math.min((joint ? t1 : t2) - dc, c.cr + wc)), due = icMx0(Math.max(a, b) - cr), tax = due + icInt(due * 0.1);   // 세액공제는 배당 원천세 14%에서 빼지 않음
+  return { p, d, pn, h, ei, x, ins: pn + h + ei + x, own: pn + h + er, er, tax, sum: tax + pn + h + ei + x, base: icMx0(all - ded), ded, dc, wc, up, joint };
+}
+// 법인세(지방소득세 포함). small: 부동산임대업 등 소규모 법인(20%, 감면 없음, 최저한세 10%)
+function sdCorp(R, base, g, y, small) {
+  const b = icMx0(base), t = icInt(icGraded(R.corp, b) + (small ? Math.min(b * (R.corp[1][1] - R.corp[0][1]), R.corp[1][0] * (R.corp[1][1] - R.corp[0][1])) : 0)), min = icInt(b * (small ? 0.1 : 0.07));
+  const red = b <= 0 || small ? 0 : icMx0(Math.min(icInt(t * g), icLimit(g, y), g === 1 ? Infinity : t - min)), tax = t - red + icInt(t * 0.1);
+  return { base: b, t, min, red, tax, left: base - tax };
+}
+const sdFill = (c) => ({ w: '', sh: 0, pay: 0, to: null, birth: '', ei: false, fam: 1, other: 0, fin: 0, cr: 0, hi: 'dep', wk: null, mul: 2, yrs: 10, ...c });
+// I: { year, cb 법인 과세표준(지금 급여일 때), g 감면율, small, dps 바꿀 1주당 배당액, dps0 현재 1주당 배당액(없으면 0, 엑셀에는 없음), P: [사람] }. tot을 주면 배당 총액을 주식 수대로 나눔(배당 금액별 비교)
+function sdCalc(I, tot) {
+  const R = IC_RATES[I.year], P = I.P.map(sdFill), N = P.reduce((a, c) => a + c.sh, 0);
+  const D = P.map((c) => (tot === undefined ? icInt(c.sh * I.dps) : N ? icInt(tot * c.sh / N) : 0)), D0 = P.map((c) => icInt(c.sh * (I.dps0 || 0)));
+  const Q = P.map((c, i) => (c.to === null ? (c.pay ? icMx0(c.pay - (D[i] - D0[i])) : 0) : c.to));   // 늘어난 배당만큼 줄이고, 줄어든 배당만큼 늘림. 급여가 없던 사람은 그대로 0
+  const dep = (L, i) => L.some((p, k) => k !== i && p > 0);   // 다른 사람의 급여가 있으면 그 사람의 피부양자로 봄
+  const pays = P.map((c) => c.pay), rows = P.map((c, i) => {
+    const a = sdPerson(R, I.year, c, c.pay, D0[i], dep(pays, i)), b = sdPerson(R, I.year, c, Q[i], D[i], dep(Q, i)), cut = c.pay - Q[i], wk = c.wk === null ? c.ei : c.wk;
+    return { c, share: N ? c.sh / N : 0, d: D[i], d0: D0[i], q: Q[i], a, b, cut, get: Q[i] + D[i] - c.pay - D0[i], dTax: a.tax - b.tax, dIns: a.ins - b.ins, save: a.sum - b.sum, dOwn: a.own - b.own, pen: 2 * (a.pn - b.pn), wk,
+      sev1: icMx0(icInt(wk ? cut / 12 : cut * 0.1 * c.mul)), sev: icMx0(icInt((wk ? cut / 12 : cut * 0.1 * c.mul) * c.yrs)) };
+  });
+  const add = (k, l = rows) => l.reduce((a, x) => a + x[k], 0), cut = add('cut'), dOwn = add('dOwn'), div = D.reduce((a, b) => a + b, 0), div0 = D0.reduce((a, b) => a + b, 0);
+  const k0 = sdCorp(R, I.cb, I.g, I.year, I.small), k1 = sdCorp(R, I.cb + cut + dOwn, I.g, I.year, I.small), dCorp = k0.tax - k1.tax, people = add('save'), total = people + dOwn + dCorp, idle = rows.filter((x) => !x.c.pay && !x.q);
+  return { I, R, N, rows, div, div0, cut, k0, k1, dOwn, dCorp, people, total, noPen: total - add('pen'), pen: add('pen'), paid: total - add('save', idle), idle: idle.length, cashP: add('get') + people, cashC: cut + dOwn + dCorp - (div - div0), sev: add('sev'), over: div > icMx0(k1.left) };
+}
+// 배당 금액별 비교: 0원부터 to까지. 바꿀 급여를 직접 넣은 사람은 그 급여 그대로, 나머지는 '지금 급여 − 늘어난 배당'. 현재 배당이 있으면 그 자리도 넣음(cur)
+const sdNice = (n) => { const m = 10 ** Math.floor(Math.log10(n)); return [1, 2, 5, 10].map((q) => q * m).find((q) => q >= n - 1e-9); };
+function sdSweep(I) {
+  const P = I.P.map(sdFill), N = P.reduce((a, c) => a + c.sh, 0); if (!N) return { L: [], best: null, step: 1e6 };
+  const big = Math.max(...P.map((c) => c.sh)) / N, top1 = P.reduce((a, c) => a + icInt(c.sh * Math.max(I.dps, I.dps0 || 0)), 0), mx = Math.max(5e7 / big, top1 * 1.5), step = Math.max(1e6, sdNice(mx / 100)), n = Math.ceil(mx / step - 1e-9), L = [], pt = (d, r, o) => ({ d, total: r.total, noPen: r.noPen, cashP: r.cashP, cashC: r.cashC, ...o });
+  for (let k = 0; k <= n; k++) L.push(pt(k * step, sdCalc(I, k * step)));
+  if (I.dps0) { const r = sdCalc({ ...I, dps: I.dps0 }), k = L.findIndex((x) => x.d >= r.div0); L.splice(k, L[k].d === r.div0 ? 1 : 0, pt(r.div0, r, { cur: 1 })); }
+  const top = (k) => L.reduce((a, x) => (x[k] > a[k] ? x : a)); return { L, step, best: { total: top('total'), noPen: top('noPen') } };
+}
+// ===== 주주 급여 · 배당 분산 · 입력 정리, 표 내용, 내려받기(PDF) =====
+// 쓰는 부품: core/xlsx-writer(XSheet, 쪽 모양) · file-io, income-report/engine(숫자) · draw(PDF), incorporation/rates · engine, salary-dividend/engine
+// 화면과 PDF가 같은 표 내용(sdPeople · sdCompany · sdDivRows · sdNotes)을 씁니다.
+const RP_DOC = { name: '주주 급여 배당 분산 세금 시뮬레이션', ver: SD_VER, pub: 'https://yageun-jeno.github.io/salary-dividend-calc.html' };
+const SD_MAX = 5, SD_GS = ['0', '5', '10', '15', '20', '30', '25', '50', '75', '100'];
+const sdGName = (g) => (g === '0' ? '감면 없음' : g + '% ' + (icStartup(Number(g) / 100) ? '창업중소기업감면' : '중소기업특별세액감면'));
+const SD_HI = [['dep', '가족의 피부양자'], ['reg', '지역가입자'], ['job', '다른 회사 직장가입자']], SD_WK = [['', '자동(고용보험 기준)'], ['임원', '임원'], ['근로자', '근로자']];
+const sdMan1 = () => ({ w: '', sh: '', pay: '', to: '', birth: '', ei: '아니오', fam: '1', other: '', fin: '', cr: '', hi: 'dep', wk: '', mul: '2', yrs: '10' });
+const sdToday = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const sdBlank = () => ({ name: '', year: String(Math.min(Math.max(new Date().getFullYear(), IC_YEARS[0]), IC_YEARS[IC_YEARS.length - 1])), cb: '', g: '0', small: '아니오', dps0: '0', dps: '', P: [sdMan1()] });
+const sdSample = () => ({ ...sdBlank(), name: '㈜야근컴퍼니', year: '2026', cb: '150,000,000', dps: '1,000', P: [{ ...sdMan1(), w: '야근', sh: '20,000', pay: '100,000,000', birth: '1989-05-28' }, { ...sdMan1(), w: '배우자', sh: '12,000', pay: '60,000,000', birth: '1990-03-02' }, { ...sdMan1(), w: '자녀', sh: '8,000', pay: '0' }] });
+const sdDec = (s) => (/^\d+(\.\d+)?$/.test(String(s).trim()) ? Number(s) : null);   // 배수 · 근속연수(소수 가능)
+const sdWon = (n) => rpComma(Math.round(n)) + '원', sdSg = (n) => { const r = Math.round(n); return (r > 0 ? '+' : '') + rpComma(r); }, sdSay = (n) => sdWon(Math.abs(n)) + (Math.round(n) > 0 ? ' 절감' : Math.round(n) < 0 ? ' 증가' : '');
+const sdMan = (n) => { const s = n < 0 ? '-' : '', m = Math.round(Math.abs(n) / 1e4), e = Math.floor(m / 1e4), r = m % 1e4; return s + (e ? rpComma(e) + '억' + (r ? ' ' + rpComma(r) + '만' : '') : rpComma(r) + (r ? '만' : '')) + '원'; };
+const sdPct = (x) => String(Math.round(x * 10000) / 100) + '%';
+const sdWho = (c, i) => c.w.trim() || '주주 ' + (i + 1);
+
+const SD_MEMO = { k: '', v: null };   // 배당 금액별 계산은 입력이 바뀔 때만 다시 함
+function sdView(S) {
+  const need = [], P = S.P.map((c) => ({ w: c.w, sh: rpN(c.sh), pay: rpN(c.pay), to: rpNum(c.to), birth: c.birth, ei: c.ei === '예', fam: Number(c.fam), other: rpN(c.other), fin: rpN(c.fin), cr: rpN(c.cr), hi: c.hi, wk: c.wk === '' ? null : c.wk === '근로자', mul: sdDec(c.mul) || 0, yrs: sdDec(c.yrs) || 0 }));
+  if (rpNum(S.cb) === null) need.push('법인 과세표준'); if (rpNum(S.dps) === null) need.push('바꿀 1주당 배당액'); if (!P.some((c) => c.sh > 0)) need.push('주식 수'); if (!S.P.some((c) => rpN(c.pay) > 0 || rpN(c.to) > 0)) need.push('지금 급여');
+  const I = { year: Number(S.year), cb: rpN(S.cb), g: Number(S.g) / 100, small: S.small === '예', dps: rpN(S.dps), dps0: rpN(S.dps0), P }, r = sdCalc(I), names = P.map(sdWho);
+  if (need.length) return { S, I, r, names, need, ok: false };
+  const key = JSON.stringify(I); if (SD_MEMO.k !== key) { SD_MEMO.k = key; SD_MEMO.v = sdSweep(I); }
+  return { S, I, r, names, need, ok: true, W: SD_MEMO.v };
+}
+function sdWarns(V) {
+  const { I, r, names } = V, l = []; if (!V.ok) return l;
+  if (r.div < r.div0) l.push('배당을 지금보다 줄여, 줄어든 배당만큼 급여를 늘려 계산했습니다. 급여가 없는 주주는 받는 돈이 줄어듭니다.');
+  if (I.dps0 && I.P.some((c) => c.fin > 0)) l.push('다른 이자 · 배당소득에 이 회사의 현재 배당을 넣었으면 빼세요. 두 번 계산됩니다.');
+  const when = (x, f) => { const a = I.dps0 && !x.c.pay && f(x.d0 + x.c.fin), b = !x.q && f(x.d + x.c.fin); return a || b ? { t: !I.dps0 ? '' : a && b ? '지금도 바꾼 뒤에도 ' : a ? '지금 ' : '바꾼 뒤 ' } : null; };
+  if (r.over) l.push('배당 총액 ' + sdWon(r.div) + '이 올해 추정 세후이익 ' + sdWon(icMx0(r.k1.left)) + '보다 많습니다. 그동안 쌓인 이익잉여금이 있는지 확인하세요.');
+  r.rows.forEach((x, i) => {
+    if (x.c.to === null && x.c.pay > 0 && x.d - x.d0 > x.c.pay) l.push(names[i] + '의 ' + (I.dps0 ? '늘어난 ' : '') + '배당이 지금 급여보다 많아 급여를 0원으로 계산했습니다. 받는 총액이 ' + sdWon(x.get) + ' 늘어납니다.');
+    if (!x.wk && x.c.mul > 2 && x.cut > 0) l.push(names[i] + '의 임원 퇴직금 배수가 2배를 넘습니다. 2020년 이후 근무분에서 2배수를 넘는 금액은 근로소득으로 과세됩니다.');
+    const w2 = x.c.hi === 'dep' && when(x, (t) => t > 2e7); if (w2) l.push(names[i] + '의 이자 · 배당이 ' + w2.t + '2천만원을 넘어 피부양자 자격을 잃는 것으로 보고 지역가입자 보험료를 넣었습니다. 재산에 붙는 보험료는 들어 있지 않습니다.');
+    if (!x.q && x.c.hi === 'dep' && !r.rows.some((y, k) => k !== i && y.q > 0) && x.d + x.c.fin > 1e7 && x.d + x.c.fin <= 2e7) l.push('급여를 받는 사람이 없어 ' + names[i] + '을(를) 지역가입자로 계산했습니다.');
+  });
+  if (I.cb <= 0) l.push('법인 과세표준이 0원이거나 손실입니다. 이월결손금은 계산하지 않으니 참고만 하세요.');
+  if (I.P.length === 1) l.push('주주가 한 명이면 지분 100%로 계산합니다. 배당만 받는 주주도 모두 넣어야 그 주주의 배당과 세금이 들어갑니다.');
+  if (IC_RATES[I.year].tmp) l.push(IC_RATES[I.year].tmp); return l;
+}
+// 결론 세 칸
+const sdSum = (V) => { const r = V.r; return [{ id: 1, k: '주주 전체 + 회사 절감액', n: r.total, sub: '세금 ' + sdSg(r.rows.reduce((a, x) => a + x.dTax, 0) + r.dCorp) + ' · 4대보험 ' + sdSg(r.rows.reduce((a, x) => a + x.dIns, 0) + r.dOwn) }, { id: 2, k: '국민연금 차액을 뺀 절감액', n: r.noPen, sub: '연금이 줄어드는 것을 절감으로 보지 않을 때' }, { id: 3, k: '세금을 낸 뒤 돈의 변화', n: null, sub: '두 금액을 더하면 전체 절감액입니다', two: [['주주', r.cashP], ['회사', r.cashC]] }]; };
+// 결론 아래 한 줄: 엑셀의 맨 위 금액, 부호가 갈리는 경우
+function sdFlip(V) {
+  const r = V.r, l = [], A = Math.round(r.total), B = Math.round(r.noPen), C = Math.round(r.paid);
+  if (r.idle) l.push('배당만 받는 주주를 빼면 ' + sdSg(C) + (V.I.dps0 ? '원입니다.' : '원입니다(엑셀의 ‘소득자 + 회사 절감액’과 같은 기준).') + (A < 0 && C > 0 ? ' 급여를 받는 사람과 회사만 보면 절감이지만, 다른 주주의 세금까지 합하면 부담이 늘어납니다.' : ''));
+  if (A > 0 && B < 0) l.push('절감액은 국민연금을 덜 내서 생긴 것입니다. 연금 감소를 빼고 보면 부담이 늘어납니다.'); return l;
+}
+// 사람별 표: 줄마다 [이름, 사람별 값…, 회사, 합계], b 1 소계 · 2 강조
+function sdPeople(V) {
+  const { r } = V, X = r.rows, sum = (l) => l.reduce((a, b) => a + b, 0), row = (n, v, co, b) => ({ n, b: b || 0, v: v.concat([co, sum(v) + co]) });
+  return [row('급여 + 배당의 변화', X.map((x) => x.get), -sum(X.map((x) => x.get))), row('세금 절감', X.map((x) => x.dTax), r.dCorp), row('4대보험 절감', X.map((x) => x.dIns), r.dOwn), row('절감액 합계', X.map((x) => x.save), r.dCorp + r.dOwn, 1), row('세금을 낸 뒤 돈의 변화', X.map((x) => x.get + x.save), r.cashC, 2), row('절감액 가운데 국민연금', X.map((x) => x.a.pn - x.b.pn), r.pen / 2)];
+}
+const sdSevRows = (V) => V.r.rows.map((x, i) => ({ x, n: V.names[i] })).filter(({ x }) => x.cut > 0).map(({ x, n }) => ({ n, t: x.wk ? '근로자' : '임원 ' + x.c.mul + '배수', y: x.c.yrs + '년', a: x.sev1, b: x.sev }));
+// 회사 [이름, 지금, 바꾼 뒤, 굵게]
+const sdCompany = (V) => { const { r } = V, a = r.rows.reduce((s, x) => s + x.c.pay, 0), o = r.rows.reduce((s, x) => s + x.a.own, 0); return [['급여 합계', a, a - r.cut], ['회사 부담 4대보험', o, o - r.dOwn], ['배당 총액', r.div0, r.div], ['법인 과세표준', r.k0.base, r.k1.base], ['산출세액', r.k0.t, r.k1.t], ['감면세액', r.k0.red, r.k1.red], ['법인세(지방소득세 포함)', r.k0.tax, r.k1.tax, 1], ['회사에서 나가는 돈 합계', a + o + r.div0 + r.k0.tax, a - r.cut + o - r.dOwn + r.div + r.k1.tax, 1]]; };
+// 배당 금액별 표: 10줄 안팎 + 지금 입력한 배당
+function sdDivRows(V) {
+  const { W, r, I } = V, L = W.L, mx = L.length ? L[L.length - 1].d : 0, st = [1e6, 2e6, 5e6].flatMap((s) => [s, s * 10, s * 100, s * 1000, s * 1e4]).sort((a, b) => a - b).find((s) => s % W.step === 0 && mx / s <= 11) || W.step, now = { d: r.div, total: r.total, noPen: r.noPen, cashP: r.cashP, cashC: r.cashC, now: 1 };
+  return L.filter((x) => (x.cur || x.d % st === 0) && x.d !== now.d).concat([now]).sort((a, b) => a.d - b.d).map((x) => ({ ...x, dps: r.N ? Math.floor(x.d / r.N) : 0, ...(x.now ? { dps: I.dps } : x.cur ? { dps: I.dps0 } : {}), tag: x.now ? (I.dps0 && r.div === r.div0 ? ' (현재 = 바꿀 배당)' : ' (바꿀 배당)') : x.cur ? ' (현재 배당)' : '' }));
+}
+const sdBest = (V) => ['total', 'noPen'].map((k) => { const b = V.W.best[k]; return { n: k === 'total' ? '전체 절감액' : '국민연금 차액을 뺀 절감액', d: b.cur ? '현재 배당 그대로(' + sdMan(b.d) + ')' : b.d ? sdMan(b.d) : '배당하지 않을 때', v: b[k] }; });
+// 그래프 자리(화면 SVG와 PDF가 함께 씀)
+const SD_LINE = [['total', '전체 절감액', '#1F5A9C', ''], ['noPen', '국민연금 차액을 뺀 절감액', '#C96A12', '7 5']];
+function sdPlot(V, W, H) {
+  const L = V.W.L, x0 = 86, x1 = W - 18, y0 = 14, y1 = H - 46, all = L.flatMap((p) => [p.total, p.noPen]).concat(0, V.r.total, V.r.noPen), nice = (s, n) => sdNice(Math.max(s / n, 1));
+  const st = nice(Math.max(...all) - Math.min(...all), 5), lo = Math.floor(Math.min(...all) / st) * st, hi = Math.max(lo + st, Math.ceil(Math.max(...all) / st) * st), mx = Math.max(L[L.length - 1].d, 1), X = (d) => x0 + (x1 - x0) * d / mx, Y = (v) => y1 - (y1 - y0) * (v - lo) / (hi - lo), xs = nice(mx, 7), yt = [], xt = [];
+  for (let v = lo; v <= hi + st / 2; v += st) yt.push({ v, y: Y(v), t: sdMan(v) }); for (let d = 0; d <= mx; d += xs) xt.push({ x: X(d), t: d ? sdMan(d) : '0원' });
+  return { x0, x1, y0, y1, mx, X, Y, yt, xt, lines: SD_LINE.map(([k, n, c, ds]) => ({ k, n, c, ds, pts: L.map((p) => [X(p.d), Y(p[k])]) })) };
+}
+function sdCanvas(g, x, y, w, h, V) {
+  const Q = sdPlot(V, w, h - 30), ln = (a, b, c, d, col, wd, ds) => { g.strokeStyle = col; g.lineWidth = wd; g.setLineDash(ds || []); g.beginPath(); g.moveTo(x + a, y + b); g.lineTo(x + c, y + d); g.stroke(); }, tx = (t, a, b, al) => { g.textAlign = al; g.fillText(t, x + a, y + b); };
+  g.font = '400 14px ' + RP_FF; g.fillStyle = '#4B5563'; Q.yt.forEach((t) => { ln(Q.x0, t.y, Q.x1, t.y, t.v === 0 ? '#1B2230' : '#E1E5EA', t.v === 0 ? 1.5 : 1); tx(t.t, Q.x0 - 8, t.y, 'right'); }); Q.xt.forEach((t) => tx(t.t, t.x, Q.y1 + 18, 'center')); tx('배당 총액', (Q.x0 + Q.x1) / 2, Q.y1 + 38, 'center');
+  if (V.r.div0) ln(Q.X(V.r.div0), Q.y0, Q.X(V.r.div0), Q.y1, '#9AA3AF', 1.2);
+  ln(Q.X(V.r.div), Q.y0, Q.X(V.r.div), Q.y1, '#6B7280', 1.2, [3, 4]);
+  Q.lines.forEach((l, i) => { g.strokeStyle = l.c; g.lineWidth = 2.4; g.setLineDash(l.ds ? [7, 5] : []); g.beginPath(); l.pts.forEach(([a, b], k) => (k ? g.lineTo(x + a, y + b) : g.moveTo(x + a, y + b))); g.stroke(); ln(90 + i * 250, h - 14, 124 + i * 250, h - 14, l.c, 2.4, l.ds ? [7, 5] : []); g.fillStyle = '#1B2230'; tx(l.n, 130 + i * 250, h - 14, 'left'); g.fillStyle = '#4B5563'; }); g.setLineDash([]);
+}
+// 안내 문구: top 먼저 볼 것, more 나머지 가정, ex 계산에 넣지 않은 것
+function sdNotes(V) {
+  const I = V.I, up = Math.round(icUp(I.year) * 100);
+  return {
+    top: [I.dps0 ? '지금의 급여와 배당(1주당 ' + sdWon(I.dps0) + ')을 바꾼 뒤와 비교한 1년 차이입니다. 바꿀 급여는 늘어난 배당만큼만 줄입니다.' : '현재 배당이 없다고 보고, 급여 일부를 배당으로 바꿨을 때의 1년 차이를 계산합니다. 이미 배당하고 있으면 현재 1주당 배당액을 넣으세요.', '배당은 1주당 같은 금액이라 지분대로 나갑니다. 주주마다 1주당 배당액이 다른 차등배당 회사는 이 계산기로 계산할 수 없습니다. 급여를 받지 않는 주주도 배당을 받으므로 주주를 모두 넣으세요. 지분보다 많이 배당받는 주주가 있으면 초과배당으로 증여세가 붙을 수 있습니다(상속세 및 증여세법 제41조의2).',
+      '금액에 따라 결론이 뒤집힙니다. 특히 법인 과세표준이 2억원을 넘으면 세율이 10%에서 20%로 올라 분산이 불리해지기 쉽습니다. 배당 금액별 비교를 함께 보세요.'],
+    more: ['배당은 비용이 아니어서, 줄인 급여와 줄어든 회사 부담 4대보험만큼 법인 과세표준이 늘어난다고 봅니다. 법인세는 모든 사람의 변화를 합쳐 한 번 계산합니다. 최저한세율은 중소기업 7%, 소규모 법인 10%입니다.',
+      '이자와 배당을 합쳐 2천만원까지는 15.4%로 끝나고, 넘으면 종합과세와 비교과세 중 큰 금액으로 계산한 뒤 배당세액공제를 뺍니다(소득세법 제14조, 제56조, 제62조). ' + I.year + '년 배당가산율은 ' + up + '%입니다.',
+      '급여를 받는 사람은 직장가입자로 보아 이자 · 배당의 2천만원 초과분에만 건강보험료를 계산합니다. 급여가 없는 주주는 다른 사람의 피부양자로 보고, 2천만원을 넘으면 지역가입자로 계산합니다. 가족이 아니거나 다른 회사에 다니면 자세히에서 바꾸세요.',
+      '급여를 받는 사람이 한 명도 없으면 피부양자가 될 수 없어 모두 지역가입자로 보고, 이자 · 배당이 1천만원을 넘으면 전액에 계산합니다.', '배당에 붙는 건강보험료는 배당받은 해의 부담으로 계산하지만 실제로는 다음 해 11월부터 반영됩니다. 배당가산액을 2천만원 초과분에만 더하는 것은 이 서식의 가정입니다.',
+      '다른 이자 · 배당은 가산액 없이 2천만원을 먼저 채웁니다.', '국민연금은 60세가 되는 달까지, 그해 7월에 바뀌는 기준소득월액 상한 · 하한으로 1년을 계산합니다. 고용보험은 상시근로자 150명 미만의 요율입니다.', '줄어드는 퇴직금은 줄인 급여가 퇴직 전 3년(근로자는 3개월) 이상 이어진다고 본 금액이고, 절감액에 넣지 않습니다.'],
+    ex: ['급여가 줄면 국민연금 수령액과 대출 심사에 쓰는 소득도 줄어듭니다. 줄어든 퇴직금은 회사에 남지만, 나중에 배당으로 꺼내면 세금이 붙습니다.', '배당은 주주총회 결의와 상법의 배당가능이익 안에서만 할 수 있고, 현금배당의 10%를 이익준비금으로 쌓아야 합니다(자본금의 절반까지).', '통합고용세액공제 같은 법인의 다른 세액공제, 농어촌특별세, 산재보험료, 이월결손금',
+      '건강보험 지역가입자의 재산 점수와 타 소득금액에 붙는 보험료, 타 소득금액 때문에 피부양자 자격을 잃는 경우. 지역가입자 상한은 세대 단위인데 여기서는 사람마다 따로 적용했습니다.', '정당한 이유 없이 급여를 갑자기 바꾸거나 정관 · 주주총회에서 정한 임원 보수 한도를 넘으면 비용으로 인정되지 않을 수 있습니다. 실제로 일하지 않는 가족의 급여도 같습니다.']
+  };
+}
+const sdCond = (V) => { const { S, I, r } = V, l = [['귀속연도', S.year + '년'], ['법인 과세표준(지금 급여일 때)', sdWon(I.cb)], ['현재 1주당 배당액', sdWon(I.dps0)], ['현재 배당 총액', sdWon(r.div0)], ['바꿀 1주당 배당액', sdWon(I.dps)], ['바꿀 배당 총액', sdWon(r.div)], ['법인 감면율', I.small ? '없음(소규모 법인)' : sdGName(S.g)], ['부동산임대업 등 소규모 법인', S.small]]; return l; };
+const sdExtra = (V) => V.I.P.map((c, i) => { const l = []; if (V.r.rows[i].d0) l.push('현재 배당 ' + sdWon(V.r.rows[i].d0)); if (c.birth) l.push('생년월일 ' + c.birth); if (c.ei) l.push('고용보험 가입'); if (c.fam !== 1) l.push('부양가족 ' + c.fam + '명'); if (c.other) l.push('타 소득금액 ' + sdWon(c.other)); if (c.fin) l.push('다른 이자 · 배당 ' + sdWon(c.fin)); if (c.cr) l.push('세액공제 ' + sdWon(c.cr)); if (!V.r.rows[i].q && c.hi !== 'dep') l.push(SD_HI.find((x) => x[0] === c.hi)[1]); return l.length ? V.names[i] + ': ' + l.join(', ') : ''; }).filter(Boolean);
+
+function sdSheets(V, day) {
+  const { S, r, names } = V, G = { fill: 'F2F2F2' }, opt = { portrait: true, onePage: true, protect: true }, st = (o) => rpSt({ sz: 10, ...(o || {}) }), nf = '#,##0;-#,##0;0', C = 7;
+  const head = (sh, t) => { [27, 15.5, 15.5, 15.5, 15.5, 15.5, 15.5].forEach((w, i) => sh.w(i + 1, w)); sh.box(1, 1, 1, 4, t, rpSt({ sz: 16, b: 1, bd: 0, h: 'left' })).box(1, 5, 1, C, '웹 계산 결과 ' + SD_VER + '\n' + day + ' 작성', rpSt({ sz: 8.5, c: '9A5512', h: 'right', wrap: 1, bd: 0 })).h(1, 30); sh.box(2, 1, 2, C, [S.name && '상호: ' + S.name, S.year + '년 귀속', '단위: 원, ＋ 절감 / － 증가'].filter(Boolean).join('   |   '), rpSt({ sz: 10, bd: 0, h: 'left' })).h(2, 18); return 4; };
+  const cap = (sh, q, t) => { sh.box(q, 1, q, C, t, rpSt({ sz: 12, b: 1, bd: 0, h: 'left' })).h(q, 24); return q + 1; }, para = (sh, q, t, o) => { const w = Array.from(t).reduce((a, c) => a + (c > '\u00ff' ? 2 : 1), 0); sh.box(q, 1, q, C, t, rpSt({ sz: 10, bd: 0, h: 'left', wrap: 1, ...(o || {}) })).h(q, 5 + 15 * Math.ceil(w / 112)); return q + 1; };
+  const sg = (v, o) => [v === '' ? '' : sdSg(v), st({ h: 'right', ...(o || {}), ...(v < 0 ? { c: 'C00000' } : {}) })], num = (v, o) => [v, st({ h: 'right', nf, ...(o || {}) })];
+  // 표 칸 자리: 값이 6개보다 적으면 끝 칸들을 합쳐 폭을 채움
+  const spots = (n) => { const w = Math.floor(6 / n), x = 6 - w * n, out = []; let c = 2; for (let i = 0; i < n; i++) { const k = w + (i >= n - x ? 1 : 0); out.push([c, c + k - 1]); c += k; } return out; };
+  const line = (sh, q, first, cells, h) => { sh.box(q, 1, q, 1, first[0], first[1]); const at = spots(cells.length); cells.forEach(([v, s], i) => sh.box(q, at[i][0], q, at[i][1], v, s)); sh.h(q, h || 20); return q + 1; }, th = (t) => [t, st({ ...G, b: 1, wrap: 1 })], bg = (b) => (b === 2 ? { b: 1, fill: 'FDF3E3' } : b ? { b: 1, fill: 'F2F2F2' } : {});
+  // 다섯 명이면 사람 + 회사로 6칸이 차서, 합계는 표 아래 한 줄로 적음
+  const a = new XSheet('급여 배당 분산', opt); let q = head(a, '급여 · 배당 분산 세금 비교'); q = cap(a, q, '1. 결론'); const z = sdSum(V);
+  z.forEach((x) => { a.box(q, 1, q, 2, x.k, st({ ...G, b: 1, h: 'left' })); if (x.two) x.two.forEach(([n, v], i) => { const s = sg(v, { b: 1 }); a.box(q, 3 + i * 2, q, 4 + i * 2, n + ' ' + s[0], s[1]); }); else { const s = sg(x.n, { b: 1, sz: 12 }); a.box(q, 3, q, 4, s[0], s[1]).box(q, 5, q, C, x.sub, st({ h: 'left', sz: 9 })); } if (x.two) a.box(q, 7, q, 7, '', st()); a.h(q, 24); q++; });
+  sdFlip(V).concat(sdWarns(V)).forEach((t) => { q = para(a, q, '※ ' + t, { c: '9A5512', sz: 9.5 }); });
+  q = cap(a, q, '2. 입력한 조건'); const cd = sdCond(V); for (let i = 0; i < cd.length; i += 2) { a.box(q, 1, q, 1, cd[i][0], st({ ...G, h: 'left', sz: 9 })).box(q, 2, q, 3, cd[i][1], st({ h: 'right' })).box(q, 4, q, 5, cd[i + 1][0], st({ ...G, h: 'left', sz: 9 })).box(q, 6, q, C, cd[i + 1][1], st({ h: 'right', sz: 9.5 })).h(q, 20); q++; }
+  a.h(q, 6); q++; q = line(a, q, th('주주'), ['주식 수', '지분율', '지금 급여', '바꿀 급여', '바꿀 배당', '받는 총액 변화'].map(th)); r.rows.forEach((x, i) => { q = line(a, q, [names[i], st({ h: 'left' })], [num(x.c.sh), [sdPct(x.share), st({ h: 'right' })], num(x.c.pay), num(x.q), num(x.d), sg(x.get)]); }); sdExtra(V).forEach((t) => { q = para(a, q, t, { sz: 9, c: '4B5563' }); });
+  q = cap(a, q, '3. 사람별 결과'); const T = sdPeople(V), five = names.length === 5;
+  q = line(a, q, th('항목'), names.concat(five ? ['회사'] : ['회사', '합계']).map(th), 22); T.forEach((x) => { q = line(a, q, [x.n, st({ h: 'left', ...bg(x.b) })], (five ? x.v.slice(0, 6) : x.v).map((v) => sg(v, bg(x.b)))); });
+  if (five) q = para(a, q, '합계: ' + T.map((x) => x.n + ' ' + sdSg(x.v[6])).join(', '), { sz: 9.5, b: 1 });
+  q = cap(a, q, '4. 회사'); q = line(a, q, th('항목'), ['지금', '바꾼 뒤', '늘어난 금액'].map(th)); sdCompany(V).forEach(([n, x, y, b]) => { q = line(a, q, [n, st({ h: 'left', ...bg(b) })], [num(x, bg(b)), num(y, bg(b)), num(y - x, bg(b))]); });
+  const sv = sdSevRows(V); if (sv.length) { q = cap(a, q, '5. 줄어드는 퇴직금(참고, 절감액에 넣지 않음)'); q = line(a, q, th('주주'), ['기준', '근속연수', '1년분', '퇴직할 때까지'].map(th)); sv.forEach((x) => { q = line(a, q, [x.n, st({ h: 'left' })], [[x.t, st()], [x.y, st()], num(x.a), num(x.b)]); }); }
+  // 2쪽: 배당 금액별
+  const b = new XSheet('배당 금액별 비교', opt); q = head(b, '배당 금액별 비교'); q = para(b, q, '1주당 배당액만 바꿨을 때의 절감액입니다. 바꿀 급여를 직접 넣은 사람은 그 급여 그대로, 나머지는 늘어난 배당만큼 급여를 줄입니다. 회색 점선은 바꿀 배당' + (r.div0 ? ', 옅은 실선은 현재 배당' : '') + '입니다.');
+  b.box(q, 1, q, C, '', rpSt({ bd: 0 })).h(q, 290); b.charts = [{ a: 1, b: C, r: q, d: V, f: sdCanvas }]; q++;
+  q = cap(b, q, '절감액이 가장 큰 배당 총액'); q = line(b, q, th('기준'), ['배당 총액', '절감액'].map(th)); sdBest(V).forEach((x) => { q = line(b, q, [x.n, st({ h: 'left', sz: 9 })], [[x.d, st()], sg(x.v, { b: 1 })]); });
+  q = cap(b, q, '배당 총액별 금액'); q = line(b, q, th('배당 총액'), ['1주당 배당액', '전체 절감액', '국민연금 차액을\n뺀 절감액', '주주 돈의 변화', '회사 돈의 변화'].map(th), 32); sdDivRows(V).forEach((x) => { const o = x.now ? bg(2) : {}; q = line(b, q, [rpComma(x.d) + x.tag, st({ h: 'right', ...o })], [num(x.dps, o)].concat([x.total, x.noPen, x.cashP, x.cashC].map((v) => sg(v, o)))); });
+  // 3쪽: 가정
+  const c = new XSheet('가정과 제외 항목', opt), N = sdNotes(V); q = head(c, '계산에 쓴 가정과 넣지 않은 것'); q = cap(c, q, '계산에 쓴 가정'); N.top.concat(N.more).forEach((t) => { q = para(c, q, '• ' + t); }); c.h(q, 10); q++; q = cap(c, q, '계산에 넣지 않은 것(정하기 전에 따로 확인하세요)'); N.ex.forEach((t) => { q = para(c, q, '• ' + t); }); c.h(q, 10); q++;
+  para(c, q, '세율과 요율은 ' + S.year + '년 기준입니다. 결과는 추정치이며, 급여와 배당을 정하기 전에 세무 담당자와 확인하세요.'); return [a, b, c];
+}
+// ===== 주주 급여 · 배당 분산 화면 =====
+saveReady(RP_DOC.pub);
+class Component extends DCLogic {
+  constructor(props) {
+    super(props); this.state = { ...sdBlank(), dl: '', at: null, open: [], notes: false, how: false };
+    // 그래프 위에서 움직이면 그 배당의 금액을 보여 줌(키보드 · 터치는 아래 막대로)
+    document.addEventListener('pointermove', (e) => { const s = e.target.closest && e.target.closest('#sd-chart'); if (!s || !this.plot) return; const b = s.getBoundingClientRect(), Q = this.plot; this.look(((e.clientX - b.left) / b.width * 900 - Q.x0) / (Q.x1 - Q.x0) * Q.mx); });
+  }
+  look(d) { const L = this.list; if (!L || !L.length) return; let k = 0; L.forEach((x, i) => { if (Math.abs(x.d - d) < Math.abs(L[k].d - d)) k = i; }); if (this.state.at !== L[k].d) this.setState({ at: L[k].d }); }
+  put(o) { this.setState({ ...o, dl: '' }); }
+  man(i, k, v) { this.put({ P: this.state.P.map((c, j) => (j === i ? { ...c, [k]: v } : c)) }); }
+  async download() {
+    const V = sdView(this.state), day = sdToday(); if (!V.ok) return this.setState({ dl: '먼저 ' + V.need.join(', ') + ' 칸을 채우세요.' });
+    const f = ((V.S.name.trim() ? safeName(V.S.name).replace(/[()]/g, '') + '_' : '') + '급여배당분산_' + V.S.year + '_' + day + '.pdf').replace(/ /g, '_'); this.setState({ dl: '파일을 준비하고 있습니다…' });
+    try { const how = await saveFile(f, await rpPdf(null, null, sdSheets(V, day))); this.setState({ dl: f + (how === 'browser' ? ' 저장을 요청했습니다. 브라우저의 다운로드 폴더를 확인하세요.' : ' 내려받기를 요청했습니다. 저장 확인 창이 뜨면 [Save file]을 눌러 주세요.') }); } catch (e) {
+      const c = e && e.code; this.setState({ dl: c === 'unavailable' ? '이 화면에서는 내려받을 수 없습니다. Claude 공유 링크는 Claude에 로그인한 사람만 내려받을 수 있습니다.' : c === 'declined' ? '내려받기를 취소했습니다.' : '파일을 만들지 못했습니다' + (e && e.message ? ': ' + e.message : '.') });
+    }
+  }
+  steps(V) {
+    const { r, names, I } = V, w = sdWon, l = [], add = (k, v) => l.push({ k, v }), one = (z) => '과세표준 ' + w(z.base) + (z.dc ? ', 배당세액공제 ' + w(z.dc) : '') + (z.wc ? ', 근로소득세액공제 ' + w(z.wc) : '') + ', 세금 ' + w(z.tax) + ' / 국민연금 ' + w(z.pn) + ', 건강보험 · 장기요양 ' + w(z.h) + (z.ei ? ', 고용보험 ' + w(z.ei) : '') + (z.x ? ', 이자 · 배당의 건강보험료 ' + w(z.x) : '');
+    r.rows.forEach((x, i) => { add(names[i] + ' 지금', '급여 ' + w(x.a.p) + (x.d0 ? ', 배당 ' + w(x.d0) : '') + ' → ' + one(x.a)); add(names[i] + ' 바꾼 뒤', '급여 ' + w(x.b.p) + ', 배당 ' + w(x.d) + ' → ' + one(x.b)); });
+    add('늘어난 법인 과세표준', '줄인 급여 ' + w(r.cut) + ' + 줄어든 회사 부담 4대보험 ' + w(r.dOwn) + ' = ' + w(r.cut + r.dOwn)); [['지금 법인세', r.k0], ['바꾼 뒤 법인세', r.k1]].forEach(([n, k]) => add(n, '과세표준 ' + w(k.base) + ', 산출세액 ' + w(k.t) + (I.g && !I.small ? ', 최저한세 ' + w(k.min) + ', 감면 ' + w(k.red) : '') + ', 지방소득세를 더해 ' + w(k.tax)));
+    add('전체 절감액', '주주 ' + sdSg(r.people) + ' + 회사 4대보험 ' + sdSg(r.dOwn) + ' + 법인세 ' + sdSg(r.dCorp) + ' = ' + sdSg(r.total) + '원'); return l;
+  }
+  renderVals() {
+    const S = this.state, V = sdView(S), { I, r, names } = V, opt = (l) => l.map(([v, t]) => ({ v, t })), neg = (n) => 'num' + (Math.round(n) < 0 ? ' red' : ''), money = (n) => rpComma(Math.round(n)), up = (v) => rpTidy(v).replace('-', ''), on = (k, f) => (e) => this.put({ [k]: f ? f(e.target.value) : e.target.value });
+    const men = S.P.map((c, i) => {
+      const x = r.rows[i], n = i + 1, auto = rpNum(c.to) === null, h = (k, f) => (e) => this.man(i, k, f ? f(e.target.value) : e.target.value), dec = (v) => v.replace(/[^\d.]/g, '').slice(0, 5), L = (t) => names[i] + ' ' + t, id = {}; ['w', 'sh', 'pay', 'to', 'd', 'more', 'del', 'birth', 'ei', 'fam', 'other', 'fin', 'cr', 'hi', 'wk', 'mul', 'yrs', 'det'].forEach((k) => { id['i_' + k] = 'sd-' + k + n; });
+      return { ...c, ...id, no: n, ph: '주주 ' + n, who: names[i], share: r.N ? sdPct(x.share) : '', hasD0: !!x.d0, d0: '현재 ' + money(x.d0), d: money(x.d), to: auto ? (V.ok || c.pay ? money(x.q) : '') : c.to, toC: auto ? 'in au' : 'in', wkA: x.wk ? '근로자' : '임원', isWk: x.wk, noWk: !x.wk,
+        onW: h('w', (v) => v.slice(0, 20)), onSh: h('sh', up), onPay: h('pay', up), onTo: h('to', up), onBirth: h('birth'), onEi: h('ei'), onFam: h('fam'), onOther: h('other', up), onFin: h('fin', up), onCr: h('cr', up), onHi: h('hi'), onWk: h('wk'), onMul: h('mul', dec), onYrs: h('yrs', dec),
+        open: !!S.open[i], openT: S.open[i] ? '닫기' : '자세히', tOpen: () => { const o = S.P.map((_, j) => !!S.open[j]); o[i] = !o[i]; this.setState({ open: o }); }, canDel: S.P.length > 1, del: () => this.put({ P: S.P.filter((_, j) => j !== i), open: S.P.map((_, j) => !!S.open[j]).filter((_, j) => j !== i) }), lDel: L('삭제'), lMore: L('자세히'), lW: n + '번 주주 이름', famC: c.fam === '1' ? 'in au' : 'in', mulC: c.mul === '2' ? 'in au' : 'in', yrsC: c.yrs === '10' ? 'in au' : 'in', hiC: c.hi === 'dep' ? 'in au' : 'in', wkC: c.wk === '' ? 'in au' : 'in', eiC: c.ei === '아니오' ? 'in au' : 'in' };
+    });
+    const N = sdNotes(V), base = { ver: SD_VER, name: S.name, on_name: on('name', (v) => v.slice(0, 40)), year: S.year, on_year: on('year'), cb: S.cb, on_cb: on('cb', rpTidy), g: S.g, on_g: on('g'), gC: S.g === '0' ? 'in au' : 'in', small: S.small, on_small: on('small'), smC: S.small === '아니오' ? 'in au' : 'in', dps0: S.dps0, on_dps0: on('dps0', up), d0C: rpN(S.dps0) ? 'in' : 'in au', div0T: money(r.div0) + '원', dps: S.dps, on_dps: on('dps', up), divT: money(r.div) + '원',
+      o_year: IC_YEARS.map((y) => ({ v: String(y), t: y + '년' })), o_g: opt(SD_GS.map((g) => [g, sdGName(g)])), o_yn: opt([['아니오', '아니오'], ['예', '예']]), o_fam: opt(Array.from({ length: 10 }, (_, i) => [String(i + 1), i + 1 + '명'])), o_hi: opt(SD_HI), o_wk: opt(SD_WK), men, canAdd: S.P.length < SD_MAX, addMan: () => this.put({ P: S.P.concat([sdMan1()]) }), cnt: S.P.length + '명 / 최대 ' + SD_MAX + '명',
+      notesOn: S.notes, notesT: S.notes ? '나머지 접기' : '나머지 가정과 계산에 넣지 않은 것 보기', tNotes: () => this.setState({ notes: !S.notes }), nTop: N.top.map((t) => ({ t })), nMore: N.more.map((t) => ({ t })), nEx: N.ex.map((t) => ({ t })), how: S.how, howT: S.how ? '계산 과정 접기' : '계산 과정 보기', tHow: () => this.setState({ how: !S.how }),
+      hasDl: !!S.dl, dl: S.dl, dlPdf: () => this.download(), loadSample: () => this.setState({ ...sdSample(), dl: '', at: null, open: [] }), clearAll: () => this.setState({ ...sdBlank(), dl: '', at: null, open: [] }), ready: V.ok, wait: !V.ok, needT: V.need.join(', ') };
+    if (!V.ok) { this.plot = null; this.list = null; return base; }
+    const W = V.W, Q = sdPlot(V, 900, 360), at = W.L.find((x) => x.d === S.at) || W.L.reduce((a, x) => (Math.abs(x.d - r.div) < Math.abs(a.d - r.div) ? x : a)), warns = sdWarns(V), sev = sdSevRows(V); this.plot = Q; this.list = W.L;
+    return { ...base, warns: warns.map((t) => ({ t })), hasWarn: !!warns.length, flips: sdFlip(V).map((t) => ({ t })), hasFlip: !!sdFlip(V).length,
+      sums: sdSum(V).map((x) => ({ k: x.k, sub: x.sub, one: !x.two, two: !!x.two, id: 'sd-s' + x.id, v: x.two ? '' : sdSg(x.n) + '원', c: x.n < 0 ? 'red' : '', pair: (x.two || []).map(([n, v], i) => ({ n, v: sdSg(v) + '원', c: v < 0 ? 'red' : '', id: 'sd-m' + (i + 1) })) })),
+      heads: names.concat(['회사', '합계']).map((t) => ({ t })), rows: sdPeople(V).map((x, i) => ({ n: x.n, cls: x.b === 2 ? 'k' : x.b ? 's' : '', cells: x.v.map((v, j) => ({ v: sdSg(v), c: neg(v), id: 'sd-c' + (i + 1) + '-' + (j + 1) })) })), hasSev: !!sev.length, sev: sev.map((x, i) => ({ ...x, a: money(x.a), b: money(x.b), id: 'sd-v' + (i + 1) })),
+      comp: sdCompany(V).map(([n, x, y, b], i) => ({ n, x: money(x), y: money(y), d: sdSg(y - x), cls: b ? 's' : '', id: 'sd-k' + (i + 1) })),
+      yt: Q.yt.map((t) => ({ y: t.y, ty: t.y + 5, t: t.t, c: t.v === 0 ? '#1B2230' : '#E1E5EA', w: t.v === 0 ? 1.5 : 1 })), xt: Q.xt, nowX: Q.X(r.div), hasCur: !!r.div0, curX: Q.X(r.div0), atX: Q.X(at.d), at: String(W.L.indexOf(at)), atMax: String(W.L.length - 1), onAt: (e) => this.setState({ at: W.L[Number(e.target.value)].d }), atDiv: sdMan(at.d), atDps: money(Math.floor(at.d / r.N)) + '원',
+      lines: Q.lines.map((l) => ({ d: l.pts.map(([x, y], i) => (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1)).join(''), c: l.c, ds: l.ds })), dots: Q.lines.map((l) => ({ x: Q.X(at.d), y: Q.Y(at[l.k]), c: l.c })), read: Q.lines.map((l, i) => ({ n: l.n, v: sdSg(at[l.k]) + '원', c: l.c, ds: l.ds, id: 'sd-r' + (i + 1) })),
+      best: sdBest(V).map((x, i) => ({ n: x.n, d: x.d, v: sdSg(x.v), id: 'sd-b' + (i + 1) })), divs: sdDivRows(V).map((x) => ({ d: money(x.d) + x.tag, cls: x.now ? 'k' : '', p: money(x.dps), cells: [x.total, x.noPen, x.cashP, x.cashC].map((v) => ({ v: sdSg(v), c: neg(v) })) })), steps: this.steps(V) };
+  }
+}
+
+</script>
+<script>DCStart(Component, {});</script>
+</body>
+</html>
