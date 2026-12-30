@@ -2064,7 +2064,7 @@ function rpDraw(sh, W, H, K) {
     g.fillStyle = '#' + (o.c || '1B2230'); g.textAlign = o.h === 'left' ? 'left' : o.h === 'right' ? 'right' : 'center'; const tx = o.h === 'left' ? x + 5 * z : o.h === 'right' ? x2 - 5 * z : (x + x2) / 2, lh = s * 1.35, y0 = (y + y2) / 2 - (li.length - 1) * lh / 2;
     li.forEach((l, i) => g.fillText(l.trimEnd(), tx, y0 + i * lh));
   });
-  (sh.charts || []).forEach((h) => rpChart(g, ox + X[h.a - 1] * z, oy + Y[h.r - 1] * z, (X[h.b] - X[h.a - 1]) * z, (Y[h.r] - Y[h.r - 1]) * z, h.d));
+  (sh.charts || []).forEach((h) => (h.f || rpChart)(g, ox + X[h.a - 1] * z, oy + Y[h.r - 1] * z, (X[h.b] - X[h.a - 1]) * z, (Y[h.r] - Y[h.r - 1]) * z, h.d));
   font(13); g.fillStyle = '#4B5563'; g.textAlign = 'left'; g.fillText('야근의 서식저장소 · ' + RP_DOC.name + '(BETA)', M, H - 30);
   return cv;
 }
