@@ -338,7 +338,7 @@ button,select,input,textarea{font-family:inherit}
       <li>결과는 기본정보와 답으로 낸 <b>참고 판정</b>입니다. 실제 영위 업종 · 창업 경위 · 지분 관계는 서류와 상담으로 확인하세요.</li>
       <li>창업보육센터사업자 · 창업벤처중소기업 · 에너지신기술중소기업(조특법 제6조 제2항 · 제4항), 고용증가 추가감면(제7항) 금액, 5억원 한도(제13항) 계산, 최저한세 · 농어촌특별세, 다른 공제 · 감면과의 중복 배제(제127조)는 계산하지 않습니다.</li>
       <li>업종표는 2026년 귀속 업종코드 – 11차 표준산업분류 연계표입니다. 과거 귀속연도는 그 해 업종코드 · 분류(10차 등)와 다를 수 있습니다(조특법 제2조 제3항 경과 규정).</li>
-      <li>과밀억제권역은 주소 글자로 판정합니다. 인천경제자유구역 · 남동 국가산업단지 · 시흥 반월특수지역은 직접 고르고, 인천 서구 · 남양주시는 동(법정동) 주소로 넣으세요.</li>
+      <li>과밀억제권역은 주소 글자로 판정합니다. 인천경제자유구역 · 남동 국가산업단지 · 시흥 반월특수지역은 직접 고르고, 인천 서구 · 검단구 · 남양주시는 동(법정동) 주소로 넣으세요.</li>
       <li>사업장을 옮긴 경우(Q).4 X)는 결과에 '확인필요'를 붙입니다. 창업 당시 주소를 넣으면 창업지 기준 감면율과, 감면율이 낮은 지역으로 옮긴 연도부터의 낮은 율(시행령 제5조 제25항)을 반영합니다.</li>
     </ul>
   </section>
@@ -691,25 +691,56 @@ function saveReady(url) {
   SAVE.url = url; if (!saveInApp() || document.getElementById('save-top')) return;
   const box = saveBox('save-top', '앱 안에서 열린 화면입니다. 파일 저장이나 인쇄가 안 될 수 있으니, 입력하기 전에 크롬이나 삼성 인터넷(아이패드 · 아이폰은 사파리) 앱에서 아래 주소로 여세요.', 'border-width:0 0 2px'); box.append(saveAddr()); document.body.prepend(box);
 }
+// ===== 세율 · 요율 찾기 =====
+// 표 하나: { name 이름, by 고르는 기준일, from0 · until 이 표로 확인한 기간, rows [적용 시작일이 늦은 줄이 아래] }
+// 줄 하나: { from 적용 시작일, v 값, law 근거(공포 · 고시 번호), read 원문을 읽은 날, tmp 임시 값이면 화면에 보일 안내 }
+// 기준일(YYYY-MM-DD)에 적용되는 줄. 표 밖의 날짜는 가장 가까운 줄을 주고 out: true를 붙입니다(화면에서 고를 수 있는 연도가 표 안인지는 tests/unit_rates.js가 검사).
+function rtAt(T, date) {
+  let row = T.rows[0];
+  T.rows.forEach((r) => { if (r.from <= date) row = r; });
+  return date < T.rows[0].from || date > T.until ? { ...row, out: true } : row;
+}
+const rtYear = (T, y) => rtAt(T, y + '-01-01');   // 귀속연도 · 1월분 보험료 · 1월 1일 개시 사업연도
+// 창업감면 생계형(조세특례제한법 제6조 제6항) 수입금액 기준(원, 이하)
+const RT_SOHO = { name: '창업감면 생계형 수입금액 기준', by: '귀속연도(과세연도 개시일)', until: '2027-12-31', rows: [
+  { from: '2018-01-01', v: 48000000, read: '2026-12-20', law: '조특법 제6조 제6항(2018.5.29 신설)' },
+  { from: '2022-01-01', v: 80000000, read: '2026-12-20', law: '조특법 제6조 제6항(법률 제18634호)' },
+  { from: '2026-01-01', v: 104000000, read: '2026-12-30', law: '조특법 제6조 제6항(법률 제21223호 부칙 제2조, 2027.1.1 시행본도 1억 400만원)' }
+] };
+// 수도권 인구감소지역(시 · 군 앞 세 글자). 감면율에 쓰는 것은 2026.1.1 이후 창업뿐이라, 지정(2021.10.19) 전 창업의 지역 이름은 엑셀과 같게 둡니다.
+const RT_DEPOP = { name: '수도권 인구감소지역', by: '창업일(옮긴 사업장은 이전 연도 말일)', until: '2026-12-31', rows: [
+  { from: '2021-10-19', v: { '인천': ['강화군', '옹진군'], '경기': ['가평군', '연천군'] }, read: '2026-12-20', law: '행정안전부고시 제2021-66호' },
+  { from: '2026-10-20', v: { '인천': ['강화군', '옹진군'], '경기': ['가평군', '연천군', '동두천'] }, read: '2026-12-30', law: '행정안전부고시 제2026-61호(2026.10.20 시행, 동두천시 추가)' }
+] };
+// 수도권과밀억제권역(수도권정비계획법 시행령 별표 1). west: 인천 옛 서구(2026.7.1부터 검단구)에서 빠지는 동, nyj: 남양주시에서 들어가는 동(다산동은 지금동 · 도농동에서 나뉜 동)
+const RT_DENSE = { name: '수도권과밀억제권역', by: '창업일', until: '2026-12-31', rows: [
+  { from: '2017-06-20', v: { gg: ['의정부', '구리시', '하남시', '고양시', '수원시', '성남시', '안양시', '부천시', '광명시', '과천시', '의왕시', '군포시'],
+    nyj: ['호평동', '평내동', '금곡동', '일패동', '이패동', '삼패동', '가운동', '수석동', '지금동', '도농동', '다산동'],
+    west: ['대곡동', '불로동', '마전동', '금곡동', '오류동', '왕길동', '당하동', '원당동'] }, read: '2026-12-30',
+    law: '수도권정비계획법 시행령 별표 1(2017.6.20 개정)' }
+] };
 // 수도권 · 수도권과밀억제권역 · 수도권 인구감소지역 판정(주소 문자열)
 //   근거: 수도권정비계획법 제2조(수도권 = 서울 · 인천 · 경기), 같은 법 시행령 별표1(과밀억제권역),
-//         인구감소지역 지정 고시 중 수도권 4곳(인천 강화군 · 옹진군, 경기 가평군 · 연천군)
-//   엑셀 배포본(창업중소기업감면 체크리스트 ver.2.2.5 '체크리스트' 숨김 M열)과 같은 규칙입니다.
+//         인구감소지역 지정 고시 중 수도권. 지정 이력은 parts/rates/region.js에 두고 기준일로 고릅니다.
+//   엑셀 배포본(창업중소기업감면 체크리스트 ver.2.2.5 '체크리스트' 숨김 M열)과 같은 규칙입니다(2026.10.20부터 지정된 동두천시와 2026.7.1에 서구에서 나뉜 검단구만 다름).
 //   - 앞뒤 · 겹친 공백을 하나로 줄인 뒤 첫 두 글자로 시도, 둘째 · 셋째 낱말의 앞 세 글자로 시군구 · 동을 봅니다.
 //   - 인천 서구 제외 동과 남양주 대상 동은 동 이름으로만 가릅니다(도로명 주소는 틀릴 수 있음).
 //   - 인천경제자유구역 · 남동 국가산업단지 · 시흥 반월특수지역은 따로 고르거나 주소 끝에 '(인천경제자유구역)'처럼 붙입니다.
-const RG_GG_DENSE = ['의정부', '구리시', '하남시', '고양시', '수원시', '성남시', '안양시', '부천시', '광명시', '과천시', '의왕시', '군포시'];
-const RG_NYJ_DONG = ['호평동', '평내동', '금곡동', '일패동', '이패동', '삼패동', '가운동', '수석동', '지금동', '도농동', '다산동'];
-const RG_ICN_WEST_DONG = ['대곡동', '불로동', '마전동', '금곡동', '오류동', '왕길동', '당하동', '원당동'];
-const RG_ICN_DEPOP = ['강화군', '옹진군'];
-const RG_GG_DEPOP = ['가평군', '연천군'];
 const RG_ZONES = ['인천경제자유구역', '남동국가산업단지', '반월특수지역'];
 const RG_LABEL = { dense: '과밀억제권역', metro: '수도권', depop: '인구감소지역(수도권)', non: '비수도권' };
 const RG_TIER_OF = { '과밀억제권역': 'dense', '수도권': 'metro', '인구감소지역(수도권)': 'depop', '비수도권': 'non' };
 
+// 2026.7.1 인천 서구가 검단구 · 서해구로 나뉨. 별표 1의 서구 제외 동을 옛 주소(서구)와 새 주소(검단구) 모두에서 봅니다.
+const RG_WEST = ['서구', '검단구'];
+
 function rgTrim(s) { return String(s == null ? '' : s).replace(/ +/g, ' ').replace(/^ | $/g, ''); }
-// zone: 따로 고른 특수지역(없으면 주소 끝 괄호로 찾음)
-function rgJudge(addr, zone) {
+// 지정 이력에서 들어오거나 빠진 적이 있는 곳이면 그 날짜를 알려 줌
+function rgDepopNote(sd, k) {
+  const rows = RT_DEPOP.rows, on = rows.map((r) => r.v[sd].indexOf(k) >= 0), i = on.findIndex((x, n) => n && x !== on[n - 1]);
+  return i < 0 ? '' : '(' + rows[i].from.replace(/-0?/g, '.') + (on[i] ? '부터 인구감소지역)' : '부터 인구감소지역 아님)');
+}
+// zone: 따로 고른 특수지역(없으면 주소 끝 괄호로 찾음), date: 지정 여부를 볼 날(YYYY-MM-DD, 없으면 지금 표)
+function rgJudge(addr, zone, date) {
   const a = rgTrim(addr);
   if (!a) return null;
   const p = a.split(' ');
@@ -717,23 +748,24 @@ function rgJudge(addr, zone) {
   const k1 = t1.slice(0, 3), k2 = t2.slice(0, 3);
   let z = zone || '';
   if (!z) z = a.slice(-10) === '(인천경제자유구역)' ? '인천경제자유구역' : a.slice(-10) === '(남동국가산업단지)' ? '남동국가산업단지' : a.slice(-8) === '(반월특수지역)' ? '반월특수지역' : '';
+  const dp = rtAt(RT_DEPOP, date || RT_DEPOP.until).v, dn = rtAt(RT_DENSE, date || RT_DENSE.until).v;
   let tier, why;
   if (sido === '서울') { tier = 'dense'; why = '서울 전역'; }
   else if (sido === '인천') {
-    if (RG_ICN_DEPOP.indexOf(k1) >= 0) { tier = 'depop'; why = '인천 ' + k1; }
-    else if (t1 === '서구' && RG_ICN_WEST_DONG.indexOf(k2) >= 0) { tier = 'metro'; why = '인천 서구 ' + k2 + '(과밀억제권역 제외 동)'; }
+    if (dp['인천'].indexOf(k1) >= 0) { tier = 'depop'; why = '인천 ' + k1 + rgDepopNote('인천', k1); }
+    else if (RG_WEST.indexOf(t1) >= 0 && dn.west.indexOf(k2) >= 0) { tier = 'metro'; why = '인천 ' + t1 + ' ' + k2 + '(과밀억제권역 제외 동)'; }
     else if (z === '인천경제자유구역' || z === '남동국가산업단지') { tier = 'metro'; why = z + '(과밀억제권역 제외)'; }
     else { tier = 'dense'; why = '인천 ' + (t1 || '(구 미입력)'); }
   } else if (sido === '경기') {
-    if (RG_GG_DEPOP.indexOf(k1) >= 0) { tier = 'depop'; why = '경기 ' + k1; }
-    else if (RG_GG_DENSE.indexOf(k1) >= 0) { tier = 'dense'; why = '경기 ' + t1; }
-    else if (k1 === '남양주' && RG_NYJ_DONG.indexOf(k2) >= 0) { tier = 'dense'; why = '경기 남양주시 ' + k2; }
+    if (dp['경기'].indexOf(k1) >= 0) { tier = 'depop'; why = '경기 ' + k1 + rgDepopNote('경기', k1); }
+    else if (dn.gg.indexOf(k1) >= 0) { tier = 'dense'; why = '경기 ' + t1; }
+    else if (k1 === '남양주' && dn.nyj.indexOf(k2) >= 0) { tier = 'dense'; why = '경기 남양주시 ' + k2; }
     else if (k1 === '시흥시' && z !== '반월특수지역') { tier = 'dense'; why = '경기 시흥시(반월특수지역 외)'; }
-    else { tier = 'metro'; why = '경기 ' + (t1 || '(시군 미입력)') + (k1 === '남양주' ? ' ' + (t2 || '') + '(과밀억제권역 대상 동 아님)' : k1 === '시흥시' ? ' 반월특수지역' : ''); }
+    else { tier = 'metro'; why = '경기 ' + (t1 || '(시군 미입력)') + (k1 === '남양주' ? ' ' + (t2 || '') + '(과밀억제권역 대상 동 아님)' : k1 === '시흥시' ? ' 반월특수지역' : rgDepopNote('경기', k1)); }
   } else { tier = 'non'; why = '수도권 외(' + sido + ')'; }
   // 동 이름으로 가르는 곳인데 셋째 낱말이 동 · 읍 · 면 · 가 · 리로 끝나지 않으면(도로명 등) 확인 안내
-  const needDong = (sido === '인천' && t1 === '서구') || (sido === '경기' && k1 === '남양주');
-  const warn = needDong && !/[동읍면가리]$/.test(t2.replace(/\(.*$/, '')) ? (sido === '인천' ? '인천 서구' : '남양주시') + '는 동 이름으로 과밀억제권역을 가릅니다. 도로명 대신 동(법정동) 주소로 넣으세요.' : '';
+  const needDong = (sido === '인천' && RG_WEST.indexOf(t1) >= 0) || (sido === '경기' && k1 === '남양주');
+  const warn = needDong && !/[동읍면가리]$/.test(t2.replace(/\(.*$/, '')) ? (sido === '인천' ? '인천 ' + t1 : '남양주시') + '는 동 이름으로 과밀억제권역을 가릅니다. 도로명 대신 동(법정동) 주소로 넣으세요.' : '';
   return { tier, label: RG_LABEL[tier], why, sido, t1, t2, zone: z, warn, metro: tier !== 'non', dense: tier === 'dense', depop: tier === 'depop' };
 }
 // 자동 생성: tools/startup/extract.py · 원본 8._창중감_체크리스트_및_창중감.중특감_가능코드_참고_ver.2.2.5_2026.12.23.xlsx '표준산업코드' 시트 (손으로 고치지 마세요)
@@ -2628,7 +2660,7 @@ function suRate(regime, cat, tier) {
   if (tier === 'metro') return cat === 'normal' ? 25 : 75;
   return cat === 'normal' ? 50 : 100;
 }
-function suSohoLimit(year) { return !year ? null : year <= 2021 ? 48000000 : year <= 2025 ? 80000000 : 104000000; }
+function suSohoLimit(year) { return !year ? null : rtYear(RT_SOHO, year).v; }
 
 // I: { name, bizNo, year, code, open, addr, zone, rep, birth, milIn, milOut, size, revenue,
 //      firstIncome, q1…q73, assetIn, assetNew, addr0, moveYear, oldInd, changeYear, subInd }
@@ -2659,9 +2691,12 @@ function suJudge(I) {
   const pre16 = regime === 'pre' && suKey(open) < 20170101;
   const cat = youth && !pre16 ? 'youth' : soho ? 'soho' : 'normal';
   // 지역: 현재 주소(M19~M27) · 창업 당시 주소(M28~M36)
-  const rgNow = rgJudge(I.addr, I.zone || '');
+  // 지역 지정을 볼 날: 창업일. 옮긴 사업장의 지금 주소는 이전 연도(비우면 귀속연도) 말일
+  const isoDay = (d) => d.y + '-' + String(d.m).padStart(2, '0') + '-' + String(d.d).padStart(2, '0'), openDay = open ? isoDay(open) : '';
+  const nowDay = A('q4') === 'X' ? ((suNum(I.moveYear) || year) ? (suNum(I.moveYear) || year) + '-12-31' : '') : openDay;
+  const rgNow = rgJudge(I.addr, I.zone || '', nowDay);
   const addr0 = rgTrim(I.addr0);
-  const rg0 = addr0 ? rgJudge(addr0, I.zone0 || '') : null;
+  const rg0 = addr0 ? rgJudge(addr0, I.zone0 || '', openDay) : null;
   const tierNow = rgNow ? rgNow.tier : '';
   const moved = A('q4') === 'X';
   const tier0 = moved && rg0 ? rg0.tier : tierNow;
