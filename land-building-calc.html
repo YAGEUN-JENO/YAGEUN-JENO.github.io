@@ -1,0 +1,1494 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="yageun-templates beta">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%231B2230%22/%3E%3Cpath d=%22M9 6h10l5 5v15H9z%22 fill=%22none%22 stroke=%22%23E3A04A%22 stroke-width=%222%22/%3E%3C/svg%3E">
+<title>부동산 토지·건물 안분 계산기 · 야근의 서식저장소 (BETA)</title>
+<meta name="claude:search" content="부동산 토지·건물 안분 계산기 화면입니다. 기본 정보, 토지, 건물, 매입가 안분, 취득 부대비용, 취득가액 요약 카드가 있습니다.">
+<meta name="description" content="부동산 토지·건물 안분 계산기: 국세청 고시 지수로 건물 기준시가를 계산하고 매입가 · 취득세 · 중개수수료 · 이자를 토지와 건물로 나눕니다. 입력 정보는 서버로 전송되지 않습니다. (베타)">
+<script>
+/* 방문자 수(TODAY · TOTAL) — 공개 주소(yageun-jeno.github.io)에서만 셉니다.
+   - GitHub Pages는 숫자를 저장할 곳이 없어 무료 카운터 Abacus(abacus.jasoncameron.dev)를 씁니다.
+   - 같은 브라우저는 한국 시간 하루 한 번만 셉니다(그 날 처음 연 페이지에서 +1, 그다음은 읽기만).
+   - TOTAL = 하루 방문자 수의 누적, TODAY = 오늘(한국 시간 0시부터) 방문자 수. 키는 total, d20261218 처럼 날짜별.
+   - 주소 뒤 ?nocount 로 한 번 열면 그 브라우저는 이후 세지 않습니다(관리자 본인용). ?count 로 되돌립니다.
+   - 계산 입력값은 보내지 않습니다. 실패하면 null(허브는 칸을 숨김).
+   결과: window.YG_VISITS = Promise<{ today, total } | null> */
+(function () {
+  var HOST = 'yageun-jeno.github.io';
+  var API = 'https://abacus.jasoncameron.dev';
+  var NS = 'yageunjenohub';
+  function done(v) { window.YG_VISITS = Promise.resolve(v); }
+  try {
+    if (location.hostname !== HOST || typeof fetch !== 'function' || typeof Promise !== 'function') return done(null);
+  } catch (e) { return done(null); }
+
+  var day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, '');
+  function getMark(k) {
+    try { return window.localStorage.getItem(k); } catch (e) {}
+    var m = document.cookie.match(new RegExp('(?:^|; )' + k + '=([^;]*)'));
+    return m ? m[1] : null;
+  }
+  function setMark(k, v) {
+    try { if (v === null) window.localStorage.removeItem(k); else window.localStorage.setItem(k, v); return; } catch (e) {}
+    try { document.cookie = k + '=' + (v === null ? '' : v) + '; path=/; max-age=' + (v === null ? 0 : 400 * 86400) + '; SameSite=Lax'; } catch (e) {}
+  }
+  try {
+    var q = location.search || '';
+    if (/[?&]nocount(?:[=&]|$)/.test(q)) setMark('yg-nocount', '1');
+    else if (/[?&]count(?:[=&]|$)/.test(q)) setMark('yg-nocount', null);
+  } catch (e) {}
+
+  var hit = getMark('yg-nocount') !== '1' && getMark('yg-visit-day') !== day;
+  if (hit) setMark('yg-visit-day', day);   // 보내기 전에 표시: 다시 열어도 두 번 세지 않음
+  function call(key) {
+    var ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, 6000) : 0;
+    return fetch(API + '/' + (hit ? 'hit' : 'get') + '/' + NS + '/' + key, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', signal: ctl ? ctl.signal : undefined })
+      .then(function (r) {
+        clearTimeout(timer);
+        if (r.status === 404) return 0;               // 아직 아무도 안 센 날
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json().then(function (j) { var n = Number(j && j.value); if (!isFinite(n) || n < 0) throw new Error('bad'); return n; });
+      });
+  }
+  window.YG_VISITS = Promise.all([call('d' + day), call('total')])
+    .then(function (v) { return { today: v[0], total: v[1] }; })
+    .catch(function () { return null; });
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF;word-break:keep-all}
+a{color:#1B2230}a:hover{color:#9A5512}
+button,select,input{font-family:inherit}
+.card{min-width:0;background:#FFFFFF;border:1px solid #CDD3DA;border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.card h2{margin:0;font-family:'IBM Plex Sans KR',sans-serif;font-size:19px}
+.card p{margin:0;font-size:14px;line-height:1.7;color:#3F4654}
+.card ul{margin:0;padding-left:20px;font-size:14px;line-height:1.8;color:#3F4654}
+.btn{min-height:40px;padding:0 14px;border:1px solid #C9C2B4;border-radius:8px;background:#FFFFFF;color:#1B2230;font-size:14px;cursor:pointer}
+.btn.dk{border-color:#4A4F57;background:#4A4F57;color:#FFFFFF;font-weight:700}
+.btn.sm{min-height:32px;padding:0 10px;font-size:13px}
+.xs{display:grid;grid-template-columns:repeat(2,minmax(110px,0.6fr) minmax(170px,1fr));border-top:1px solid #1B2230;border-left:1px solid #1B2230}
+.xs>*{box-sizing:border-box;min-width:0;min-height:50px;display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 8px;border-right:1px solid #1B2230;border-bottom:1px solid #1B2230;font-size:15px;text-align:center;color:#1B2230}
+.xs .lb{background:#F2F2F2;font-weight:700}
+.xs .w3{grid-column:span 3}
+.in{padding:0 !important;background:#FFFFCC !important}
+.in input,.in select{box-sizing:border-box;width:100%;height:48px;padding:0 10px;border:0;background:transparent;color:#1B2230;font-size:15px;text-align:center;text-align-last:center;font-variant-numeric:tabular-nums}
+.in input.r{text-align:right}
+.in input:focus,.in select:focus{outline:2px solid #9A5512;outline-offset:-2px}
+.bad{background:#FCE8E6 !important}
+.tw{position:relative;overflow-x:auto;max-width:100%;min-width:0}
+table.t{width:100%;border-collapse:collapse;font-size:14px;color:#1B2230;font-variant-numeric:tabular-nums}
+.t th,.t td{border:1px solid #1B2230;padding:0 8px;height:44px;text-align:center}
+.t thead th,.t th[scope=row]{background:#F2F2F2;font-weight:700}
+.t td.in{padding:0}
+.t td.in input,.t td.in select{height:42px;font-size:14px}
+.t td.n{text-align:right;white-space:nowrap}
+.t tfoot td,.t tfoot th{font-weight:700;background:#FAF8F3}
+.gt{border-top:1px solid #1B2230;border-left:1px solid #1B2230;font-size:14px;font-variant-numeric:tabular-nums;color:#1B2230}
+.gr{display:grid}
+.gr>*{box-sizing:border-box;min-width:0;min-height:44px;display:flex;align-items:center;justify-content:center;padding:0 8px;border-right:1px solid #1B2230;border-bottom:1px solid #1B2230;text-align:center}
+.gr.h>*,.gr .lb{background:#F2F2F2;font-weight:700}
+.gr.ft>*{background:#FAF8F3;font-weight:700}
+.gr .n{justify-content:flex-end;white-space:nowrap}
+.gr .l{justify-content:flex-start;text-align:left;font-size:13px}
+.gr .in input,.gr .in select{height:42px;font-size:14px}
+.ga{grid-template-columns:minmax(70px,0.9fr) minmax(150px,2fr) minmax(90px,1fr) minmax(84px,0.9fr) minmax(130px,1.6fr) 52px}
+.gq{grid-template-columns:minmax(150px,1.2fr) minmax(110px,1fr) minmax(100px,0.9fr) minmax(200px,1.8fr)}
+.gg{grid-template-columns:64px 150px repeat(5,minmax(110px,1fr)) 52px}
+.gs2{grid-template-columns:minmax(120px,1fr) minmax(120px,1fr)}
+.sp2{grid-column:span 2}.sp4{grid-column:span 4}
+.res{background:#4A4F57 !important;color:#F6F4EF !important;font-weight:700}
+.x{min-width:32px;min-height:32px;border:1px solid #C9C2B4;border-radius:6px;background:#FFFFFF;color:#6B7280;cursor:pointer}
+.note{margin:0;padding:10px 14px;border-radius:8px;background:#FBEBD3;color:#5B3A0C;font-size:14px;line-height:1.7}
+.warn{margin:0;padding:10px 14px;border-radius:8px;background:#FCE8E6;color:#8A1C1C;font-size:14px;font-weight:700;line-height:1.7}
+.info{margin:0;padding:10px 14px;border-radius:8px;background:#EEF1F5;color:#262F40;font-size:14px;line-height:1.7}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.two h3{margin:0 0 6px;font-size:15px}
+.file{position:relative;min-height:40px;padding:0 14px;display:inline-flex;align-items:center;border:1px solid #C9C2B4;border-radius:8px;background:#FFFFFF;color:#1B2230;font-size:14px;cursor:pointer;overflow:hidden}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.tag{padding:1px 8px;border-radius:999px;background:#9A5512;color:#FFFFFF;font-size:11px;font-weight:700}
+.in.au{background:#DDEBF7 !important}
+.bl{border:1px solid #1B2230}
+.bl .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 8px 4px 12px;background:#F2F2F2;border-bottom:1px solid #1B2230;font-weight:700;font-size:14px;min-height:36px}
+.fs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#1B2230}
+.fs label{display:flex;flex-direction:column;min-width:0;background:#FFFFFF}
+.fs label>span:first-child{padding:5px 8px;background:#FAF8F3;font-size:12.5px;color:#3F4654;border-bottom:1px solid #CDD3DA}
+.fs .in{display:block}.fs .in input,.fs .in select{height:40px;font-size:14px}
+.fs .s2{grid-column:span 2}.fs .s3{grid-column:span 3}.fs .s4{grid-column:span 4}
+.cal{margin:0;padding:8px 12px;border-top:1px solid #1B2230;font-size:13px !important;line-height:1.6 !important;color:#262F40 !important;font-variant-numeric:tabular-nums}
+.cal.er{background:#FCE8E6;color:#8A1C1C !important;font-weight:700}
+.ys{padding:2px 8px;border-radius:6px;background:#DDEBF7;font-weight:700}
+.g5{grid-template-columns:minmax(170px,1.6fr) repeat(4,minmax(120px,1fr))}
+.gc{grid-template-columns:minmax(190px,1.7fr) minmax(120px,1fr) minmax(130px,1fr) minmax(110px,1fr) minmax(110px,1fr)}
+.gz{grid-template-columns:minmax(130px,1.5fr) minmax(104px,1fr) 74px repeat(5,minmax(96px,1fr)) minmax(110px,1.1fr)}
+@media (max-width:820px){.fs{grid-template-columns:repeat(2,minmax(0,1fr))}.fs .s3,.fs .s4{grid-column:span 2}}
+@media (max-width:820px){.xs{grid-template-columns:minmax(96px,0.7fr) 1fr}.xs .w3{grid-column:span 1}.two{grid-template-columns:1fr}}
+</style>
+
+</head>
+<body>
+
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div style="min-height: 100vh; background: #FFFFFF; color: #1B2230; font-family: 'Noto Sans KR', system-ui, sans-serif">
+
+<div style="background: #4A4F57; color: #FFFFFF">
+  <div style="max-width: 1100px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+    <a href="index.html#list" aria-label="야근의 서식저장소 · 서식 목록으로" style="display: flex; align-items: center; gap: 12px; color: #FFFFFF; text-decoration: none">
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="#F2BE73" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h11l5 5v19H8z"></path><path d="M19 4v5h5"></path><path d="M12 15h8M12 19h8M12 23h5"></path></svg>
+      <span style="font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 17px">야근의 서식저장소</span>
+      <span style="flex: none; padding: 2px 8px; border-radius: 999px; border: 1px solid #F2BE73; color: #F2BE73; font-size: 11px; font-weight: 700; letter-spacing: 0.06em">BETA</span>
+    </a>
+    <span style="display: flex; flex-wrap: wrap; gap: 18px"><a href="land-building-manual.html" style="color: #FFFFFF; font-size: 14px; text-decoration: none">사용방법</a><a href="land-building.html" style="color: #FFFFFF; font-size: 14px; text-decoration: none">안분 계산기 안내로</a></span>
+  </div>
+  <div style="max-width: 1100px; margin: 0 auto; padding: 16px 32px 32px; display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 13px; color: #E3E6EA">토지 · 건물 일괄 매입 · 건물 기준시가 · 취득 부대비용</span>
+    <h1 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 34px; line-height: 1.3">부동산 토지·건물 안분 계산기</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #E3E6EA">건물 기준시가를 계산해 매입가를 토지와 건물로 나누고, 취득세 · 중개수수료 · 이자까지 배분해 자산별 취득가액을 냅니다.</p>
+  </div>
+</div>
+
+<div class="noprint" style="max-width: 1100px; margin: 0 auto; padding: 24px 32px 0; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between">
+  <p style="margin: 0; padding: 8px 16px; border: 1px solid #C9C2B4; border-radius: 10px; background: #FFFFCC; font-size: 14px; font-weight: 700">노란 칸에 입력하세요 <span class="ys">파란 칸</span>은 자동으로 채워지고 고칠 수 있습니다</p>
+  <p style="margin: 0; padding: 8px 16px; border-radius: 10px; background: #FBEBD3; color: #5B3A0C; font-size: 14px; font-weight: 700">참고용 · 입력 정보는 저장되지 않고 이 브라우저 안에서만 계산합니다</p>
+</div>
+
+<div style="max-width: 1100px; margin: 0 auto; padding: 20px 32px 56px; display: flex; flex-direction: column; gap: 20px">
+
+  <section class="card" aria-labelledby="lb-h1">
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between">
+      <h2 id="lb-h1">1. 기본 정보</h2>
+      <div class="noprint" style="display: flex; flex-wrap: wrap; gap: 8px">
+        <button type="button" class="btn" onClick="{{loadSample}}">예시 불러오기</button>
+        <button type="button" class="btn" onClick="{{clearAll}}">전체 지우기</button>
+        <label class="file">파일 불러오기<input type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" onChange="{{onImport}}" aria-label="내려받은 엑셀이나 엑셀 배포본 불러오기"></label>
+        <button type="button" class="btn dk" onClick="{{dlPdf}}">PDF 내려받기</button>
+        <button type="button" class="btn dk" onClick="{{dlXlsx}}">엑셀 내려받기</button>
+      </div>
+    </div>
+    <sc-if value="{{hasDl}}" hint-placeholder-val="{{false}}"><p role="status" class="info" id="lb-dl">{{dl}}</p></sc-if>
+    <div class="xs" role="group" aria-label="기본 정보">
+      <label for="lb-name" class="lb">물건 이름</label>
+      <span class="in"><input id="lb-name" value="{{name}}" onChange="{{onName}}" placeholder="야근상가" autocomplete="off"></span>
+      <label for="lb-date" class="lb">기준일(매매계약일)</label>
+      <span class="in"><input id="lb-date" type="date" max="9999-12-31" data-date="iso" data-date-label="기준일" value="{{date}}" onChange="{{onDate}}"></span>
+      <label for="lb-basis" class="lb">안분 기준</label>
+      <span class="in"><select id="lb-basis" value="{{basis}}" onChange="{{onBasis}}"><option value="std">기준시가</option><option value="app">감정평가액(있으면 먼저)</option></select></span>
+      <label for="lb-purpose" class="lb">계산 목적</label>
+      <span class="in"><select id="lb-purpose" value="{{purpose}}" onChange="{{onPurpose}}"><option value="buy">매입 안분</option><option value="inherit">상속 · 증여 평가</option></select></span>
+    </div>
+    <p style="font-size: 13px">{{lawText}}</p>
+  </section>
+
+  <section class="card" aria-labelledby="lb-h2">
+    <h2 id="lb-h2">2. 토지</h2>
+    <sc-for list="{{landsV}}" as="r" hint-placeholder-count="1">
+      <div class="bl" role="group" aria-label="{{r.lbl}}">
+        <div class="hd"><span>{{r.lbl}}</span><button type="button" class="x noprint" aria-label="{{r.lbl}} 지우기" onClick="{{r.onDel}}">×</button></div>
+        <div class="fs">
+          <label class="s2"><span>소재지 · 이름</span><span class="in"><input aria-label="{{r.lbl}} 소재지" value="{{r.name}}" onChange="{{r.onName}}" autocomplete="off"></span></label>
+          <label><span>면적(㎡)</span><span class="in"><input class="r" aria-label="{{r.lbl}} 면적" value="{{r.area}}" onChange="{{r.onArea}}" inputmode="decimal"></span></label>
+          <label><span>㎡당 개별공시지가(원)</span><span class="in"><input class="r" aria-label="{{r.lbl}} 공시지가" value="{{r.price}}" onChange="{{r.onPrice}}" inputmode="numeric"></span></label>
+          <sc-if value="{{isApp}}" hint-placeholder-val="{{false}}"><label class="s2"><span>감정평가액(원)</span><span class="in"><input class="r" aria-label="{{r.lbl}} 감정평가액" value="{{r.app}}" onChange="{{r.onApp}}" inputmode="numeric"></span></label></sc-if>
+          <label class="{{dirCls}}"><span>기준시가(원) · 자동 계산, 바꿀 수 있음</span><span class="in au"><input class="r" aria-label="{{r.lbl}} 기준시가" value="{{r.direct}}" onChange="{{r.onDirect}}" inputmode="numeric"></span></label>
+        </div>
+        <sc-if value="{{r.bad}}" hint-placeholder-val="{{false}}"><p class="cal er" role="status">{{r.bad}}</p></sc-if>
+      </div>
+    </sc-for>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between"><sc-if value="{{canLand}}" hint-placeholder-val="{{true}}"><button type="button" class="btn sm noprint" onClick="{{addLand}}">+ 토지 추가</button></sc-if><span style="font-weight: 700; font-size: 15px">토지 기준시가 <span id="lb-sl">{{sumL}}</span>원</span></div>
+  </section>
+
+  <section class="card" aria-labelledby="lb-h3">
+    <h2 id="lb-h3">3. 건물</h2>
+    <p>구조 · 용도 · 신축연도가 다르면 줄을 나눕니다. 홈택스에서 조회한 기준시가가 있으면 파란 기준시가 칸에 바로 넣어도 됩니다.</p>
+    <p class="note">토지와 건물 값을 묶어 고시 · 공시한 <b>오피스텔 · 상업용 건물 · 주택</b>도 매입 안분에는 이 계산을 씁니다. 토지는 개별공시지가, 건물은 이 계산식으로 구하고 묶어 고시된 금액은 넣지 않습니다(국세청고시 제2025-26호 제2조). <b>상속 · 증여 평가</b>에는 고시 · 공시된 금액을 쓰므로 이런 건물에 이 계산식을 쓸 수 없습니다(국세청 건물 기준시가 고시 제3조).</p>
+    <sc-for list="{{bldsV}}" as="r" hint-placeholder-count="1">
+      <div class="bl" role="group" aria-label="{{r.lbl}}">
+        <div class="hd"><span>{{r.lbl}}</span><button type="button" class="x noprint" aria-label="{{r.lbl}} 지우기" onClick="{{r.onDel}}">×</button></div>
+        <div class="fs">
+          <label><span>구분(동 · 층)</span><span class="in"><input aria-label="{{r.lbl}} 구분" value="{{r.name}}" onChange="{{r.onName}}" autocomplete="off"></span></label>
+          <label><span>구조</span><span class="in"><select aria-label="{{r.lbl}} 구조" value="{{r.struct}}" onChange="{{r.onStruct}}"><option value="">고르세요</option><sc-for list="{{structs}}" as="o" hint-placeholder-count="1"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></span></label>
+          <label class="s2"><span>용도</span><span class="in"><select aria-label="{{r.lbl}} 용도" value="{{r.use}}" onChange="{{r.onUse}}"><option value="">고르세요</option><sc-for list="{{uses}}" as="o" hint-placeholder-count="1"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></span></label>
+          <label><span>신축연도</span><span class="in"><input aria-label="{{r.lbl}} 신축연도" value="{{r.year}}" onChange="{{r.onYear}}" inputmode="numeric" placeholder="예: 2008"></span></label>
+          <label><span>{{r.areaLbl}}</span><span class="in"><input class="r" aria-label="{{r.lbl}} 면적" value="{{r.area}}" onChange="{{r.onArea}}" inputmode="decimal"></span></label>
+          <label><span>㎡당 공시지가 · 바꿀 수 있음</span><span class="in au"><input class="r" aria-label="{{r.lbl}} 공시지가" value="{{r.price}}" onChange="{{r.onPrice}}" inputmode="numeric"></span></label>
+          <label><span>기준시가(원) · 바꿀 수 있음</span><span class="in au"><input class="r" aria-label="{{r.lbl}} 기준시가" value="{{r.direct}}" onChange="{{r.onDirect}}" inputmode="numeric"></span></label>
+          <sc-if value="{{isApp}}" hint-placeholder-val="{{false}}"><label class="s4"><span>감정평가액(원)</span><span class="in"><input class="r" aria-label="{{r.lbl}} 감정평가액" value="{{r.app}}" onChange="{{r.onApp}}" inputmode="numeric"></span></label></sc-if>
+          <sc-if value="{{isInh}}" hint-placeholder-val="{{false}}"><label class="s2"><span>개별건물 조정률(%) · 비우면 100</span><span class="in"><input aria-label="{{r.lbl}} 조정률" value="{{r.adj}}" onChange="{{r.onAdj}}" inputmode="decimal"></span></label></sc-if>
+          <sc-if value="{{isInh}}" hint-placeholder-val="{{false}}"><label class="s2"><span>리모델링(대수선) 연도 · 없으면 비움</span><span class="in"><input aria-label="{{r.lbl}} 리모델링 연도" value="{{r.rem}}" onChange="{{r.onRem}}" inputmode="numeric"></span></label></sc-if>
+        </div>
+        <sc-if value="{{r.calc}}" hint-placeholder-val="{{false}}"><p class="cal">{{r.calc}}</p></sc-if>
+        <sc-if value="{{r.full}}" hint-placeholder-val="{{false}}"><details class="cal noprint"><summary style="cursor: pointer">{{r.fullT}}</summary><span style="color: #4B5563">{{r.full}}</span></details></sc-if>
+        <sc-if value="{{r.warn}}" hint-placeholder-val="{{false}}"><p class="cal" style="background: #FBEBD3; color: #5B3A0C !important">{{r.warn}}</p></sc-if>
+        <sc-if value="{{r.bad}}" hint-placeholder-val="{{false}}"><p class="cal er" role="status">{{r.bad}}</p></sc-if>
+      </div>
+    </sc-for>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between"><sc-if value="{{canBld}}" hint-placeholder-val="{{true}}"><button type="button" class="btn sm noprint" onClick="{{addBld}}">+ 건물 추가</button></sc-if><span style="font-weight: 700; font-size: 15px">건물 기준시가 <span id="lb-sb">{{sumB}}</span>원</span></div>
+    <div class="xs" role="group" aria-label="공용면적"><label for="lb-common" class="lb">함께 쓰는 공용면적(㎡)</label><span class="in"><input id="lb-common" class="r" value="{{common}}" onChange="{{onCommon}}" inputmode="decimal"></span><span class="w3" style="grid-column: span 2; justify-content: flex-start; text-align: left; font-size: 13px">계단실 · 복도처럼 따로 적힌 면적만 넣습니다. 각 줄 면적에 비례해 더합니다.</span></div>
+    <sc-if value="{{commonBad}}" hint-placeholder-val="{{false}}"><p role="status" class="warn">공용면적은 0 이상의 숫자로 넣으세요.</p></sc-if>
+  </section>
+
+  <sc-if value="{{isInh}}" hint-placeholder-val="{{false}}"><section class="card" aria-labelledby="lb-hi">
+    <h2 id="lb-hi">기준시가 평가 결과</h2>
+    <div class="two">
+      <div class="info"><h3>토지 {{baseNm}}</h3><b id="lb-il" style="font-size: 22px">{{inhL}}</b></div>
+      <div class="info"><h3>건물 {{baseNm}}</h3><b id="lb-ib" style="font-size: 22px">{{inhB}}</b></div>
+    </div>
+    <p role="status" class="{{msgCls}}" id="lb-imsg">{{msg}}</p>
+  </section></sc-if>
+
+  <sc-if value="{{isBuy}}" hint-placeholder-val="{{true}}"><section class="card" aria-labelledby="lb-h4">
+    <h2 id="lb-h4">4. 매입가 안분</h2>
+    <div class="xs" role="group" aria-label="매입가">
+      <label for="lb-price" class="lb">계약 형태</label>
+      <span class="in"><select id="lb-price" value="{{price}}" onChange="{{onPrice}}"><option value="lump">일괄(총액만 적힘)</option><option value="split">토지 · 건물 구분 기재</option></select></span>
+      <label for="lb-vat" class="lb">건물분 부가세</label>
+      <span class="in"><select id="lb-vat" value="{{vat}}" onChange="{{onVat}}"><option value="">고르세요</option><option value="none">없음(비사업자 · 포괄양수도 등)</option><option value="excl">별도</option><option value="incl">포함</option></select></span>
+      <sc-if value="{{isLump}}" hint-placeholder-val="{{true}}"><label for="lb-total" class="lb">{{totalLbl}}</label></sc-if>
+      <sc-if value="{{isLump}}" hint-placeholder-val="{{true}}"><span class="in w3"><input id="lb-total" class="r" value="{{total}}" onChange="{{onTotal}}" inputmode="numeric" placeholder="원"></span></sc-if>
+      <sc-if value="{{isSplit}}" hint-placeholder-val="{{false}}"><label for="lb-pl" class="lb">토지 금액</label></sc-if>
+      <sc-if value="{{isSplit}}" hint-placeholder-val="{{false}}"><span class="in"><input id="lb-pl" class="r" value="{{landAmt}}" onChange="{{onLandAmt}}" inputmode="numeric" placeholder="원"></span></sc-if>
+      <sc-if value="{{isSplit}}" hint-placeholder-val="{{false}}"><label for="lb-pb" class="lb">{{bldLbl}}</label></sc-if>
+      <sc-if value="{{isSplit}}" hint-placeholder-val="{{false}}"><span class="in"><input id="lb-pb" class="r" value="{{bldAmt}}" onChange="{{onBldAmt}}" inputmode="numeric" placeholder="원"></span></sc-if>
+      <sc-if value="{{isSplit}}" hint-placeholder-val="{{false}}"><label for="lb-exc" class="lb">30% 차이 예외</label></sc-if>
+      <sc-if value="{{isSplit}}" hint-placeholder-val="{{false}}"><span class="in w3"><select id="lb-exc" value="{{exc}}" onChange="{{onExc}}"><option value="no">해당 없음</option><option value="yes">해당: 다른 법령에 따라 구분했거나, 함께 산 뒤 건물을 철거하고 토지만 사용</option></select></span></sc-if>
+      <sc-if value="{{hasVat}}" hint-placeholder-val="{{false}}"><label for="lb-ded" class="lb">부가세 매입세액</label></sc-if>
+      <sc-if value="{{hasVat}}" hint-placeholder-val="{{false}}"><span class="in w3"><select id="lb-ded" value="{{vatDed}}" onChange="{{onVatDed}}"><option value="">고르세요</option><option value="yes">공제받음(취득가액에 넣지 않음)</option><option value="no">공제받지 못함(건물 취득가액에 더함)</option></select></span></sc-if>
+    </div>
+    <sc-if value="{{isSplit}}" hint-placeholder-val="{{false}}"><p style="font-size: 13px">계약서의 건물가액이 0원이면 0을 넣으세요. 함께 산 뒤 건물을 철거하고 토지만 쓰면 건물분 부가세는 공제되지 않습니다(부가가치세법 시행령 제80조 제2호).</p></sc-if>
+    <sc-if value="{{hasMsg}}" hint-placeholder-val="{{false}}"><p role="status" class="{{msgCls}}" id="lb-msg">{{msg}}</p></sc-if>
+    <div class="tw"><div class="gt" role="table" aria-label="매입가 안분 결과" style="min-width: 660px">
+      <div class="gr g5 h" role="row"><span role="columnheader">구분</span><span role="columnheader">토지</span><span role="columnheader">건물(공급가액)</span><span role="columnheader">건물분 부가세</span><span role="columnheader">합계</span></div>
+      <sc-for list="{{priceV}}" as="p" hint-placeholder-count="1"><div class="{{p.cls}}" role="row"><span role="rowheader" class="lb">{{p.k}}</span><span role="cell" class="n">{{p.l}}</span><span role="cell" class="n">{{p.b}}</span><span role="cell" class="n">{{p.v}}</span><span role="cell" class="n">{{p.t}}</span></div></sc-for>
+    </div></div>
+  </section></sc-if>
+
+  <sc-if value="{{isBuy}}" hint-placeholder-val="{{true}}"><section class="card" aria-labelledby="lb-h5">
+    <h2 id="lb-h5">5. 취득 부대비용</h2>
+    <p>총액만 넣으면 안분한 매입가액 비율로 전액을 나눕니다. 토지분을 알면 파란 칸을 고치세요. 나머지가 건물분이 됩니다. 공제받는 부가세는 빼고 넣습니다.</p>
+    <p>중개수수료 등의 부가세 중 <b>토지분은 공제되지 않습니다</b>(부가가치세법 시행령 제80조). 그 금액은 '기타' 줄의 총액과 토지분에 똑같이 넣으세요.</p>
+    <div class="tw"><div class="gt" role="table" aria-label="취득 부대비용" style="min-width: 700px">
+      <div class="gr gc h" role="row"><span role="columnheader">항목</span><span role="columnheader">총액</span><span role="columnheader">토지분</span><span role="columnheader">건물분</span><span role="columnheader">배분 방법</span></div>
+      <sc-for list="{{costsV}}" as="c" hint-placeholder-count="7"><div class="gr gc" role="row">
+        <span role="rowheader" class="lb l">{{c.lbl}}</span>
+        <span role="cell" class="in"><input class="r" aria-label="{{c.lbl}} 총액" value="{{c.amt}}" onChange="{{c.onAmt}}" inputmode="numeric"></span>
+        <span role="cell" class="in au"><input class="r" aria-label="{{c.lbl}} 토지분" value="{{c.land}}" onChange="{{c.onLand}}" inputmode="numeric"></span>
+        <span role="cell" class="n">{{c.b}}</span><span role="cell" style="font-size: 13px">{{c.how}}</span></div></sc-for>
+      <div class="gr gc ft" role="row"><span role="rowheader">계</span><span role="cell" class="n">{{cT}}</span><span role="cell" class="n">{{cL}}</span><span role="cell" class="n">{{cB}}</span><span></span></div>
+    </div></div>
+    <div class="xs" role="group" aria-label="취득세 시가표준액"><label for="lb-tl" class="lb">시가표준액: 토지</label><span class="in"><input id="lb-tl" class="r" value="{{taxL}}" onChange="{{onTaxL}}" inputmode="numeric" placeholder="선택"></span><label for="lb-tb" class="lb">시가표준액: 건물</label><span class="in"><input id="lb-tb" class="r" value="{{taxB}}" onChange="{{onTaxB}}" inputmode="numeric" placeholder="선택"></span></div>
+    <p style="font-size: 13px">일괄 취득의 취득세는 시가표준액 비율로 나누어 부과됩니다(지방세법 시행령 제19조). 두 칸을 모두 넣으면 취득세만 이 비율로 나눕니다. 납부서에 토지 · 건물별 금액이 있으면 그 금액이 우선이니 토지분에 넣으세요.</p>
+  </section></sc-if>
+
+  <sc-if value="{{isBuy}}" hint-placeholder-val="{{true}}"><section class="card" aria-labelledby="lb-h6">
+    <h2 id="lb-h6">6. 취득가액 요약</h2>
+    <div class="two">
+      <div class="info"><h3>토지 취득가액</h3><b id="lb-tla" style="font-size: 22px">{{tLand}}</b></div>
+      <div class="info"><h3>건물 취득가액</h3><b id="lb-tba" style="font-size: 22px">{{tBld}}</b></div>
+    </div>
+    <div class="tw"><div class="gt" role="table" aria-label="취득가액 요약" style="min-width: 960px">
+      <div class="gr gz h" role="row"><span role="columnheader">이름</span><span role="columnheader">기준가액</span><span role="columnheader">비율</span><span role="columnheader">매입가액</span><span role="columnheader">불공제 부가세</span><span role="columnheader">취득세</span><span role="columnheader">중개수수료</span><span role="columnheader">그 밖의 비용</span><span role="columnheader">취득가액</span></div>
+      <sc-for list="{{sumV}}" as="s" hint-placeholder-count="2"><div class="{{s.cls}}" role="row"><span role="rowheader" class="l">{{s.k}}</span><span role="cell" class="n">{{s.a}}</span><span role="cell" class="n">{{s.r}}</span><span role="cell" class="n">{{s.p}}</span><span role="cell" class="n">{{s.v}}</span><span role="cell" class="n">{{s.c1}}</span><span role="cell" class="n">{{s.c2}}</span><span role="cell" class="n">{{s.c3}}</span><span role="cell" class="n" style="font-weight: 700">{{s.t}}</span></div></sc-for>
+    </div></div>
+  </section></sc-if>
+
+  <section class="card" aria-labelledby="lb-h7">
+    <h2 id="lb-h7">확인할 점</h2>
+    <ul>
+      <li>감정평가액이 있으면 그 비율이 먼저이고, 없으면 기준일(공급계약일) 현재 기준시가 비율로 나눕니다(부가가치세법 시행령 제64조 제1항, 소득세법 시행령 제166조 제6항). 감정평가액은 공급시기가 속하는 과세기간이나 그 직전 과세기간에 평가한 것이어야 합니다.</li>
+      <li>개별공시지가는 기준일 현재 고시된 것을 넣습니다. 그해 공시지가가 나오기 전이면 지난해 것입니다.</li>
+      <li>한 건물의 부속토지가 여러 필지면 위치지수에는 면적으로 가중평균한 공시지가가 들어갑니다(국세청 해설의 방법). 별도 나대지나 다른 건물의 토지가 섞여 있으면 그 건물의 부속토지만 평균해 파란 공시지가 칸을 고치세요.</li>
+      <li>취득 전 이자는 취득원가에 넣을 대상인지 먼저 확인합니다(법인세법 시행령 제52조, 매입에 쓴 차입금도 포함). 넣을지는 계산기가 판단하지 않습니다.</li>
+      <li>결과는 참고용입니다. 신고 전에 계약서 · 건축물대장 · 취득세 납부서와 대조하세요.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="noprint" style="max-width: 1100px; margin: 0 auto; padding: 0 32px 32px">
+<div class="fb noprint" style="padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; background: #F4F5F7; border: 1px solid #CDD3DA; border-radius: 14px">
+  <div style="flex: 1 1 300px; min-width: 0"><p style="margin: 0; font-size: 16px; font-weight: 700; color: #1B2230">써 보니 어떠셨나요?</p><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.7; color: #4B5563">블로그 글의 댓글로 이어집니다. 누구나 볼 수 있으니 <b>개인정보와 거래처 자료는 적지 마세요.</b> 자료를 보여 줘야 하는 오류는 <a href="versions.html#ask-land-building" target="_blank" rel="noopener">오류 제보</a>로 알려 주세요.</p></div>
+  <a href="https://blog.naver.com/jeno7304/223468766140" target="_blank" rel="noopener" style="flex: none; box-sizing: border-box; min-height: 44px; padding: 0 18px; display: inline-flex; align-items: center; gap: 8px; border-radius: 10px; border: 2px solid #03C75A; background: #FFFFFF; color: #1B2230; font-size: 15px; font-weight: 700; text-decoration: none"><svg class="nblog" width="31" height="22" viewBox="0 0 62 44" fill="none" style="flex: none" aria-hidden="true"><path fill="#03C75A" d="M9 1h44a8 8 0 0 1 8 8v19a8 8 0 0 1-8 8H37l-6 7-6-7H9a8 8 0 0 1-8-8V9a8 8 0 0 1 8-8z"></path><g stroke="#FFFFFF" stroke-width="4.4" stroke-linecap="round"><path d="M10 8v16"></path><circle cx="14.6" cy="20" r="4.6"></circle><path d="M25.5 8v16.6"></path><circle cx="35.2" cy="20" r="4.6"></circle><circle cx="48.4" cy="20" r="4.6"></circle><path d="M53 15.4v10.4c0 3-2 4.4-4.6 4.4-1.700 0-3-.5-3.900-1.400"></path></g></svg>댓글 달기</a>
+</div>
+</div>
+
+<div style="border-top: 1px solid #CDD3DA">
+  <div style="max-width: 1100px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #4B5563">
+    <span>야근의 서식저장소 · 부동산 토지·건물 안분 계산기 (배포본 {{ver}} 기반)</span>
+    <span style="display: flex; flex-wrap: wrap; gap: 6px 18px"><a href="https://blog.naver.com/jeno7304">blog.naver.com/jeno7304</a><a href="https://cafe.naver.com/jeno7304" target="_blank" rel="noopener">cafe.naver.com/jeno7304</a><a href="mailto:jeno7304@naver.com">메일 jeno7304@naver.com</a><a href="https://open.kakao.com/o/sSGli6jg" target="_blank" rel="noopener">오픈카톡 문의</a></span>
+  </div>
+</div>
+
+</div>
+</template>
+<noscript><p style="padding:24px">이 페이지는 자바스크립트가 필요합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</p></noscript>
+<script>
+/* 야근의 서식저장소 · 독립 실행기 (Claude 없이 일반 브라우저에서 계산기 화면을 그립니다)
+   - <template id="dc-tpl"> 안의 화면 정의를 읽어 {{값}}을 채우고, <sc-for>(반복) · <sc-if>(조건)을 처리합니다.
+   - 상태가 바뀌면 화면을 다시 만들되, 기존 요소를 최대한 재사용해 입력 중인 칸의 커서가 튀지 않게 합니다. */
+(function () {
+  'use strict';
+  var HOLE = /\{\{\s*([\w.$]+)\s*\}\}/g;
+  var PURE = /^\{\{\s*([\w.$]+)\s*\}\}$/;
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var comp = null, root = null, tpl = null, pending = false;
+
+  function lookup(path, scope) {
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    var ks = path.split('.'), v = scope[ks[0]];
+    for (var i = 1; i < ks.length; i++) { if (v == null) return undefined; v = v[ks[i]]; }
+    return v;
+  }
+  function fill(str, scope) {
+    return str.replace(HOLE, function (_, p) { var v = lookup(p, scope); return v == null || typeof v === 'function' ? '' : String(v); });
+  }
+  function child(scope, name, val) { var s = Object.create(scope); s[name] = val; return s; }
+
+  function buildList(nodes, scope, svg, out) {
+    for (var i = 0; i < nodes.length; i++) build(nodes[i], scope, svg, out);
+    return out;
+  }
+  function build(node, scope, svg, out) {
+    if (node.nodeType === 3) { out.push(document.createTextNode(fill(node.data, scope))); return; }
+    if (node.nodeType !== 1) return;
+    var tag = node.localName;
+    if (tag === 'sc-for') {
+      var m = PURE.exec(node.getAttribute('list') || ''); var list = m ? lookup(m[1], scope) : null; var as = node.getAttribute('as') || 'item';
+      (list || []).forEach(function (it, idx) { var s = child(scope, as, it); s.$index = idx; buildList(node.childNodes, s, svg, out); });
+      return;
+    }
+    if (tag === 'sc-if') {
+      var mv = PURE.exec(node.getAttribute('value') || '');
+      if (mv && lookup(mv[1], scope)) buildList(node.childNodes, scope, svg, out);
+      return;
+    }
+    var isSvg = svg || tag === 'svg';
+    var el = isSvg ? document.createElementNS(SVG_NS, node.nodeName.toLowerCase() === node.localName ? node.localName : node.nodeName) : document.createElement(tag);
+    var h = {}, val, hasVal = false;
+    for (var a = 0; a < node.attributes.length; a++) {
+      var at = node.attributes[a], name = at.name, raw = at.value;
+      if (name.indexOf('hint-') === 0) continue;
+      var pm = PURE.exec(raw);
+      if (/^on(click|change|input)$/.test(name)) {
+        var fn = pm ? lookup(pm[1], scope) : null; if (typeof fn !== 'function') continue;
+        var ev = name.slice(2);
+        if (ev === 'change' && (tag === 'textarea' || (tag === 'input' && !/^(checkbox|radio|file)$/i.test(node.getAttribute('type') || '')))) ev = 'input';
+        h[ev] = fn; continue;
+      }
+      if (name === 'value' && (tag === 'input' || tag === 'select' || tag === 'textarea')) { val = pm ? lookup(pm[1], scope) : fill(raw, scope); hasVal = true; continue; }
+      if (pm && (name === 'disabled' || name === 'checked' || name === 'selected' || name === 'readonly' || name === 'hidden')) {
+        if (lookup(pm[1], scope)) el.setAttribute(name, ''); continue;
+      }
+      el.setAttribute(name, pm ? (function (v) { return v == null ? '' : String(v); })(lookup(pm[1], scope)) : fill(raw, scope));
+    }
+    el.__h = h;
+    var kids = buildList((tag === 'template' ? node.content : node).childNodes, scope, isSvg && tag !== 'foreignObject', []);
+    for (var k = 0; k < kids.length; k++) el.appendChild(kids[k]);
+    if (hasVal) { el.__v = val; setVal(el, val); }
+    out.push(el);
+  }
+  function setVal(el, v) {
+    if (el.type === 'file') return;
+    var s = v == null ? '' : String(v);
+    if (el.value !== s) el.value = s;
+  }
+
+  function same(o, n) {
+    if (o.nodeType !== n.nodeType) return false;
+    if (o.nodeType !== 1) return true;
+    return o.nodeName === n.nodeName && (o.getAttribute('type') || '') === (n.getAttribute('type') || '');
+  }
+  function patch(o, n) {
+    if (o.nodeType === 3) { if (o.data !== n.data) o.data = n.data; return; }
+    var i, at;
+    for (i = o.attributes.length - 1; i >= 0; i--) { at = o.attributes[i]; if (!n.hasAttribute(at.name)) o.removeAttribute(at.name); }
+    for (i = 0; i < n.attributes.length; i++) { at = n.attributes[i]; if (o.getAttribute(at.name) !== at.value) o.setAttribute(at.name, at.value); }
+    o.__h = n.__h;
+    morph(o, Array.prototype.slice.call(n.childNodes));
+    if ('__v' in n) { o.__v = n.__v; setVal(o, n.__v); }
+  }
+  function morph(parent, kids) {
+    for (var i = 0; i < kids.length; i++) {
+      var o = parent.childNodes[i], n = kids[i];
+      if (!o) parent.appendChild(n);
+      else if (same(o, n)) patch(o, n);
+      else parent.replaceChild(n, o);
+    }
+    while (parent.childNodes.length > kids.length) parent.removeChild(parent.lastChild);
+  }
+
+  function render() {
+    pending = false;
+    var vals = comp.renderVals();
+    morph(root, buildList(tpl.content.childNodes, vals, false, []));
+  }
+  function schedule() { if (!pending) { pending = true; Promise.resolve().then(render); } }
+
+  window.DCLogic = function DCLogic(props) { this.props = props || {}; this.state = {}; };
+  window.DCLogic.prototype.setState = function (p) {
+    var next = typeof p === 'function' ? p(this.state) : p;
+    this.state = Object.assign({}, this.state, next);
+    if (comp === this) schedule();
+  };
+
+  function dispatch(type) {
+    return function (e) {
+      for (var el = e.target; el && el !== root.parentNode; el = el.parentNode) {
+        if (el.__h && el.__h[type]) { el.__h[type].call(null, e); return; }
+      }
+    };
+  }
+
+  window.DCStart = function (Component, props) {
+    tpl = document.getElementById('dc-tpl');
+    root = document.getElementById('dc-root');
+    comp = new Component(props || {}); window.__dc = comp;
+    ['click', 'change', 'input'].forEach(function (t) { root.addEventListener(t, dispatch(t)); });
+    render();
+  };
+})();
+
+</script>
+<script>
+
+// ---- 부품: 날짜 입력 검사 · 입력중지 경고 (모든 서식 공통) ----
+// 칸에 data-date="ymd8|rrn|iso|text"를 달면, 칸을 벗어날 때 없는 날짜(2026-02-30, 2025-04-31, 13월 등)이면
+// 엑셀 데이터 유효성 검사의 '중지'처럼 경고창을 띄우고 값을 받지 않습니다.
+//   [다시 입력] → 그 칸으로 돌아가 고칩니다. [취소] → 칸에 들어오기 전 값으로 되돌립니다.
+//   ymd8 : YYYYMMDD 8자리(통합고용 입사일 등). 2026-02-28처럼 써도 숫자만 봅니다.
+//   rrn  : 주민등록번호 앞 7자리(앞 6자리 생년월일 + 성별 숫자). 6자리부터 생년월일을 봅니다.
+//   iso  : 달력 칸(<input type="date">). 브라우저가 받지 못한 날짜(validity.badInput)를 잡습니다.
+//   text : 2016.04.01 · 2016-04-01 · 2016/4/1 · 20160401 · 2016년 4월 1일
+//   그 밖 : 서식이 DG_KINDS[이름] = (값, 칸) => 이유 문장 으로 직접 정한 검사(예: 해외출장비 'trip')
+// 붙여넣기 · 파일 불러오기는 칸마다 멈출 수 없으므로 dgReport로 모아서 알립니다(값은 빨간 칸으로 남고 계산에서 빠짐).
+// data-date-label="입사일"을 달면 경고 문장에 그 이름을, data-date-fmt를 달면 '다시 넣으세요' 앞의 모양 안내를 씁니다.
+const DG_KINDS = {};
+const DG_MIN_Y = 1900;
+function dgReal(y, m, d) {
+  if (!(y >= DG_MIN_Y && y <= 9999 && m >= 1 && m <= 12 && d >= 1)) return false;
+  const t = new Date(Date.UTC(y, m - 1, d));
+  return t.getUTCFullYear() === y && t.getUTCMonth() === m - 1 && t.getUTCDate() === d;
+}
+// 칸 값 → 잘못이면 이유 문장, 맞거나 비었으면 ''
+function dgWhy(kind, v, el) {
+  const s = String(v == null ? '' : v).trim();
+  if (kind === 'iso') {
+    if (el && el.validity && el.validity.badInput) return '없는 날짜이거나 연 · 월 · 일을 끝까지 넣지 않았습니다.';
+    if (!s) return '';
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+    return m && dgReal(+m[1], +m[2], +m[3]) ? '' : '없는 날짜입니다.';
+  }
+  if (!s) return '';
+  if (DG_KINDS[kind]) return DG_KINDS[kind](s, el) || '';
+  if (kind === 'ymd8') {
+    const t = s.replace(/[^0-9]/g, '');
+    if (t.length !== 8) return 'YYYYMMDD 8자리로 넣어야 합니다(지금 ' + t.length + '자리).';
+    return dgReal(+t.slice(0, 4), +t.slice(4, 6), +t.slice(6, 8)) ? '' : '없는 날짜입니다(' + t.slice(0, 4) + '년 ' + (+t.slice(4, 6)) + '월 ' + (+t.slice(6, 8)) + '일).';
+  }
+  if (kind === 'rrn') {
+    const t = s.replace(/[^0-9]/g, '');
+    if (t.length < 6) return '';
+    const yy = +t.slice(0, 2), mo = +t.slice(2, 4), dd = +t.slice(4, 6), g = t[6];
+    const ok = g ? dgReal((['1', '2', '5', '6'].indexOf(g) >= 0 ? 1900 : 2000) + yy, mo, dd) : dgReal(1900 + yy, mo, dd) || dgReal(2000 + yy, mo, dd);
+    return ok ? '' : '앞 6자리 생년월일이 없는 날짜입니다(' + mo + '월 ' + dd + '일).';
+  }
+  // text
+  const p = dgParts(s);
+  if (!p) return '날짜 모양을 읽을 수 없습니다. 2016.04.01처럼 연 · 월 · 일을 모두 넣으세요.';
+  return dgReal(p.y, p.m, p.d) ? '' : '없는 날짜입니다(' + p.y + '년 ' + p.m + '월 ' + p.d + '일).';
+}
+function dgParts(s) {
+  const t = String(s || '').replace(/\s+/g, '');
+  let m = /^(\d{4})(\d{2})(\d{2})$/.exec(t) || /^(\d{4})[.\-/년](\d{1,2})[.\-/월](\d{1,2})[.일]?$/.exec(t);
+  return m ? { y: +m[1], m: +m[2], d: +m[3] } : null;
+}
+// 맞는 날짜만 {y, m, d}, 아니면 null (text 모양)
+function dgDate(s) { const p = dgParts(s); return p && dgReal(p.y, p.m, p.d) ? p : null; }
+
+// ---- 경고창
+let DG_OPEN = null, DG_PENDING = false;
+function dgEsc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function dgBox(title, html, buttons) {
+  const doc = document;
+  if (DG_OPEN) DG_OPEN.close();
+  const back = doc.createElement('div');
+  back.setAttribute('data-dg', 'stop');
+  back.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:rgba(27,34,48,.45);display:flex;align-items:center;justify-content:center;padding:16px;font-family:"Noto Sans KR",system-ui,sans-serif';
+  const id = 'dg-t-' + Date.now();
+  back.innerHTML = '<div role="alertdialog" aria-modal="true" aria-labelledby="' + id + '" style="box-sizing:border-box;width:100%;max-width:440px;background:#FFFFFF;border-radius:12px;border-top:6px solid #C0261D;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:20px 22px;color:#1B2230">'
+    + '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><span aria-hidden="true" style="flex:none;width:28px;height:28px;border-radius:50%;background:#C0261D;color:#FFFFFF;font-weight:700;display:flex;align-items:center;justify-content:center">✕</span>'
+    + '<h2 id="' + id + '" style="margin:0;font-size:17px;font-weight:700">' + dgEsc(title) + '</h2></div>'
+    + '<div style="font-size:14px;line-height:1.65">' + html + '</div>'
+    + '<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px">' + buttons.map((b, i) => '<button type="button" data-i="' + i + '" style="min-width:88px;height:38px;padding:0 14px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;'
+      + (b.main ? 'border:1px solid #4A4F57;background:#4A4F57;color:#F6F4EF' : 'border:1px solid #C9C2B4;background:#FFFFFF;color:#1B2230') + '">' + dgEsc(b.label) + '</button>').join('') + '</div></div>';
+  const btns = Array.prototype.slice.call(back.querySelectorAll('button'));
+  const box = { el: back, close() { if (DG_OPEN !== box) return; DG_OPEN = null; doc.removeEventListener('keydown', key, true); back.remove(); } };
+  const pick = (i) => { box.close(); buttons[i].run && buttons[i].run(); };
+  btns.forEach((b, i) => b.addEventListener('click', (e) => { e.preventDefault(); pick(i); }));
+  const key = (e) => {
+    if (DG_OPEN !== box) return;
+    if (e.key === 'Escape') { e.preventDefault(); pick(buttons.length - 1); }
+    else if (e.key === 'Tab') { e.preventDefault(); const k = btns.indexOf(doc.activeElement); btns[(k + (e.shiftKey ? btns.length - 1 : 1)) % btns.length].focus(); }
+  };
+  doc.addEventListener('keydown', key, true);
+  (doc.body || doc.documentElement).appendChild(back);
+  DG_OPEN = box;
+  const main = buttons.findIndex((b) => b.main);
+  btns[main >= 0 ? main : 0].focus();
+  return box;
+}
+// 칸 하나: 입력중지
+function dgStop(el, why) {
+  const label = el.getAttribute('data-date-label') || el.getAttribute('aria-label') || '날짜';
+  const shown = el.type === 'date' ? '' : String(el.value || '').trim();
+  const fmt = el.getAttribute('data-date-fmt') || { ymd8: 'YYYYMMDD 8자리(예: 20260228)', rrn: '900101-1처럼 생년월일 6자리 + 성별 숫자', iso: '연 · 월 · 일(예: 2026. 02. 28.)', text: '2016.04.01처럼 연 · 월 · 일' }[el.getAttribute('data-date')] || '';
+  dgBox('입력 중지 · 날짜 확인',
+    '<p style="margin:0 0 6px"><b>' + dgEsc(label) + '</b>' + (shown ? ' <b style="color:#C0261D">' + dgEsc(shown) + '</b>' : '') + ': ' + dgEsc(why) + '</p>'
+    + '<p style="margin:0;color:#4B5563">이 값은 받지 않습니다. ' + dgEsc(fmt) + '로 다시 넣으세요.</p>',
+    [{ label: '다시 입력', main: true, run: () => { if (!el.isConnected) return; el.__dgRetry = true; el.focus(); try { if (el.select && el.type !== 'date') el.select(); } catch (e) {} } },
+     { label: '취소', run: () => { dgSet(el, el.__dgPrev == null ? '' : el.__dgPrev); delete el.__dgPrev; } }]);
+}
+// 여러 줄(붙여넣기 · 불러오기): 알림만
+function dgReport(title, lines, tail) {
+  if (!lines || !lines.length) return;
+  const shown = lines.slice(0, 8);
+  dgBox(title, '<ul style="margin:0 0 8px;padding-left:20px">' + shown.map((l) => '<li>' + dgEsc(l) + '</li>').join('') + '</ul>'
+    + (lines.length > shown.length ? '<p style="margin:0 0 6px">외 ' + (lines.length - shown.length) + '건</p>' : '')
+    + '<p style="margin:0;color:#4B5563">' + dgEsc(tail || '빨간 칸을 고치기 전까지 그 줄은 계산에서 빠집니다.') + '</p>',
+    [{ label: '확인', main: true }]);
+}
+// 화면 틀(독립 실행기 · 캔버스)이 모두 알아듣도록 값을 바꾸고 input 이벤트를 보냅니다.
+function dgSet(el, v) {
+  const proto = el.tagName === 'TEXTAREA' ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+  const set = Object.getOwnPropertyDescriptor(proto, 'value').set;
+  set.call(el, v);
+  el.dispatchEvent(new Event('input', { bubbles: true }));
+}
+(function dgInstall() {
+  if (typeof document === 'undefined' || window.__dgOn) return;
+  window.__dgOn = true;
+  const target = (e) => { const p = e.composedPath ? e.composedPath() : []; const t = p[0] || e.target; return t && t.getAttribute && t.getAttribute('data-date') ? t : null; };
+  document.addEventListener('focusin', (e) => {
+    const el = target(e); if (!el) return;
+    if (el.__dgRetry) { el.__dgRetry = false; return; }
+    if (el.__dgPrev === undefined) el.__dgPrev = el.value;   // 이 칸에 들어오기 전 값(취소하면 되돌림)
+  }, true);
+  document.addEventListener('focusout', (e) => {
+    const el = target(e); if (!el || DG_OPEN) return;
+    if (!document.hasFocus()) return;                       // 다른 창으로 옮겨 간 것: 돌아오면 이어서 봄
+    const kind = el.getAttribute('data-date');
+    const changed = el.value !== el.__dgPrev || (kind === 'iso' && el.validity && el.validity.badInput);
+    const why = changed ? dgWhy(kind, el.value, el) : '';
+    if (!why) { delete el.__dgPrev; return; }
+    DG_PENDING = true;                                       // 경고창이 뜰 때까지 다른 버튼 누름을 막음
+    setTimeout(() => { DG_PENDING = false; if (!DG_OPEN) dgStop(el, why); }, 0);
+  }, true);
+  // 경고창이 떠 있는 동안(또는 뜨기 직전) 화면의 다른 버튼 · 탭은 눌리지 않게 합니다.
+  const block = (e) => { if (!(DG_PENDING || DG_OPEN)) return; if (DG_OPEN && DG_OPEN.el.contains(e.target)) return; e.preventDefault(); e.stopPropagation(); };
+  ['click', 'mousedown', 'mouseup'].forEach((t) => document.addEventListener(t, block, true));
+})();
+// ===== 저장 도움: 앱 안에서 열린 화면이나 태블릿 · 휴대폰에서 파일이 저장되지 않을 때의 안내 =====
+// 쓰는 법: 서식 스크립트 끝에서 saveReady(공개 주소)를 한 번 부릅니다. saveFile(core/file-io)이 안내 상자를 띄웁니다.
+const SAVE = { url: '', blob: '', box: null, tm: 0 };
+const saveInClaude = () => !!(window.claude && typeof window.claude.use === 'function');
+// 앱 안의 화면: 안드로이드 웹뷰(; wv) · 이름이 드러나는 앱 · 아이폰과 아이패드의 앱 안 화면(Safari 표시 없음)
+function saveInApp() {
+  const u = navigator.userAgent || '';
+  return /; wv\)|NAVER\(inapp|KAKAOTALK|DaumApps|FBAN|FBAV|Instagram|\bLine\//i.test(u) || (/iPhone|iPad|iPod/.test(u) && !/Safari\//.test(u) && !navigator.standalone);
+}
+const saveTouch = () => !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+function saveEl(tag, css, text) { const e = document.createElement(tag); e.style.cssText = css; if (text) e.textContent = text; return e; }
+const SAVE_BTN = 'box-sizing:border-box;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;border:1px solid #1B2230;border-radius:8px;background:#FFFFFF;color:#1B2230;font:700 14px/1.4 inherit;font-family:inherit;text-decoration:none;cursor:pointer';
+// 주소와 [주소 복사]. 복사가 막힌 앱에서는 주소를 골라 두고 길게 눌러 복사하도록 알림
+function saveAddr() {
+  const row = saveEl('div', 'display:flex;flex-wrap:wrap;gap:8px;align-items:center'), inp = saveEl('input', 'box-sizing:border-box;flex:1 1 240px;min-width:0;height:44px;padding:0 10px;border:1px solid #C9C2B4;border-radius:8px;background:#FFFFFF;color:#1B2230;font-size:14px;font-family:inherit'), b = saveEl('button', SAVE_BTN, '주소 복사');
+  inp.readOnly = true; inp.value = SAVE.url; inp.setAttribute('aria-label', '크롬에서 열 주소'); b.type = 'button';
+  b.onclick = async () => {
+    let ok = false; try { await navigator.clipboard.writeText(SAVE.url); ok = true; } catch (e) { /* 아래 방법으로 */ }
+    if (!ok) { inp.focus(); inp.select(); inp.setSelectionRange(0, inp.value.length); try { ok = document.execCommand('copy'); } catch (e) { ok = false; } }
+    b.textContent = ok ? '복사했습니다' : '주소를 길게 눌러 복사하세요';
+  };
+  row.append(inp, b); return row;
+}
+function saveBox(id, text, css) {
+  const box = saveEl('div', 'box-sizing:border-box;padding:14px 16px;display:flex;flex-direction:column;gap:10px;border:2px solid #9A5512;background:#FBEBD3;color:#1B2230;font-family:"Noto Sans KR",system-ui,sans-serif;font-size:15px;line-height:1.6;' + css), top = saveEl('div', 'display:flex;gap:10px;align-items:flex-start;justify-content:space-between'), x = saveEl('button', SAVE_BTN + ';flex:none', '닫기');
+  box.id = id; box.className = 'noprint save-help'; box.setAttribute('role', 'status'); x.type = 'button'; x.onclick = () => box.remove(); top.append(saveEl('span', 'min-width:0', text), x); box.append(top);
+  if (!document.getElementById('save-help-css')) { const s = document.createElement('style'); s.id = 'save-help-css'; s.textContent = '@media print{.save-help{display:none !important}}'; document.head.append(s); }
+  return box;
+}
+function saveHide() { clearTimeout(SAVE.tm); if (SAVE.box) SAVE.box.remove(); SAVE.box = null; }
+// 화면 아래에 붙는 상자. o.addr 주소와 복사, o.file 다시 저장 · 공유
+function saveShow(text, o) {
+  saveHide(); const box = SAVE.box = saveBox('save-help', text, 'position:fixed;left:12px;right:12px;bottom:12px;max-width:760px;margin:0 auto;z-index:9999;border-radius:12px;box-shadow:0 6px 24px rgba(27,34,48,.25)');
+  if (o && o.file) {
+    const row = saveEl('div', 'display:flex;flex-wrap:wrap;gap:8px'), a = saveEl('a', SAVE_BTN, '다시 저장'); a.href = SAVE.blob; a.download = o.file.name; row.append(a);
+    let can = false; try { can = !!(navigator.canShare && navigator.canShare({ files: [o.file] })); } catch (e) { can = false; }
+    if (can) { const s = saveEl('button', SAVE_BTN, '공유'); s.type = 'button'; s.onclick = () => { navigator.share({ files: [o.file], title: o.file.name }).catch((e) => { if (!e || e.name !== 'AbortError') s.textContent = '이 기기에서는 공유할 수 없습니다'; }); }; row.append(s); }
+    box.append(row);
+  }
+  if (o && o.addr && SAVE.url) box.append(saveAddr());
+  document.body.append(box);
+}
+const SAVE_MOVE = '크롬이나 삼성 인터넷(아이패드 · 아이폰은 사파리) 앱을 직접 열고 아래 주소로 들어가세요. 입력한 내용은 옮겨지지 않습니다.';
+const saveFail = () => saveShow('이 화면에서는 파일이 저장되지 않습니다. ' + SAVE_MOVE, { addr: 1 });
+// Claude 화면: 바로 준비 중이라고 알리고, 5초 안에 끝나지 않으면 다른 브라우저로 여는 방법을 보여 줌
+function saveWait() {
+  saveShow('파일을 준비하고 있습니다. 저장 확인 창이 뜨면 [Save file]을 눌러 주세요.');
+  SAVE.tm = setTimeout(() => saveShow('저장 확인 창이 보이지 않으면 이 앱에서는 저장되지 않는 것입니다. ' + SAVE_MOVE, { addr: 1 }), 5000);
+}
+// 일반 브라우저에서 저장을 요청한 뒤. PC에서는 띄우지 않음
+function saveDone(blob, fname) {
+  const app = saveInApp(); if (!app && !saveTouch()) return;
+  const file = typeof File === 'function' ? new File([blob], fname, { type: blob.type }) : { name: fname };
+  saveShow(fname + ' 저장을 요청했습니다. ' + (app ? '파일이 없으면 이 앱에서는 저장되지 않는 것입니다. ' + SAVE_MOVE : '파일이 보이지 않으면 [다시 저장]을 누르세요.'), { file, addr: app });
+}
+// 앱 안에서 열렸으면 입력하기 전에 화면 맨 위에 알림
+function saveReady(url) {
+  SAVE.url = url; if (!saveInApp() || document.getElementById('save-top')) return;
+  const box = saveBox('save-top', '앱 안에서 열린 화면입니다. 파일 저장이 안 될 수 있으니, 입력하기 전에 크롬이나 삼성 인터넷(아이패드 · 아이폰은 사파리) 앱에서 아래 주소로 여세요.', 'border-width:0 0 2px'); box.append(saveAddr()); document.body.prepend(box);
+}
+// ===== 내보내기(엑셀 전용) · 불러오기 =====
+const XE = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
+const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(b) { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC_T[(c ^ b[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function zipStore(files) { // files: [{name, data:Uint8Array}] → Uint8Array (무압축 zip)
+  const enc = new TextEncoder(); const chunks = []; const cen = []; let off = 0;
+  const u16 = (v) => [v & 255, (v >>> 8) & 255], u32 = (v) => [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255];
+  files.forEach((f) => {
+    const nm = enc.encode(f.name), crc = crc32(f.data), sz = f.data.length;
+    const lh = new Uint8Array([0x50, 0x4B, 3, 4, ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(sz), ...u32(sz), ...u16(nm.length), ...u16(0)]);
+    chunks.push(lh, nm, f.data);
+    cen.push(new Uint8Array([0x50, 0x4B, 1, 2, ...u16(20), ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(sz), ...u32(sz), ...u16(nm.length), ...u16(0), ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(off)]), nm);
+    off += lh.length + nm.length + sz;
+  });
+  const cenLen = cen.reduce((a, b) => a + b.length, 0);
+  const end = new Uint8Array([0x50, 0x4B, 5, 6, 0, 0, 0, 0, ...u16(files.length), ...u16(files.length), ...u32(cenLen), ...u32(off), 0, 0]);
+  const all = chunks.concat(cen, [end]); const out = new Uint8Array(all.reduce((a, b) => a + b.length, 0)); let p = 0; all.forEach((b) => { out.set(b, p); p += b.length; }); return out;
+}
+const colName = (i) => { let s = ''; i++; while (i) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
+function packState(obj) { const u = new TextEncoder().encode(JSON.stringify(obj)); let b = ''; for (let i = 0; i < u.length; i += 8192) b += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); b = btoa(b); const n = Math.max(1, Math.ceil(b.length / 30000)); const out = []; for (let i = 0; i < n; i++) out.push('YGD|' + i + '|' + n + '|' + b.slice(i * 30000, (i + 1) * 30000)); return out; }
+const MIME = { pdf: 'application/pdf', xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' };
+// 이 화면에서 파일로 저장할 수 있는지: 'claude'(Claude 저장 확인 창) · 'browser'(일반 브라우저 내려받기) · 'none'(Claude 공유 링크에 로그인 안 함 등)
+async function saveMode() {
+  if (!(window.claude && typeof window.claude.use === 'function')) return 'browser';
+  try { const d = await window.claude.use('downloads'); return d && typeof d.save === 'function' ? 'claude' : 'none'; } catch (e) { return 'none'; }
+}
+// 저장이 안 되는 화면의 안내 상자는 core/save-help(함께 넣어야 함)
+async function saveFile(fname, data) {
+  const inClaude = saveInClaude();
+  if (inClaude) {
+    let dl = null; saveWait();
+    try { dl = await window.claude.use('downloads'); } catch (e) { dl = null; }
+    // Claude 화면 안인데 저장 기능이 없으면 브라우저 다운로드도 막혀 있으므로, 성공한 것처럼 안내하지 않습니다.
+    if (!dl) { saveFail(); const err = new Error('unavailable'); err.code = 'unavailable'; throw err; }
+    try { await dl.save({ filename: fname, data }); saveHide(); return 'claude'; } catch (e) { if (e && (e.code === 'declined' || e.code === 'rate_limited')) saveHide(); else saveFail(); throw e; }
+  }
+  const ext = fname.split('.').pop().toLowerCase();
+  const blob = new Blob([data], { type: MIME[ext] || 'application/octet-stream' });
+  if (SAVE.blob) URL.revokeObjectURL(SAVE.blob);
+  SAVE.blob = URL.createObjectURL(blob); const a = document.createElement('a');   // 주소는 [다시 저장]에 쓰므로 다음 저장 때 지움
+  a.href = SAVE.blob; a.download = fname; a.rel = 'noopener'; a.style.display = 'none'; document.body.appendChild(a); a.click();
+  setTimeout(() => a.remove(), 4000); saveDone(blob, fname);
+  return 'browser';
+}
+const safeName = (s) => String(s || '').replace(/[^0-9A-Za-zㄱ-ㆎ가-힣 ._-]/g, '').trim() || '회사';
+const pDate = (d) => (d ? d.getUTCFullYear() + '.' + String(d.getUTCMonth() + 1).padStart(2, '0') + '.' + String(d.getUTCDate()).padStart(2, '0') : '');
+// ===== 엑셀(.xlsx) 작성기: 서식·병합·보호·드롭다운·인쇄 설정까지 직접 만듭니다 (외부 라이브러리 없음) =====
+const XN = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+// 스타일 이름 → 속성. fill: 배경색, b: 굵게, sz: 글자 크기, col: 글자색, h: 가로 정렬, wrap, bd: 테두리, nf: 숫자 서식, un: 잠금 해제(입력칸)
+const XST = {
+  base: {},
+  title: { b: 1, sz: 16, h: 'center' },
+  sub: { sz: 9, col: '1F3B8C' },
+  brand: { sz: 8, col: '1F3B8C' },
+  warn: { b: 1, sz: 10, col: 'C00000' },
+  note: { sz: 9, col: '555555', wrap: 1 },
+  noteBox: { b: 1, sz: 10, col: 'C00000', h: 'center', bd: 1 },
+  cap: { b: 1, sz: 10 },
+  th: { b: 1, fill: 'F2F2F2', h: 'center', wrap: 1, bd: 1 },
+  thG: { b: 1, fill: 'C6E0B4', h: 'center', wrap: 1, bd: 1 },
+  td: { h: 'center', bd: 1 },
+  tdL: { h: 'left', bd: 1 },
+  tdN: { h: 'right', bd: 1, nf: '0.00' },
+  tdD: { h: 'right', bd: 1, nf: '0.00;-0.00;"-"' },
+  sumD: { b: 1, h: 'right', bd: 1, fill: 'FDF6EA', nf: '0.00;-0.00;"-"' },
+  tdB: { h: 'center', bd: 1, b: 1 },
+  inp: { h: 'center', bd: 1, fill: 'FFFFCC', un: 1, nf: '@' },
+  inpL: { h: 'left', bd: 1, fill: 'FFFFCC', un: 1, nf: '@' },
+  blue: { h: 'center', bd: 1, fill: 'DDEBF7' },
+  yel: { h: 'center', bd: 1, fill: 'FFFFCC' },
+  sum: { b: 1, h: 'center', bd: 1, fill: 'FDF6EA' },
+  sumN: { b: 1, h: 'right', bd: 1, fill: 'FDF6EA', nf: '0.00' },
+};
+class XSheet {
+  constructor(name, opt) { this.name = name; this.opt = opt || {}; this.cells = {}; this.widths = {}; this.heights = {}; this.merges = []; this.vals = []; this.breaks = []; this.maxR = 0; this.maxC = 0; }
+  // r, c 는 1부터. v: 문자열·숫자·{f:수식}. st: XST 이름
+  put(r, c, v, st) { this.cells[r + ',' + c] = { r, c, v, st: st || 'base' }; if (r > this.maxR) this.maxR = r; if (c > this.maxC) this.maxC = c; return this; }
+  // 병합 범위 전체에 같은 스타일(테두리)을 깔고 왼쪽 위에 값
+  box(r1, c1, r2, c2, v, st) { for (let r = r1; r <= r2; r++) for (let c = c1; c <= c2; c++) this.put(r, c, r === r1 && c === c1 ? v : '', st); if (r1 !== r2 || c1 !== c2) this.merges.push([r1, c1, r2, c2]); return this; }
+  w(c, wd) { this.widths[c] = wd; return this; }
+  h(r, ht) { this.heights[r] = ht; return this; }
+  list(r1, c1, r2, c2, items) { this.vals.push({ ref: colName(c1 - 1) + r1 + ':' + colName(c2 - 1) + r2, items }); return this; }
+  brk(r) { this.breaks.push(r); return this; }
+}
+const ref = (r, c) => colName(c - 1) + r;
+function buildBook(sheets) {
+  const enc = new TextEncoder();
+  // 스타일 등록
+  const fonts = ['<font><sz val="10"/><name val="맑은 고딕"/><family val="2"/></font>'], fills = ['<fill><patternFill patternType="none"/></fill>', '<fill><patternFill patternType="gray125"/></fill>'];
+  const borders = ['<border><left/><right/><top/><bottom/><diagonal/></border>', '<border><left style="thin"><color rgb="FF000000"/></left><right style="thin"><color rgb="FF000000"/></right><top style="thin"><color rgb="FF000000"/></top><bottom style="thin"><color rgb="FF000000"/></bottom><diagonal/></border>'];
+  const numFmts = []; const xfs = ['<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>']; const xfIdx = { base: 0 };
+  const idxOf = (arr, x) => { let i = arr.indexOf(x); if (i < 0) { arr.push(x); i = arr.length - 1; } return i; };
+  Object.keys(XST).forEach((k) => {
+    if (k === 'base') return; const s = XST[k];
+    const fid = idxOf(fonts, `<font>${s.b ? '<b/>' : ''}<sz val="${s.sz || 10}"/>${s.col ? `<color rgb="FF${s.col}"/>` : ''}<name val="맑은 고딕"/><family val="2"/></font>`);
+    const flid = s.fill ? idxOf(fills, `<fill><patternFill patternType="solid"><fgColor rgb="FF${s.fill}"/><bgColor indexed="64"/></patternFill></fill>`) : 0;
+    let nf = 0; if (s.nf === '@') nf = 49; else if (s.nf === '0.00') nf = 2; else if (s.nf) nf = 164 + idxOf(numFmts, s.nf);
+    const al = `<alignment horizontal="${s.h || 'general'}" vertical="center"${s.wrap ? ' wrapText="1"' : ''}/>`;
+    xfs.push(`<xf numFmtId="${nf}" fontId="${fid}" fillId="${flid}" borderId="${s.bd ? 1 : 0}" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1" applyNumberFormat="1" applyProtection="1">${al}<protection locked="${s.un ? 0 : 1}"/></xf>`);
+    xfIdx[k] = xfs.length - 1;
+  });
+  // 계산내역 시트: 칸마다 정한 스타일(글꼴·채우기·테두리·표시 형식, un: 잠금 해제)
+  sheets.forEach((sh) => Object.values(sh.cells || {}).forEach((c) => {
+    const s = c.st; if (!s || typeof s !== 'object' || xfIdx[s.k] != null) return;
+    const fid = idxOf(fonts, s.font); const flid = s.fill ? idxOf(fills, s.fill) : 0; const bid = s.border ? idxOf(borders, s.border) : 0;
+    const nf = !s.nf || s.nf === 'General' ? 0 : s.nf === '0.00' ? 2 : 164 + idxOf(numFmts, s.nf);
+    xfs.push(`<xf numFmtId="${nf}" fontId="${fid}" fillId="${flid}" borderId="${bid}" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1" applyNumberFormat="1" applyProtection="1">${s.al}<protection locked="${s.un ? 0 : 1}"/></xf>`);
+    xfIdx[s.k] = xfs.length - 1;
+  }));
+  const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="${XN}">${numFmts.length ? `<numFmts count="${numFmts.length}">${numFmts.map((f, i) => `<numFmt numFmtId="${164 + i}" formatCode="${XE(f)}"/>`).join('')}</numFmts>` : ''}<fonts count="${fonts.length}">${fonts.join('')}</fonts><fills count="${fills.length}">${fills.join('')}</fills><borders count="${borders.length}">${borders.join('')}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${xfs.length}">${xfs.join('')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  const sheetXml = (sh) => {
+    if (sh.opt.raw) return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="${XN}"><sheetData>${sh.opt.raw.map((t, i) => `<row r="${i + 1}"><c r="A${i + 1}" t="inlineStr"><is><t>${XE(t)}</t></is></c></row>`).join('')}</sheetData></worksheet>`;
+    const rows = {}; Object.values(sh.cells).forEach((c) => { (rows[c.r] = rows[c.r] || []).push(c); });
+    const data = Object.keys(rows).map(Number).sort((a, b) => a - b).map((r) => {
+      const cs = rows[r].sort((a, b) => a.c - b.c).map((c) => {
+        const s = (c.st && typeof c.st === 'object' ? xfIdx[c.st.k] : xfIdx[c.st]) || 0, rf = ref(c.r, c.c), v = c.v;
+        if (v && typeof v === 'object' && v.f) return `<c r="${rf}" s="${s}" t="str"><f>${XE(v.f)}</f><v></v></c>`;
+        if (typeof v === 'number' && isFinite(v)) return `<c r="${rf}" s="${s}"><v>${v}</v></c>`;
+        if (v === '' || v == null) return `<c r="${rf}" s="${s}"/>`;
+        return `<c r="${rf}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${XE(v)}</t></is></c>`;
+      }).join('');
+      return `<row r="${r}"${sh.heights[r] ? ` ht="${sh.heights[r]}" customHeight="1"` : ''}>${cs}</row>`;
+    }).join('');
+    const cols = Object.keys(sh.widths).map(Number).sort((a, b) => a - b).map((c) => `<col min="${c}" max="${c}" width="${sh.widths[c]}" customWidth="1"/>`).join('');
+    const o = sh.opt;
+    const pane = o.freeze ? `<pane ySplit="${o.freeze - 1}" topLeftCell="A${o.freeze}" activePane="bottomLeft" state="frozen"/>` : '';
+    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="${XN}" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">`
+      + `<sheetPr>${o.tab ? `<tabColor rgb="FF${o.tab}"/>` : ''}<pageSetUpPr fitToPage="1"/></sheetPr>`
+      + `<dimension ref="A1:${ref(Math.max(1, sh.maxR), Math.max(1, sh.maxC))}"/>`
+      + `<sheetViews><sheetView workbookViewId="0" zoomScale="90">${pane}</sheetView></sheetViews><sheetFormatPr defaultRowHeight="16.5"/>`
+      + (cols ? `<cols>${cols}</cols>` : '') + `<sheetData>${data}</sheetData>`
+      + (o.protect ? '<sheetProtection sheet="1" objects="1" scenarios="1" formatColumns="0" formatRows="0"/>' : '')
+      + (sh.merges.length ? `<mergeCells count="${sh.merges.length}">${sh.merges.map(([a, b, c, d]) => `<mergeCell ref="${ref(a, b)}:${ref(c, d)}"/>`).join('')}</mergeCells>` : '')
+      + (sh.vals.length ? `<dataValidations count="${sh.vals.length}">${sh.vals.map((v) => `<dataValidation type="list" allowBlank="1" showErrorMessage="1" errorTitle="목록에서 고르세요" error="목록에 있는 값만 입력할 수 있습니다." sqref="${v.ref}"><formula1>"${XE(v.items.join(','))}"</formula1></dataValidation>`).join('')}</dataValidations>` : '')
+      + '<printOptions horizontalCentered="1"/><pageMargins left="0.3" right="0.3" top="0.4" bottom="0.5" header="0.2" footer="0.25"/>'
+      + `<pageSetup paperSize="9" orientation="${o.portrait ? 'portrait' : 'landscape'}" fitToWidth="1" fitToHeight="${o.onePage ? 1 : 0}"/>`
+      + `<headerFooter><oddFooter>${XE('&L&8야근의 서식저장소 · ' + (o.footer || '상시근로자 수 계산기') + ' (BETA)&R&8&P / &N')}</oddFooter></headerFooter>`
+      + (sh.breaks.length ? `<rowBreaks count="${sh.breaks.length}" manualBreakCount="${sh.breaks.length}">${sh.breaks.map((r) => `<brk id="${r}" max="16383" man="1"/>`).join('')}</rowBreaks>` : '')
+      + '</worksheet>';
+  };
+  const used = {};
+  const names = sheets.map((s) => { let n = String(s.name).replace(/[\[\]:*?\/\\]/g, ' ').slice(0, 31) || 'Sheet'; let k = n, i = 2; while (used[k]) k = n.slice(0, 28) + ' ' + i++; used[k] = 1; return k; });
+  const defined = sheets.map((s, i) => (s.opt.titles ? `<definedName name="_xlnm.Print_Titles" localSheetId="${i}">'${names[i].replace(/'/g, "''")}'!$${s.opt.titles[0]}:$${s.opt.titles[1]}</definedName>` : '')).join('');
+  const files = [
+    { name: '[Content_Types].xml', s: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>` },
+    { name: '_rels/.rels', s: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>` },
+    { name: 'xl/workbook.xml', s: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="${XN}" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView activeTab="0"/></bookViews><sheets>${names.map((n, i) => `<sheet name="${XE(n)}" sheetId="${i + 1}"${sheets[i].opt.hidden ? ' state="veryHidden"' : ''} r:id="rId${i + 1}"/>`).join('')}</sheets>${defined ? `<definedNames>${defined}</definedNames>` : ''}<calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>` },
+    { name: 'xl/_rels/workbook.xml.rels', s: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>` },
+    { name: 'xl/styles.xml', s: styles },
+  ].concat(sheets.map((sh, i) => ({ name: `xl/worksheets/sheet${i + 1}.xml`, s: sheetXml(sh) })));
+  return zipStore(files.map((f) => ({ name: f.name, data: enc.encode(f.s) })));
+}
+
+// ===== 엑셀 읽기: 근로자 정보 시트의 노란 칸 =====
+async function unzipMap(u8) {
+  const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength); let e = -1;
+  for (let i = u8.length - 22; i >= Math.max(0, u8.length - 70000); i--) if (dv.getUint32(i, true) === 0x06054b50) { e = i; break; }
+  if (e < 0) throw new Error('zip');
+  const cnt = dv.getUint16(e + 10, true); let p = dv.getUint32(e + 16, true); const dec = new TextDecoder(); const out = {};
+  for (let k = 0; k < cnt; k++) {
+    const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true), nlen = dv.getUint16(p + 28, true), xlen = dv.getUint16(p + 30, true), clen = dv.getUint16(p + 32, true), lo = dv.getUint32(p + 42, true);
+    const name = dec.decode(u8.subarray(p + 46, p + 46 + nlen)); p += 46 + nlen + xlen + clen;
+    if (!/\.(xml|rels)$/i.test(name)) continue;
+    const ds = lo + 30 + dv.getUint16(lo + 26, true) + dv.getUint16(lo + 28, true); const raw = u8.subarray(ds, ds + csize);
+    if (method === 0) out[name.replace(/^\//, '')] = dec.decode(raw);
+    else if (method === 8) { const st = new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw')); out[name.replace(/^\//, '')] = await new Response(st).text(); }
+  }
+  return out;
+}
+const xmlDoc = (t) => new DOMParser().parseFromString(t, 'application/xml');
+const byTag = (node, tag) => Array.prototype.filter.call(node.getElementsByTagName('*'), (n) => n.localName === tag);
+// 시트 이름으로 셀 값 지도 {A6: '값'} 를 돌려줍니다.
+function readSheet(files, sheetName) {
+  const wb = xmlDoc(files['xl/workbook.xml'] || '');
+  const sh = byTag(wb, 'sheet').find((s) => s.getAttribute('name') === sheetName); if (!sh) return null;
+  const rid = sh.getAttribute('r:id') || sh.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id');
+  const rels = xmlDoc(files['xl/_rels/workbook.xml.rels'] || '');
+  const rel = byTag(rels, 'Relationship').find((r) => r.getAttribute('Id') === rid); if (!rel) return null;
+  let target = rel.getAttribute('Target').replace(/^\//, ''); if (!target.startsWith('xl/')) target = 'xl/' + target;
+  const sst = files['xl/sharedStrings.xml'] ? byTag(xmlDoc(files['xl/sharedStrings.xml']), 'si').map((si) => byTag(si, 't').filter((t) => !byTag(si, 'rPh').some((ph) => ph.contains(t))).map((t) => t.textContent).join('')) : [];
+  const doc = xmlDoc(files[target] || ''); const cells = {};
+  byTag(doc, 'c').forEach((c) => {
+    const r = c.getAttribute('r'), t = c.getAttribute('t'); const v = byTag(c, 'v')[0];
+    let val = '';
+    if (t === 's') val = v ? (sst[+v.textContent] || '') : '';
+    else if (t === 'inlineStr') val = byTag(c, 't').map((x) => x.textContent).join('');
+    else if (t === 'b') val = v ? (v.textContent === '1' ? 'TRUE' : 'FALSE') : '';
+    else val = v ? v.textContent : '';
+    cells[r] = { v: val, num: !t || t === 'n' };
+  });
+  return cells;
+}
+// 날짜 칸: 20250331 · 2025-03-31 · 2025.3.31 · 엑셀 날짜 숫자 모두 YYYYMMDD 로
+function normDate(cell) {
+  if (!cell) return '';
+  let s = String(cell.v || '').trim(); if (!s) return '';
+  if (cell.num && /^\d+(\.\d+)?$/.test(s) && Number(s) > 0 && Number(s) < 100000) { const d = new Date(Date.UTC(1899, 11, 30) + Math.floor(Number(s)) * 86400000); return d.toISOString().slice(0, 10).replace(/-/g, ''); }
+  const m = s.match(/^(\d{4})\D+(\d{1,2})\D+(\d{1,2})/); if (m) return m[1] + m[2].padStart(2, '0') + m[3].padStart(2, '0');
+  const t = s.replace(/[^0-9]/g, ''); return t.length >= 8 ? t.slice(0, 8) : s;
+}
+const cellText = (cell) => (cell ? String(cell.v == null ? '' : cell.v).trim() : '');
+
+
+// ===== PDF 만들기 · 이어쓰기 자료 읽기 (모든 서식 공통, 외부 라이브러리 없음) =====
+// 쪽마다 캔버스로 그린 JPEG 한 장을 넣고, 복원 데이터(core/file-io의 packState 줄)를 PDF 안에 따로 담습니다.
+// 한글 글꼴을 파일에 넣지 않아도 되지만, 글자는 그림이라 PDF에서 검색 · 복사되지 않습니다.
+// 다른 프로그램에서 다시 저장 · 인쇄한 PDF는 복원 데이터가 빠질 수 있습니다.
+// pages: [{ w, h, data: Uint8Array(JPEG) }] (w · h는 그림 픽셀), size: 쪽 크기(pt, 기본 A4 세로)
+function pdfBuild(pages, pack, size) {
+  const [PW, PH] = size || [595.28, 841.89], enc = new TextEncoder(), chunks = [], off = []; let pos = 0;
+  const put = (d) => { const b = typeof d === 'string' ? enc.encode(d) : d; chunks.push(b); pos += b.length; };
+  const obj = (n, head, stream) => {
+    off[n] = pos; put(n + ' 0 obj\n' + head + '\n');
+    if (stream) { put('stream\n'); put(stream); put('\nendstream\n'); }
+    put('endobj\n');
+  };
+  put('%PDF-1.4\n'); put(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+  const data = enc.encode((pack || []).join('\n') + '\n'), first = 4;
+  obj(1, '<< /Type /Catalog /Pages 2 0 R /YGData 3 0 R >>');
+  obj(2, '<< /Type /Pages /Count ' + pages.length + ' /Kids [' + pages.map((_, i) => (first + i * 3) + ' 0 R').join(' ') + '] >>');
+  obj(3, '<< /Length ' + data.length + ' >>', data);
+  pages.forEach((p, i) => {
+    const n = first + i * 3, c = enc.encode('q ' + PW + ' 0 0 ' + PH + ' 0 0 cm /Im0 Do Q');
+    obj(n, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + PW + ' ' + PH + '] /Resources << /XObject << /Im0 ' + (n + 2) + ' 0 R >> >> /Contents ' + (n + 1) + ' 0 R >>');
+    obj(n + 1, '<< /Length ' + c.length + ' >>', c);
+    obj(n + 2, '<< /Type /XObject /Subtype /Image /Width ' + p.w + ' /Height ' + p.h + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + p.data.length + ' >>', p.data);
+  });
+  const total = first + pages.length * 3, x = pos;
+  put('xref\n0 ' + total + '\n0000000000 65535 f \n');
+  for (let n = 1; n < total; n++) put(String(off[n]).padStart(10, '0') + ' 00000 n \n');
+  put('trailer\n<< /Size ' + total + ' /Root 1 0 R >>\nstartxref\n' + x + '\n%%EOF\n');
+  const out = new Uint8Array(pos); let q = 0; chunks.forEach((b) => { out.set(b, q); q += b.length; });
+  return out;
+}
+// packState로 담은 줄(YGD|순서|개수|내용)을 글에서 찾아 되살립니다. 없으면 null, 깨졌으면 오류
+function unpackState(text) {
+  const parts = {}, re = /YGD\|(\d+)\|(\d+)\|([A-Za-z0-9+\/=]+)/g; let total = 0, m;
+  while ((m = re.exec(text))) { parts[+m[1]] = m[3]; total = +m[2]; }
+  if (!total) return null;
+  let b64 = ''; for (let i = 0; i < total; i++) { if (parts[i] == null) throw new Error('broken'); b64 += parts[i]; }
+  return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))));
+}
+const isPdf = (u8) => u8[0] === 0x25 && u8[1] === 0x50 && u8[2] === 0x44 && u8[3] === 0x46;
+const pdfState = (u8) => unpackState(new TextDecoder('latin1').decode(u8));
+// ===== 내려받기용 엑셀(XSheet 한 장이나 여러 장)을 같은 모양의 PDF로 그리기. 장마다 새 쪽에서 시작 =====
+// 쓰는 부품: core/pdf-writer(pdfBuild). 칸 스타일은 book.js의 객체(font · fill · border · al · nf 글)를 읽습니다. 병합은 가로만 지원합니다.
+// 구역 제목(스타일 이름이 sec로 끝나는 칸)부터 다음 제목 앞까지는 되도록 한 쪽에 둡니다. 글이 길면 줄을 바꾸고 행을 높입니다.
+// o: { portrait, foot: 쪽 아래 글 }
+function shFmt(v, nf) {
+  if (typeof v !== 'number') return String(v == null ? '' : v);
+  const d = /\.(0+)/.exec(nf || ''), p = /%$/.test(nf || ''), n = d ? d[1].length : 0;
+  return (p ? v * 100 : v).toLocaleString('ko-KR', nf ? { minimumFractionDigits: n, maximumFractionDigits: n, useGrouping: /,/.test(nf) } : { useGrouping: false, maximumFractionDigits: 10 }) + (p ? '%' : '');
+}
+async function sheetPdf(list, o) {
+  const shs = [].concat(list);
+  const size = o.portrait ? [595.28, 841.89] : [841.89, 595.28], PX = 2, K = 1.5, W = Math.round(size[0] * PX), H = Math.round(size[1] * PX), M = 26 * PX, FF = '"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif';
+  const pick = (re, s) => { const m = re.exec(s || ''); return m ? m[1] : ''; }, foot = o.foot || '';
+  const all = [...new Set(shs.map((sh) => Object.values(sh.cells).map((c) => shFmt(c.v, c.st.nf)).join('')).join('') + foot + '0123456789 / ')].join('');
+  try { await Promise.race([Promise.all([400, 700].map((w) => document.fonts.load(w + ' 20px "Noto Sans KR"', all))), new Promise((r) => setTimeout(r, 6000))]); } catch (e) { /* 기본 글꼴로 */ }
+  const m = document.createElement('canvas').getContext('2d'), setFont = (g, c, z) => { g.font = (c.b ? 700 : 400) + ' ' + z + 'px ' + FF; };
+  const layout = (sh) => {
+  const span = {}, cells = Object.values(sh.cells);
+  sh.merges.forEach(([r, c, r2, c2]) => { if (r !== r2) throw new Error('세로 병합은 그리지 않습니다'); span[r + ',' + c] = c2; for (let k = c + 1; k <= c2; k++) span[r + ',' + k] = 0; });
+  let tw = 0; for (let c = 1; c <= sh.maxC; c++) tw += sh.widths[c] || 9;
+  const X = [0, M]; for (let c = 1; c <= sh.maxC; c++) X[c + 1] = X[c] + (sh.widths[c] || 9) * (W - 2 * M) / tw;
+  const Z = (W - 2 * M) / (tw * 5.6);   // Z: 1pt의 화면 크기(엑셀 열 너비 1 ≈ 5.6pt)
+  // 줄 바꿈: 띄어쓰기에서 나누고, 한 낱말이 칸보다 길면 글자에서 나눔
+  const wrap = (t, w) => {
+    const out = [];
+    t.split('\n').forEach((p) => {
+      let line = '';
+      p.split(/(?<= )/).forEach((word) => {
+        if (m.measureText((line + word).trimEnd()).width <= w) { line += word; return; }
+        if (line.trim()) out.push(line.trimEnd()); line = '';
+        for (const ch of word) { if (line && m.measureText(line + ch).width > w) { out.push(line); line = ''; } line += ch; }
+      });
+      out.push(line.trimEnd());
+    });
+    return out;
+  };
+  const rows = []; for (let r = 1; r <= sh.maxR; r++) rows[r] = { r, h: (sh.heights[r] || 16.5) * Z, cs: [], sec: false };
+  cells.forEach((c) => {
+    const to = span[c.r + ',' + c.c]; if (to === 0) return;
+    const s = c.st, t = shFmt(c.v, s.nf), x = X[c.c], w = X[(to || c.c) + 1] - x, q = { x, w, b: /<b\/>/.test(s.font), col: '#' + (pick(/rgb="FF([0-9A-F]{6})"/, s.font) || '1B2230'), fill: pick(/fgColor rgb="FF([0-9A-F]{6})"/, s.fill), bd: !!s.border, h: pick(/horizontal="(\w+)"/, s.al) };
+    const pad = 3.5 * Z; q.pad = pad; q.z = (+pick(/<sz val="([\d.]+)"/, s.font) || 10) * Z; setFont(m, q, q.z);
+    if (typeof c.v === 'number' || !/wrapText/.test(s.al)) { const mw = m.measureText(t).width; if (mw > w - 2 * pad) q.z *= (w - 2 * pad) / mw; q.ls = [t]; } else q.ls = t ? wrap(t, w - 2 * pad) : [''];
+    const row = rows[c.r]; row.cs.push(q); row.h = Math.max(row.h, q.ls.length * q.z * 1.32 + 3 * Z); if (/sec$/.test(s.k)) row.sec = true;
+  });
+  // 쪽 나누기
+  const room = H - M - 30 * PX, pages = [[]]; let y = M;
+  const groups = []; for (let r = 1; r <= sh.maxR; r++) { if (!groups.length || rows[r].sec) groups.push([]); groups[groups.length - 1].push(rows[r]); }
+  const next = () => { pages.push([]); y = M; };
+  groups.forEach((g) => {
+    const gh = g.reduce((a, r) => a + (r.cs.length ? r.h : 0), 0), fits = y + gh <= room; if (!fits && y > M && (gh <= room - M || y + g.slice(0, 3).reduce((a, r) => a + r.h, 0) > room)) next();
+    g.forEach((r) => { if (y + r.h > room && r.cs.length) next(); if (!r.cs.length && y === M) return; r.y = y; pages[pages.length - 1].push(r); y += r.h; });
+  });
+  return pages.filter((p) => p.some((r) => r.cs.length));
+  };
+  const out = [], full = shs.flatMap(layout);
+  for (let i = 0; i < full.length; i++) {
+    const cv = document.createElement('canvas'); cv.width = Math.round(W * K); cv.height = Math.round(H * K);
+    const g = cv.getContext('2d'); g.scale(K, K); g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, W, H); g.textBaseline = 'middle';
+    full[i].forEach((r) => r.cs.forEach((c) => {
+      if (c.fill) { g.fillStyle = '#' + c.fill; g.fillRect(c.x, r.y, c.w, r.h); }
+      if (c.bd) { g.strokeStyle = '#1B2230'; g.lineWidth = 1; g.strokeRect(c.x, r.y, c.w, r.h); }
+      setFont(g, c, c.z); g.fillStyle = c.col; g.textAlign = c.h === 'right' ? 'right' : c.h === 'left' ? 'left' : 'center';
+      const tx = c.h === 'right' ? c.x + c.w - c.pad : c.h === 'left' ? c.x + c.pad : c.x + c.w / 2, lh = c.z * 1.32, y0 = r.y + r.h / 2 - (c.ls.length - 1) * lh / 2;
+      c.ls.forEach((t, k) => g.fillText(t, tx, y0 + k * lh));
+    }));
+    g.font = '400 ' + 8 * PX + 'px ' + FF; g.fillStyle = '#4B5563'; g.textAlign = 'left'; g.fillText(foot, M, H - 16 * PX); g.textAlign = 'right'; g.fillText((i + 1) + ' / ' + full.length, W - M, H - 16 * PX);
+    const blob = await new Promise((r) => cv.toBlob(r, 'image/jpeg', 0.9)); out.push({ w: cv.width, h: cv.height, data: new Uint8Array(await blob.arrayBuffer()) });
+  }
+  return pdfBuild(out, [], size);
+}
+// ===== 결과 파일: PDF · 엑셀 내려받기 안내와 '내려받은 엑셀' 다시 읽기 =====
+// 규칙(2027-01-01 사용자): 결과는 PDF와 엑셀로 받고, 이어서 작업할 때는 내려받은 엑셀을 올립니다. PDF에는 이어쓰기 자료를 넣지 않습니다.
+// 쓰는 부품: core/save-help · core/file-io · core/xlsx-writer · core/xlsx-reader(unzipMap) · core/pdf-writer(unpackState · isPdf)
+const rfToday = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const rfStamp = (pdf) => '웹 계산 결과' + (pdf ? '' : '(값)') + ' · ' + rfToday() + ' 작성' + (pdf ? '' : ' · 고쳐도 다시 계산되지 않습니다. 이어서 작업하려면 웹 계산기의 \'파일 불러오기\'로 이 파일을 올리세요.');
+// make: 파일 내용을 만드는 함수. 화면에 보여 줄 안내 글을 돌려줌
+async function rfSave(fname, make, url) {
+  const xl = /\.xlsx$/.test(fname);
+  try {
+    const how = await saveFile(fname, await make());
+    return (how === 'browser' ? fname + ' 저장을 요청했습니다. 브라우저의 다운로드 폴더를 확인하세요.' : fname + ' 내려받기를 요청했습니다. 저장 확인 창이 뜨면 [Save file]을 눌러 주세요.') +
+      (xl ? ' 결과를 값으로만 담은 파일이라 엑셀에서 고쳐도 다시 계산되지 않습니다. 이어서 작업하려면 이 파일을 \'파일 불러오기\'로 올리세요.' : ' 나중에 이어서 작업하려면 \'엑셀 내려받기\'로도 받아 두세요.');
+  } catch (e) {
+    const c = e && e.code;
+    return c === 'unavailable' ? '이 화면에서는 내려받을 수 없습니다. Claude 공유 링크는 Claude에 로그인한 사람만 내려받을 수 있습니다. 로그인 없이 받으려면 ' + url + ' 에서 여세요.' : c === 'declined' ? '내려받기를 취소했습니다.' : c === 'rate_limited' ? '이미 열린 저장 확인 창이 있습니다. 잠시 뒤 다시 눌러 주세요.' : '파일을 만들지 못했습니다' + (e && e.message ? ': ' + e.message : '.');
+  }
+}
+// 내려받은 엑셀의 입력 자료. { state } 또는 { err }
+async function rfLoad(f, app) {
+  const no = ' 이 계산기의 \'엑셀 내려받기\'로 받은 엑셀(.xlsx)을 올려 주세요.';
+  try {
+    const u8 = new Uint8Array(await f.arrayBuffer());
+    if (isPdf(u8)) return { err: f.name + ': PDF로는 이어서 작업할 수 없습니다.' + no };
+    if (!(u8[0] === 0x50 && u8[1] === 0x4B)) return { err: f.name + ': 엑셀(.xlsx) 파일이 아닙니다.' + no };
+    const o = unpackState(Object.values(await unzipMap(u8)).join('\n'));
+    if (!o) return { err: f.name + ': 이어쓰기 자료가 없는 엑셀입니다.' + no };
+    if (o.app !== app || !o.state || typeof o.state !== 'object') return { err: f.name + ': 다른 계산기에서 받은 파일이라 불러올 수 없습니다.' };
+    return { state: o.state };
+  } catch (e) { return { err: f.name + '을(를) 읽지 못했습니다.' + no }; }
+}
+const rfPack = (app, state) => new XSheet('_복원데이터', { hidden: true, raw: packState({ app, v: 1, saved: new Date().toISOString(), state }) });
+// 칸 모양. p: 서식마다 다른 앞 글자
+function rfStyles(p) {
+  const font = (o) => `<font>${o.b ? '<b/>' : ''}<sz val="${o.sz || 10}"/>${o.col ? `<color rgb="FF${o.col}"/>` : ''}<name val="맑은 고딕"/><family val="2"/><charset val="129"/></font>`;
+  const fill = (rgb) => `<fill><patternFill patternType="solid"><fgColor rgb="FF${rgb}"/><bgColor indexed="64"/></patternFill></fill>`;
+  const side = (n) => `<${n} style="thin"><color rgb="FF000000"/></${n}>`, BOX = `<border>${side('left')}${side('right')}${side('top')}${side('bottom')}<diagonal/></border>`;
+  const mk = (k, o) => ({ k: p + '_' + k, font: font(o), fill: o.fill ? fill(o.fill) : '', border: o.bd ? BOX : '', nf: o.nf || '', al: `<alignment horizontal="${o.h || 'center'}" vertical="center"${o.nw ? '' : ' wrapText="1"'}/>`, un: 0 });
+  return {
+    title: mk('title', { b: 1, sz: 16 }), ver: mk('ver', { h: 'right', nw: 1 }), stamp: mk('stamp', { b: 1, col: '9A5512', h: 'left' }), sec: mk('sec', { b: 1, sz: 11, bd: 1, h: 'left' }),
+    lb: mk('lb', { b: 1, fill: 'F2F2F2', bd: 1 }), lbL: mk('lbL', { b: 1, fill: 'F2F2F2', bd: 1, h: 'left' }), td: mk('td', { bd: 1 }), tdB: mk('tdB', { b: 1, bd: 1, fill: 'FAF8F3' }), tdL: mk('tdL', { bd: 1, h: 'left' }),
+    num: mk('num', { bd: 1, h: 'right', nf: '#,##0', nw: 1 }), numB: mk('numB', { b: 1, bd: 1, h: 'right', nf: '#,##0', fill: 'FAF8F3', nw: 1 }), pct: mk('pct', { bd: 1, h: 'right', nf: '0.00%', nw: 1 }), dec: mk('dec', { bd: 1, h: 'right', nf: '0.00', nw: 1 }),
+    warn: mk('warn', { b: 1, col: 'C00000', bd: 1, h: 'left' }), note: mk('note', { sz: 9, h: 'left' })
+  };
+}
+// 글이 여러 줄로 나뉠 때의 행 높이. w: 그 칸의 열 너비 합
+const rfH = (t, w) => 4 + 14.5 * String(t == null ? '' : t).split('\n').reduce((n, l) => n + Math.max(1, Math.ceil([...l].reduce((a, c) => a + (c > '\u1100' ? 2.05 : 1.1), 0) / (w - 1))), 0);
+// ===== 세율 · 요율 찾기 =====
+// 표 하나: { name 이름, by 고르는 기준일, from0 · until 이 표로 확인한 기간, rows [적용 시작일이 늦은 줄이 아래] }
+// 줄 하나: { from 적용 시작일, v 값, law 근거(공포 · 고시 번호), read 원문을 읽은 날, tmp 임시 값이면 화면에 보일 안내 }
+// 기준일(YYYY-MM-DD)에 적용되는 줄. 표 밖의 날짜는 가장 가까운 줄을 주고 out: true를 붙입니다(화면에서 고를 수 있는 연도가 표 안인지는 tests/unit_rates.js가 검사).
+function rtAt(T, date) {
+  let row = T.rows[0];
+  T.rows.forEach((r) => { if (r.from <= date) row = r; });
+  return date < T.rows[0].from || date > T.until ? { ...row, out: true } : row;
+}
+const rtYear = (T, y) => rtAt(T, y + '-01-01');   // 귀속연도 · 1월분 보험료 · 1월 1일 개시 사업연도
+// 국세청 건물 기준시가 계산방법 고시: base 신축가격기준액(원/㎡), s 구조지수(번호 1~11), u 용도지수(번호 1~60), l 위치지수(번호 1~45, 공시지가 하한은 parts/landbuilding/names.js의 LB_LOC)
+// 지수는 100이 기본(%). 번호가 가리키는 구조 · 용도 이름은 2018년부터 같습니다(문구만 조금 다름). 2017년 이전은 번호 체계를 대조하지 않아 넣지 않았습니다.
+const RT_BUILDING = { name: '국세청 건물 기준시가 계산방법 고시', by: '기준일(보통 매매계약일)이 속한 연도', until: '2027-12-31', rows: [
+  { from: '2018-01-01', v: { base: 690000, s: [135,130,115,100,95,92,85,80,75,60,50], u: [110,100,140,130,120,115,105,100,135,125,100,85,120,140,130,120,115,90,130,120,110,105,100,125,105,125,105,140,115,110,110,105,100,105,80,110,130,115,110,105,100,130,105,115,105,115,100,80,300,90,105,80,90,80,75,65,55,70,55,50],
+    l: [75,82,84,86,87,88,89,90,91,92,93,95,97,100,102,105,107,110,114,116,118,120,122,124,125,126,128,131,132,135,138,142,144,147,150,153,156,159,162,165,168,171,174,177,180] }, read: '2027-01-01', law: '국세청 고시 제2017-37호' },
+  { from: '2019-01-01', v: { base: 710000, s: [135,130,115,100,97,92,85,80,75,60,50], u: [110,100,140,130,120,115,105,100,135,125,100,85,120,140,130,120,115,90,130,120,110,105,100,125,105,125,105,140,115,110,110,107,100,107,80,110,130,115,110,105,100,130,105,115,105,115,100,80,300,90,105,80,90,80,75,65,55,70,55,50],
+    l: [75,82,84,86,87,88,89,90,91,92,93,95,97,100,102,105,107,110,114,116,118,120,122,124,125,126,128,131,133,136,140,143,146,149,152,155,158,161,164,167,170,173,176,179,182] }, read: '2027-01-01', law: '국세청 고시 제2018-50호' },
+  { from: '2020-01-01', v: { base: 730000, s: [135,130,115,100,97,92,85,80,77,60,50], u: [110,100,140,130,120,115,105,100,135,125,100,85,120,140,135,120,115,90,130,120,110,105,100,125,105,125,105,140,115,110,110,107,100,107,80,110,130,115,110,105,100,130,105,115,105,115,100,80,300,90,105,80,90,80,75,65,55,70,55,50],
+    l: [75,82,84,86,87,88,89,90,91,92,94,96,98,100,102,105,107,110,114,116,118,120,122,124,125,126,128,131,133,136,140,143,146,149,152,155,158,161,164,167,170,173,176,179,182] }, read: '2027-01-01', law: '국세청 고시 제2019-32호' },
+  { from: '2021-01-01', v: { base: 740000, s: [135,130,115,100,97,95,85,80,77,60,50], u: [110,100,140,130,120,115,105,100,135,125,100,85,120,140,135,120,115,90,130,120,110,105,100,125,105,125,110,140,115,110,110,107,100,107,80,110,130,115,110,105,100,130,105,115,105,115,100,80,300,90,105,80,90,80,75,65,55,70,55,50],
+    l: [75,82,84,86,87,88,89,90,91,92,94,96,98,100,102,105,107,110,114,116,118,120,122,124,126,128,130,132,134,137,140,143,146,149,152,155,158,161,164,167,170,173,176,179,182] }, read: '2027-01-01', law: '국세청 고시 제2020-42호' },
+  { from: '2022-01-01', v: { base: 780000, s: [135,130,115,100,97,95,85,80,77,60,55], u: [110,100,140,130,120,117,105,100,135,125,100,85,120,140,135,120,115,90,130,120,110,105,100,125,105,125,110,140,115,110,110,107,100,107,80,110,130,115,110,105,100,130,105,115,105,115,100,80,300,90,105,80,90,80,75,65,55,70,55,50],
+    l: [75,82,84,86,87,88,89,90,91,92,94,96,98,100,102,105,108,111,114,116,118,120,122,124,126,128,130,132,134,137,140,143,146,149,152,155,158,161,164,167,170,173,176,179,182] }, read: '2027-01-01', law: '국세청 고시 제2021-59호' },
+  { from: '2023-01-01', v: { base: 820000, s: [135,125,115,100,97,95,85,80,77,60,57], u: [110,100,140,130,120,117,105,100,135,125,100,85,120,140,135,120,115,90,130,120,110,105,100,125,105,125,110,140,115,110,110,107,100,109,83,110,130,115,110,105,100,130,105,115,105,115,100,80,300,90,105,80,90,80,75,67,55,70,55,50],
+    l: [75,82,84,86,87,88,89,90,91,92,94,96,98,100,102,105,108,111,114,116,118,120,122,124,126,128,130,132,134,137,140,143,146,149,152,155,158,161,164,167,170,173,176,179,182] }, read: '2027-01-01', law: '국세청 고시 제2022-33호' },
+  { from: '2024-01-01', v: { base: 830000, s: [135,125,110,100,97,95,85,80,79,60,59], u: [110,100,140,130,120,117,105,100,135,125,100,85,120,140,135,120,115,90,130,115,110,105,100,125,105,125,110,135,115,110,110,107,100,109,83,110,130,115,110,105,100,130,105,115,105,115,100,78,300,90,105,80,90,80,75,67,60,70,55,50],
+    l: [78,83,85,86,87,88,89,90,91,92,94,96,98,100,102,105,108,111,114,116,118,120,122,124,126,128,130,132,134,137,140,143,146,149,152,155,158,161,164,167,170,173,176,179,182] }, read: '2027-01-01', law: '국세청 고시 제2023-26호' },
+  { from: '2025-01-01', v: { base: 850000, s: [135,120,110,100,95,90,85,80,79,60,59], u: [110,100,140,130,120,112,105,100,135,125,95,85,120,140,130,120,115,90,130,115,110,105,100,125,105,125,110,135,115,110,110,107,100,109,83,110,130,115,110,105,95,130,105,115,105,115,100,78,300,90,105,75,90,80,75,67,60,70,55,50],
+    l: [78,83,85,86,87,88,89,90,91,92,93,94,97,100,102,105,108,111,114,116,118,120,122,124,126,128,130,132,134,137,140,143,146,149,152,155,158,161,164,167,170,173,176,179,182] }, read: '2027-01-01', law: '국세청 고시 제2024-38호' },
+  { from: '2026-01-01', v: { base: 860000, s: [135,115,110,100,95,90,85,80,79,60,59], u: [110,100,140,130,120,112,105,100,135,125,95,85,120,140,130,120,115,90,130,115,110,105,100,125,105,125,110,135,115,110,110,107,102,109,85,110,130,115,110,105,95,130,105,115,105,115,100,78,300,90,105,75,90,80,75,67,60,70,55,50],
+    l: [78,83,85,86,87,88,89,90,91,92,93,94,97,100,102,104,106,108,114,116,118,120,122,124,126,128,130,132,134,137,140,143,146,149,152,155,158,161,164,167,170,173,176,179,182] }, read: '2027-01-01', law: '국세청 고시 제2025-39호' },
+  { from: '2027-01-01', v: { base: 890000, s: [135,115,110,100,95,93,85,80,79,60,59], u: [110,100,140,130,120,112,105,100,135,125,95,85,120,140,130,120,115,90,130,115,110,105,100,125,105,125,110,135,115,110,110,107,102,109,85,110,130,115,110,105,100,130,105,115,105,115,100,78,300,90,105,75,95,80,75,67,60,70,55,50],
+    l: [78,83,85,86,87,88,89,90,91,92,93,94,97,100,102,104,106,108,114,116,118,120,122,124,126,128,132,134,136,137,140,143,146,149,152,155,158,161,164,167,170,173,176,179,182] }, read: '2027-01-01', law: '국세청 고시 제2026-40호' }
+] };
+// 국세청 건물 기준시가 고시의 구조 · 용도 이름과 위치지수 구간(2026년 고시 제2025-39호 문구. 2018 ~ 2027년 번호 체계 같음)
+// LB_STRUCT: [이름, 구조번호, 잔가율 그룹(1 ~ 4)]. 같은 번호라도 그룹이 달라(고시 제10조 제3항) 이름 하나씩 나눴습니다. EPS패널은 고시에 그룹 이름이 따로 없어 '철골조'의 Ⅱ그룹으로 봅니다.
+const LB_STRUCT = [
+  ["통나무조", 1, 1],
+  ["목구조", 2, 1],
+  ["철골(철골철근)콘크리트조", 3, 1],
+  ["철근콘크리트조", 4, 1],
+  ["석조", 4, 1],
+  ["프리캐스트 콘크리트조", 4, 1],
+  ["라멘조", 4, 1],
+  ["목조", 4, 2],
+  ["ALC조", 4, 2],
+  ["스틸하우스조", 4, 2],
+  ["연와조(벽돌조)", 5, 2],
+  ["철골조", 5, 2],
+  ["보강콘크리트조", 5, 2],
+  ["보강블록조", 5, 2],
+  ["시멘트벽돌조", 6, 2],
+  ["와이어패널조", 6, 2],
+  ["황토조", 6, 3],
+  ["시멘트블록조", 6, 3],
+  ["철골조 중 조립식패널(EPS패널)", 7, 2],
+  ["조립식패널조", 8, 3],
+  ["경량철골조", 9, 3],
+  ["석회 및 흙벽돌조", 10, 3],
+  ["돌담 및 토담조", 10, 3],
+  ["철파이프조", 11, 4],
+  ["컨테이너건물", 11, 4]
+];
+// LB_USE: [고르는 목록에 보이는 짧은 이름, 고시 원문]. 순서가 용도번호(1 ~ 61)입니다.
+const LB_USE = [
+  ["아파트", "· 아파트"],
+  ["단독·다가구·다세대·연립·기숙사 등 주거용", "· 단독주택(노인복지주택 제외) · 다중주택, 다가구주택, 연립주택, 다세대주택, 기숙사(학생복지주택 포함), 도시형 생활주택 등 기타 주거용건물"],
+  ["관광호텔(5성·4성급)", "· 관광호텔(5성급․4성급)：관광진흥법상 관광숙박시설"],
+  ["호텔·콘도·펜션·생활숙박시설", "· 호텔(공중위생법상 일반숙박시설을 말한다) · 관광호텔(3성급이하), 수상관광호텔, 한국전통호텔, 가족호텔, 호스텔, 소형호텔, 의료관광호텔 및 휴양 콘도미니엄, 펜션(관광진흥법상 관광편의시설) · 생활숙박시설(공중위생법상 생활숙박시설을 말한다)"],
+  ["외국인관광 도시민박·한옥체험", "· 외국인관광 도시민박(홈스테이, 게스트하우스 포함) (관광진흥법상 관광편의시설) · 한옥체험시설(관광진흥법상 관광편의시설)"],
+  ["여관·모텔", "· 여관(모텔 포함)"],
+  ["다중생활시설(500㎡ 이상)", "· 다중생활시설(제2종 근린생활시설에 해당되는 것은 제외)"],
+  ["여인숙", "· 여인숙"],
+  ["백화점", "· 백화점"],
+  ["대형점·쇼핑센터(3,000㎡ 이상)", "· 소매점 중 대형점(대형마트, 전문점 등으로서 매장면적이 3,000㎡ 이상인 것), 쇼핑센터, 복합쇼핑몰 · 위에 열거되지 않은 기타 대규모점포"],
+  ["일반상점(1,000~3,000㎡)·기타 판매시설", "· 일반상점(슈퍼마켓과 일용품 소매점으로서 바닥면적 합계가 1,000㎡ 이상~3,000㎡ 미만인 것) · 위에 열거되지 않은 기타 판매 및 영업시설"],
+  ["도매시장·전통시장·공판장", "· 도매시장(도매위주 매장면적이 3,000㎡ 이상인 것) · 전통(재래)시장 · 농수축화훼공판장, 경매장"],
+  ["터미널·철도·공항·항만시설", "· 여객자동차터미널, 철도시설, 공항시설, 항만시설 · 위에 열거되지 않은 기타 비슷한 시설"],
+  ["무도장", "· 무도장"],
+  ["유흥주점·카지노", "· 유흥주점 및 이와 유사한 것 · 카지노영업소"],
+  ["테마파크(유원시설)", "· 관광진흥법에 의한 테마파크업의 시설 기타 이와 유사한 것(제2종 근린생활시설, 운동시설에 해당되는 것은 제외)"],
+  ["단란주점(150㎡ 이상)", "· 단란주점(풍속영업시설에 해당되는 것은 제외)"],
+  ["무도학원", "· 무도학원"],
+  ["집회장(경마·경륜 장외발매소)", "· 집회장(경마․경륜․경정 장외발매소 및 전화투표소)으로서 제2종 근린생활시설에 해당하지 아니하는 것"],
+  ["예식장·공연장·집회장", "· 예식장(제2종 근린생활시설에 해당되는 것은 제외) · 공연장(극장, 영화관, 연예장, 음악당, 서커스장, 비디오물소극장 등)으로서 제2종 근린생활시설에 해당하지 아니하는 것 · 집회장(공회당, 회의장 등)으로서 제2종 근린생활시설에 해당하지 아니하는 것"],
+  ["전시장·동물원·식물원", "· 동물원, 식물원, 수족관 · 전시장(박물관, 미술관, 과학관, 문화관, 체험관, 기념관, 산업전시장, 박람회장 등)"],
+  ["관람장(1,000㎡ 이상)", "· 관람장(경마장, 경륜장, 경정장, 자동차경기장, 기타 이와 유사한 것 및 체육관, 운동장으로서 관람석의 바닥면적의 합계가 1,000㎡ 이상인 것)"],
+  ["종교집회장", "· 교회․성당․사찰․기도원․수도원․수녀원․제실(祭室: 제사를 지내는 시설)․사당 등 종교집회장과 종교집회장내 설치하는 봉안당으로서 제2종 근린생활시설에 해당하지 아니하는 것"],
+  ["골프장·수영장·볼링장·종합체육시설", "· 골프장, 스키장, 자동차경주장, 승마장, 수영장, 볼링장, 스케이트장, 종합체육시설업"],
+  ["기타 체육시설", "· 체육시설의설치및이용에관한법률에 따른 시설 중 용도번호 24에 속하지 아니하는 것"],
+  ["종합병원", "· 종합병원"],
+  ["일반병원·치과·한방·요양병원", "· 일반병원, 치과병원, 한방병원, 정신병원, 요양병원, 격리병원(전염병원, 마약진료소 등)"],
+  ["오피스텔", "· 오피스텔(주거용, 사무용)"],
+  ["사무소·금융업소(500㎡ 이상)", "· 사무소, 금융업소, 결혼상담소 등 소개업소, 출판사, 신문사 등으로서 제2종 근린생활시설에 해당하지 아니하는 것"],
+  ["방송국·통신시설·데이터센터", "· 방송국(방송프로그램제작시설 및 송신․수신․중계시설을 포함), 촬영소 · 전신전화국, 통신용시설, 데이터센터 · 위에 열거되지 않은 기타 비슷한 시설"],
+  ["휴게소·관광지 부수시설", "· 야외음악당, 야외극장, 어린이회관, 관망탑, 휴게소 · 공원․유원지, 관광지에 부수되는 시설"],
+  ["학원·교습소(500㎡ 이상)", "· 학원(자동차학원 ․ 무도학원 및 정보통신기술을 활용하여 원격으로 교습하는 것은 제외), 교습소(자동차교습 ․ 무도교습 및 정보통신기술을 활용하여 원격으로 교습하는 것은 제외)으로서 제2종 근린생활시설에 해당하지 않는 것"],
+  ["학교·교육원·연구소·도서관", "· 학교, 교육원(연수원 포함), 직업훈련소(운전 및 정비관련 직업훈련소는 제외), 연구소, 도서관으로 제2종 근린생활시설에 해당하지 않는 것"],
+  ["아동·노인복지시설·사회복지시설", "· 아동관련시설(제1종 근린생활시설에 해당하는 것은 제외) 및 노인복지시설(단독주택 및 공동주택에 해당하는 것은 제외), 기타 사회복지시설 및 근로복지시설"],
+  ["고아원·양로원·경로당", "· 고아원 · 노인주거복지시설(양로원 등) 및 경로당 · 용도번호 34번을 제외한 기타 이와 유사한 시설"],
+  ["청소년수련시설·유스호스텔", "· 청소년수련관, 청소년문화의집, 청소년특화시설, 유스호스텔, 청소년수련원, 청소년야영장, 기타 이와 유사한 것"],
+  ["목욕장(3,000㎡ 이상)", "· 목욕장으로서 바닥면적의 합계가 3,000㎡ 이상인 것"],
+  ["목욕장(1,000~3,000㎡)", "· 목욕장으로서 바닥면적의 합계가 1,000㎡ 이상~3,000㎡ 미만인 것"],
+  ["목욕장(1,000㎡ 미만)", "· 목욕장으로서 바닥면적의 합계가 1,000㎡ 미만인 것"],
+  ["노래연습장·게임장·단란주점(150㎡ 미만)", "· 풍속영업시설 -단란주점으로서 바닥면적의 합계가 150㎡ 미만인 것 -인터넷컴퓨터게임시설제공업의 시설로서 바닥면적 합계가 500㎡ 이상인 것 -청소년게임제공업시설, 일반게임제공업시설, 복합유통게임제공업시설 -사행성게임물제공업시설, 사행행위영업시설 -비디오물감상실, 안마시술소, 노래연습장"],
+  ["근린생활시설(점포·음식점·소규모 사무소)", "· 제1종 ․ 제2종 근린생활시설 -슈퍼마켓 등 일용품 소매점으로서 바닥면적 합계가 1,000㎡ 미만인 것 -일반음식점, 휴게음식점, 제과점, 기원, 서점 -이용원, 미용원, 세탁소(공장부설 세탁소는 제외) -의원, 치과의원, 한의원, 침술원, 접골원, 조산원, 산후조리원 및 안마원 -테니스장․체력단련장․에어로빅장․볼링장․당구장․실내낚시터․골프연습장․탁구장․체육도장․놀이형시설로서 바닥면적 합계가 500㎡ 미만인 것 -종교집회장･공연장이나 비디오물소극장으로서 바닥면적 합계가 500㎡ 미만인 것 -금융업소, 사무소, 부동산중개사무소, 결혼상담소 등 소개업소, 출판사 등 일반업무시설로서 바닥면적 합계가 500㎡ 미만인 것 -제조업소, 수리점 등으로서 바닥면적 합계가 500㎡ 미만인 것 - 주문배송시설로서 바닥면적의 합계가 500㎡ 미만인 것 -인터넷컴퓨터게임시설제공업의 시설로서 바닥면적 합계가 500㎡ 미만인 것 -사진관, 표구점(表具店), 학원(바닥면적 합계가 500㎡ 미만인 것에 한하며, 자동차학원 ․ 무도학원 ․ 정보통신기술을 활용하여 원격으로 교습하는 것은 제외), 교습소(바닥면적의 합계가 500㎡ 미만인 것에 한하며, 자동차교습 ․ 무도교습 ․ 정보통신기술을 활용하여 원격으로 교습하는 것은 제외), 직업훈련소(바닥면적 합계가 500㎡ 미만인 것에 한하며, 운전․정비관련 직업훈련소는 제외), 장의사, 동물병원, 동물미용실, 독서실, 총포판매소 등 -자동차영업소로서 바닥면적 합계가 1,000㎡ 미만인 것 -다중생활시설(바닥면적 합계가 500㎡ 미만인 것) -지역아동센터(단독주택과 공동주택에 해당하지 아니한 것) -변전소, 도시가스배관시설, 통신용 시설(바닥면적 합계가 1,000㎡ 미만인 것), 정수장, 양수장 등 -위에 열거되지 않은 기타 제1종 ․ 제2종 근린생활시설"],
+  ["화장시설·봉안당", "· 화장시설 · 봉안당(종교시설에 해당하는 것 제외) · 묘지와 자연장지에 부수되는 건축물"],
+  ["동물화장시설 등", "· 동물화장시설, 동물건조장(乾燥葬) 시설 및 동물 전용의 납골시설"],
+  ["장례식장", "· 장례식장(종합병원 부속 장례식장 포함)"],
+  ["동물 전용 장례식장", "· 동물 전용 장례식장"],
+  ["지식산업센터(아파트형공장)", "· 지식산업센터(아파트형공장)"],
+  ["냉동공장·반도체 공장", "· 냉동공장 · 반도체 및 평면디스플레이 공장"],
+  ["일반 공장", "· 기타 물품의 제조․가공․수리에 계속적으로 이용되는 건축물로서 제1종․제2종 근린생활시설, 위험물저장 및 처리시설, 자동차 관련 시설, 자원순환 관련 시설 등으로 따로 분류되지 아니한 것"],
+  ["원자력 발전시설", "· 원자력 발전시설"],
+  ["발전소", "· 발전소(제1종 근린생활시설에 해당되는 것은 제외)"],
+  ["냉동·냉장창고", "· 냉동창고, 냉장창고"],
+  ["일반 창고·물류터미널", "· 냉동․냉장창고외의 창고 · 하역장, 물류터미널, 집배송시설"],
+  ["주유소·위험물 저장처리시설", "· 주유소(기계식 세차설비 포함) 및 석유판매소 · 액화석유가스충전소․판매소․저장소(기계식 세차설비 포함), 위험물제조소․저장소․취급소, 액화가스취급소․판매소, 유독물보관․저장․판매시설, 고압가스충전소․판매소․저장소, 도료류판매소, 도시가스제조시설, 화약류저장소, 기타 위험물저장 및 처리시설 · 주유소의 캐노피"],
+  ["하수·폐기물 처리시설·고물상", "· 하수 등 처리시설 · 고물상 · 폐기물재활용시설, 폐기물 처분시설 및 폐기물감량화시설"],
+  ["자동차매매장·운전학원", "· 자동차매매장, 운전학원․정비학원(운전 및 정비관련 직업훈련시설 포함)"],
+  ["정비공장·세차장·차고", "· 세차장, 폐차장, 검사장, 정비공장, 차고 및 주기장"],
+  ["주차장(자주식 주차빌딩 포함)", "· 주차장(자주식 주차전용빌딩 포함, 주택의 차고 제외)"],
+  ["가축용 운동시설·관리사", "· 가축용운동시설, 인공수정센터, 관리사, 동물검역소, 실험동물사육시설, 경주용마사"],
+  ["축사·도축장·작물재배사", "· 축사(양잠․양봉․양어․양돈․양계․곤충사육시설 및 부화장 포함) · 가축시설(가축용 창고, 가축시장, 퇴비장 등) · 도축장, 도계장, 작물재배사, 종묘배양시설"],
+  ["온실·기타 동식물시설", "· 화초 및 분재 등의 온실 · 기타 동․식물관련시설(동․식물원 제외)"],
+  ["기계식주차전용빌딩(면적 칸에 주차대수)", "· 기준시가= 6,000,000원×경과연수별잔가율(내용연수：30년)×주차대수"]
+];
+const LB_LOC = [0,20000,30000,50000,70000,100000,130000,150000,180000,200000,300000,350000,500000,650000,800000,1000000,1200000,1600000,2000000,2500000,3000000,3500000,4000000,4500000,5000000,5500000,6000000,7000000,8000000,9000000,10000000,15000000,20000000,25000000,30000000,35000000,40000000,45000000,50000000,55000000,60000000,65000000,70000000,75000000,80000000];   // 위치지수 번호별 ㎡당 개별공시지가 하한(원)
+// ===== 부동산 토지 · 건물 안분 계산기 (엑셀 4번 '매입 안분' + 5번 '건물 기준시가'를 합친 서식) =====
+// 쓰는 부품: rates/lookup(rtAt) · rates/building-price(RT_BUILDING) · landbuilding/names(LB_STRUCT · LB_USE · LB_LOC)
+// 흐름: 줄마다 기준가액(기준시가 또는 감정평가액) → 매입가를 기준가액 비율로 안분(또는 계약서 구분 금액 + 30% 점검) → 부대비용을 안분한 가액 비율로 전액 배분 → 줄별 취득가액
+// 끝수: 건물 쪽을 원 미만 절사하고 토지가 나머지를 받습니다. 줄끼리는 누적 금액의 차이로 나눠 합계가 1원까지 맞습니다. 절사는 엑셀 ROUNDDOWN(ROUND(x,6),0)과 같습니다.
+const LB_VER = 'ver.2.0.0';
+const LB_LANDS = 5, LB_BLDS = 10;          // 엑셀 배포본과 같은 줄 수
+const LB_COSTS = ['취득세 등(농어촌특별세 · 지방교육세 포함)', '중개수수료', '법무사 · 등기 비용', '국민주택채권 매각차손', '취득 전 이자(건설자금이자)', '기타 1', '기타 2'];
+const LB_N = [50, 40, 30, 20];             // 그룹별 내용연수
+const lbN15 = (x) => (typeof x === 'number' && isFinite(x) && x !== 0 ? Number(x.toPrecision(15)) : x);
+function lbRD(x) { const y = lbN15(x), f = Math.floor(y); return y - f >= 0.9999995 ? f + 1 : f; }   // ROUNDDOWN(ROUND(x,6),0), x ≥ 0
+function lbNum(v) {
+  if (typeof v === 'number') return isFinite(v) ? v : null;
+  const s = String(v == null ? '' : v).replace(/[,\s]/g, '').replace(/(원|㎡|m2|%|년)$/, '');
+  return /^-?(\d+\.?\d*|\.\d+)$/.test(s) ? Number(s) : null;
+}
+const lbBlank = (v) => v == null || String(v).trim() === '';
+const lbWon = (v) => { const n = lbNum(v); return n !== null && n >= 0 && n <= 1e15 && Math.floor(n) === n ? n : null; };   // 0 이상의 정수(원)
+const lbDate = (s) => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(String(s || '')); if (!m) return false; const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])); return d.getUTCMonth() === +m[2] - 1 && d.getUTCDate() === +m[3]; };
+const lbLocNo = (p) => { let k = 0; LB_LOC.forEach((lo, i) => { if (p >= lo) k = i; }); return k; };
+// 잔가율: 정액법, 하한 10%. 리모델링(상속 · 증여만)은 n − 0.3ⓝ(ⓝ은 내용연수까지)
+function lbRemain(grp, built, year, rem) {
+  const N = LB_N[grp - 1], n = year - built, m = rem ? Math.min(rem - built, N) : 0;
+  return Math.max(0.1, lbN15(1 - 0.9 * (n - 0.3 * m) / N));
+}
+// 건물 한 줄의 ㎡당 금액(1,000원 미만 버림)
+function lbUnit(v, sNo, uNo, lIdx, R, adj) { return lbRD(v.base * v.s[sNo - 1] * v.u[uNo - 1] * v.l[lIdx] * R * adj / 1e6 / 1000) * 1000; }
+// 일괄 금액 K를 건물 공급가액 · 부가세 · 토지로 나눔. vat: none 부가세 없음 / excl 별도 / incl 포함
+function lbLump(K, L, B, vat) {
+  const b = lbRD(vat === 'incl' ? K * B / (L + 1.1 * B) : K * B / (L + B)), v = vat === 'none' ? 0 : lbRD(b / 10);
+  return { b, v, l: K - b - (vat === 'incl' ? v : 0) };
+}
+// 금액 T를 무게 w 비율로 나눔(누적 차이 방식, 합계 = T)
+function lbShare(T, w) {
+  const S = w.reduce((a, x) => a + x, 0); let c = 0, p = 0;
+  return w.map((x) => { if (!(S > 0)) return 0; c += x; const q = lbRD(T * c / S), r = q - p; p = q; return r; });
+}
+const LB_MSG = {
+  date: '기준일(보통 매매계약일)을 넣으세요.',
+  row: '입력 오류: 빨간 줄을 확인하세요.',
+  both: '토지와 건물의 기준가액이 모두 있어야 나눌 수 있습니다. 2번 · 3번에 토지와 건물을 한 줄 이상 넣으세요.',
+  noPrice: '매입가를 넣으면 토지 · 건물로 나눕니다. 기준시가만 필요하면 비워 두세요.',
+  badPrice: '매입가는 0보다 큰 정수(원)로 넣으세요. 구분 기재면 토지와 건물 금액을 모두 넣습니다(건물이 0원이면 0).',
+  noVat: '건물분 부가세(없음 · 별도 · 포함)를 고르세요.',
+  noDed: '부가세 매입세액(공제 · 불공제)을 고르세요.',
+  inherit: '상속 · 증여 평가는 기준시가까지만 계산합니다. 기준시가는 시가를 정하기 어려울 때 쓰는 금액입니다(상속세 및 증여세법 제60조 제3항). 매입가를 나누려면 계산 목적을 \'매입 안분\'으로 바꾸세요.',
+  cost: '부대비용은 0 이상의 정수(원)이고, 토지분은 총액을 넘을 수 없습니다.',
+  over: '계약서에 나눠 적은 금액이 안분한 금액과 30% 이상 차이 납니다. 구분이 불분명한 것으로 보아 안분한 금액으로 계산했습니다(소득세법 제100조 제3항, 부가가치세법 제29조 제9항).',
+  overEx: '계약서에 나눠 적은 금액이 안분한 금액과 30% 이상 차이 나지만, 예외 사유에 해당한다고 골라 계약서 금액을 그대로 썼습니다. 철거 예정이라는 것만으로는 인정되지 않을 수 있으니 증빙을 갖추세요.',
+  again: ' 부가세가 포함된 계약이라, 비교는 부가세를 뺀 계약 합계로 하고 적용 금액은 낸 돈 합계를 다시 나눈 것입니다.',
+  ok30: '계약서에 나눠 적은 금액이 안분한 금액과 30% 미만으로 차이 나 계약서 금액을 그대로 썼습니다.'
+};
+function lbCalc(S) {
+  const okDate = lbDate(S.date), year = okDate ? +S.date.slice(0, 4) : null, rt = okDate ? rtAt(RT_BUILDING, S.date) : null, v = rt && !rt.out ? rt.v : null;
+  const app = S.basis === 'app', inherit = S.purpose === 'inherit';
+  // 토지
+  const lands = (S.lands || []).map((r) => {
+    const any = ['area', 'price', 'direct', 'app'].some((k) => !lbBlank(r[k]));
+    if (!any) return { any, std: null, base: null, bad: '' };
+    const area = lbNum(r.area), price = lbWon(r.price), dir = lbBlank(r.direct) ? null : lbWon(r.direct), ap = lbWon(r.app);
+    let bad = '', std = null;
+    if (!lbBlank(r.direct)) { if (dir === null) bad = '직접 넣은 기준시가를 확인하세요'; else std = dir; }
+    else if (area !== null && area > 0 && price !== null && price > 0) std = lbRD(area * price);
+    else if (!app || !lbBlank(r.area) || !lbBlank(r.price)) bad = '면적(㎡)과 ㎡당 개별공시지가를 넣으세요';
+    if (!bad && app && !(ap > 0)) bad = '감정평가액을 넣으세요';
+    return { any, area: area > 0 ? area : 0, price: price > 0 ? price : 0, std, base: bad ? null : app ? ap : std, bad };
+  });
+  // 위치지수에 쓸 공시지가: 토지 줄의 면적 가중평균(줄마다 바꿀 수 있음)
+  const wa = lands.filter((r) => r.any && r.area > 0 && r.price > 0), wA = wa.reduce((a, r) => a + r.area, 0);
+  const avg = wa.length ? lbRD(wa.reduce((a, r) => a + r.area * r.price, 0) / wA) : null;
+  // 건물
+  const commonIn = lbBlank(S.common) ? 0 : lbNum(S.common), commonBad = commonIn === null || commonIn < 0;
+  const raw = (S.blds || []).map((r) => {
+    const sIdx = LB_STRUCT.findIndex((x) => x[0] === r.struct), uNo = lbNum(r.use);
+    const any = ['struct', 'use', 'year', 'area', 'direct', 'app'].some((k) => !lbBlank(r[k]));
+    const calcAny = ['struct', 'use', 'year', 'area'].some((k) => !lbBlank(r[k])), useDir = !lbBlank(r.direct), area = lbNum(r.area);
+    return { r, any, calcAny, useDir, sIdx, uNo, area, forCommon: any && calcAny &&   /* 기준시가를 직접 넣은 줄도 면적이 있으면 자기 몫만큼 빠짐(다른 줄로 몰리지 않게) */ uNo !== 61 && area > 0 };
+  });
+  const sumA = raw.filter((x) => x.forCommon).reduce((a, x) => a + x.area, 0);
+  const blds = raw.map(({ r, any, calcAny, useDir, sIdx, uNo, area, forCommon }) => {
+    if (!any) return { any, std: null, base: null, bad: '' };
+    const o = { any, std: null, base: null, bad: '', no: uNo, warn: [1, 2, 28].includes(uNo) ? uNo : 0 };
+    const ap = lbWon(r.app), built = lbNum(r.year), price = lbBlank(r.price) ? avg : lbWon(r.price), adj = !inherit || lbBlank(r.adj) ? 100 : lbNum(r.adj), rem = !inherit || lbBlank(r.rem) ? null : lbNum(r.rem);
+    if (useDir) { o.std = lbWon(r.direct); if (o.std === null) o.bad = '직접 넣은 기준시가를 확인하세요'; else if (forCommon && !commonBad && commonIn > 0) o.share = commonIn * area / sumA; }
+    else if (calcAny || !app) {
+      const yr = (y) => Number.isInteger(y) && y >= 1800;
+      if (!okDate) o.bad = '기준일을 먼저 넣으세요';
+      else if (!v) o.bad = year + '년 지수가 없습니다. 홈택스에서 조회한 기준시가를 직접 넣으세요';
+      else if (!(uNo >= 1 && uNo <= 61) || (uNo !== 61 && sIdx < 0)) o.bad = '구조와 용도를 고르세요';
+      else if (!yr(built) || built > year) o.bad = '신축연도를 확인하세요(' + year + '년까지)';
+      else if (!(area > 0)) o.bad = uNo === 61 ? '면적 칸에 주차대수를 넣으세요' : '면적(㎡)을 넣으세요';
+      else if (uNo !== 61 && !(price > 0)) o.bad = '토지의 ㎡당 개별공시지가를 넣으세요';
+      else if (adj === null || adj < 10) o.bad = '조정률은 백분율 숫자로 넣으세요(80%면 80)';
+      else if (rem !== null && !(yr(rem) && rem >= built && rem <= year)) o.bad = '리모델링 연도를 확인하세요';
+      else if (uNo === 61) { o.grp = 3; o.R = lbRemain(3, built, year, rem); o.unit = lbRD(6000000 * o.R); o.area2 = area; o.std = lbRD(6000000 * o.R * area); }
+      else {
+        const st = LB_STRUCT[sIdx], li = lbLocNo(price);
+        o.grp = st[2]; o.R = lbRemain(st[2], built, year, rem); o.price = price;
+        o.idx = [v.s[st[1] - 1], v.u[uNo - 1], v.l[li]];
+        o.unit = lbUnit(v, st[1], uNo, li, o.R, adj / 100);
+        o.area2 = lbN15(area + (forCommon && !commonBad && sumA > 0 ? commonIn * area / sumA : 0));
+        o.std = lbRD(o.unit * o.area2);
+      }
+    }
+    if (!o.bad && app && !(ap > 0)) o.bad = '감정평가액을 넣으세요';
+    if (!o.bad) o.base = app ? ap : o.std;
+    return o;
+  });
+  const sum = (a, k) => a.reduce((t, r) => t + (r[k] || 0), 0), anyBad = commonBad || lands.concat(blds).some((r) => r.bad);
+  const L = sum(lands, 'base'), B = sum(blds, 'base');
+  const out = { okDate, year, v, law: v ? rt.law : '', app, inherit, lands, blds, avg, sumA, commonBad, L, B, stdL: sum(lands, 'std'), stdB: sum(blds, 'std'), anyBad, res: null, cmp: null, msg: '', msgKind: 'info', costs: null };
+  // 매입가
+  const split = S.price === 'split', vat = S.vat, hasVat = vat === 'excl' || vat === 'incl';
+  const pIn = split ? [S.landAmt, S.bldAmt] : [S.total], blankP = pIn.every(lbBlank), P = pIn.map(lbWon), badP = !(P[0] > 0) || (split && P[1] === null);   // 계약서의 건물가액은 0원도 받음(빈칸은 막음)
+  const say = (m, k) => { out.msg = m; out.msgKind = k || 'warn'; };
+  if (anyBad) { say(LB_MSG.row); return out; }
+  if (inherit) { say(LB_MSG.inherit, 'info'); return out; }
+  if (blankP) { say(L > 0 || B > 0 ? LB_MSG.noPrice : LB_MSG.both, 'info'); return out; }
+  if (badP) { say(LB_MSG.badPrice); return out; }
+  if (!hasVat && vat !== 'none') { say(LB_MSG.noVat); return out; }
+  if (hasVat && S.vatDed !== 'yes' && S.vatDed !== 'no') { say(LB_MSG.noDed); return out; }
+  if (!okDate) { say(LB_MSG.date); return out; }
+  if (!(L > 0 && B > 0)) { say(LB_MSG.both); return out; }
+  let x = lbLump(split ? P[0] + P[1] : P[0], L, B, vat);
+  if (split) {
+    const bv = vat === 'incl' ? Math.floor(P[1] / 11) : vat === 'excl' ? lbRD(P[1] / 10) : 0, en = { l: P[0], b: P[1] - (vat === 'incl' ? bv : 0), v: bv };
+    // 비교 금액: 부가세가 포함된 계약이면 부가세를 뺀 계약 합계를 나눔(적용 금액은 낸 돈 합계에 맞춘 x)
+    const c = vat === 'incl' ? { ...lbLump(en.l + en.b, L, B, 'none'), v: null } : x;
+    const far = (e, s) => Math.abs(e - s) * 10 >= s * 3, over = far(en.l, c.l) || far(en.b, c.b), ex = S.exc === 'yes';
+    out.cmp = { en, std: c, net: vat === 'incl', pl: c.l > 0 ? (en.l - c.l) / c.l : null, pb: c.b > 0 ? (en.b - c.b) / c.b : null, over, used: over && !ex ? 'std' : 'en' };
+    if (!over || ex) x = en;
+    say(over ? (ex ? LB_MSG.overEx : LB_MSG.over + (vat === 'incl' ? LB_MSG.again : '')) : LB_MSG.ok30, over ? 'warn' : 'info');
+  }
+  const ded = S.vatDed !== 'no', bCost = x.b + (ded ? 0 : x.v);
+  // 부대비용
+  const tl = lbWon(S.taxL), tb = lbWon(S.taxB), taxBad = (!lbBlank(S.taxL) || !lbBlank(S.taxB)) && !(tl !== null && tb !== null && tl + tb > 0);
+  let costBad = taxBad;
+  const costs = (S.costs || []).map((c, i) => {
+    if (lbBlank(c.amt) && lbBlank(c.land)) return { amt: 0, l: 0, b: 0, how: '' };
+    const amt = lbWon(c.amt), ld = lbBlank(c.land) ? null : lbWon(c.land);
+    if (amt === null || (!lbBlank(c.land) && (ld === null || ld > amt))) { costBad = true; return { amt: 0, l: 0, b: 0, bad: 1, how: '' }; }
+    if (ld !== null) return { amt, l: ld, b: amt - ld, how: '직접 입력' };
+    const tax = i === 0 && !taxBad && tl !== null && tb !== null, b = tax ? lbRD(amt * tb / (tl + tb)) : lbRD(amt * x.b / (x.l + x.b));
+    return { amt, l: amt - b, b, how: tax ? '시가표준액 비율' : '매입가액 비율' };
+  });
+  out.costs = costs; out.taxBad = taxBad;
+  if (costBad) { say(LB_MSG.cost); return out; }
+  // 줄별 배분
+  const wl = lands.map((r) => r.base || 0), wb = blds.map((r) => r.base || 0);
+  const mk = (w, t, vt, k) => { const p = lbShare(t, w), vv = lbShare(vt, w), cs = costs.map((c) => lbShare(c[k], w)); return w.map((_, i) => { const c = cs.map((q) => q[i]); return { p: p[i], v: vv[i], c, t: p[i] + (ded ? 0 : vv[i]) + c.reduce((a, q) => a + q, 0) }; }); };
+  const cl = costs.reduce((a, c) => a + c.l, 0), cb = costs.reduce((a, c) => a + c.b, 0);
+  out.res = { l: x.l, b: x.b, v: x.v, ded, cl, cb, tl: x.l + cl, tb: bCost + cb, lands: mk(wl, x.l, 0, 'l'), blds: mk(wb, x.b, x.v, 'b'), ratioL: x.l / (x.l + x.b) };
+  out.res.t = out.res.tl + out.res.tb;
+  return out;
+}
+// ===== 부동산 토지 · 건물 안분 · 엑셀 · PDF 내려받기: 웹 계산 결과를 값으로만 담은 한 장(수식 없음 · 비밀번호 없는 시트 보호) + 숨김 복원 데이터 =====
+// 쓰는 부품: core/file-io(packState) · core/xlsx-writer(XSheet · buildBook) · core/sheet-pdf(sheetPdf) · core/result-file · landbuilding/engine · landbuilding/names
+const LB_APP = 'yageun-landbuilding';
+function lbStyles() {
+  const font = (o) => `<font>${o.b ? '<b/>' : ''}<sz val="${o.sz || 10}"/>${o.col ? `<color rgb="FF${o.col}"/>` : ''}<name val="맑은 고딕"/><family val="2"/><charset val="129"/></font>`;
+  const fill = (rgb) => `<fill><patternFill patternType="solid"><fgColor rgb="FF${rgb}"/><bgColor indexed="64"/></patternFill></fill>`;
+  const side = (n) => `<${n} style="thin"><color rgb="FF000000"/></${n}>`, BOX = `<border>${side('left')}${side('right')}${side('top')}${side('bottom')}<diagonal/></border>`;
+  const mk = (k, o) => ({ k: 'lb_' + k, font: font(o), fill: o.fill ? fill(o.fill) : '', border: o.bd ? BOX : '', nf: o.nf || '', al: `<alignment horizontal="${o.h || 'center'}" vertical="center"${o.nw ? '' : ' wrapText="1"'}/>`, un: 0 });
+  return {
+    title: mk('title', { b: 1, sz: 16 }), ver: mk('ver', { h: 'right' }), stamp: mk('stamp', { b: 1, col: '9A5512', h: 'left' }), sec: mk('sec', { b: 1, sz: 11, bd: 1, h: 'left' }),
+    lb: mk('lb', { b: 1, fill: 'F2F2F2', bd: 1 }), td: mk('td', { bd: 1 }), tdL: mk('tdL', { bd: 1, h: 'left' }), num: mk('num', { bd: 1, h: 'right', nf: '#,##0', nw: 1 }), numB: mk('numB', { b: 1, bd: 1, h: 'right', nf: '#,##0', fill: 'FAF8F3', nw: 1 }),
+    area: mk('area', { bd: 1, h: 'right', nf: '#,##0.00', nw: 1 }), pct: mk('pct', { bd: 1, h: 'right', nf: '0.00%', nw: 1 }), rate: mk('rate', { bd: 1, nf: '0.0000', nw: 1 }), warn: mk('warn', { b: 1, col: 'C00000', h: 'left' }), note: mk('note', { sz: 9, h: 'left' })
+  };
+}
+const LB_LABEL = { purpose: { buy: '매입 안분', inherit: '상속·증여 평가' }, basis: { std: '기준시가', app: '감정평가액' }, price: { lump: '일괄', split: '구분 기재' }, vat: { none: '없음', excl: '별도', incl: '포함' }, vatDed: { yes: '공제', no: '불공제' }, exc: { no: '해당 없음', yes: '해당' } };
+// pdf: PDF로 그릴 때(안내 문구만 다름)
+function lbBook(S, pdf) {
+  const T = lbStyles(), R = lbCalc(S), sh = new XSheet('안분 결과', { portrait: false, protect: true, footer: '부동산 토지·건물 안분 계산기 ' + LB_VER + ' 웹 결과(값)' });
+  [5, 16, 18, 32, 12, 12, 15, 15, 15, 15, 15, 17].forEach((w, i) => sh.w(i + 1, w));
+  const n = (x) => (x === null || x === undefined || x === '' ? '' : x), num = (v) => { const x = lbNum(v); return x === null ? String(v == null ? '' : v).trim() : x; }, L = LB_LABEL, e = R.res;
+  let r = 1;
+  const sec = (t) => { r++; sh.box(r, 1, r, 12, t, T.sec); r++; }, heads = (a) => { a.forEach((t, i) => { if (!t) return; let j = i; while (j + 1 < a.length && !a[j + 1]) j++; sh.box(r, i + 1, r, j + 1, t, T.lb); }); sh.h(r, 28); r++; };
+  sh.box(r, 1, r, 12, '부동산 토지·건물 안분 계산기', T.title).h(r, 32); r++;
+  sh.box(r, 1, r, 10, rfStamp(pdf), T.stamp).box(r, 11, r, 12, LB_VER, T.ver); r++;
+  sec('1. 기본 정보');
+  sh.box(r, 1, r, 2, '물건 이름', T.lb).box(r, 3, r, 6, S.name || '', T.tdL).box(r, 7, r, 8, '계산 목적 / 안분 기준', T.lb).box(r, 9, r, 12, L.purpose[S.purpose] + ' / ' + L.basis[S.basis], T.td); r++;
+  sh.box(r, 1, r, 2, '기준일', T.lb).box(r, 3, r, 6, S.date || '', T.td).box(r, 7, r, 8, '지수', T.lb).box(r, 9, r, 12, R.law || '', T.td); r++;
+  sec('2. 토지');
+  heads(['번호', '소재지', '', '', '면적(㎡)', '', '㎡당 공시지가', '', '감정평가액', '', '기준시가', '비고']);
+  S.lands.forEach((a, i) => { const q = R.lands[i]; if (!q.any) return; sh.put(r, 1, i + 1, T.td).box(r, 2, r, 4, a.name || '', T.tdL).box(r, 5, r, 6, num(a.area), T.area).box(r, 7, r, 8, num(a.price), T.num).box(r, 9, r, 10, R.app ? num(a.app) : '', T.num).put(r, 11, n(q.std), T.numB).put(r, 12, q.bad || (lbBlank(a.direct) ? '' : '직접 입력'), q.bad ? T.warn : T.tdL); r++; });
+  sec('3. 건물 기준시가');
+  heads(['번호', '구분', '구조', '용도', '신축연도', '잔가율', '공시지가', '지수(구조 · 용도 · 위치)', '㎡당 금액', '적용 면적(㎡)', '기준시가', '비고']);
+  S.blds.forEach((a, i) => {
+    const q = R.blds[i]; if (!q.any) return;
+    const memo = q.bad || [lbBlank(a.direct) ? '' : '직접 입력', R.app ? '감정평가액 ' + Number(lbWon(a.app) || 0).toLocaleString('ko-KR') : '', R.inherit && !lbBlank(a.adj) ? '조정률 ' + a.adj + '%' : '', R.inherit && !lbBlank(a.rem) ? '리모델링 ' + a.rem + '년' : ''].filter(Boolean).join(' · ');
+    sh.put(r, 1, i + 1, T.td).put(r, 2, a.name || '', T.tdL).put(r, 3, a.struct || '', T.td).put(r, 4, a.use ? a.use + '. ' + LB_USE[+a.use - 1][0] : '', T.tdL).put(r, 5, a.year || '', T.td).put(r, 6, n(q.R), T.rate).put(r, 7, n(q.price), T.num).put(r, 8, q.idx ? q.idx.join(' · ') : '', T.td).put(r, 9, n(q.unit), T.num).put(r, 10, n(q.area2), T.area).put(r, 11, n(q.std), T.numB).put(r, 12, memo, q.bad ? T.warn : T.tdL).h(r, 28); r++;
+  });
+  if (!lbBlank(S.common)) { sh.box(r, 1, r, 9, '함께 쓰는 공용면적(면적 비례로 위 적용 면적에 포함)', T.lb).put(r, 10, num(S.common), T.area).put(r, 11, '', T.td).put(r, 12, '', T.td); r++; }
+  if (R.inherit) {
+    sec('기준시가 평가 결과');
+    sh.box(r, 1, r, 4, R.app ? '감정평가액' : '기준시가', T.lb).box(r, 5, r, 6, '토지', T.lb).box(r, 7, r, 8, '건물', T.lb).box(r, 9, r, 12, '합계', T.lb); r++;
+    sh.box(r, 1, r, 4, '', T.td).box(r, 5, r, 6, R.anyBad ? '' : R.L, T.numB).box(r, 7, r, 8, R.anyBad ? '' : R.B, T.numB).box(r, 9, r, 12, R.anyBad ? '' : R.L + R.B, T.numB); r++;
+    sh.box(r, 1, r, 12, R.msg, R.msgKind === 'warn' ? T.warn : T.note).h(r, 28); r += 2;
+    return foot();
+  }
+  sec('4. 매입가 안분');
+  sh.box(r, 1, r, 12, '계약 형태: ' + L.price[S.price] + ' · 건물분 부가세: ' + (L.vat[S.vat] || '고르지 않음') + (S.vat === 'none' ? '' : ' · 매입세액: ' + (L.vatDed[S.vatDed] || '고르지 않음')) + (S.price === 'split' ? ' · 30% 차이 예외 사유: ' + L.exc[S.exc] : ''), T.tdL); r++;
+  const line = (k, q, st) => { sh.box(r, 1, r, 4, k, T.lb).box(r, 5, r, 6, q ? q.l : '', st).box(r, 7, r, 8, q ? q.b : '', st).box(r, 9, r, 10, q ? n(q.v) : '', st).box(r, 11, r, 12, q ? q.l + q.b + (q.v || 0) : '', st); r++; };
+  sh.box(r, 1, r, 4, '구분', T.lb).box(r, 5, r, 6, '토지', T.lb).box(r, 7, r, 8, '건물(공급가액)', T.lb).box(r, 9, r, 10, '건물분 부가세', T.lb).box(r, 11, r, 12, '합계', T.lb); r++;
+  if (R.cmp) { line(R.cmp.net ? '비교용 안분(부가세를 뺀 계약 합계)' : '기준가액 비율로 안분한 금액', R.cmp.std, T.num); line('계약서에 구분한 금액', R.cmp.en, T.num); sh.box(r, 1, r, 4, '차이율', T.lb).box(r, 5, r, 6, n(R.cmp.pl), T.pct).box(r, 7, r, 8, n(R.cmp.pb), T.pct).box(r, 9, r, 12, '', T.td); r++; }
+  line('적용 금액', e, T.numB);
+  if (R.msg) { sh.box(r, 1, r, 12, R.msg, R.msgKind === 'warn' ? T.warn : T.note).h(r, 28); r++; }
+  sec('5. 취득 부대비용');
+  sh.box(r, 1, r, 4, '항목', T.lb).box(r, 5, r, 6, '총액', T.lb).box(r, 7, r, 8, '토지분', T.lb).box(r, 9, r, 10, '건물분', T.lb).box(r, 11, r, 12, '배분 방법', T.lb); r++;
+  S.costs.forEach((c, i) => { if (lbBlank(c.amt)) return; const q = R.costs && R.costs[i]; sh.box(r, 1, r, 4, c.name || LB_COSTS[i], T.tdL).box(r, 5, r, 6, num(c.amt), T.num).box(r, 7, r, 8, e ? q.l : '', T.num).box(r, 9, r, 10, e ? q.b : '', T.num).box(r, 11, r, 12, e ? q.how : '', T.td); r++; });
+  sec('6. 취득가액 요약');
+  heads(['번호', '이름', '', '용도', '기준가액', '비율', '매입가액', '불공제 부가세', '취득세', '중개수수료', '그 밖의 비용', '취득가액']);
+  const out = (list, src, side, nm) => {
+    const t = [0, 0, 0, 0, 0, 0, 0];
+    list.forEach((q, i) => {
+      if (!q.any) return; const w = e && e[side][i], a = src[i], v = w ? [w.p, side === 'blds' && !e.ded ? w.v : 0, w.c[0] || 0, w.c[1] || 0, w.c.slice(2).reduce((x, y) => x + y, 0), w.t] : null;
+      sh.put(r, 1, i + 1, T.td).box(r, 2, r, 3, a.name || '', T.tdL).put(r, 4, side === 'lands' ? '토지' : a.use ? LB_USE[+a.use - 1][0] : '', T.tdL).put(r, 5, n(q.base), T.num).put(r, 6, q.base !== null && R.L + R.B > 0 ? q.base / (R.L + R.B) : '', T.pct);
+      for (let k = 0; k < 6; k++) { sh.put(r, 7 + k, v ? v[k] : '', k === 5 ? T.numB : T.num); if (v) t[k + 1] += v[k]; } t[0] += q.base || 0; r++;
+    });
+    sh.box(r, 1, r, 4, nm, T.lb).put(r, 5, t[0], T.numB).put(r, 6, R.L + R.B > 0 ? t[0] / (R.L + R.B) : '', T.pct); for (let k = 0; k < 6; k++) sh.put(r, 7 + k, e ? t[k + 1] : '', T.numB); r++; return t;
+  };
+  const a = out(R.lands, S.lands, 'lands', '토지 계'), b = out(R.blds, S.blds, 'blds', '건물 계');
+  sh.box(r, 1, r, 4, '총계', T.lb).put(r, 5, a[0] + b[0], T.numB).put(r, 6, R.L + R.B > 0 ? 1 : '', T.pct); for (let k = 1; k < 7; k++) sh.put(r, 6 + k, e ? a[k] + b[k] : '', T.numB); r += 2;
+  return foot();
+  function foot() {
+  ['※ 감정평가액이 있으면 그 비율이 먼저이고, 없으면 기준일(공급계약일) 현재 기준시가 비율로 나눕니다(부가가치세법 시행령 제64조 제1항, 소득세법 시행령 제166조 제6항). 토지와 건물 값을 묶어 고시 · 공시한 오피스텔 · 상업용 건물 · 주택도 안분에는 개별공시지가와 건물 기준시가 계산식을 씁니다(국세청고시 제2025-26호 제2조). 상속 · 증여 평가에는 고시 · 공시된 금액을 씁니다.',
+    '※ 결과는 참고용입니다. 신고 전에 계약서 · 건축물대장 · 취득세 납부서와 대조하세요. 야근의 서식저장소 블로그 blog.naver.com/jeno7304'].forEach((t) => { sh.box(r, 1, r, 12, t, T.note).h(r, 28); r++; });
+  return [sh, rfPack(LB_APP, lbSnapshot(S))];
+  }
+}
+function lbSnapshot(S) { const o = {}; Object.keys(lbEmpty()).forEach((k) => { o[k] = S[k]; }); return o; }
+// PDF: 엑셀과 같은 내용을 A4 가로로. 이어쓰기 자료는 엑셀에만 담음
+const lbPdf = (S) => sheetPdf(lbBook(S, true)[0], { foot: '야근의 서식저장소 · 부동산 토지·건물 안분 계산기 ' + LB_VER });
+const LB_PUBLIC = 'https://yageun-jeno.github.io/land-building-calc.html';
+const lbBlankLand = () => ({ name: '', area: '', price: '', direct: '', app: '' });
+const lbBlankBld = () => ({ name: '', struct: '', use: '', year: '', area: '', price: '', direct: '', app: '', adj: '', rem: '' });
+const lbEmpty = () => ({ name: '', date: '', purpose: 'buy', basis: 'std', common: '', price: 'lump', vat: '', vatDed: '', total: '', landAmt: '', bldAmt: '', exc: 'no', taxL: '', taxB: '', lands: [lbBlankLand()], blds: [lbBlankBld()], costs: LB_COSTS.map((name) => ({ name, amt: '', land: '' })) });
+// 견본(가짜 자료): 엑셀 배포본의 견본과 같음
+function lbSample() {
+  const s = lbEmpty(), b = (name, struct, use, year, area) => ({ ...lbBlankBld(), name, struct, use, year, area });
+  Object.assign(s, { name: '야근상가(가상 예시)', date: '2026-05-11', common: '56', vat: 'incl', vatDed: 'yes', total: '1,500,000,000', lands: [{ ...lbBlankLand(), name: '가상시 견본동 1-1', area: '330', price: '2,150,000' }],
+    blds: [b('1층 점포', '철근콘크리트조', '41', '2008', '180'), b('2 ~ 3층 사무소', '철근콘크리트조', '41', '2008', '340'), b('옥상 창고(증축)', '경량철골조', '52', '2015', '40')] });
+  [66500000, 13500000, 1200000, 0, 4800000].forEach((v, i) => { if (v) s.costs[i].amt = v.toLocaleString('ko-KR'); });
+  return s;
+}
+const lbComma = (n) => (n === null || n === undefined || n === '' ? '—' : (n < 0 ? '−' : '') + Math.abs(Number(n)).toLocaleString('ko-KR'));
+const lbAreaT = (n) => Number(n).toLocaleString('ko-KR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const lbPct = (x) => (x === null || x === undefined ? '—' : (x < 0 ? '−' : '') + (Math.abs(x) * 100).toFixed(2) + '%');
+function lbTidy(s) { const t = String(s == null ? '' : s).replace(/[,\s원]/g, ''); return /^\d{1,15}$/.test(t) ? Number(t).toLocaleString('ko-KR') : String(s == null ? '' : s).trim(); }
+function lbIsoOf(cell) {
+  if (!cell) return ''; const s = String(cell.v == null ? '' : cell.v).trim(); if (!s) return '';
+  if (cell.num && /^\d+(\.\d+)?$/.test(s)) return new Date(Date.UTC(1899, 11, 30) + Math.floor(Number(s)) * 86400000).toISOString().slice(0, 10);
+  const m = s.match(/^(\d{4})\D+(\d{1,2})\D+(\d{1,2})/), iso = m ? m[1] + '-' + m[2].padStart(2, '0') + '-' + m[3].padStart(2, '0') : ''; return lbDate(iso) ? iso : '';
+}
+// 불러오기: ① 이 계산기에서 받은 엑셀(복원 데이터) ② 엑셀 배포본(안분계산기 시트의 노란 칸)
+async function lbReadFile(f) {
+  const no = '이 계산기에서 내려받은 엑셀이나 엑셀 배포본을 올려 주세요.', u8 = new Uint8Array(await f.arrayBuffer());
+  const own = (o) => (o && o.app === LB_APP ? { state: o.state || {}, from: '내려받은 파일' } : { err: f.name + ': 다른 계산기에서 받은 파일이라 불러올 수 없습니다.' });
+  if (isPdf(u8)) return { err: f.name + ': PDF로는 이어서 작업할 수 없습니다. ' + no };
+  if (!(u8[0] === 0x50 && u8[1] === 0x4B)) return { err: f.name + ': 엑셀(.xlsx) 파일이 아닙니다. ' + no };
+  const files = await unzipMap(u8), o = unpackState(Object.values(files).join('\n')); if (o) return own(o);
+  const c = readSheet(files, '안분계산기');
+  if (!c || ![c.A1, c.D1].some(v => cellText(v) === '부동산 토지·건물 안분 계산기')) return { err: f.name + ': ' + no };
+  const T = (a) => cellText(c[a]), pick = (k, t) => Object.keys(LB_LABEL[k]).find((x) => LB_LABEL[k][x] === t) || lbEmpty()[k];
+  const st = { name: T('C5'), date: lbIsoOf(c.C6), purpose: pick('purpose', T('I5')), basis: pick('basis', T('I6')), common: T('F29'), price: pick('price', T('C46')), vat: pick('vat', T('G46')), vatDed: pick('vatDed', T('K46')), exc: pick('exc', T('C48')), total: T('C47'), landAmt: T('G47'), bldAmt: T('K47'), taxL: T('E66'), taxB: T('G66'), lands: [], blds: [], costs: [] };
+  for (let y = 10; y <= 14; y++) { const a = { name: T('B' + y), area: T('D' + y), price: T('E' + y), direct: T('G' + y), app: T('I' + y) }; if (Object.values(a).some(Boolean)) st.lands.push(a); }
+  for (let y = 19; y <= 28; y++) { const a = { name: T('B' + y), struct: T('C' + y), use: (T('D' + y).match(/^\d+/) || [''])[0], year: T('E' + y), area: T('F' + y), price: T('G' + y), direct: T('H' + y), app: T('I' + y), adj: T('J' + y), rem: T('K' + y) }; if (Object.values(a).some(Boolean)) st.blds.push(a); }
+  for (let i = 0; i < 7; i++) st.costs.push({ name: T('A' + (58 + i)), amt: T('E' + (58 + i)), land: T('G' + (58 + i)) });
+  return { state: st, from: '엑셀 배포본' };
+}
+// 불러온 값을 화면 상태로(모르는 값은 기본값, 글자로만)
+function lbClean(st) {
+  const d = lbEmpty(), str = (v) => (v == null ? '' : String(v)).slice(0, 80), won = ['price', 'direct', 'app', 'amt', 'land'];
+  const row = (b, x) => { const o = {}; Object.keys(b).forEach((k) => { o[k] = won.includes(k) ? lbTidy(str((x || {})[k])) : str((x || {})[k]); }); return o; };
+  Object.keys(d).forEach((k) => {
+    if (LB_LABEL[k]) { if (LB_LABEL[k][st[k]]) d[k] = st[k]; } else if (typeof d[k] === 'string') d[k] = ['total', 'landAmt', 'bldAmt', 'taxL', 'taxB'].includes(k) ? lbTidy(str(st[k])) : str(st[k]);
+  });
+  d.date = lbDate(d.date) ? d.date : '';
+  const arr = (x) => (Array.isArray(x) ? x : []);
+  if (arr(st.lands).length) d.lands = st.lands.slice(0, LB_LANDS).map((x) => row(lbBlankLand(), x));
+  if (arr(st.blds).length) d.blds = st.blds.slice(0, LB_BLDS).map((x) => row(lbBlankBld(), x));
+  d.costs = d.costs.map((c, i) => { const x = row(c, arr(st.costs)[i]); return { ...x, name: x.name || c.name }; });
+  return d;
+}
+saveReady(LB_PUBLIC);
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { ...lbEmpty(), dl: '' }; }
+  async download(kind) {
+    const S = this.state, fname = '토지건물_안분_결과_' + (S.name.trim() ? safeName(S.name) + '_' : '') + rfToday().replace(/-/g, '') + '.' + kind;
+    this.setState({ dl: await rfSave(fname, () => (kind === 'pdf' ? lbPdf(S) : buildBook(lbBook(S))), LB_PUBLIC) });
+  }
+  async importFile(e) {
+    const f = e && e.target && e.target.files && e.target.files[0]; if (!f) return;
+    try {
+      const r = await lbReadFile(f); try { e.target.value = ''; } catch (_) {}
+      if (r.err) { this.setState({ dl: r.err }); return; }
+      const d = lbClean(r.state); this.setState({ ...d, dl: f.name + ' 불러옴(' + r.from + ') · 토지 ' + d.lands.length + '줄 · 건물 ' + d.blds.length + '줄' });
+    } catch (err) { this.setState({ dl: f.name + '을(를) 읽지 못했습니다. 이 계산기에서 내려받은 엑셀이나 엑셀 배포본인지 확인해 주세요.' }); }
+  }
+  setRow(list, i, k, v) { const a = this.state[list].slice(); a[i] = { ...a[i], [k]: v }; this.setState({ [list]: a }); }
+  renderVals() {
+    const S = this.state, R = lbCalc(S), e = R.res, set = (k, f) => (ev) => this.setState({ [k]: f ? f(ev.target.value) : ev.target.value }), trim = (v) => v.trim();
+    const on = (list, i, k, f) => (ev) => this.setRow(list, i, k, f ? f(ev.target.value) : ev.target.value);
+    // 파란 칸: 비웠거나 자동값과 같으면 자동으로 되돌림
+    const auto = (list, i, k, v) => (ev) => { const t = lbTidy(ev.target.value); this.setRow(list, i, k, t === '' || (v !== null && v !== undefined && lbNum(t) === v) ? '' : t); };
+    const show = (own, v) => (!lbBlank(own) ? own : v === null || v === undefined ? '' : Number(v).toLocaleString('ko-KR'));
+    const del = (list, i, blank) => () => { const a = this.state[list].filter((_, k) => k !== i); this.setState({ [list]: a.length ? a : [blank()] }); };
+    const landsV = S.lands.map((r, i) => { const q = R.lands[i], own = lbBlank(r.direct) ? null : lbCalc({ ...S, lands: [{ ...r, direct: '' }], blds: [] }).lands[0].std;
+      return { ...r, lbl: '토지 ' + (i + 1), bad: q.bad, direct: show(r.direct, q.std), onName: on('lands', i, 'name'), onArea: on('lands', i, 'area', trim), onPrice: on('lands', i, 'price', lbTidy), onApp: on('lands', i, 'app', lbTidy), onDirect: auto('lands', i, 'direct', lbBlank(r.direct) ? q.std : own), onDel: del('lands', i, lbBlankLand) }; });
+    const bldsV = S.blds.map((r, i) => {
+      const q = R.blds[i], u = +r.use, own = lbBlank(r.direct) ? q.std : lbCalc({ ...S, blds: S.blds.map((x, k) => (k === i ? { ...x, direct: '' } : x)) }).blds[i].std;
+      const adj = R.inherit && !lbBlank(r.adj) ? ' × 조정률 ' + r.adj + '%' : '', life = q.grp ? R.year - lbNum(r.year) + '년 / ' + LB_N[q.grp - 1] + '년' : '';
+      const calc = q.bad || !q.R ? '' : u === 61 ? '6,000,000원 × 잔가율 ' + q.R.toFixed(4) + '(' + life + ') × ' + r.area + '대 = ' + lbComma(q.std) + '원'
+        : lbComma(R.v.base) + '원 × 구조 ' + q.idx[0] + ' × 용도 ' + q.idx[1] + ' × 위치 ' + q.idx[2] + ' × 잔가율 ' + q.R.toFixed(4) + '(' + life + ')' + adj + ' = ㎡당 ' + lbComma(q.unit) + '원(1,000원 미만 버림) × ' + lbAreaT(q.area2) + '㎡ = ' + lbComma(q.std) + '원';
+      return { ...r, lbl: '건물 ' + (i + 1), bad: q.bad, calc, fullT: '용도 ' + u + '번 고시 원문 보기', full: u >= 1 && u <= 61 ? LB_USE[u - 1][1].replace(/^· /, '') : '', areaLbl: u === 61 ? '주차대수' : '면적(㎡) · 전용 + 공용',
+        warn: [q.warn ? (R.inherit ? (q.warn === 28 ? '국세청이 기준시가를 고시한 오피스텔이면 상속 · 증여 평가에 이 계산식을 쓸 수 없습니다. 홈택스에서 먼저 확인하세요.' : '주택가격이 공시된 주택이면 상속 · 증여 평가에 이 계산식을 쓸 수 없습니다. 공시된 가격을 쓰세요.')
+          : '토지와 건물 값을 묶어 고시 · 공시한 ' + (q.warn === 28 ? '오피스텔' : '주택') + '이어도 매입 안분에는 이 계산식을 씁니다. 묶인 금액을 기준시가 칸에 넣지 마세요.') : '',
+          q.share ? '함께 쓰는 공용면적 중 이 건물 몫은 ' + lbAreaT(q.share) + '㎡입니다. 직접 넣은 기준시가에 이 면적이 들어 있는지 확인하세요.' : ''].filter(Boolean).join(' '),
+        price: show(r.price, R.avg), direct: show(r.direct, q.std),
+        onName: on('blds', i, 'name'), onStruct: on('blds', i, 'struct'), onUse: on('blds', i, 'use'), onYear: on('blds', i, 'year', trim), onArea: on('blds', i, 'area', trim), onPrice: auto('blds', i, 'price', R.avg), onDirect: auto('blds', i, 'direct', own), onApp: on('blds', i, 'app', lbTidy), onAdj: on('blds', i, 'adj', trim), onRem: on('blds', i, 'rem', trim), onDel: del('blds', i, lbBlankBld) };
+    });
+    const pr = (k, q, cls) => ({ k, cls: 'gr g5' + (cls || ''), l: q ? lbComma(q.l) : '—', b: q ? lbComma(q.b) : '—', v: q ? lbComma(q.v) : '—', t: q ? lbComma(q.l + q.b + (q.v || 0)) : '—' });
+    const priceV = (R.cmp ? [pr(R.cmp.net ? '비교용 안분(부가세 뺀 계약 합계)' : '기준가액 비율로 안분', R.cmp.std), pr('계약서에 구분한 금액', R.cmp.en), { k: '차이율', cls: 'gr g5', l: lbPct(R.cmp.pl), b: lbPct(R.cmp.pb), v: '', t: R.cmp.over ? '30% 이상' : '30% 미만' }] : []).concat([pr('적용 금액', e, ' ft')]);
+    const costsV = S.costs.map((c, i) => { const q = e && R.costs[i], calc = e && lbBlank(c.land) && !lbBlank(c.amt) ? q.l : null;
+      return { lbl: c.name || LB_COSTS[i], amt: c.amt, land: show(c.land, calc), b: e && !lbBlank(c.amt) ? lbComma(q.b) : '', how: q ? q.how : '', onAmt: on('costs', i, 'amt', lbTidy), onLand: auto('costs', i, 'land', calc) }; });
+    const W = R.L + R.B, zero = () => [0, 0, 0, 0, 0, 0], tot = { lands: zero(), blds: zero() }, sumV = [];
+    const cells = (k, a, v, cls) => ({ k, cls: 'gr gz' + (cls || ''), a: lbComma(a), r: W > 0 && a !== null ? lbPct(a / W) : '—', p: v ? lbComma(v[0]) : '—', v: v ? lbComma(v[1]) : '—', c1: v ? lbComma(v[2]) : '—', c2: v ? lbComma(v[3]) : '—', c3: v ? lbComma(v[4]) : '—', t: v ? lbComma(v[5]) : '—' });
+    [['lands', '토지', R.L], ['blds', '건물', R.B]].forEach(([side, nm, base]) => {
+      R[side].forEach((q, i) => { if (!q.any) return; const w = e && e[side][i], v = w ? [w.p, e.ded ? 0 : w.v, w.c[0], w.c[1], w.c.slice(2).reduce((x, y) => x + y, 0), w.t] : null; if (v) v.forEach((x, k) => { tot[side][k] += x; }); sumV.push(cells(S[side][i].name || nm + ' ' + (i + 1), q.base, v)); });
+      sumV.push(cells(nm + ' 계', base, e ? tot[side] : null, ' ft'));
+    });
+    sumV.push(cells('총계', W, e ? tot.lands.map((x, k) => x + tot.blds[k]) : null, ' ft'));
+    const incl = S.vat === 'incl';
+    return {
+      ver: LB_VER, name: S.name, date: S.date, basis: S.basis, purpose: S.purpose, common: S.common, price: S.price, vat: S.vat, vatDed: S.vatDed, total: S.total, landAmt: S.landAmt, bldAmt: S.bldAmt, exc: S.exc, taxL: S.taxL, taxB: S.taxB,
+      onName: (ev) => this.setState({ name: ev.target.value.slice(0, 60) }), onDate: set('date'), onBasis: set('basis'), onPurpose: set('purpose'), onCommon: set('common', trim), onPrice: set('price'), onVat: set('vat'), onVatDed: set('vatDed'), onTotal: set('total', lbTidy), onLandAmt: set('landAmt', lbTidy), onBldAmt: set('bldAmt', lbTidy), onExc: set('exc'), onTaxL: set('taxL', lbTidy), onTaxB: set('taxB', lbTidy),
+      lawText: !R.okDate ? '기준일을 넣으면 그해 국세청 건물 기준시가 고시의 지수를 씁니다(2018 ~ 2027년).' : R.v ? R.year + '년 지수를 씁니다: ' + R.law + ', 신축가격기준액 ㎡당 ' + lbComma(R.v.base) + '원.' : R.year + '년 지수는 넣어 두지 않았습니다(2018 ~ 2027년만). 홈택스에서 조회한 건물 기준시가를 파란 칸에 직접 넣으세요.',
+      isApp: R.app, isInh: R.inherit, isBuy: !R.inherit, baseNm: R.app ? '감정평가액' : '기준시가', inhL: R.L > 0 && !R.anyBad ? lbComma(R.L) + '원' : '—', inhB: R.B > 0 && !R.anyBad ? lbComma(R.B) + '원' : '—', dirCls: R.app ? 's2' : 's4', structs: LB_STRUCT.map((x) => ({ v: x[0], t: x[0] })), uses: LB_USE.map((x, i) => ({ v: String(i + 1), t: (i + 1) + '. ' + x[0] })),
+      landsV, bldsV, sumL: lbComma(R.stdL), sumB: lbComma(R.stdB), commonBad: R.commonBad, canLand: S.lands.length < LB_LANDS, canBld: S.blds.length < LB_BLDS,
+      addLand: () => this.setState({ lands: this.state.lands.concat([lbBlankLand()]) }), addBld: () => this.setState({ blds: this.state.blds.concat([lbBlankBld()]) }),
+      isLump: S.price !== 'split', isSplit: S.price === 'split', hasVat: incl || S.vat === 'excl', totalLbl: incl ? '총액(부가세 포함)' : S.vat === 'excl' ? '총액(부가세 별도)' : '매입 총액', bldLbl: incl ? '건물 금액(부가세 포함)' : '건물 금액',
+      hasMsg: !!R.msg, msg: R.msg, msgCls: R.msgKind === 'warn' ? 'warn' : 'info', priceV, costsV, cT: e ? lbComma(e.cl + e.cb) : '—', cL: e ? lbComma(e.cl) : '—', cB: e ? lbComma(e.cb) : '—', sumV, tLand: e ? lbComma(e.tl) + '원' : '—', tBld: e ? lbComma(e.tb) + '원' : '—',
+      hasDl: !!S.dl, dl: S.dl, dlPdf: () => this.download('pdf'), dlXlsx: () => this.download('xlsx'), onImport: (ev) => this.importFile(ev), loadSample: () => this.setState({ ...lbSample(), dl: '' }), clearAll: () => this.setState({ ...lbEmpty(), dl: '' })
+    };
+  }
+}
+
+</script>
+<script>DCStart(Component, {});</script>
+</body>
+</html>

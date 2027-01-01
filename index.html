@@ -410,7 +410,7 @@ class Component extends DCLogic {
   renderVals() {
     const accent = this.props.accent ?? '#F2BE73';
     // 베타 공개 서식: 여기에 id를 추가하면 목록·상황별 찾기에 나타납니다.
-    const BETA = ['employment-credit', 'bookkeeping', 'tax-estimate', 'trip-fx', 'car-mileage', 'cost-rate', 'startup-exemption', 'construction-split', 'filing-list', 'interest-rate', 'income-tax-report', 'corp-tax-report', 'vat-report', 'incorporation', 'salary-dividend'];
+    const BETA = ['employment-credit', 'bookkeeping', 'tax-estimate', 'trip-fx', 'car-mileage', 'cost-rate', 'startup-exemption', 'construction-split', 'land-building', 'filing-list', 'interest-rate', 'income-tax-report', 'corp-tax-report', 'vat-report', 'incorporation', 'salary-dividend'];
     const all = [
       { id: 'income-corp-tax', name: '소득세·법인세 간이계산기', cat: '세무', sits: ['신고기간', '가결산기간'], desc: '과세표준을 넣으면 예상 세액을 빠르게 확인합니다.' },
       { id: 'employment-credit', name: '통합고용 세액공제 계산기', cat: '세무', sits: ['신고기간', '가결산기간', '공제감면 검토'], desc: '상시근로자 수 변동을 기준으로 공제 가능 여부와 금액을 검토합니다.',
@@ -492,6 +492,16 @@ class Component extends DCLogic {
           ['결과 확인', '과세비율 = 과세 귀속면적 ÷ (과세 + 면세 귀속면적)입니다. 부가세는 과세 공급가액 × 10%(원 미만 절사)이고, 끝수 차이는 면세분이 있으면 면세 공급가액, 전부 과세이면서 VAT 포함이면 부가세에 반영합니다. 기성 회차 합계는 계약 전체 결과와 같습니다.'],
           ['주의사항 · 판단 제외 범위', '면세 여부(국민주택규모 · 공급자 등록)는 판정하지 않습니다. 규모를 넘는 주택은 과세로 넣습니다. VAT 미확인이면 확정 결과를 내지 않습니다. 기발행 누계가 계약금액보다 크면 수정세금계산서 대상으로 안내만 합니다.'],
           ['자주 하는 실수', '층 면적을 세대수로 나눈 평균으로 국민주택규모를 판단함, 상가 전용 계단 · 주차장을 공용으로 넣음, VAT 포함 계약을 별도로 넣음, 기성금액을 계약과 다른 기준(포함 · 별도)으로 넣음, 수정계약 뒤 기발행 금액을 빼지 않음.']
+        ] },
+      { id: 'land-building', name: '부동산 토지·건물 안분 계산기', cat: '세무', sits: ['일상업무'], desc: '건물 기준시가를 계산해 부동산 매입가를 토지와 건물로 나누고, 취득세 · 중개수수료 · 이자까지 배분해 자산별 취득가액을 냅니다.',
+        ver: '배포본 ver.2.0.0', asOf: '2027.01.01', manual: 'land-building-manual.html',
+        guide: [
+          ['이런 경우에 사용', '토지와 건물을 한꺼번에 사서 장부에 나눠 올릴 때 씁니다. 계약서에 나눠 적은 값이 기준시가 비율과 30% 이상 차이 나는지 볼 때, 국세청 고시로 건물 기준시가를 구할 때도 씁니다.'],
+          ['준비자료', '매매계약서(총액 또는 토지 · 건물 구분 금액, 부가세 여부), 토지대장과 개별공시지가, 건축물대장(구조 · 용도 · 사용승인일 · 면적), 취득세 납부서, 중개수수료 등 부대비용 증빙, 감정평가서가 있으면 그 금액.'],
+          ['입력 순서', '1) 기준일(매매계약일) 입력 → 2) 토지 면적 · 공시지가 입력 → 3) 건물의 구조 · 용도 · 신축연도 · 면적 입력 → 4) 매입가와 부가세 여부 입력 → 5) 부대비용 입력 → 6) 취득가액 요약 확인 후 엑셀 내려받기(값 전용).'],
+          ['결과 확인', '건물마다 나오는 계산 과정의 지수를 고시와 대조하고, 요약의 총계가 실제로 낸 돈(공제받는 부가세 제외)과 맞는지 보세요.'],
+          ['주의사항 · 판단 제외 범위', '국세청이나 지방자치단체가 토지와 건물 값을 묶어 고시 · 공시한 오피스텔 · 상업용 건물, 개별 · 공동주택에는 건물 기준시가 계산식을 쓸 수 없습니다. 2018 ~ 2027년 지수만 있고, 그 밖의 해는 기준시가를 직접 넣습니다. 면세되는 주택이 섞인 건물의 부가세는 계산하지 않습니다.'],
+          ['자주 하는 실수', '신축가격기준액을 건물 기준시가로 넣음, 감정평가액이 있는데 기준시가로 나눔, 부가세가 든 총액을 공급가액으로 넣음, 공용면적을 빠뜨림, 계약일이 아닌 잔금일의 연도를 씀.']
         ] },
       { id: 'filing-list', name: '신고리스트', cat: '세무', sits: ['신고기간'], desc: '원천세 · 부가세 · 면세현황 · 종합소득세 · 법인세 신고 때 거래처별 진행 단계를 표시하고, 법정기한과 내부마감일까지 남은 날을 함께 봅니다.',
         ver: '배포본 ver.2.0.0', asOf: '2026.12.24', manual: 'filing-list-manual.html',
@@ -577,9 +587,9 @@ class Component extends DCLogic {
       (!sit || d.sits.indexOf(sit) >= 0) &&
       (!qq || d.name.indexOf(qq) >= 0 || d.desc.indexOf(qq) >= 0)
     );
-    const PAGE_OF = { 'employment-credit': 'employment-credit.html', 'bookkeeping': 'bookkeeping.html', 'tax-estimate': 'tax-estimate.html', 'trip-fx': 'trip-fx.html', 'car-mileage': 'car-mileage.html', 'cost-rate': 'cost-rate.html', 'startup-exemption': 'startup-exemption.html', 'construction-split': 'construction-split.html', 'filing-list': 'filing-list.html', 'interest-rate': 'interest-rate.html', 'income-tax-report': 'income-tax-report.html', 'corp-tax-report': 'corp-tax-report.html', 'vat-report': 'vat-report.html', 'incorporation': 'incorporation.html', 'salary-dividend': 'salary-dividend.html' };
+    const PAGE_OF = { 'employment-credit': 'employment-credit.html', 'bookkeeping': 'bookkeeping.html', 'tax-estimate': 'tax-estimate.html', 'trip-fx': 'trip-fx.html', 'car-mileage': 'car-mileage.html', 'cost-rate': 'cost-rate.html', 'startup-exemption': 'startup-exemption.html', 'construction-split': 'construction-split.html', 'land-building': 'land-building.html', 'filing-list': 'filing-list.html', 'interest-rate': 'interest-rate.html', 'income-tax-report': 'income-tax-report.html', 'corp-tax-report': 'corp-tax-report.html', 'vat-report': 'vat-report.html', 'incorporation': 'incorporation.html', 'salary-dividend': 'salary-dividend.html' };
     // 블로그 글 번호는 서식마다 module.json의 "post"에 적고, build.py가 여기에 모아 넣습니다.
-    const POST_OF = {"bookkeeping": "224040594393", "car-mileage": "223787119248", "construction-split": "224530478771", "corp-tax-report": "224531473742", "cost-rate": "224523688440", "employment-credit": "224151137290", "filing-list": "223770546301", "income-tax-report": "223877269389", "incorporation": "223987900817", "interest-rate": "223796070434", "salary-dividend": "224226377419", "startup-exemption": "223665197711", "tax-estimate": "223767391403", "trip-fx": "223661948555", "vat-report": "224044132253"};
+    const POST_OF = {"bookkeeping": "224040594393", "car-mileage": "223787119248", "construction-split": "224530478771", "corp-tax-report": "224531473742", "cost-rate": "224523688440", "employment-credit": "224151137290", "filing-list": "223770546301", "income-tax-report": "223877269389", "incorporation": "223987900817", "interest-rate": "223796070434", "land-building": "223468766140", "salary-dividend": "224226377419", "startup-exemption": "223665197711", "tax-estimate": "223767391403", "trip-fx": "223661948555", "vat-report": "224044132253"};
     const hrefOf = (id) => PAGE_OF[id] || './tools/' + id + '.html';
     const open = (id) => { this.setState({ view: id }); try { window.scrollTo(0, 0); } catch (e) {} };
     const verOf = (d) => (d.ver ? d.ver + (d.asOf ? ' · ' + d.asOf + ' 기준' : '') : '준비 중');

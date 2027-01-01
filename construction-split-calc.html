@@ -154,13 +154,13 @@ table.t{width:100%;border-collapse:collapse;font-size:14px;color:#1B2230;font-va
       <div class="noprint" style="display: flex; flex-wrap: wrap; gap: 8px">
         <button type="button" class="btn" onClick="{{loadSample}}">예시 불러오기</button>
         <button type="button" class="btn" onClick="{{clearAll}}">전체 지우기</button>
-        <button type="button" class="btn" onClick="{{doPrint}}">인쇄</button>
         <label class="file">파일 불러오기<input type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" onChange="{{onImport}}" aria-label="내려받은 엑셀이나 엑셀 배포본 불러오기"></label>
-        <button type="button" class="btn dk" onClick="{{download}}">엑셀 내려받기</button>
+        <button type="button" class="btn dk" onClick="{{dlPdf}}">PDF 내려받기</button>
+        <button type="button" class="btn dk" onClick="{{dlXlsx}}">엑셀 내려받기</button>
       </div>
     </div>
     <sc-if value="{{hasDl}}" hint-placeholder-val="{{false}}"><p role="status" class="info" id="cs-dl">{{dl}}</p></sc-if>
-    <p>계약서의 VAT 구분과 계약금액을 넣습니다. '별도'면 공급가액, '포함'이면 VAT를 포함한 총액입니다. 계약서에서 VAT 포함 여부를 아직 확인하지 못했으면 '미확인'을 고르세요. 그때는 두 경우를 나란히 보여 주고 확정 결과는 내지 않습니다. 엑셀 내려받기는 결과를 값으로만 담은 파일이고(고쳐도 다시 계산되지 않음), 그 파일이나 엑셀 배포본을 '파일 불러오기'로 올리면 이어서 작업합니다.</p>
+    <p>계약서의 VAT 구분과 계약금액을 넣습니다. '별도'면 공급가액, '포함'이면 VAT를 포함한 총액입니다. 계약서에서 VAT 포함 여부를 아직 확인하지 못했으면 '미확인'을 고르세요. 그때는 두 경우를 나란히 보여 주고 확정 결과는 내지 않습니다. 결과는 PDF나 엑셀로 받습니다. 엑셀은 결과를 값으로만 담은 파일이고(고쳐도 다시 계산되지 않음), 그 엑셀이나 엑셀 배포본을 '파일 불러오기'로 올리면 이어서 작업합니다.</p>
     <div class="xs" role="group" aria-label="계약 정보">
       <label for="cs-name" class="lb">공사명</label>
       <span class="in w3"><input id="cs-name" value="{{name}}" onChange="{{onName}}" placeholder="야근빌딩 신축공사" autocomplete="off"></span>
@@ -560,7 +560,7 @@ function dgSet(el, v) {
   ['click', 'mousedown', 'mouseup'].forEach((t) => document.addEventListener(t, block, true));
 })();
 // ===== 저장 도움: 앱 안에서 열린 화면이나 태블릿 · 휴대폰에서 파일이 저장되지 않을 때의 안내 =====
-// 쓰는 법: 서식 스크립트 끝에서 saveReady(공개 주소)를 한 번 부릅니다. saveFile(core/file-io)과 savePrint가 안내 상자를 띄웁니다.
+// 쓰는 법: 서식 스크립트 끝에서 saveReady(공개 주소)를 한 번 부릅니다. saveFile(core/file-io)이 안내 상자를 띄웁니다.
 const SAVE = { url: '', blob: '', box: null, tm: 0 };
 const saveInClaude = () => !!(window.claude && typeof window.claude.use === 'function');
 // 앱 안의 화면: 안드로이드 웹뷰(; wv) · 이름이 드러나는 앱 · 아이폰과 아이패드의 앱 안 화면(Safari 표시 없음)
@@ -614,14 +614,10 @@ function saveDone(blob, fname) {
   const file = typeof File === 'function' ? new File([blob], fname, { type: blob.type }) : { name: fname };
   saveShow(fname + ' 저장을 요청했습니다. ' + (app ? '파일이 없으면 이 앱에서는 저장되지 않는 것입니다. ' + SAVE_MOVE : '파일이 보이지 않으면 [다시 저장]을 누르세요.'), { file, addr: app });
 }
-function savePrint() {
-  if (saveInApp()) saveShow('인쇄 창이 뜨지 않으면 이 앱에서는 인쇄와 PDF 저장이 되지 않는 것입니다. ' + SAVE_MOVE, { addr: 1 });
-  try { window.print(); } catch (e) { /* 막힌 화면 */ }
-}
 // 앱 안에서 열렸으면 입력하기 전에 화면 맨 위에 알림
 function saveReady(url) {
   SAVE.url = url; if (!saveInApp() || document.getElementById('save-top')) return;
-  const box = saveBox('save-top', '앱 안에서 열린 화면입니다. 파일 저장이나 인쇄가 안 될 수 있으니, 입력하기 전에 크롬이나 삼성 인터넷(아이패드 · 아이폰은 사파리) 앱에서 아래 주소로 여세요.', 'border-width:0 0 2px'); box.append(saveAddr()); document.body.prepend(box);
+  const box = saveBox('save-top', '앱 안에서 열린 화면입니다. 파일 저장이 안 될 수 있으니, 입력하기 전에 크롬이나 삼성 인터넷(아이패드 · 아이폰은 사파리) 앱에서 아래 주소로 여세요.', 'border-width:0 0 2px'); box.append(saveAddr()); document.body.prepend(box);
 }
 // ===== 내보내기(엑셀 전용) · 불러오기 =====
 const XE = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
@@ -826,6 +822,163 @@ function normDate(cell) {
 const cellText = (cell) => (cell ? String(cell.v == null ? '' : cell.v).trim() : '');
 
 
+// ===== PDF 만들기 · 이어쓰기 자료 읽기 (모든 서식 공통, 외부 라이브러리 없음) =====
+// 쪽마다 캔버스로 그린 JPEG 한 장을 넣고, 복원 데이터(core/file-io의 packState 줄)를 PDF 안에 따로 담습니다.
+// 한글 글꼴을 파일에 넣지 않아도 되지만, 글자는 그림이라 PDF에서 검색 · 복사되지 않습니다.
+// 다른 프로그램에서 다시 저장 · 인쇄한 PDF는 복원 데이터가 빠질 수 있습니다.
+// pages: [{ w, h, data: Uint8Array(JPEG) }] (w · h는 그림 픽셀), size: 쪽 크기(pt, 기본 A4 세로)
+function pdfBuild(pages, pack, size) {
+  const [PW, PH] = size || [595.28, 841.89], enc = new TextEncoder(), chunks = [], off = []; let pos = 0;
+  const put = (d) => { const b = typeof d === 'string' ? enc.encode(d) : d; chunks.push(b); pos += b.length; };
+  const obj = (n, head, stream) => {
+    off[n] = pos; put(n + ' 0 obj\n' + head + '\n');
+    if (stream) { put('stream\n'); put(stream); put('\nendstream\n'); }
+    put('endobj\n');
+  };
+  put('%PDF-1.4\n'); put(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+  const data = enc.encode((pack || []).join('\n') + '\n'), first = 4;
+  obj(1, '<< /Type /Catalog /Pages 2 0 R /YGData 3 0 R >>');
+  obj(2, '<< /Type /Pages /Count ' + pages.length + ' /Kids [' + pages.map((_, i) => (first + i * 3) + ' 0 R').join(' ') + '] >>');
+  obj(3, '<< /Length ' + data.length + ' >>', data);
+  pages.forEach((p, i) => {
+    const n = first + i * 3, c = enc.encode('q ' + PW + ' 0 0 ' + PH + ' 0 0 cm /Im0 Do Q');
+    obj(n, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + PW + ' ' + PH + '] /Resources << /XObject << /Im0 ' + (n + 2) + ' 0 R >> >> /Contents ' + (n + 1) + ' 0 R >>');
+    obj(n + 1, '<< /Length ' + c.length + ' >>', c);
+    obj(n + 2, '<< /Type /XObject /Subtype /Image /Width ' + p.w + ' /Height ' + p.h + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + p.data.length + ' >>', p.data);
+  });
+  const total = first + pages.length * 3, x = pos;
+  put('xref\n0 ' + total + '\n0000000000 65535 f \n');
+  for (let n = 1; n < total; n++) put(String(off[n]).padStart(10, '0') + ' 00000 n \n');
+  put('trailer\n<< /Size ' + total + ' /Root 1 0 R >>\nstartxref\n' + x + '\n%%EOF\n');
+  const out = new Uint8Array(pos); let q = 0; chunks.forEach((b) => { out.set(b, q); q += b.length; });
+  return out;
+}
+// packState로 담은 줄(YGD|순서|개수|내용)을 글에서 찾아 되살립니다. 없으면 null, 깨졌으면 오류
+function unpackState(text) {
+  const parts = {}, re = /YGD\|(\d+)\|(\d+)\|([A-Za-z0-9+\/=]+)/g; let total = 0, m;
+  while ((m = re.exec(text))) { parts[+m[1]] = m[3]; total = +m[2]; }
+  if (!total) return null;
+  let b64 = ''; for (let i = 0; i < total; i++) { if (parts[i] == null) throw new Error('broken'); b64 += parts[i]; }
+  return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))));
+}
+const isPdf = (u8) => u8[0] === 0x25 && u8[1] === 0x50 && u8[2] === 0x44 && u8[3] === 0x46;
+const pdfState = (u8) => unpackState(new TextDecoder('latin1').decode(u8));
+// ===== 내려받기용 엑셀(XSheet 한 장이나 여러 장)을 같은 모양의 PDF로 그리기. 장마다 새 쪽에서 시작 =====
+// 쓰는 부품: core/pdf-writer(pdfBuild). 칸 스타일은 book.js의 객체(font · fill · border · al · nf 글)를 읽습니다. 병합은 가로만 지원합니다.
+// 구역 제목(스타일 이름이 sec로 끝나는 칸)부터 다음 제목 앞까지는 되도록 한 쪽에 둡니다. 글이 길면 줄을 바꾸고 행을 높입니다.
+// o: { portrait, foot: 쪽 아래 글 }
+function shFmt(v, nf) {
+  if (typeof v !== 'number') return String(v == null ? '' : v);
+  const d = /\.(0+)/.exec(nf || ''), p = /%$/.test(nf || ''), n = d ? d[1].length : 0;
+  return (p ? v * 100 : v).toLocaleString('ko-KR', nf ? { minimumFractionDigits: n, maximumFractionDigits: n, useGrouping: /,/.test(nf) } : { useGrouping: false, maximumFractionDigits: 10 }) + (p ? '%' : '');
+}
+async function sheetPdf(list, o) {
+  const shs = [].concat(list);
+  const size = o.portrait ? [595.28, 841.89] : [841.89, 595.28], PX = 2, K = 1.5, W = Math.round(size[0] * PX), H = Math.round(size[1] * PX), M = 26 * PX, FF = '"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif';
+  const pick = (re, s) => { const m = re.exec(s || ''); return m ? m[1] : ''; }, foot = o.foot || '';
+  const all = [...new Set(shs.map((sh) => Object.values(sh.cells).map((c) => shFmt(c.v, c.st.nf)).join('')).join('') + foot + '0123456789 / ')].join('');
+  try { await Promise.race([Promise.all([400, 700].map((w) => document.fonts.load(w + ' 20px "Noto Sans KR"', all))), new Promise((r) => setTimeout(r, 6000))]); } catch (e) { /* 기본 글꼴로 */ }
+  const m = document.createElement('canvas').getContext('2d'), setFont = (g, c, z) => { g.font = (c.b ? 700 : 400) + ' ' + z + 'px ' + FF; };
+  const layout = (sh) => {
+  const span = {}, cells = Object.values(sh.cells);
+  sh.merges.forEach(([r, c, r2, c2]) => { if (r !== r2) throw new Error('세로 병합은 그리지 않습니다'); span[r + ',' + c] = c2; for (let k = c + 1; k <= c2; k++) span[r + ',' + k] = 0; });
+  let tw = 0; for (let c = 1; c <= sh.maxC; c++) tw += sh.widths[c] || 9;
+  const X = [0, M]; for (let c = 1; c <= sh.maxC; c++) X[c + 1] = X[c] + (sh.widths[c] || 9) * (W - 2 * M) / tw;
+  const Z = (W - 2 * M) / (tw * 5.6);   // Z: 1pt의 화면 크기(엑셀 열 너비 1 ≈ 5.6pt)
+  // 줄 바꿈: 띄어쓰기에서 나누고, 한 낱말이 칸보다 길면 글자에서 나눔
+  const wrap = (t, w) => {
+    const out = [];
+    t.split('\n').forEach((p) => {
+      let line = '';
+      p.split(/(?<= )/).forEach((word) => {
+        if (m.measureText((line + word).trimEnd()).width <= w) { line += word; return; }
+        if (line.trim()) out.push(line.trimEnd()); line = '';
+        for (const ch of word) { if (line && m.measureText(line + ch).width > w) { out.push(line); line = ''; } line += ch; }
+      });
+      out.push(line.trimEnd());
+    });
+    return out;
+  };
+  const rows = []; for (let r = 1; r <= sh.maxR; r++) rows[r] = { r, h: (sh.heights[r] || 16.5) * Z, cs: [], sec: false };
+  cells.forEach((c) => {
+    const to = span[c.r + ',' + c.c]; if (to === 0) return;
+    const s = c.st, t = shFmt(c.v, s.nf), x = X[c.c], w = X[(to || c.c) + 1] - x, q = { x, w, b: /<b\/>/.test(s.font), col: '#' + (pick(/rgb="FF([0-9A-F]{6})"/, s.font) || '1B2230'), fill: pick(/fgColor rgb="FF([0-9A-F]{6})"/, s.fill), bd: !!s.border, h: pick(/horizontal="(\w+)"/, s.al) };
+    const pad = 3.5 * Z; q.pad = pad; q.z = (+pick(/<sz val="([\d.]+)"/, s.font) || 10) * Z; setFont(m, q, q.z);
+    if (typeof c.v === 'number' || !/wrapText/.test(s.al)) { const mw = m.measureText(t).width; if (mw > w - 2 * pad) q.z *= (w - 2 * pad) / mw; q.ls = [t]; } else q.ls = t ? wrap(t, w - 2 * pad) : [''];
+    const row = rows[c.r]; row.cs.push(q); row.h = Math.max(row.h, q.ls.length * q.z * 1.32 + 3 * Z); if (/sec$/.test(s.k)) row.sec = true;
+  });
+  // 쪽 나누기
+  const room = H - M - 30 * PX, pages = [[]]; let y = M;
+  const groups = []; for (let r = 1; r <= sh.maxR; r++) { if (!groups.length || rows[r].sec) groups.push([]); groups[groups.length - 1].push(rows[r]); }
+  const next = () => { pages.push([]); y = M; };
+  groups.forEach((g) => {
+    const gh = g.reduce((a, r) => a + (r.cs.length ? r.h : 0), 0), fits = y + gh <= room; if (!fits && y > M && (gh <= room - M || y + g.slice(0, 3).reduce((a, r) => a + r.h, 0) > room)) next();
+    g.forEach((r) => { if (y + r.h > room && r.cs.length) next(); if (!r.cs.length && y === M) return; r.y = y; pages[pages.length - 1].push(r); y += r.h; });
+  });
+  return pages.filter((p) => p.some((r) => r.cs.length));
+  };
+  const out = [], full = shs.flatMap(layout);
+  for (let i = 0; i < full.length; i++) {
+    const cv = document.createElement('canvas'); cv.width = Math.round(W * K); cv.height = Math.round(H * K);
+    const g = cv.getContext('2d'); g.scale(K, K); g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, W, H); g.textBaseline = 'middle';
+    full[i].forEach((r) => r.cs.forEach((c) => {
+      if (c.fill) { g.fillStyle = '#' + c.fill; g.fillRect(c.x, r.y, c.w, r.h); }
+      if (c.bd) { g.strokeStyle = '#1B2230'; g.lineWidth = 1; g.strokeRect(c.x, r.y, c.w, r.h); }
+      setFont(g, c, c.z); g.fillStyle = c.col; g.textAlign = c.h === 'right' ? 'right' : c.h === 'left' ? 'left' : 'center';
+      const tx = c.h === 'right' ? c.x + c.w - c.pad : c.h === 'left' ? c.x + c.pad : c.x + c.w / 2, lh = c.z * 1.32, y0 = r.y + r.h / 2 - (c.ls.length - 1) * lh / 2;
+      c.ls.forEach((t, k) => g.fillText(t, tx, y0 + k * lh));
+    }));
+    g.font = '400 ' + 8 * PX + 'px ' + FF; g.fillStyle = '#4B5563'; g.textAlign = 'left'; g.fillText(foot, M, H - 16 * PX); g.textAlign = 'right'; g.fillText((i + 1) + ' / ' + full.length, W - M, H - 16 * PX);
+    const blob = await new Promise((r) => cv.toBlob(r, 'image/jpeg', 0.9)); out.push({ w: cv.width, h: cv.height, data: new Uint8Array(await blob.arrayBuffer()) });
+  }
+  return pdfBuild(out, [], size);
+}
+// ===== 결과 파일: PDF · 엑셀 내려받기 안내와 '내려받은 엑셀' 다시 읽기 =====
+// 규칙(2027-01-01 사용자): 결과는 PDF와 엑셀로 받고, 이어서 작업할 때는 내려받은 엑셀을 올립니다. PDF에는 이어쓰기 자료를 넣지 않습니다.
+// 쓰는 부품: core/save-help · core/file-io · core/xlsx-writer · core/xlsx-reader(unzipMap) · core/pdf-writer(unpackState · isPdf)
+const rfToday = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const rfStamp = (pdf) => '웹 계산 결과' + (pdf ? '' : '(값)') + ' · ' + rfToday() + ' 작성' + (pdf ? '' : ' · 고쳐도 다시 계산되지 않습니다. 이어서 작업하려면 웹 계산기의 \'파일 불러오기\'로 이 파일을 올리세요.');
+// make: 파일 내용을 만드는 함수. 화면에 보여 줄 안내 글을 돌려줌
+async function rfSave(fname, make, url) {
+  const xl = /\.xlsx$/.test(fname);
+  try {
+    const how = await saveFile(fname, await make());
+    return (how === 'browser' ? fname + ' 저장을 요청했습니다. 브라우저의 다운로드 폴더를 확인하세요.' : fname + ' 내려받기를 요청했습니다. 저장 확인 창이 뜨면 [Save file]을 눌러 주세요.') +
+      (xl ? ' 결과를 값으로만 담은 파일이라 엑셀에서 고쳐도 다시 계산되지 않습니다. 이어서 작업하려면 이 파일을 \'파일 불러오기\'로 올리세요.' : ' 나중에 이어서 작업하려면 \'엑셀 내려받기\'로도 받아 두세요.');
+  } catch (e) {
+    const c = e && e.code;
+    return c === 'unavailable' ? '이 화면에서는 내려받을 수 없습니다. Claude 공유 링크는 Claude에 로그인한 사람만 내려받을 수 있습니다. 로그인 없이 받으려면 ' + url + ' 에서 여세요.' : c === 'declined' ? '내려받기를 취소했습니다.' : c === 'rate_limited' ? '이미 열린 저장 확인 창이 있습니다. 잠시 뒤 다시 눌러 주세요.' : '파일을 만들지 못했습니다' + (e && e.message ? ': ' + e.message : '.');
+  }
+}
+// 내려받은 엑셀의 입력 자료. { state } 또는 { err }
+async function rfLoad(f, app) {
+  const no = ' 이 계산기의 \'엑셀 내려받기\'로 받은 엑셀(.xlsx)을 올려 주세요.';
+  try {
+    const u8 = new Uint8Array(await f.arrayBuffer());
+    if (isPdf(u8)) return { err: f.name + ': PDF로는 이어서 작업할 수 없습니다.' + no };
+    if (!(u8[0] === 0x50 && u8[1] === 0x4B)) return { err: f.name + ': 엑셀(.xlsx) 파일이 아닙니다.' + no };
+    const o = unpackState(Object.values(await unzipMap(u8)).join('\n'));
+    if (!o) return { err: f.name + ': 이어쓰기 자료가 없는 엑셀입니다.' + no };
+    if (o.app !== app || !o.state || typeof o.state !== 'object') return { err: f.name + ': 다른 계산기에서 받은 파일이라 불러올 수 없습니다.' };
+    return { state: o.state };
+  } catch (e) { return { err: f.name + '을(를) 읽지 못했습니다.' + no }; }
+}
+const rfPack = (app, state) => new XSheet('_복원데이터', { hidden: true, raw: packState({ app, v: 1, saved: new Date().toISOString(), state }) });
+// 칸 모양. p: 서식마다 다른 앞 글자
+function rfStyles(p) {
+  const font = (o) => `<font>${o.b ? '<b/>' : ''}<sz val="${o.sz || 10}"/>${o.col ? `<color rgb="FF${o.col}"/>` : ''}<name val="맑은 고딕"/><family val="2"/><charset val="129"/></font>`;
+  const fill = (rgb) => `<fill><patternFill patternType="solid"><fgColor rgb="FF${rgb}"/><bgColor indexed="64"/></patternFill></fill>`;
+  const side = (n) => `<${n} style="thin"><color rgb="FF000000"/></${n}>`, BOX = `<border>${side('left')}${side('right')}${side('top')}${side('bottom')}<diagonal/></border>`;
+  const mk = (k, o) => ({ k: p + '_' + k, font: font(o), fill: o.fill ? fill(o.fill) : '', border: o.bd ? BOX : '', nf: o.nf || '', al: `<alignment horizontal="${o.h || 'center'}" vertical="center"${o.nw ? '' : ' wrapText="1"'}/>`, un: 0 });
+  return {
+    title: mk('title', { b: 1, sz: 16 }), ver: mk('ver', { h: 'right', nw: 1 }), stamp: mk('stamp', { b: 1, col: '9A5512', h: 'left' }), sec: mk('sec', { b: 1, sz: 11, bd: 1, h: 'left' }),
+    lb: mk('lb', { b: 1, fill: 'F2F2F2', bd: 1 }), lbL: mk('lbL', { b: 1, fill: 'F2F2F2', bd: 1, h: 'left' }), td: mk('td', { bd: 1 }), tdB: mk('tdB', { b: 1, bd: 1, fill: 'FAF8F3' }), tdL: mk('tdL', { bd: 1, h: 'left' }),
+    num: mk('num', { bd: 1, h: 'right', nf: '#,##0', nw: 1 }), numB: mk('numB', { b: 1, bd: 1, h: 'right', nf: '#,##0', fill: 'FAF8F3', nw: 1 }), pct: mk('pct', { bd: 1, h: 'right', nf: '0.00%', nw: 1 }), dec: mk('dec', { bd: 1, h: 'right', nf: '0.00', nw: 1 }),
+    warn: mk('warn', { b: 1, col: 'C00000', bd: 1, h: 'left' }), note: mk('note', { sz: 9, h: 'left' })
+  };
+}
+// 글이 여러 줄로 나뉠 때의 행 높이. w: 그 칸의 열 너비 합
+const rfH = (t, w) => 4 + 14.5 * String(t == null ? '' : t).split('\n').reduce((n, l) => n + Math.max(1, Math.ceil([...l].reduce((a, c) => a + (c > '\u1100' ? 2.05 : 1.1), 0) / (w - 1))), 0);
 // ===== 건설공사대금 과세 · 면세 안분 계산기 (배포본 '10. 건설공사대금 과세.면세 안분 계산기' ver.2.0.0) =====
 // 엑셀 칸: B5 VAT 구분(별도 · 포함 · 미확인), E5 계약금액, 9~28행 면적표(D 면적 · E 구분), 54행 기발행 누계(D 과세 · E 면세 · F 부가세), 55~78행 기성(C 금액)
 // 결과: C45 과세 공급가액 · C46 면세 공급가액 · C47 부가세 · C48 청구 합계, 기성 D~G열, 79행 누계, C80 남은 계약금액, 49 · 81행 안내
@@ -923,7 +1076,7 @@ function csCalc(inp) {
   return { X, T, C, err, rows: areas, mode, modeS, amount, aok, ok, ratio, common, total, res, msg, base: { any: baseAny, B0, s: bv[0], e: bv[1], v: bv[2] }, gs, gok, tot, left, gmsg };
 }
 // ===== 건설공사대금 안분 · 엑셀 내려받기: 웹 계산 결과를 값으로만 담은 한 장(수식 없음 · 비밀번호 없는 시트 보호) + 숨김 복원 데이터 =====
-// 쓰는 부품: core/file-io(XE · packState · colName), core/xlsx-writer(XSheet · buildBook), constsplit/engine(CS_VER · csCalc · CS_MSG)
+// 쓰는 부품: core/file-io(XE · packState · colName), core/xlsx-writer(XSheet · buildBook), core/sheet-pdf, core/result-file, constsplit/engine(CS_VER · csCalc · CS_MSG)
 // 모양은 배포본 ver.2.0.0과 같은 순서(계약 정보 → 층별 면적 → 면적 비율 → 계약 전체 결과 → 기성)이고, 줄 수는 화면에 넣은 만큼입니다.
 // 값 전용이라 고쳐도 다시 계산되지 않습니다. 이어서 작업하려면 웹 계산기의 '파일 불러오기'로 이 파일을 올립니다(_복원데이터 시트).
 const CS_APP = 'yageun-constsplit';
@@ -946,16 +1099,16 @@ function csStyles() {
   };
 }
 // S: 화면 상태(name · start · end · mode · amount · areas · base · gs). 값은 csCalc로 다시 계산해 넣습니다.
-function csBook(S) {
+// pdf: PDF로 그릴 때(안내 문구만 다름)
+function csBook(S, pdf) {
   const T = csStyles(), R = csCalc({ mode: S.mode, amount: S.amount, areas: S.areas, base: S.base, gs: S.gs });
   const sh = new XSheet('안분 결과', { portrait: true, protect: true, footer: '건설공사대금 과세·면세 안분 계산기 ' + CS_VER + ' 웹 결과(값)' });
   [13, 15, 16, 16, 16, 14, 15].forEach((w, i) => sh.w(i + 1, w));
   const n = (x) => (x === null || x === undefined || x === '' ? '' : x);
   const num = (v) => { const x = csNum(v); return x === null ? String(v == null ? '' : v).trim() : x; };
-  const now = new Date(), ymd = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
   let r = 1;
   sh.box(r, 1, r, 7, '건설공사대금 과세·면세 안분 계산기', T.title).h(r, 36); r++;
-  sh.box(r, 1, r, 6, '웹 계산 결과(값) · ' + ymd + ' 작성 · 고쳐도 다시 계산되지 않습니다. 이어서 작업하려면 웹 계산기의 \'파일 불러오기\'로 이 파일을 올리세요.', T.stamp).put(r, 7, CS_VER, T.ver).h(r, 30); r++;
+  sh.box(r, 1, r, 6, rfStamp(pdf), T.stamp).put(r, 7, CS_VER, T.ver).h(r, 30); r++;
   sh.put(r, 1, '공 사 명', T.lb).box(r, 2, r, 7, S.name || '', T.tdL); r++;
   sh.put(r, 1, '공 사 기 간', T.lb).put(r, 2, S.start || '', T.td).put(r, 3, '부터', T.td).put(r, 4, S.end || '', T.td).put(r, 5, '까지', T.td)
     .box(r, 6, r, 7, S.start && S.end && S.start > S.end ? '기간 확인' : '', T.warn); r++;
@@ -1017,12 +1170,15 @@ function csBook(S) {
     '※ 수정계약이 나오면 면적 · 계약금액을 수정 후 기준으로 고치고 그 전까지 발행한 누계를 기발행 누계에 넣습니다. 남은 계약금액만 새 비율로 나누고, 이미 발행한 기성은 고치지 않습니다(부가세법 시행령 제29조 제1항 제3호).',
     '※ 결과는 참고용입니다. 발급 전에 계약서 · 도면과 대조하세요. 야근의 서식저장소 블로그 blog.naver.com/jeno7304'
   ].forEach((t) => { sh.box(r, 1, r, 7, t, T.note).h(r, 30); r++; });
-  return [sh, new XSheet('_복원데이터', { hidden: true, raw: packState({ app: CS_APP, v: 1, saved: now.toISOString(), state: csSnapshot(S) }) })];
+  return [sh, rfPack(CS_APP, csSnapshot(S))];
 }
 // 복원 데이터: 화면 입력만(계산 결과는 불러온 뒤 다시 계산)
 function csSnapshot(S) {
   return { name: S.name, start: S.start, end: S.end, mode: S.mode, amount: S.amount, areas: S.areas, base: S.base, gs: S.gs };
 }
+
+// PDF: 엑셀과 같은 내용을 A4 세로로. 이어쓰기 자료는 엑셀에만 담음
+const csPdf = (S) => sheetPdf(csBook(S, true)[0], { portrait: true, foot: '야근의 서식저장소 · 건설공사대금 과세·면세 안분 계산기 ' + CS_VER });
 const CS_PUBLIC = 'https://yageun-jeno.github.io/construction-split-calc.html';
 // 엑셀 날짜(숫자) · 글자 날짜 → yyyy-mm-dd. 읽을 수 없으면 빈칸
 function csIsoOf(cell) {
@@ -1081,16 +1237,9 @@ function csTidy(s) {
 saveReady('https://yageun-jeno.github.io/construction-split-calc.html');
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = { ...csEmpty(), dl: '' }; }
-  async download() {
-    const S = this.state, t = new Date(), ymd = t.getFullYear() + String(t.getMonth() + 1).padStart(2, '0') + String(t.getDate()).padStart(2, '0');
-    const fname = '건설공사대금_안분_결과_' + (S.name.trim() ? safeName(S.name) + '_' : '') + ymd + '.xlsx';
-    try {
-      const how = await saveFile(fname, buildBook(csBook(S)));
-      this.setState({ dl: (how === 'browser' ? fname + ' 저장을 요청했습니다. 브라우저의 다운로드 폴더를 확인하세요.' : fname + ' 내려받기를 요청했습니다. 저장 확인 창이 뜨면 [Save file]을 눌러 주세요.') + ' 결과를 값으로만 담은 파일이라 엑셀에서 고쳐도 다시 계산되지 않습니다. 이어서 작업하려면 이 파일을 \'파일 불러오기\'로 올리세요.' });
-    } catch (e) {
-      const c = e && e.code;
-      this.setState({ dl: c === 'unavailable' ? '이 화면에서는 내려받을 수 없습니다. Claude 공유 링크는 Claude에 로그인한 사람만 내려받을 수 있습니다. 로그인 없이 받으려면 ' + CS_PUBLIC + ' 에서 여세요.' : c === 'declined' ? '내려받기를 취소했습니다.' : c === 'rate_limited' ? '이미 열린 저장 확인 창이 있습니다. 잠시 뒤 다시 눌러 주세요.' : '파일을 만들지 못했습니다' + (e && e.message ? ': ' + e.message : '.') });
-    }
+  async download(kind) {
+    const S = this.state, fname = '건설공사대금_안분_결과_' + (S.name.trim() ? safeName(S.name) + '_' : '') + rfToday().replace(/-/g, '') + '.' + kind;
+    this.setState({ dl: await rfSave(fname, () => (kind === 'pdf' ? csPdf(S) : buildBook(csBook(S))), CS_PUBLIC) });
   }
   async importFile(e) {
     const f = e && e.target && e.target.files && e.target.files[0]; if (e && e.target) { try { e.target.value = ''; } catch (_) {} }
@@ -1170,10 +1319,9 @@ class Component extends DCLogic {
       gsV, addG: () => this.setState({ gs: this.state.gs.concat([csBlankG()]) }),
       tA: csComma(R.tot.amount), tS: csComma(R.tot.s), tE: csComma(R.tot.e), tV: csComma(R.tot.v), tT: csComma(R.tot.t), left: R.left === null ? '—' : csComma(R.left),
       hasGmsg: !!R.gmsg, gmsg: R.gmsg, gmsgCls: R.gmsg === CS_MSG.gDone ? 'info' : 'warn',
-      hasDl: !!S.dl, dl: S.dl, download: () => this.download(), onImport: (e) => this.importFile(e),
+      hasDl: !!S.dl, dl: S.dl, dlPdf: () => this.download('pdf'), dlXlsx: () => this.download('xlsx'), onImport: (e) => this.importFile(e),
       loadSample: () => this.setState({ ...JSON.parse(JSON.stringify(CS_SAMPLE)), dl: '' }),
-      clearAll: () => this.setState({ ...csEmpty(), dl: '' }),
-      doPrint: () => { savePrint(); }
+      clearAll: () => this.setState({ ...csEmpty(), dl: '' })
     };
   }
 }
