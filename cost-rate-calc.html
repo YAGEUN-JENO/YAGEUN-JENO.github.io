@@ -528,7 +528,7 @@ function dgSet(el, v) {
   ['click', 'mousedown', 'mouseup'].forEach((t) => document.addEventListener(t, block, true));
 })();
 // ===== 저장 도움: 앱 안에서 열린 화면이나 태블릿 · 휴대폰에서 파일이 저장되지 않을 때의 안내 =====
-// 쓰는 법: 서식 스크립트 끝에서 saveReady(공개 주소)를 한 번 부릅니다. saveFile(core/file-io)과 savePrint가 안내 상자를 띄웁니다.
+// 쓰는 법: 서식 스크립트 끝에서 saveReady(공개 주소)를 한 번 부릅니다. saveFile(core/file-io)이 안내 상자를 띄웁니다.
 const SAVE = { url: '', blob: '', box: null, tm: 0 };
 const saveInClaude = () => !!(window.claude && typeof window.claude.use === 'function');
 // 앱 안의 화면: 안드로이드 웹뷰(; wv) · 이름이 드러나는 앱 · 아이폰과 아이패드의 앱 안 화면(Safari 표시 없음)
@@ -582,14 +582,10 @@ function saveDone(blob, fname) {
   const file = typeof File === 'function' ? new File([blob], fname, { type: blob.type }) : { name: fname };
   saveShow(fname + ' 저장을 요청했습니다. ' + (app ? '파일이 없으면 이 앱에서는 저장되지 않는 것입니다. ' + SAVE_MOVE : '파일이 보이지 않으면 [다시 저장]을 누르세요.'), { file, addr: app });
 }
-function savePrint() {
-  if (saveInApp()) saveShow('인쇄 창이 뜨지 않으면 이 앱에서는 인쇄와 PDF 저장이 되지 않는 것입니다. ' + SAVE_MOVE, { addr: 1 });
-  try { window.print(); } catch (e) { /* 막힌 화면 */ }
-}
 // 앱 안에서 열렸으면 입력하기 전에 화면 맨 위에 알림
 function saveReady(url) {
   SAVE.url = url; if (!saveInApp() || document.getElementById('save-top')) return;
-  const box = saveBox('save-top', '앱 안에서 열린 화면입니다. 파일 저장이나 인쇄가 안 될 수 있으니, 입력하기 전에 크롬이나 삼성 인터넷(아이패드 · 아이폰은 사파리) 앱에서 아래 주소로 여세요.', 'border-width:0 0 2px'); box.append(saveAddr()); document.body.prepend(box);
+  const box = saveBox('save-top', '앱 안에서 열린 화면입니다. 파일 저장이 안 될 수 있으니, 입력하기 전에 크롬이나 삼성 인터넷(아이패드 · 아이폰은 사파리) 앱에서 아래 주소로 여세요.', 'border-width:0 0 2px'); box.append(saveAddr()); document.body.prepend(box);
 }
 // ===== 내보내기(엑셀 전용) · 불러오기 =====
 const XE = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
