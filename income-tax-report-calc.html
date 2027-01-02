@@ -135,7 +135,7 @@ div.g{display:table}.g .hd{display:table-header-group}.g .bd{display:table-row-g
 <div style="max-width: 1100px; margin: 0 auto; padding: 24px 32px 0; display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-start">
   <p style="margin: 0; padding: 8px 16px; border: 1px solid #C9C2B4; border-radius: 10px; background: #FFFFCC; font-size: 14px; font-weight: 700">노란 칸에 입력하세요</p>
   <p id="rp-blue" style="margin: 0; padding: 8px 16px; border: 1px solid #C9C2B4; border-radius: 10px; background: #DDEBF7; font-size: 14px; font-weight: 700">파란 칸은 자동으로 채워지고 고칠 수 있습니다</p>
-  <p style="margin: 0 0 0 auto; padding: 8px 16px; border-radius: 10px; background: #FBEBD3; color: #5B3A0C; font-size: 14px; font-weight: 700">참고용 · 올린 파일과 입력 정보는 저장되지 않고 이 브라우저 안에서만 처리합니다</p>
+  <p style="margin: 0 0 0 auto; padding: 8px 16px; border-radius: 10px; background: #FBEBD3; color: #5B3A0C; font-size: 14px; font-weight: 700">참고용 · 올린 파일과 입력한 내용은 저장하거나 보내지 않습니다</p>
 </div>
 
 <div style="max-width: 1100px; margin: 0 auto; padding: 20px 32px 56px; display: flex; flex-direction: column; gap: 20px">
@@ -155,12 +155,12 @@ div.g{display:table}.g .hd{display:table-header-group}.g .bd{display:table-row-g
     <h2 id="rp-h1">1. 파일로 채우기(선택)</h2>
     <p>파일이 없으면 아래 노란 칸에 직접 넣으면 됩니다. 읽은 값은 확인한 뒤 [반영하기]를 눌러야 들어갑니다.</p>
     <div class="up">
-      <div><b>세무조정계산서(신고서 포함)</b><span class="sm">세무 프로그램이나 홈택스에서 저장한 PDF(스캔본 제외) 또는 엑셀. 여러 파일을 한꺼번에 고를 수 있습니다. 신고서만 올려도 읽히는 항목은 채우고, 조정계산서가 없는 추계 · 간편장부 신고도 신고서만 올리면 됩니다.</span>
+      <div><b>세무조정계산서(신고서 포함)</b><span class="sm">PDF(스캔본 제외)나 엑셀. 여러 개를 한꺼번에 올릴 수 있습니다. 추계 · 간편장부처럼 조정계산서가 없으면 신고서만 올리세요.</span>
         <div class="row"><label class="fl">{{upA}}<input type="file" id="rp-fa" multiple accept=".pdf,.xlsx,.xls" onChange="{{onTaxA}}" aria-label="전기 세무조정계산서 올리기"></label><label class="fl">{{upB}}<input type="file" id="rp-fb" multiple accept=".pdf,.xlsx,.xls" onChange="{{onTaxB}}" aria-label="당기 세무조정계산서 올리기"></label></div></div>
       <div><b>비교식 재무제표(재무분석용)</b><span class="sm">세무 프로그램에서 저장한 PDF(스캔본 제외). 재무상태표 · 손익계산서 · 원가명세서를 한꺼번에 고를 수 있습니다.</span>
         <div class="row"><label class="fl">{{up1}}<input type="file" id="rp-f1" multiple accept=".pdf" onChange="{{onFs1}}" aria-label="당기 · 전기 비교식 올리기"></label><label class="fl">{{up2}}<input type="file" id="rp-f2" multiple accept=".pdf" onChange="{{onFs2}}" aria-label="전기 · 전전기 비교식 올리기"></label></div></div>
     </div>
-    <p class="sm" id="rp-tested">세무사랑 · 더존 위하고 · 홈택스의 PDF로 시험했습니다(홈택스는 신고서, 세무사랑과 위하고는 신고서가 포함된 세무조정계산서와 재무제표). 다른 프로그램의 PDF도 올릴 수 있지만 모양이 달라 잘못 읽을 수 있으니 금액을 꼭 확인하세요. 세무조정 항목, 공제감면, 이월결손금은 신고서에서, 세액공제의 이월금액은 세무조정계산서의 세액공제액조정명세서에서 읽습니다. 세액공제액조정명세서가 법정서식 한 장으로 나온 파일은 가상 자료로만 시험했으니 6번 표의 이월금액을 꼭 확인하세요.</p>
+    <p class="sm" id="rp-tested">프로그램마다 PDF 모양이 달라 잘못 읽을 수 있으니 금액을 신고서와 꼭 맞춰 보세요. 특히 6번 표의 이월금액을 확인하세요.</p>
     <sc-if value="{{hasMsg}}" hint-placeholder-val="{{false}}"><p role="status" class="info" id="rp-msg">{{msg}}</p></sc-if>
     <sc-if value="{{hasCo}}" hint-placeholder-val="{{false}}"><p role="alert" class="note" id="rp-co" style="font-weight: 700">{{coNote}}</p></sc-if>
     <sc-if value="{{hasPend}}" hint-placeholder-val="{{false}}">
@@ -180,7 +180,7 @@ div.g{display:table}.g .hd{display:table-header-group}.g .bd{display:table-row-g
       <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">상호 · 대표자 · 사업자번호<input id="lk-q" value="{{lkQ}}" onChange="{{onLkQ}}" autocomplete="off" style="box-sizing: border-box; max-width: 420px; width: 100%; height: 42px; padding: 0 10px; border: 1px solid #C9C2B4; border-radius: 8px; background: #FFFFFF; color: #1B2230; font-size: 15px"></label>
       <div style="display: flex; flex-direction: column; gap: 6px; max-height: 320px; overflow-y: auto"><sc-for list="{{lkList}}" as="r" hint-placeholder-count="2"><button type="button" class="btn lk" onClick="{{r.pick}}" style="padding: 8px 14px; text-align: left; flex: none"><b>{{r.name}}</b> <span class="sm">{{r.sub}}</span></button></sc-for></div>
       <sc-if value="{{lkHasMsg}}" hint-placeholder-val="{{false}}"><p class="sm" id="lk-msg" role="status">{{lkMsg}}</p></sc-if>
-      <p class="sm">같은 PC의 같은 브라우저에 저장된 신고리스트에서 찾습니다. 고르면 {{lkFill}}를 파란 칸에 채웁니다.</p>
+      <p class="sm">이 브라우저에서 쓰던 신고리스트에서 찾아 {{lkFill}}를 채웁니다.</p>
     </div></sc-if>
     <div class="tw"><table class="g"><tbody>
       <tr><th>상호</th><td class="{{c_name}}"><input id="rp-name" value="{{name}}" onChange="{{on_name}}" autocomplete="off" aria-label="상호"></td><th>사업자번호</th><td class="{{c_biz}}"><input id="rp-biz" value="{{biz}}" onChange="{{on_biz}}" autocomplete="off" aria-label="사업자번호"></td><th>대표자명</th><td class="{{c_rep}}"><input id="rp-rep" value="{{rep}}" onChange="{{on_rep}}" autocomplete="off" aria-label="대표자명"></td></tr>
@@ -197,8 +197,8 @@ div.g{display:table}.g .hd{display:table-header-group}.g .bd{display:table-row-g
       <sc-for list="{{taxRows}}" as="r" hint-placeholder-count="10"><div role="row" class="tr"><span role="rowheader" class="th"><label for="rp-b-{{r.k}}">{{r.n}}</label></span><span role="cell" class="td {{r.ca}}"><input id="rp-a-{{r.k}}" aria-label="직전년도 {{r.n}}" value="{{r.a}}" onChange="{{r.onA}}" inputmode="numeric" autocomplete="off"></span><span role="cell" class="td {{r.cb}}"><input id="rp-b-{{r.k}}" value="{{r.b}}" onChange="{{r.onB}}" inputmode="numeric" autocomplete="off"></span><span role="cell" class="td c">{{r.m}}</span></div></sc-for>
       <sc-for list="{{taxOut}}" as="r" hint-placeholder-count="4"><div role="row" class="tr s"><span role="rowheader" class="th">{{r.n}}</span><span role="cell" class="td"><output id="rp-oa-{{r.k}}">{{r.a}}</output></span><span role="cell" class="td"><output id="rp-ob-{{r.k}}">{{r.b}}</output></span><span role="cell" class="td c">{{r.m}}</span></div></sc-for>
     </div></div></div>
-    <p class="sm" id="rp-def"><b>수입금액</b>은 종합소득에 합산해 신고한 모든 소득(사업 · 이자 · 배당 · 근로 · 연금 · 기타)의 총수입금액 합계이고, <b>소득금액</b>은 종합소득금액입니다. 근로는 총급여, 연금은 총연금액, 배당은 가산액을 뺀 배당액이며, 분리과세 · 비과세 소득은 넣지 않습니다. <b>부양가족 수</b>는 본인을 포함해 기본공제를 받은 사람 수입니다.</p>
-    <p class="sm">지방소득세는 원천징수분을 빼기 전 금액입니다. 결정세액의 10%로 추정하고, 신고서 금액을 넣으면 그 금액을 씁니다. <b>신고서에 원천징수분을 뺀 금액만 있으면 그 원천징수분을 더해 넣으세요.</b> 지방 원천징수분(원천징수 세액의 10%)은 총 납부액에서 뺍니다. 중간예납은 (결정세액 − 원천징수) ÷ 2이며 50만원 미만이면 0원입니다. 신규사업자 등 제외 대상은 따로 확인하세요.</p>
+    <p class="sm" id="rp-def"><b>수입금액</b>은 종합소득에 합산한 모든 소득의 총수입금액 합계이고, <b>소득금액</b>은 종합소득금액입니다. 분리과세 · 비과세 소득은 넣지 않습니다. <b>부양가족 수</b>는 본인을 포함해 기본공제를 받은 사람 수입니다.</p>
+    <p class="sm">지방소득세를 비우면 결정세액의 10%로 추정합니다. <b>신고서 금액은 원천징수분을 빼기 전으로 넣으세요.</b> 중간예납은 예상액(50만원 미만이면 0원)이며, 신규사업자 등 제외 대상은 따로 확인하세요.</p>
   </section>
 
   <section class="card" aria-labelledby="rp-h4">
@@ -208,7 +208,7 @@ div.g{display:table}.g .hd{display:table-header-group}.g .bd{display:table-row-g
       <sc-for list="{{hiOut}}" as="r" hint-placeholder-count="5"><div role="row" class="tr s"><span role="rowheader" class="th">{{r.n}}</span><span role="cell" class="td"><output id="rp-oa-{{r.k}}">{{r.a}}</output></span><span role="cell" class="td"><output id="rp-ob-{{r.k}}">{{r.b}}</output></span><span role="cell" class="td {{r.c}}">{{r.m}}</span></div></sc-for>
     </div></div></div>
     <sc-if value="{{hasWarn}}" hint-placeholder-val="{{false}}"><p class="note red" id="rp-warn" role="status">{{warn}}</p></sc-if>
-    <p class="sm">직장가입 소득 = 내 사업장 소득(직원이 있을 때) + 근로소득금액. 직원이 없으면 근로소득금액만 넣습니다. 내 사업장분은 전액, 급여분은 절반으로 계산합니다. 대표자 소득이 직원 최고 보수보다 적으면 최고 보수로, 0원 이하이면 평균 보수로 봅니다(건강보험법 시행령 제38조 제3항).</p>
+    <p class="sm">직장가입 소득은 직원이 있으면 내 사업장 소득 + 근로소득금액, 없으면 근로소득금액만 넣습니다. 대표자 소득이 직원 최고 보수보다 적으면 최고 보수로, 0원 이하이면 평균 보수로 봅니다(건강보험법 시행령 제38조 제3항).</p>
     <details><summary style="cursor: pointer; font-size: 14px; font-weight: 700">보험료 계산 내역(월)</summary>
       <div class="tw" style="margin-top: 10px"><div role="table" class="g r"><div role="rowgroup" class="hd"><div role="row" class="tr"><span role="columnheader" class="th">구분</span><span role="columnheader" class="th">직전년도</span><span role="columnheader" class="th">당해년도</span></div></div><div role="rowgroup" class="bd"><sc-for list="{{hiSteps}}" as="r" hint-placeholder-count="8"><div role="row" class="tr"><span role="rowheader" class="th">{{r.n}}</span><span role="cell" class="td">{{r.a}}</span><span role="cell" class="td">{{r.b}}</span></div></sc-for></div></div></div></details>
   </section>
@@ -218,14 +218,14 @@ div.g{display:table}.g .hd{display:table-header-group}.g .bd{display:table-row-g
     <div class="tw"><div role="table" class="g r six" id="rp-ad"><div role="rowgroup" class="hd"><div role="row" class="tr"><span role="columnheader" class="th">구분</span><span role="columnheader" class="th">총수입금액산입<br>필요경비불산입</span><span role="columnheader" class="th">구분</span><span role="columnheader" class="th">필요경비산입<br>총수입금액불산입</span><span role="columnheader" class="th">공제/감면</span><span role="columnheader" class="th">금액</span></div></div><div role="rowgroup" class="bd"><sc-for list="{{adRows}}" as="r" hint-placeholder-count="8"><sc-if value="{{r.adj}}" hint-placeholder-val="{{true}}"><div role="row" class="tr"><span role="cell" class="td {{r.cin}}"><input id="rp-in-{{r.k}}" aria-label="총수입금액산입 항목 {{r.no}}" value="{{r.in}}" onChange="{{r.ionN}}" maxlength="24" autocomplete="off"></span><span role="cell" class="td {{r.civ}}"><input id="rp-iv-{{r.k}}" aria-label="총수입금액산입 금액 {{r.no}}" value="{{r.iv}}" onChange="{{r.ionV}}" inputmode="numeric" autocomplete="off"></span><span role="cell" class="td {{r.con}}"><input id="rp-on-{{r.k}}" aria-label="필요경비산입 항목 {{r.no}}" value="{{r.on}}" onChange="{{r.oonN}}" maxlength="24" autocomplete="off"></span><span role="cell" class="td {{r.cov}}"><input id="rp-ov-{{r.k}}" aria-label="필요경비산입 금액 {{r.no}}" value="{{r.ov}}" onChange="{{r.oonV}}" inputmode="numeric" autocomplete="off"></span><span role="cell" class="td {{r.ccn}}"><input id="rp-cn-{{r.k}}" aria-label="공제감면 항목 {{r.no}}" value="{{r.cn}}" onChange="{{r.conN}}" maxlength="24" autocomplete="off"></span><span role="cell" class="td {{r.ccv}}"><input id="rp-cv-{{r.k}}" aria-label="공제감면 금액 {{r.no}}" value="{{r.cv}}" onChange="{{r.conV}}" inputmode="numeric" autocomplete="off"></span></div></sc-if><sc-if value="{{r.sub}}" hint-placeholder-val="{{false}}"><div role="row" class="tr"><span role="rowheader" class="th">소계</span><span role="cell" class="td"><b><output id="rp-ad-i">{{adI}}</output></b></span><span role="rowheader" class="th">소계</span><span role="cell" class="td"><b><output id="rp-ad-o">{{adO}}</output></b></span><span role="cell" class="td {{r.ccn}}"><input id="rp-cn-{{r.k}}" aria-label="공제감면 항목 {{r.no}}" value="{{r.cn}}" onChange="{{r.conN}}" maxlength="24" autocomplete="off"></span><span role="cell" class="td {{r.ccv}}"><input id="rp-cv-{{r.k}}" aria-label="공제감면 금액 {{r.no}}" value="{{r.cv}}" onChange="{{r.conV}}" inputmode="numeric" autocomplete="off"></span></div></sc-if></sc-for><div role="row" class="tr s"><span role="rowheader" class="th">합계</span><span role="cell" class="td"><output id="rp-ad-net">{{adNet}}</output></span><span role="cell" class="td"></span><span role="cell" class="td"></span><span role="rowheader" class="th">합계</span><span role="cell" class="td {{adCls}}"><output id="rp-ad-c">{{adC}}</output></span></div>
     </div></div></div>
     <sc-if value="{{adBad}}" hint-placeholder-val="{{false}}"><p class="note red" id="rp-ad-msg" role="status">{{adMsg}}</p></sc-if>
-    <p class="sm"><b>[줄 추가]를 누르면 6번 표에도 같은 줄이 생깁니다. 비어 있는 줄은 PDF와 엑셀에 나오지 않습니다.</b> 신고서 PDF에 소득금액조정합계표, 세액감면명세서, 세액공제명세서가 있으면 채워집니다. 항목이 많으면 줄을 자동으로 늘리고, 공제/감면 20개(산입 · 불산입은 19개)를 넘을 때만 금액이 작은 것을 '그 밖의 ○건'으로 모읍니다. 왼쪽 합계는 산입에서 불산입을 뺀 금액이고, 사업소득에만 해당합니다.</p>
+    <p class="sm"><b>비어 있는 줄은 PDF와 엑셀에 나오지 않습니다.</b> 왼쪽 합계는 산입에서 불산입을 뺀 금액이고, 사업소득에만 해당합니다.</p>
   </section>
 
   <section class="card" aria-labelledby="rp-h9">
     <h2 id="rp-h9">6. 공제감면 이월 현황</h2>
     <div class="tw"><div role="table" class="g r six" id="rp-cf"><div role="rowgroup" class="hd"><div role="row" class="tr"><span role="columnheader" class="th">구분</span><span role="columnheader" class="th">당기 신청금액</span><span role="columnheader" class="th">전기 이월금액</span><span role="columnheader" class="th">당기 적용금액</span><span role="columnheader" class="th">차기 이월금액</span><span role="columnheader" class="th">비고</span></div></div><div role="rowgroup" class="bd"><sc-for list="{{cfRows}}" as="r" hint-placeholder-count="9"><sc-if value="{{r.loss}}" hint-placeholder-val="{{false}}"><div role="row" class="tr"><span role="rowheader" class="th">{{r.n}}</span><span role="cell" class="td {{r.c0}}"><input id="rp-q0-{{r.k}}" aria-label="{{r.lab}} 당기 신청금액" value="{{r.v0}}" onChange="{{r.on0}}" inputmode="numeric" autocomplete="off"></span><span role="cell" class="td {{r.c1}}"><input id="rp-q1-{{r.k}}" aria-label="{{r.lab}} 전기 이월금액" value="{{r.v1}}" onChange="{{r.on1}}" inputmode="numeric" autocomplete="off"></span><span role="cell" class="td {{r.cu}}"><input id="rp-qu-{{r.k}}" aria-label="이월결손금 당기 적용금액" value="{{r.used}}" onChange="{{r.onU}}" inputmode="numeric" autocomplete="off"></span><span role="cell" class="td {{r.c2}}"><input id="rp-q2-{{r.k}}" aria-label="{{r.lab}} 차기 이월금액" value="{{r.v2}}" onChange="{{r.on2}}" inputmode="numeric" autocomplete="off"></span><span role="cell" class="td c sm" id="rp-qm-{{r.k}}">{{r.memo}}</span></div></sc-if><sc-if value="{{r.item}}" hint-placeholder-val="{{true}}"><div role="row" class="tr"><span role="rowheader" class="th">{{r.n}}</span><span role="cell" class="td {{r.c0}}"><input id="rp-q0-{{r.k}}" aria-label="{{r.lab}} 당기 신청금액" value="{{r.v0}}" onChange="{{r.on0}}" inputmode="numeric" autocomplete="off"></span><span role="cell" class="td {{r.c1}}"><input id="rp-q1-{{r.k}}" aria-label="{{r.lab}} 전기 이월금액" value="{{r.v1}}" onChange="{{r.on1}}" inputmode="numeric" autocomplete="off"></span><span role="cell" class="td"><output id="rp-qu-{{r.k}}">{{r.used}}</output></span><span role="cell" class="td {{r.c2}}"><input id="rp-q2-{{r.k}}" aria-label="{{r.lab}} 차기 이월금액" value="{{r.v2}}" onChange="{{r.on2}}" inputmode="numeric" autocomplete="off"></span><span role="cell" class="td c sm" id="rp-qm-{{r.k}}">{{r.memo}}</span></div></sc-if></sc-for><div role="row" class="tr s"><span role="rowheader" class="th">합계</span><span role="cell" class="td"><output id="rp-qt-0">{{cfT0}}</output></span><span role="cell" class="td"><output id="rp-qt-1">{{cfT1}}</output></span><span role="cell" class="td"><output id="rp-qt-2">{{cfT2}}</output></span><span role="cell" class="td"><output id="rp-qt-3">{{cfT3}}</output></span><span role="cell" class="td"></span></div>
     </div></div></div>
-    <p class="sm">항목 이름과 당기 적용금액은 5번에서 가져옵니다. <b>차기 이월금액을 비우면 '이월 불가능 공제/감면'으로 나오니, 이월되는 공제를 모두 썼으면 0을 넣으세요.</b> 빨간 칸은 이월될 수 있는 공제이니 남은 금액을 확인해 넣으세요. 이월결손금은 신고서의 이월결손금명세서에서 읽으며 합계에서 뺍니다. 당해에 생긴 결손금은 당기 신청금액에 넣습니다.</p>
+    <p class="sm"><b>이월되는 공제를 모두 썼으면 차기 이월금액에 0을 넣으세요.</b> 비우면 '이월 불가능 공제/감면'으로 나옵니다. 빨간 칸은 이월될 수 있는 공제이니 남은 금액을 넣으세요. 당해에 생긴 결손금은 당기 신청금액에 넣습니다.</p>
     <p class="sm">부동산임대업(주거용 건물 임대 제외) 결손금은 임대소득에서만 뺄 수 있으니 빼고 넣으세요(소득세법 제45조). 공제 기한은 결손금 15년(2020년 전에 발생한 것은 10년), 세액공제는 대부분 10년입니다.</p>
   </section>
 
@@ -242,7 +242,7 @@ div.g{display:table}.g .hd{display:table-header-group}.g .bd{display:table-row-g
   <section class="card" id="rp-fin" aria-labelledby="rp-h6">
     <h2 id="rp-h6">{{noFin}}. 재무분석 보고서</h2>
     <div class="kpi"><sc-for list="{{kpi}}" as="k" hint-placeholder-count="6"><div><span>{{k.n}}</span><b>{{k.c}}</b><span>전기 {{k.p}}</span></div></sc-for></div>
-    <p class="sm">핵심 진단과 평가 문구는 자동으로 채운 뒤 고칠 수 있습니다. 한 줄이 한 문장으로 나가고, 고친 그대로 PDF와 엑셀에 담깁니다.</p>
+    <p class="sm">평가 문구는 고칠 수 있고, 고친 그대로 PDF와 엑셀에 담깁니다.</p>
     <div id="rp-diag" style="display: flex; flex-direction: column; gap: 8px"><b>핵심 진단</b><textarea id="rp-tx-diag" class="tx" rows="{{tx_diag.rows}}" maxlength="600" value="{{tx_diag.v}}" onChange="{{tx_diag.on}}" aria-label="핵심 진단 문구"></textarea><sc-if value="{{tx_diag.edited}}" hint-placeholder-val="{{false}}"><div class="row"><span class="sm" id="rp-ed-diag">{{tx_diag.note}}</span><button type="button" class="btn" id="rp-re-diag" onClick="{{tx_diag.reset}}">자동 문구로 되돌리기</button></div></sc-if></div>
     <div class="two">
       <div><b>손익 및 수익성 <span class="sm">(천원)</span></b><div class="tw"><div role="table" class="g r" id="rp-pl"><div role="rowgroup" class="hd"><div role="row" class="tr"><span role="columnheader" class="th">항목</span><span role="columnheader" class="th">당기</span><span role="columnheader" class="th">전기</span><span role="columnheader" class="th">증감</span><span role="columnheader" class="th">증감률</span></div></div><div role="rowgroup" class="bd"><sc-for list="{{pl}}" as="r" hint-placeholder-count="15"><div role="row" class="tr"><span role="rowheader" class="th">{{r.n}}</span><span role="cell" class="td">{{r.c}}</span><span role="cell" class="td">{{r.p}}</span><span role="cell" class="td">{{r.d}}</span><span role="cell" class="td">{{r.r}}</span></div></sc-for></div></div></div><b>손익 평가</b><textarea id="rp-tx-pl" class="tx" rows="{{tx_pl.rows}}" maxlength="600" value="{{tx_pl.v}}" onChange="{{tx_pl.on}}" aria-label="손익 평가 문구"></textarea><sc-if value="{{tx_pl.edited}}" hint-placeholder-val="{{false}}"><div class="row"><span class="sm" id="rp-ed-pl">{{tx_pl.note}}</span><button type="button" class="btn" id="rp-re-pl" onClick="{{tx_pl.reset}}">자동 문구로 되돌리기</button></div></sc-if></div>
@@ -256,10 +256,10 @@ div.g{display:table}.g .hd{display:table-header-group}.g .bd{display:table-row-g
   </sc-if>
   <section class="card" aria-labelledby="lk-h" id="lk-mark">
     <div class="row" style="justify-content: space-between"><h2 id="lk-h">신고리스트에 표시</h2><span class="row"><button type="button" class="btn dk" onClick="{{lkMark}}">신고서 작성완료 표시</button><a class="btn" href="filing-list-calc.html" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; text-decoration: none">신고리스트 열기</a></span></div>
-    <p>결과서를 다 만들었으면 누르세요. 신고리스트의 <b>{{lkPer}}</b> 목록에서 이 거래처의 '신고서' 칸에 오늘 날짜를 넣습니다. 거래처와 신고 기간이 모두 맞을 때만 넣고, 결재와 전송은 바꾸지 않습니다.</p>
+    <p>누르면 신고리스트의 <b>{{lkPer}}</b> 목록에서 이 거래처의 '신고서' 칸에 오늘 날짜가 들어갑니다. 결재와 전송은 바꾸지 않습니다.</p>
     <sc-if value="{{lkHasRes}}" hint-placeholder-val="{{false}}"><p class="{{lkCls}}" id="lk-res" role="status">{{lkRes}}</p></sc-if>
     <sc-if value="{{lkReg}}" hint-placeholder-val="{{false}}"><div class="row" id="lk-reg"><button type="button" class="btn" onClick="{{lkBook}}">기장 거래처로 등록</button><button type="button" class="btn" onClick="{{lkAgent}}">신고대리 거래처로 등록</button><span class="sm">등록하면 {{lkFill}}가 이 브라우저의 신고리스트에 저장됩니다.</span></div></sc-if>
-    <p class="sm">같은 PC의 같은 브라우저에 저장된 신고리스트에만 표시됩니다. 거래처 정보는 서버로 보내지 않습니다.</p>
+    <p class="sm">이 브라우저에서 쓰는 신고리스트에만 표시됩니다.</p>
   </section>
 </div>
 
@@ -272,7 +272,7 @@ div.g{display:table}.g .hd{display:table-header-group}.g .bd{display:table-row-g
 
 <div style="border-top: 1px solid #CDD3DA">
   <div style="max-width: 1100px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #4B5563">
-    <span>야근의 서식저장소 · 종소세 신고 결과서 (배포본 {{ver}} 기반)</span>
+    <span>야근의 서식저장소 · 종소세 신고 결과서</span>
     <span style="display: flex; flex-wrap: wrap; gap: 6px 18px"><a href="https://blog.naver.com/jeno7304">blog.naver.com/jeno7304</a><a href="https://cafe.naver.com/jeno7304" target="_blank" rel="noopener">cafe.naver.com/jeno7304</a><a href="mailto:jeno7304@naver.com">메일 jeno7304@naver.com</a><a href="https://open.kakao.com/o/sSGli6jg" target="_blank" rel="noopener">오픈카톡 문의</a></span>
   </div>
 </div>
@@ -2472,7 +2472,7 @@ class RpBase extends DCLogic {
     this.setState({ dl: '파일을 준비하고 있습니다…' });
     try {
       const how = await saveFile(fname, kind === 'pdf' ? await rpPdf(D, F) : buildBook(rpSheets(D, F, false)));
-      this.setState({ dl: how === 'browser' ? fname + ' 저장을 요청했습니다. 브라우저의 다운로드 폴더를 확인하세요.' + (kind === 'xlsx' ? ' 값만 담은 파일이라 고쳐도 다시 계산되지 않습니다.' : '') + tail : fname + ' 내려받기를 요청했습니다. 저장 확인 창이 뜨면 [Save file]을 눌러 주세요.' + tail });
+      this.setState({ dl: how === 'browser' ? fname + ': 다운로드 폴더를 확인하세요.' + (kind === 'xlsx' ? ' 값만 담은 파일이라 고쳐도 다시 계산되지 않습니다.' : '') + tail : fname + ' 내려받기를 요청했습니다. 저장 확인 창이 뜨면 [Save file]을 눌러 주세요.' + tail });
     } catch (e) {
       const c = e && e.code;
       this.setState({ dl: c === 'unavailable' ? '이 화면에서는 내려받을 수 없습니다. Claude 공유 링크는 Claude에 로그인한 사람만 내려받을 수 있습니다. 로그인 없이 받으려면 ' + RP_DOC.pub + ' 에서 여세요.' : c === 'declined' ? '내려받기를 취소했습니다.' : '파일을 만들지 못했습니다' + (e && e.message ? ': ' + e.message : '.') });

@@ -146,7 +146,7 @@ button,select,input{font-family:inherit}
 <div style="max-width: 1100px; margin: 0 auto; padding: 24px 32px 0; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between">
   <p style="margin: 0; padding: 8px 16px; border: 1px solid #C9C2B4; border-radius: 10px; background: #FFFFCC; font-size: 14px; font-weight: 700">노란 칸에 입력하세요</p>
   <p data-blue style="margin: 0; padding: 8px 16px; border: 1px solid #C9C2B4; border-radius: 10px; background: #DDEBF7; font-size: 14px; font-weight: 700">파란 칸은 자동으로 채워지고 고칠 수 있습니다</p>
-  <p style="margin: 0 0 0 auto; padding: 8px 16px; border-radius: 10px; background: #FBEBD3; color: #5B3A0C; font-size: 14px; font-weight: 700">참고용 · 입력 정보는 저장되지 않고 이 브라우저 안에서만 계산합니다</p>
+  <p style="margin: 0 0 0 auto; padding: 8px 16px; border-radius: 10px; background: #FBEBD3; color: #5B3A0C; font-size: 14px; font-weight: 700">참고용 · 입력한 내용은 저장하거나 보내지 않습니다</p>
 </div>
 
 <div style="max-width: 1100px; margin: 0 auto; padding: 20px 32px 56px; display: flex; flex-direction: column; gap: 20px">
@@ -154,7 +154,7 @@ button,select,input{font-family:inherit}
   <section class="card" aria-labelledby="sd-h1">
     <div class="row" style="justify-content: space-between"><h2 id="sd-h1">1. 입력</h2><div class="row"><button type="button" class="btn" onClick="{{loadSample}}">예시 불러오기</button><button type="button" class="btn" onClick="{{clearAll}}">전체 지우기</button></div></div>
     <div class="fs">
-      <div class="f"><label for="sd-year">귀속연도</label><span class="in"><select id="sd-year" value="{{year}}" onChange="{{on_year}}"><sc-for list="{{o_year}}" as="o" hint-placeholder-count="2"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></span><small>고른 해의 세율과 보험 요율로 계산합니다.</small></div>
+      <div class="f"><label for="sd-year">귀속연도</label><span class="in"><select id="sd-year" value="{{year}}" onChange="{{on_year}}"><sc-for list="{{o_year}}" as="o" hint-placeholder-count="2"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></span></div>
       <div class="f"><label for="sd-cb">법인 과세표준</label><span class="in"><input id="sd-cb" class="r" value="{{cb}}" onChange="{{on_cb}}" inputmode="numeric" placeholder="원" autocomplete="off"></span><small>지금 급여를 비용으로 뺀 금액입니다. 손실이면 −를 붙이세요.</small></div>
       <div class="f"><label for="sd-dps0">현재 1주당 배당액</label><span class="{{d0C}}"><input id="sd-dps0" class="r" value="{{dps0}}" onChange="{{on_dps0}}" inputmode="numeric" placeholder="원" autocomplete="off"></span><small>현재 배당 총액 <output id="sd-div0">{{div0T}}</output>. 배당이 없으면 0원으로 둡니다.</small></div>
       <div class="f"><label for="sd-dps">바꿀 1주당 배당액</label><span class="in"><input id="sd-dps" class="r" value="{{dps}}" onChange="{{on_dps}}" inputmode="numeric" placeholder="원" autocomplete="off"></span><small>바꿀 배당 총액 <output id="sd-div">{{divT}}</output></small></div>
@@ -244,7 +244,6 @@ button,select,input{font-family:inherit}
   <section class="card" aria-labelledby="sd-h7">
     <div class="row" style="justify-content: space-between"><h2 id="sd-h7">7. 계산 과정</h2><button type="button" class="btn" id="sd-how" onClick="{{tHow}}" aria-expanded="{{how}}">{{howT}}</button></div>
     <sc-if value="{{how}}" hint-placeholder-val="{{false}}"><dl class="kv" id="sd-steps"><sc-for list="{{steps}}" as="s" hint-placeholder-count="4"><dt>{{s.k}}</dt><dd>{{s.v}}</dd></sc-for></dl></sc-if>
-    <p class="sm">현재 배당이 0원이고 급여를 받는 사람이 한 명이면 엑셀 배포본(급여 · 배당 분산 {{ver}})과 같은 결과가 나옵니다. 현재 배당 입력, 여러 사람 설계, 배당 금액별 비교는 웹에만 있습니다.</p>
   </section>
   </sc-if>
 </div>
@@ -258,7 +257,7 @@ button,select,input{font-family:inherit}
 
 <div style="border-top: 1px solid #CDD3DA">
   <div style="max-width: 1100px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #4B5563">
-    <span>야근의 서식저장소 · 주주 급여 배당 분산 세금 시뮬레이션 (배포본 {{ver}} 기반)</span>
+    <span>야근의 서식저장소 · 주주 급여 배당 분산 세금 시뮬레이션</span>
     <span style="display: flex; flex-wrap: wrap; gap: 6px 18px"><a href="https://blog.naver.com/jeno7304">blog.naver.com/jeno7304</a><a href="https://cafe.naver.com/jeno7304" target="_blank" rel="noopener">cafe.naver.com/jeno7304</a><a href="mailto:jeno7304@naver.com">메일 jeno7304@naver.com</a><a href="https://open.kakao.com/o/sSGli6jg" target="_blank" rel="noopener">오픈카톡 문의</a></span>
   </div>
 </div>
@@ -1220,7 +1219,7 @@ const sdSum = (V) => { const r = V.r; return [{ id: 1, k: '주주 전체 + 회�
 // 결론 아래 한 줄: 엑셀의 맨 위 금액, 부호가 갈리는 경우
 function sdFlip(V) {
   const r = V.r, l = [], A = Math.round(r.total), B = Math.round(r.noPen), C = Math.round(r.paid);
-  if (r.idle) l.push('배당만 받는 주주를 빼면 ' + sdSg(C) + (V.I.dps0 ? '원입니다.' : '원입니다(엑셀의 ‘소득자 + 회사 절감액’과 같은 기준).') + (A < 0 && C > 0 ? ' 급여를 받는 사람과 회사만 보면 절감이지만, 다른 주주의 세금까지 합하면 부담이 늘어납니다.' : ''));
+  if (r.idle) l.push('배당만 받는 주주를 빼면 ' + sdSg(C) + '원입니다.' + (A < 0 && C > 0 ? ' 급여를 받는 사람과 회사만 보면 절감이지만, 다른 주주의 세금까지 합하면 부담이 늘어납니다.' : ''));
   if (A > 0 && B < 0) l.push('절감액은 국민연금을 덜 내서 생긴 것입니다. 연금 감소를 빼고 보면 부담이 늘어납니다.'); return l;
 }
 // 사람별 표: 줄마다 [이름, 사람별 값…, 회사, 합계], b 1 소계 · 2 강조
@@ -1312,7 +1311,7 @@ class Component extends DCLogic {
   async download() {
     const V = sdView(this.state), day = sdToday(); if (!V.ok) return this.setState({ dl: '먼저 ' + V.need.join(', ') + ' 칸을 채우세요.' });
     const f = ((V.S.name.trim() ? safeName(V.S.name).replace(/[()]/g, '') + '_' : '') + '급여배당분산_' + V.S.year + '_' + day + '.pdf').replace(/ /g, '_'); this.setState({ dl: '파일을 준비하고 있습니다…' });
-    try { const how = await saveFile(f, await rpPdf(null, null, sdSheets(V, day))); this.setState({ dl: f + (how === 'browser' ? ' 저장을 요청했습니다. 브라우저의 다운로드 폴더를 확인하세요.' : ' 내려받기를 요청했습니다. 저장 확인 창이 뜨면 [Save file]을 눌러 주세요.') }); } catch (e) {
+    try { const how = await saveFile(f, await rpPdf(null, null, sdSheets(V, day))); this.setState({ dl: f + (how === 'browser' ? ': 다운로드 폴더를 확인하세요.' : ' 내려받기를 요청했습니다. 저장 확인 창이 뜨면 [Save file]을 눌러 주세요.') }); } catch (e) {
       const c = e && e.code; this.setState({ dl: c === 'unavailable' ? '이 화면에서는 내려받을 수 없습니다. Claude 공유 링크는 Claude에 로그인한 사람만 내려받을 수 있습니다.' : c === 'declined' ? '내려받기를 취소했습니다.' : '파일을 만들지 못했습니다' + (e && e.message ? ': ' + e.message : '.') });
     }
   }

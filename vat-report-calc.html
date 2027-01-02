@@ -136,7 +136,7 @@ div.g{display:table}.g .hd{display:table-header-group}.g .bd{display:table-row-g
 <div style="max-width: 1100px; margin: 0 auto; padding: 24px 32px 0; display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-start">
   <p style="margin: 0; padding: 8px 16px; border: 1px solid #C9C2B4; border-radius: 10px; background: #FFFFCC; font-size: 14px; font-weight: 700">노란 칸에 입력하세요</p>
   <p style="margin: 0; padding: 8px 16px; border: 1px solid #C9C2B4; border-radius: 10px; background: #DDEBF7; font-size: 14px; font-weight: 700">파란 칸은 자동으로 채워지고 고칠 수 있습니다</p>
-  <p style="margin: 0 0 0 auto; padding: 8px 16px; border-radius: 10px; background: #FBEBD3; color: #5B3A0C; font-size: 14px; font-weight: 700">참고용 · 올린 파일과 입력 정보는 저장되지 않고 이 브라우저 안에서만 처리합니다</p>
+  <p style="margin: 0 0 0 auto; padding: 8px 16px; border-radius: 10px; background: #FBEBD3; color: #5B3A0C; font-size: 14px; font-weight: 700">참고용 · 올린 파일과 입력한 내용은 저장하거나 보내지 않습니다</p>
 </div>
 
 <div style="max-width: 1100px; margin: 0 auto; padding: 20px 32px 56px; display: flex; flex-direction: column; gap: 20px">
@@ -154,14 +154,14 @@ div.g{display:table}.g .hd{display:table-header-group}.g .bd{display:table-row-g
 
   <section class="card" aria-labelledby="vr-h1">
     <h2 id="vr-h1">1. 파일로 채우기(선택)</h2>
-    <p><b>신고서 PDF:</b> 신고 프로그램에서 부가세 신고서와 부속서류 전체를 <b>일괄출력</b>으로 한 PDF에 저장해 올리세요. 사업장 정보, 신고 금액, 매수를 채웁니다. 신고서만 올리면 매수는 비어 있습니다.</p>
-    <p><b>지난 신고 엑셀:</b> 지난번에 이 화면에서 저장한 엑셀을 올리면 거래처관리카드의 지난 신고 금액, 기초재고, 특이사항이 이어집니다. 둘 다 있으면 <b>지난 신고 엑셀을 먼저</b> 올리세요.</p>
+    <p><b>신고서 PDF:</b> 부가세 신고서와 부속서류 전체를 <b>일괄출력</b>한 PDF를 올리세요. 신고서만 올리면 매수는 비어 있습니다.</p>
+    <p><b>지난 신고 엑셀:</b> 지난번에 저장한 엑셀을 올리면 거래처관리카드가 이어집니다. 둘 다 있으면 <b>이 파일을 먼저</b> 올리세요.</p>
     <div class="row"><label class="fl">신고서 PDF 올리기<input type="file" id="vr-pdf" accept=".pdf" multiple onChange="{{onPdf}}" aria-label="신고서 PDF 올리기"></label><label class="fl">지난 신고 엑셀 올리기<input type="file" id="vr-up" accept=".xlsx" onChange="{{onUp}}" aria-label="지난 신고 엑셀 올리기"></label></div>
     <sc-if value="{{hasMsg}}" hint-placeholder-val="{{false}}"><p role="status" class="info" id="vr-msg">{{msg}}</p></sc-if>
     <sc-if value="{{hasUp}}" hint-placeholder-val="{{false}}"><div id="vr-pend" style="display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border: 2px solid #9A5512; border-radius: 10px"><b>{{upName}}</b><p>지금 화면의 내용은 올린 파일의 내용으로 바뀝니다.</p><div class="row"><sc-if value="{{upCan}}" hint-placeholder-val="{{true}}"><button type="button" class="btn dk" id="vr-next" onClick="{{goNext}}">다음 신고로 이어받기({{upNext}})</button></sc-if><button type="button" class="btn" onClick="{{goSame}}">저장한 그대로 열기</button><button type="button" class="btn" onClick="{{upNo}}">취소</button></div></div></sc-if>
     <sc-if value="{{hasPd}}" hint-placeholder-val="{{false}}"><div id="vr-pdask" style="display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border: 2px solid #9A5512; border-radius: 10px"><b>{{pdName}}</b><p>화면의 거래처({{pdNow}})와 다른 신고서입니다. 새로 작성하면 지금 화면의 내용은 모두 지워집니다.</p><div class="row"><button type="button" class="btn dk" id="vr-pdgo" onClick="{{pdGo}}">지우고 이 신고서로 작성</button><button type="button" class="btn" onClick="{{pdNo}}">취소</button></div></div></sc-if>
     <sc-if value="{{hasNotes}}" hint-placeholder-val="{{false}}"><div class="note" id="vr-notes" role="status"><sc-for list="{{notes}}" as="x" hint-placeholder-count="2"><div>· {{x.t}}</div></sc-for></div></sc-if>
-    <p class="sm">일반과세자 신고서는 더존 위하고와 세무사랑에서 저장한 파일로 시험했습니다. 간이과세자 신고서와 수정신고서는 실제 파일 한두 개로만 확인했고, 재고매입세액과 재고납부세액은 실제 신고서로 확인하지 못했습니다. 채운 금액을 신고서와 꼭 맞춰 보세요. 스캔본은 읽지 못합니다.</p>
+    <p class="sm">채운 금액을 신고서와 꼭 맞춰 보세요. 간이과세자 신고서, 수정신고서, 재고매입 · 재고납부세액은 잘못 읽을 수 있으니 더 살펴보세요. 스캔본은 읽지 못합니다.</p>
   </section>
 
   <section class="card" aria-labelledby="vr-h2">
@@ -170,7 +170,7 @@ div.g{display:table}.g .hd{display:table-header-group}.g .bd{display:table-row-g
       <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700">상호 · 대표자 · 사업자번호<input id="lk-q" value="{{lkQ}}" onChange="{{onLkQ}}" autocomplete="off" style="box-sizing: border-box; max-width: 420px; width: 100%; height: 42px; padding: 0 10px; border: 1px solid #C9C2B4; border-radius: 8px; background: #FFFFFF; color: #1B2230; font-size: 15px"></label>
       <div style="display: flex; flex-direction: column; gap: 6px; max-height: 320px; overflow-y: auto"><sc-for list="{{lkList}}" as="r" hint-placeholder-count="2"><button type="button" class="btn lk" onClick="{{r.pick}}" style="padding: 8px 14px; text-align: left; flex: none"><b>{{r.name}}</b> <span class="sm">{{r.sub}}</span></button></sc-for></div>
       <sc-if value="{{lkHasMsg}}" hint-placeholder-val="{{false}}"><p class="sm" id="lk-msg" role="status">{{lkMsg}}</p></sc-if>
-      <p class="sm">같은 PC의 같은 브라우저에 저장된 신고리스트에서 찾습니다. 고르면 {{lkFill}}를 파란 칸에 채웁니다.</p>
+      <p class="sm">이 브라우저에서 쓰던 신고리스트에서 찾아 {{lkFill}}를 채웁니다.</p>
     </div></sc-if>
     <div class="tw"><table class="g"><tbody>
       <tr><th><label for="vr-name">상호</label></th><td class="{{c_name}}"><input id="vr-name" value="{{name}}" onChange="{{on_name}}" autocomplete="off"></td><th><label for="vr-biz">사업자번호</label></th><td class="{{c_biz}}"><input id="vr-biz" value="{{biz}}" onChange="{{on_biz}}" autocomplete="off" inputmode="numeric"></td><th><label for="vr-rep">대표자</label></th><td class="{{c_rep}}"><input id="vr-rep" value="{{rep}}" onChange="{{on_rep}}" autocomplete="off"></td></tr>
@@ -178,7 +178,7 @@ div.g{display:table}.g .hd{display:table-header-group}.g .bd{display:table-row-g
       <tr><th><label for="vr-addr">사업장주소</label></th><td class="{{c_addr}}" colspan="3"><input id="vr-addr" value="{{addr}}" onChange="{{on_addr}}" autocomplete="off"></td><th><label for="vr-office">세무사사무실 상호</label></th><td class="{{c_office}}"><input id="vr-office" value="{{office}}" onChange="{{on_office}}" autocomplete="off"></td></tr>
     </tbody></table></div>
     <sc-if value="{{corp}}" hint-placeholder-val="{{true}}"><div class="tw" style="margin-top: 8px"><table class="g"><tbody><tr><th><label for="vr-sw">과세유형 전환일</label></th><td class="{{c_sw}}"><input id="vr-sw" type="date" max="9999-12-31" data-date="iso" data-date-label="과세유형 전환일" value="{{sw}}" onChange="{{on_sw}}"></td><td style="text-align: left" class="sm">일반과 간이가 바뀐 날(매월 1일)입니다. 보통 7월 1일이고, 간이과세를 포기했으면 신고한 다음 달 1일입니다. 바뀐 적이 없으면 비워 두세요.</td></tr></tbody></table></div></sc-if>
-    <p class="sm">구분은 이번 신고의 유형을 고릅니다. 세무사사무실 상호는 결과서 맨 아래에 입력한 그대로 나옵니다.</p>
+    <p class="sm">세무사사무실 상호는 결과서 맨 아래에 나옵니다.</p>
   </section>
 
   <section class="card" aria-labelledby="vr-h3">
@@ -223,7 +223,7 @@ div.g{display:table}.g .hd{display:table-header-group}.g .bd{display:table-row-g
   <section class="card cardin" aria-labelledby="vr-h5">
     <div class="row" style="justify-content: space-between"><h2 id="vr-h5">5. 거래처관리카드</h2><b class="red">사무실 내부용</b></div>
     <p>결과서 PDF에는 나오지 않습니다. 엑셀에는 함께 들어 있으니 거래처에는 결과서 PDF를 보내세요.</p>
-    <p>한 해에 한 장입니다. <b>이번 신고의 부가세 칸은 위 신고 내용으로 자동으로 채워지고</b>, 엑셀로 저장해 다음 신고 때 올리면 네 신고가 쌓입니다. 지난 신고서 PDF가 있으면 오래된 것부터 차례로 올려도 쌓입니다.</p>
+    <p>한 해에 한 장입니다. 엑셀로 저장해 다음 신고 때 올리면 네 신고가 쌓입니다.</p>
     <label class="row sm">귀속연도<span class="in t" style="border: 1px solid #1B2230; width: 110px"><select id="vr-year" value="{{year}}" onChange="{{onYear}}"><sc-for list="{{o_year}}" as="o" hint-placeholder-count="2"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></span></label>
     <sc-if value="{{offYear}}" hint-placeholder-val="{{false}}"><p class="note" id="vr-off">이번 신고와 다른 해의 카드를 보고 있습니다.</p></sc-if>
     <sc-if value="{{preOff}}" hint-placeholder-val="{{false}}"><p class="note" id="vr-preoff">간이과세자의 7월 예정신고는 1월에 1년 금액으로 다시 신고하므로 카드에 넣지 않습니다.</p></sc-if>
@@ -238,19 +238,19 @@ div.g{display:table}.g .hd{display:table-header-group}.g .bd{display:table-row-g
     <sc-if value="{{needBuy}}" hint-placeholder-val="{{false}}"><p class="note" id="vr-needbuy" role="status">11번에 의제매입세액이 있습니다. 카드의 매입에는 11번 금액이 들어 있지 않으니, 의제매입을 받은 매입금액을 매입 칸에 더해 고치세요. 신고서 PDF로 채우면 자동으로 맞춥니다.</p></sc-if>
     <div class="tw"><div role="table" class="g r" id="vr-card"><div role="rowgroup" class="hd"><div role="row" class="tr"><span role="columnheader" class="th" style="width: 150px">구분</span><sc-for list="{{cols}}" as="h" hint-placeholder-count="7"><span role="columnheader" class="th" id="vr-kh{{h.c}}">{{h.n}}</span></sc-for></div></div><div role="rowgroup" class="bd"><sc-for list="{{krows}}" as="r" hint-placeholder-count="18"><div role="row" class="{{r.tr}}"><span role="rowheader" class="th">{{r.n}}</span><sc-for list="{{r.cells}}" as="c" hint-placeholder-count="7"><sc-if value="{{c.inp}}" hint-placeholder-val="{{true}}"><span role="cell" class="{{c.cls}}"><input id="{{c.id}}" aria-label="{{c.label}}" value="{{c.v}}" onChange="{{c.on}}" inputmode="numeric" autocomplete="off"></span></sc-if><sc-if value="{{c.no}}" hint-placeholder-val="{{false}}"><span role="cell" class="{{c.out}}"><output id="{{c.id}}">{{c.v}}</output></span></sc-if></sc-for></div></sc-for></div></div></div>
     <sc-if value="{{hasInv}}" hint-placeholder-val="{{false}}"><p class="note red" id="vr-inv" role="status">{{inv}}</p></sc-if>
-    <p class="sm">매출은 과세 · 영세 · 면세 매출의 합계입니다. 매입은 신고서의 매입세액 합계 줄 금액이라 의제매입이 아닌 면세 매입이 빠져 있으니, 있으면 그외 경비에 넣으세요. 납부세액은 예정고지 · 예정신고 미환급세액을 빼기 전 금액입니다. 파란 칸을 고친 뒤 비우면 이번 신고는 자동 금액으로 돌아갑니다.</p>
-    <p class="sm">추정 손익 = 매출 − 매입 + 고정자산 − 불공제 세액 + 의제매입 세액 + 경감.공제세액 + 재고매입세액 − 대손금 − 인건비 − (기초재고 − 기말재고) − 임차료 − 그외 경비. 감가상각비는 넣지 않은 추정치이며 결산 이익과 다릅니다. 간이과세자였던 기간은 매출과 매입이 공급대가라, 불공제 · 의제매입 · 경감.공제 · 재고매입세액 대신 납부세액(재고납부세액 포함)을 뺍니다. 대손금은 떼인 돈에서 공제받은 대손세액을 뺀 금액이고, 6-1번 대손세액으로 채웁니다. 세액을 공제받지 못한 대손은 떼인 돈 전부를 더해 고치고, 그외 경비에 또 넣지 마세요. 인건비는 신고한 금액만, 임차료는 세금계산서로 받지 않은 것만 넣습니다. 퇴직금은 퇴직연금 가입자는 회사가 낸 부담금, 미가입자는 퇴직소득으로 신고한 금액을 넣고, 부담금을 넘어 회사가 직접 준 금액도 더합니다. 퇴직연금에서 지급된 퇴직금은 부담금과 겹치므로 넣지 않습니다.</p>
+    <p class="sm">의제매입이 아닌 면세 매입은 매입에 들어 있지 않으니, 있으면 그외 경비에 넣으세요. 납부세액은 예정고지 · 예정신고 미환급세액을 빼기 전 금액입니다.</p>
+    <p class="sm">감가상각비를 넣지 않은 추정치라 결산 이익과 다릅니다. 인건비는 신고한 금액만, 임차료는 세금계산서로 받지 않은 것만 넣으세요. 공제받지 못한 대손은 떼인 돈 전부를 대손금에 더합니다. 계산식과 퇴직금 넣는 법은 사용방법에 있습니다.</p>
     <h3 style="margin: 0; font-size: 16px">신고 특이사항</h3>
     <sc-for list="{{memos}}" as="m" hint-placeholder-count="3"><div style="display: flex; flex-direction: column; gap: 4px"><label for="{{m.id}}" style="font-size: 14px; font-weight: 700">{{m.n}}</label><textarea id="{{m.id}}" class="{{m.cls}}" rows="3" maxlength="3000" onChange="{{m.on}}" value="{{m.v}}"></textarea></div></sc-for>
-    <p class="sm">한 칸에 20줄까지 적을 수 있습니다. 해가 바뀌면 지난해 내용을 새 카드에 옮겨 적어 두니, 끝난 일은 지우세요.</p>
+    <p class="sm">한 칸에 20줄까지입니다. 해가 바뀌면 지난해 내용이 새 카드로 넘어오니, 끝난 일은 지우세요.</p>
   </section>
 
   <section class="card" aria-labelledby="lk-h" id="lk-mark">
     <div class="row" style="justify-content: space-between"><h2 id="lk-h">신고리스트에 표시</h2><span class="row"><button type="button" class="btn dk" onClick="{{lkMark}}">신고서 작성완료 표시</button><a class="btn" href="filing-list-calc.html" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; text-decoration: none">신고리스트 열기</a></span></div>
-    <p>결과서를 다 만들었으면 누르세요. 신고리스트의 <b>{{lkPer}}</b> 목록에서 이 거래처의 '신고서' 칸에 오늘 날짜를 넣습니다. 거래처와 신고 기간이 모두 맞을 때만 넣고, 결재와 전송은 바꾸지 않습니다.</p>
+    <p>누르면 신고리스트의 <b>{{lkPer}}</b> 목록에서 이 거래처의 '신고서' 칸에 오늘 날짜가 들어갑니다. 결재와 전송은 바꾸지 않습니다.</p>
     <sc-if value="{{lkHasRes}}" hint-placeholder-val="{{false}}"><p class="{{lkCls}}" id="lk-res" role="status">{{lkRes}}</p></sc-if>
     <sc-if value="{{lkReg}}" hint-placeholder-val="{{false}}"><div class="row" id="lk-reg"><button type="button" class="btn" onClick="{{lkBook}}">기장 거래처로 등록</button><button type="button" class="btn" onClick="{{lkAgent}}">신고대리 거래처로 등록</button><span class="sm">등록하면 {{lkFill}}가 이 브라우저의 신고리스트에 저장됩니다.</span></div></sc-if>
-    <p class="sm">같은 PC의 같은 브라우저에 저장된 신고리스트에만 표시됩니다. 거래처 정보는 서버로 보내지 않습니다.</p>
+    <p class="sm">이 브라우저에서 쓰는 신고리스트에만 표시됩니다.</p>
   </section>
 </div>
 
@@ -263,7 +263,7 @@ div.g{display:table}.g .hd{display:table-header-group}.g .bd{display:table-row-g
 
 <div style="border-top: 1px solid #CDD3DA">
   <div style="max-width: 1100px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #4B5563">
-    <span>야근의 서식저장소 · 부가세 신고결과서 (배포본 {{ver}} 기반)</span>
+    <span>야근의 서식저장소 · 부가세 신고결과서</span>
     <span style="display: flex; flex-wrap: wrap; gap: 6px 18px"><a href="https://blog.naver.com/jeno7304">blog.naver.com/jeno7304</a><a href="https://cafe.naver.com/jeno7304" target="_blank" rel="noopener">cafe.naver.com/jeno7304</a><a href="mailto:jeno7304@naver.com">메일 jeno7304@naver.com</a><a href="https://open.kakao.com/o/sSGli6jg" target="_blank" rel="noopener">오픈카톡 문의</a></span>
   </div>
 </div>
@@ -1842,7 +1842,7 @@ function vpInfo(p, raw) {
 // 간이과세자 신고서. 금액은 공급대가이고, 업종별 세액은 3쪽의 발급 방법별 금액 비율로 1~4번에 나눔
 function vrPdfLite(pages, raw, T, A, many) {
   const p = pages[A], all = p.map(VP_LINE), info = { ...vpInfo(p, raw[A]), kind: '간이' }, F = vpRows(p), z = { a: 0, x: 0 }, notes = [], top = F.findIndex((r) => /영세율세금계산서발급분$/.test(r.t)), sum = F.findIndex((r) => /^합계$/.test(r.t)), rest = F.slice(sum + 1), by = (re) => rest.find((r) => re.test(r.t)) || z;
-  if (top !== 9 || sum !== 12 || by(/매입세금계산서등/) === z || !info.end) return { errs: ['간이과세자 신고서의 칸을 찾지 못했습니다. 아직 시험하지 않은 모양이니 직접 입력하고, [오류 제보]로 신고 프로그램 이름을 알려 주세요.'] };
+  if (top !== 9 || sum !== 12 || by(/매입세금계산서등/) === z || !info.end) return { errs: ['간이과세자 신고서의 칸을 찾지 못했습니다. 직접 입력하고, [오류 제보]로 신고 프로그램 이름을 알려 주세요.'] };
   if (many) notes.push('신고서가 여러 개라 처음 신고서(' + vrName(info) + ')만 읽었습니다.');
   // 유형 전환: 7월 예정신고가 아닌데 12월 31일 전에 끝났고 폐업도 아니면 다음 날부터 일반과세자
   const pre = /\[[vV√✓■]\]예정신고서/.test(all.join('')), shut = all.some((t) => /폐업연월일\D*\d/.test(t)), nx = vrDay(info.end, 1); if (!pre && !shut && info.end.slice(5) !== '12-31' && nx.slice(8) === '01') { info.sw = nx; notes.push('신고 기간이 ' + Number(info.end.slice(5, 7)) + '월에 끝나는 확정신고라 과세유형 전환일을 ' + nx + '로 넣었습니다. 폐업한 경우면 지우세요.'); }
@@ -1880,7 +1880,7 @@ function vrPdfPages(pages, raw) {
   const lite = T.map((t, i) => (/간이과세자부가가치세/.test(t) && pages[i].some((L) => /신고기간/.test(VP_LINE(L))) ? i : -1)).filter((i) => i >= 0); if (lite.length && (!main.length || lite[0] < main[0])) return vrPdfLite(pages, raw, T, lite[0], lite.length + main.length > 1);
   if (!main.length) return { errs: ['부가가치세 신고서를 찾지 못했습니다. 신고서가 들어 있는 PDF인지 확인하세요.'] };
   const A = main[0], info = vpInfo(pages[A], raw[A]), F = vpRows(pages[A]), z = { a: 0, x: 0 }, cut = F.findIndex((r) => /^합계$/.test(r.t.replace(/^세액/, ''))), sale = F.slice(0, cut + 1), rest = F.slice(cut + 1), by = (re) => rest.find((r) => re.test(r.t)) || z;
-  if (cut !== 8 || !/세금계산서발급분/.test(F[0].t) || by(/일반매입/) === z || !info.end) return { errs: ['신고서의 칸을 찾지 못했습니다. 아직 시험하지 않은 모양이니 직접 입력하고, [오류 제보]로 신고 프로그램 이름을 알려 주세요.'] };
+  if (cut !== 8 || !/세금계산서발급분/.test(F[0].t) || by(/일반매입/) === z || !info.end) return { errs: ['신고서의 칸을 찾지 못했습니다. 직접 입력하고, [오류 제보]로 신고 프로그램 이름을 알려 주세요.'] };
   if (lite.length || main.slice(1).some((i) => { const q = vpInfo(pages[i], raw[i]); return q.biz !== info.biz || q.end !== info.end; })) notes.push('신고서가 여러 개라 처음 신고서(' + vrPer(info.end).name + ')만 읽었습니다.');
   // 뒤쪽 명세: 예정신고 누락분 8줄, 그 밖의 공제매입세액
   const B = pages.findIndex((p, i) => i > A && T[i].indexOf('이쪽은해당사항이있는사업자만') >= 0), G = B < 0 ? [] : vpRows(pages[B], F.two), c0 = G.findIndex((r) => /일반매입$/.test(r.t)), okB = c0 === 8 && /고정자산매입$/.test(G[9].t), g = (i) => (okB ? G[i] : z), end = (re) => (B < 0 ? 0 : vpEnd(pages[B], pages[B].find((q) => re.test(VP_LINE(q))), 440, F.two).v);
@@ -1986,7 +1986,7 @@ async function vrRead(u8, name, today) {
   if (!(u8[0] === 0x50 && u8[1] === 0x4B)) return { err: name + ': 엑셀(.xlsx) 파일이 아닙니다. 이 화면에서 내려받은 엑셀을 올려 주세요.' };
   try {
     const all = Object.values(await unzipMap(u8)).join('\n'), part = []; let total = 0, m; const re = /YGD\|(\d+)\|(\d+)\|([A-Za-z0-9+\/=]+)/g; while ((m = re.exec(all))) { part[+m[1]] = m[3]; total = +m[2]; }
-    if (!total) return { err: name + ': 이 화면에서 내려받은 엑셀이 아닙니다. 블로그의 엑셀 배포본은 이어받을 수 없으니 금액을 직접 넣어 주세요.' };
+    if (!total) return { err: name + ': 이 화면에서 내려받은 엑셀이 아닙니다. 블로그에서 받은 엑셀은 이어받을 수 없으니 금액을 직접 넣어 주세요.' };
     let b = ''; for (let i = 0; i < total; i++) { if (part[i] == null) return { err: name + ': 이어받기 자료가 깨져 있습니다.' }; b += part[i]; }
     const o = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b), (c) => c.charCodeAt(0)))); if (!o || o.app !== VR_APP) return { err: name + ': 다른 서식에서 받은 파일입니다.' }; if (o.v !== 2) return { err: name + ': 거래처관리카드를 바꾸기 전에 저장한 파일이라 이어받을 수 없습니다. 신고서 PDF로 다시 채워 주세요.' };
     return { state: vrClean(o.state, today) };
@@ -2037,7 +2037,7 @@ class Component extends DCLogic {
     const tail = kind === 'xlsx' ? ' 다음 신고 때 이 파일을 올리면 이어집니다. 거래처관리카드가 들어 있으니 거래처에는 결과서 PDF를 보내세요.' : card ? ' 사무실 내부용이니 거래처에 보내지 마세요.' : '';
     try {
       const how = await saveFile(safe, ext === 'pdf' ? await rpPdf(null, null, [card ? vrCardSheet(S, R, C, day) : vrResultSheet(S, R, day)]) : buildBook(vrBook(S, R, C, day)));
-      this.setState({ dl: safe + (how === 'browser' ? ' 저장을 요청했습니다. 브라우저의 다운로드 폴더를 확인하세요.' : ' 내려받기를 요청했습니다. 저장 확인 창이 뜨면 [Save file]을 눌러 주세요.') + tail });
+      this.setState({ dl: safe + (how === 'browser' ? ': 다운로드 폴더를 확인하세요.' : ' 내려받기를 요청했습니다. 저장 확인 창이 뜨면 [Save file]을 눌러 주세요.') + tail });
     } catch (e) {
       const c = e && e.code; this.setState({ dl: c === 'unavailable' ? '이 화면에서는 내려받을 수 없습니다. Claude 공유 링크는 Claude에 로그인한 사람만 내려받을 수 있습니다.' : c === 'declined' ? '내려받기를 취소했습니다.' : '파일을 만들지 못했습니다' + (e && e.message ? ': ' + e.message : '.') });
     }

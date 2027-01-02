@@ -148,7 +148,7 @@ button,select,input{font-family:inherit}
 
 <div style="max-width: 1100px; margin: 0 auto; padding: 24px 32px 0; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between">
   <p style="margin: 0; padding: 8px 16px; border: 1px solid #C9C2B4; border-radius: 10px; background: #FFFFCC; font-size: 14px; font-weight: 700">노란 칸에 입력하세요</p>
-  <p style="margin: 0; padding: 8px 16px; border-radius: 10px; background: #FBEBD3; color: #5B3A0C; font-size: 14px; font-weight: 700">참고용 · 입력 정보는 저장되지 않고 이 브라우저 안에서만 계산합니다</p>
+  <p style="margin: 0; padding: 8px 16px; border-radius: 10px; background: #FBEBD3; color: #5B3A0C; font-size: 14px; font-weight: 700">참고용 · 입력한 내용은 저장하거나 보내지 않습니다</p>
 </div>
 
 <div style="max-width: 1100px; margin: 0 auto; padding: 20px 32px 56px; display: flex; flex-direction: column; gap: 20px">
@@ -162,7 +162,7 @@ button,select,input{font-family:inherit}
         <button type="button" class="btn dk" onClick="{{download}}">엑셀 내려받기</button>
       </div>
     </div>
-    <p>맨 위(결산연도)는 지금 결산하는 연도입니다. 시작연도는 개업연도로 고르는 것이 기본이고, 최근 몇 해만 보려면 그 해를 고른 뒤 아래 기초재고를 넣습니다(최대 30년).</p>
+    <p>시작연도는 보통 개업연도입니다. 최근 몇 해만 보려면 그 해를 고르고 기초재고를 넣으세요(최대 30년).</p>
     <div class="xs" role="group" aria-label="기본 정보">
       <label for="nj-name" class="lb">상호</label>
       <span class="in"><input id="nj-name" value="{{name}}" onChange="{{onName}}" placeholder="야근컴퍼니" autocomplete="off"></span>
@@ -215,7 +215,7 @@ button,select,input{font-family:inherit}
 
   <section class="card" aria-labelledby="nj-h4">
     <h2 id="nj-h4">결산연도 점검</h2>
-    <p>결산연도({{endS}}) 원가율을 직전연도까지({{prevRange}})의 누진원가율과 비교합니다. 결산연도 재고는 두 값 중 결산연도 원가율에만 들어가므로, 재고를 바꾸면 차이가 그대로 드러납니다. 적정 · 과다는 판정하지 않습니다.</p>
+    <p>결산연도({{endS}}) 원가율을 직전연도까지({{prevRange}})의 누진원가율과 비교합니다.</p>
     <div class="ck" role="group" aria-label="결산연도 점검">
       <div><span>결산연도 원가율</span><output id="nj-cur">{{cCur}}</output></div>
       <div><span>직전연도까지 누진원가율</span><output id="nj-prev">{{cPrev}}</output></div>
@@ -229,7 +229,7 @@ button,select,input{font-family:inherit}
     <dl class="kv">
       <sc-for list="{{steps}}" as="s" hint-placeholder-count="3"><dt>{{s.k}}</dt><dd>{{s.v}}</dd></sc-for>
     </dl>
-    <p style="font-size: 13px; color: #4B5563">엑셀 배포본(도소매 상품 누진원가율 {{ver}})과 같은 식입니다. 매입률은 소수 둘째 자리로 반올림하고, 매출이 0인 해는 매입률 · 원가율을 비워 둡니다.</p>
+    <p style="font-size: 13px; color: #4B5563">매입률은 소수 둘째 자리로 반올림하고, 매출이 0인 해는 매입률 · 원가율을 비워 둡니다.</p>
   </section>
 
   <section class="card" aria-labelledby="nj-h6">
@@ -237,7 +237,7 @@ button,select,input{font-family:inherit}
     <ul>
       <li>도소매 상품 기준입니다. 제품 · 원재료 · 재공품이 있는 제조업, 상품 외 매출(용역 · 임대 등)이 섞인 매출은 이 계산에 맞지 않습니다.</li>
       <li>상품매입은 장부상 상품 매입액(공급가액)입니다. 부가세 신고 매입 전체를 넣으면 비품 · 경비 매입이 섞여 원가율이 높게 나옵니다.</li>
-      <li>결산연도 기말재고는 실사 · 수불부로 확인한 금액을 넣습니다. 이 계산기는 원가율에 맞춰 재고를 정하는 도구가 아니며, 누진원가율로 기말재고를 거꾸로 계산하지 않습니다.</li>
+      <li>결산연도 기말재고는 실사 · 수불부로 확인한 금액을 넣으세요. 원가율에 맞춰 재고를 정하는 계산기가 아닙니다.</li>
       <li>해마다의 원가율은 기말재고에 따라 크게 흔들립니다. 한 해가 튀면 그해와 다음 해 재고를 함께 확인하세요.</li>
       <li>차이는 판정 기준이 아닙니다. 차이가 크면 입력값과 재고 · 매입 · 매출 자료를 다시 확인하세요. 결과는 참고용입니다.</li>
     </ul>
@@ -253,7 +253,7 @@ button,select,input{font-family:inherit}
 
 <div style="border-top: 1px solid #CDD3DA">
   <div style="max-width: 1100px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #4B5563">
-    <span>야근의 서식저장소 · 도소매 상품 누진원가율 (배포본 {{ver}} 기반)</span>
+    <span>야근의 서식저장소 · 도소매 상품 누진원가율</span>
     <span style="display: flex; flex-wrap: wrap; gap: 6px 18px"><a href="https://blog.naver.com/jeno7304">blog.naver.com/jeno7304</a><a href="https://cafe.naver.com/jeno7304" target="_blank" rel="noopener">cafe.naver.com/jeno7304</a><a href="mailto:jeno7304@naver.com">메일 jeno7304@naver.com</a><a href="https://open.kakao.com/o/sSGli6jg" target="_blank" rel="noopener">오픈카톡 문의</a></span>
   </div>
 </div>
@@ -907,7 +907,7 @@ class Component extends DCLogic {
     const fname = '도소매_상품_누진원가율_결과' + (S.name.trim() ? '_' + safeName(S.name) : '') + '_' + day + '.xlsx';
     try {
       const how = await saveFile(fname, buildBook(njBook({ name: S.name, openDate: S.openDate, opening: S.opening, rows: this.rowsIn() }, day)));
-      this.setState({ dl: how === 'browser' ? fname + ' 저장을 요청했습니다. 브라우저의 다운로드 폴더를 확인하세요. 값만 담은 파일이라 고쳐도 다시 계산되지 않습니다.' : fname + ' 내려받기를 요청했습니다. 저장 확인 창이 뜨면 [Save file]을 눌러 주세요.' });
+      this.setState({ dl: how === 'browser' ? fname + ': 다운로드 폴더를 확인하세요. 값만 담은 파일이라 고쳐도 다시 계산되지 않습니다.' : fname + ' 내려받기를 요청했습니다. 저장 확인 창이 뜨면 [Save file]을 눌러 주세요.' });
     } catch (e) {
       const c = e && e.code;
       this.setState({ dl: c === 'unavailable' ? '이 화면에서는 내려받을 수 없습니다. Claude 공유 링크는 Claude에 로그인한 사람만 내려받을 수 있습니다. 로그인 없이 받으려면 ' + NJ_PUBLIC + ' 에서 여세요.' : c === 'declined' ? '내려받기를 취소했습니다.' : '파일을 만들지 못했습니다' + (e && e.message ? ': ' + e.message : '.') });

@@ -160,7 +160,7 @@ details.card>summary{cursor:pointer;font-family:'IBM Plex Sans KR',sans-serif;fo
 
 <div class="noprint" style="max-width: 1600px; margin: 0 auto; padding: 24px 32px 0; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between">
   <p style="margin: 0; padding: 8px 16px; border: 1px solid #C9C2B4; border-radius: 10px; background: #FFFFCC; font-size: 14px; font-weight: 700">노란 칸에 입력하세요 <span class="ys">파란 칸</span>은 자동으로 채워지고 고칠 수 있습니다</p>
-  <p style="margin: 0; padding: 8px 16px; border-radius: 10px; background: #FBEBD3; color: #5B3A0C; font-size: 14px; font-weight: 700">참고용 · 입력 정보는 저장되지 않고 이 브라우저 안에서만 계산합니다</p>
+  <p style="margin: 0; padding: 8px 16px; border-radius: 10px; background: #FBEBD3; color: #5B3A0C; font-size: 14px; font-weight: 700">참고용 · 입력한 내용은 저장하거나 보내지 않습니다</p>
 </div>
 
 <div style="max-width: 1600px; margin: 0 auto; padding: 20px 32px 56px; display: flex; flex-direction: column; gap: 20px">
@@ -171,7 +171,7 @@ details.card>summary{cursor:pointer;font-family:'IBM Plex Sans KR',sans-serif;fo
       <div class="row noprint">
         <button type="button" class="btn" onClick="{{loadSample}}">예시 불러오기</button>
         <button type="button" class="btn" onClick="{{clearAll}}">전체 지우기</button>
-        <label class="file">파일 불러오기<input type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" onChange="{{onImport}}" aria-label="내려받은 엑셀이나 엑셀 배포본 불러오기"></label>
+        <label class="file">파일 불러오기<input type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" onChange="{{onImport}}" aria-label="이 화면이나 블로그에서 받은 엑셀 불러오기"></label>
         <button type="button" class="btn dk" onClick="{{dlPdf}}">PDF 내려받기</button>
         <button type="button" class="btn dk" onClick="{{dlXlsx}}">엑셀 내려받기</button>
       </div>
@@ -191,11 +191,11 @@ details.card>summary{cursor:pointer;font-family:'IBM Plex Sans KR',sans-serif;fo
 
   <section class="card" aria-labelledby="ff-h2">
     <h2 id="ff-h2">2. 전기이월 명세</h2>
-    <p>전기 말에 남은 외화를 넣습니다. 지난 기간의 '차년도 기초파일'을 불러오면 자동으로 채워집니다. 처음 쓰는 해에는 입금분별로 오래된 것부터 한 줄씩 넣어야 가장 정확합니다. 입금분을 나누기 어려우면 통화마다 전체 외화를 한 줄로 넣고 아래에 기초 유보를 적으세요. 그 외화가 기간 안에 모두 나가면 결과가 같습니다. 이월이 없으면 비워 두세요.</p>
+    <p>전기 말에 남은 외화를 오래된 입금분부터 한 줄씩 넣습니다. 지난 기간의 '차년도 기초파일'을 불러오면 자동으로 채워집니다. 입금분을 나누기 어려우면 통화마다 한 줄로 넣고 아래에 기초 유보를 적으세요. 이월이 없으면 비워 두세요.</p>
     <div class="tw"><div class="gt" role="table" aria-label="전기이월 명세" id="ff-prior" style="min-width: 1130px"><div class="gr ap v h" role="row"><span role="columnheader">통화</span><span role="columnheader">입금일</span><span role="columnheader">외화 잔액</span><span role="columnheader">장부 환율</span><span role="columnheader">장부 원화</span><span role="columnheader">입금 원화<br>(평가 전, 선택)</span><span role="columnheader">쓴 외화</span><span role="columnheader">남은 외화</span><span role="columnheader">확인</span><span role="columnheader"></span></div><sc-for list="{{priorV}}" as="p" hint-placeholder-count="1"><div class="{{p.cls}}" role="row"><span role="cell" class="in"><select aria-label="{{p.lbl}} 통화" value="{{p.cur}}" onChange="{{p.on_cur}}"><option value="">고르세요</option><sc-for list="{{curOpt}}" as="o" hint-placeholder-count="1"><option value="{{o.v}}">{{o.v}}</option></sc-for></select></span><span role="cell" class="in"><input class="" aria-label="{{p.lbl}} 입금일" value="{{p.d}}" onChange="{{p.on_d}}" autocomplete="off" type="date" max="9999-12-31" data-date="iso" data-date-label="입금일"></span><span role="cell" class="in"><input class="r" aria-label="{{p.lbl}} 외화 잔액" value="{{p.q}}" onChange="{{p.on_q}}" autocomplete="off" inputmode="decimal"></span><span role="cell" class="in"><input class="r" aria-label="{{p.lbl}} 장부 환율" value="{{p.rt}}" onChange="{{p.on_rt}}" autocomplete="off" inputmode="decimal"></span><span role="cell" class="in au"><input class="r" aria-label="{{p.lbl}} 장부 원화" value="{{p.w}}" onChange="{{p.on_w}}" autocomplete="off" inputmode="numeric"></span><span role="cell" class="in"><input class="r" aria-label="{{p.lbl}} 입금 원화" value="{{p.tax}}" onChange="{{p.on_tax}}" autocomplete="off" inputmode="numeric"></span><span role="cell" class="n">{{p.used}}</span><span role="cell" class="n">{{p.left}}</span><span role="cell" class="w">{{p.bad}}</span><span role="cell"><button type="button" class="x noprint" aria-label="{{p.lbl}} 지우기" onClick="{{p.onDel}}">×</button></span></div></sc-for></div></div>
     <div class="row noprint"><span class="cnt in"><input id="ff-prior-n" aria-label="전기이월 추가할 줄 수" value="{{addPriorN}}" onChange="{{on_addPriorN}}" inputmode="numeric"></span><button type="button" class="btn sm" id="ff-prior-add" onClick="{{addPrior}}">줄 추가</button></div>
     <sc-if value="{{hasRes}}" hint-placeholder-val="{{false}}"><div class="tw"><div class="gt" role="table" aria-label="기초 유보" id="ff-res0" style="min-width: 620px; max-width: 760px"><div class="gr r0 v h" role="row"><span role="columnheader">통화</span><span role="columnheader">기초 유보</span><span role="columnheader">계산 방법</span></div><sc-for list="{{resV}}" as="z" hint-placeholder-count="1"><div class="{{z.cls}}" role="row"><span role="cell" class="c">{{z.cur}}</span><span role="cell" class="{{z.c}}"><input class="r" aria-label="{{z.cur}} 기초 유보" value="{{z.val}}" onChange="{{z.on}}" autocomplete="off"></span><span role="cell" class="w0">{{z.t}}</span></div></sc-for></div></div>
-    <p style="font-size: 13px">입금 원화는 기말평가를 하기 전의 원화입니다. 지난 기간 명세에서 함께 옮겨 오므로 따로 넣지 않아도 됩니다. 처음 쓰는 해에 입금 원화를 모르면 비워 두고, 전기 '자본금과 적립금 조정명세서(을)'의 외화예금 기말잔액을 기초 유보에 넣으세요. △유보는 마이너스입니다. 개인사업자는 비워 둡니다.</p></sc-if>
+    <p style="font-size: 13px">처음 쓰는 해에 입금 원화(평가 전 원화)를 모르면 비워 두고, 전기 '자본금과 적립금 조정명세서(을)'의 외화예금 기말잔액을 기초 유보에 넣으세요. △유보는 마이너스입니다. 개인사업자는 비워 둡니다.</p></sc-if>
   </section>
 
   <section class="card" aria-labelledby="ff-h3">
@@ -278,7 +278,7 @@ details.card>summary{cursor:pointer;font-family:'IBM Plex Sans KR',sans-serif;fo
 
 <div style="border-top: 1px solid #CDD3DA">
   <div style="max-width: 1600px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #4B5563">
-    <span>야근의 서식저장소 · 통화별 통합 외화관리 선입선출 자동계산 (배포본 {{ver}} 기반)</span>
+    <span>야근의 서식저장소 · 통화별 통합 외화관리 선입선출 자동계산</span>
     <span style="display: flex; flex-wrap: wrap; gap: 6px 18px"><a href="https://blog.naver.com/jeno7304">blog.naver.com/jeno7304</a><a href="https://cafe.naver.com/jeno7304" target="_blank" rel="noopener">cafe.naver.com/jeno7304</a><a href="mailto:jeno7304@naver.com">메일 jeno7304@naver.com</a><a href="https://open.kakao.com/o/sSGli6jg" target="_blank" rel="noopener">오픈카톡 문의</a></span>
   </div>
 </div>
@@ -1068,7 +1068,7 @@ async function rfSave(fname, make, url) {
   const xl = /\.xlsx$/.test(fname);
   try {
     const how = await saveFile(fname, await make());
-    return (how === 'browser' ? fname + ' 저장을 요청했습니다. 브라우저의 다운로드 폴더를 확인하세요.' : fname + ' 내려받기를 요청했습니다. 저장 확인 창이 뜨면 [Save file]을 눌러 주세요.') +
+    return (how === 'browser' ? fname + ': 다운로드 폴더를 확인하세요.' : fname + ' 내려받기를 요청했습니다. 저장 확인 창이 뜨면 [Save file]을 눌러 주세요.') +
       (xl ? ' 결과를 값으로만 담은 파일이라 엑셀에서 고쳐도 다시 계산되지 않습니다. 이어서 작업하려면 이 파일을 \'파일 불러오기\'로 올리세요.' : ' 나중에 이어서 작업하려면 \'엑셀 내려받기\'로도 받아 두세요.');
   } catch (e) {
     const c = e && e.code;
@@ -1505,7 +1505,7 @@ function ffBase(S, N, R) {
   sec('2. 전기이월 명세'); row(['통화', '입금일', '외화 잔액', '장부 환율', '장부 원화', '입금 원화'], all(T.lb), 24); let n = 0;
   N.prior.forEach((x) => { if (!ffQty(x.q)) return; n++; row([x.cur, x.d, num(x.q), num(x.rt), num(x.w), num(x.tax)], [T.td, T.td, T.fx, T.fx, T.num, T.num]); }); if (!n) line('넘길 외화가 없습니다.', T.tdL);
   sec('3. 기초 유보'); row(['통화', '기초 유보', '', '', '', ''], all(T.lb), 24); R.res.forEach((v) => row([v.cur, v.Db, '', '', '', ''], [T.td, T.numB]));
-  r++; ['※ 엑셀 배포본에서 이어 쓰려면 1번의 계좌명 · 외화 · 원화는 \'계좌등록 및 요약\'에, 2번의 입금일부터 입금 원화까지는 \'선입선출 관리\'의 전기이월 명세에 값만 붙여 넣으세요. 통화마다 파일을 나눕니다.', '※ 입금 원화는 기말평가를 하기 전의 원화입니다. 비어 있으면 장부 원화와 같습니다. 기초 유보는 입금 원화 - 장부 원화이고 마이너스는 △유보입니다. 명세에서 자동으로 계산되니 따로 넣지 않아도 됩니다.'].forEach((x) => line(x, T.note));
+  r++; ['※ 블로그에서 받은 엑셀에서 이어 쓰려면 1번의 계좌명 · 외화 · 원화는 \'계좌등록 및 요약\'에, 2번의 입금일부터 입금 원화까지는 \'선입선출 관리\'의 전기이월 명세에 값만 붙여 넣으세요. 통화마다 파일을 나눕니다.', '※ 입금 원화는 기말평가를 하기 전의 원화입니다. 비어 있으면 장부 원화와 같습니다. 기초 유보는 입금 원화 - 장부 원화이고 마이너스는 △유보입니다. 명세에서 자동으로 계산되니 따로 넣지 않아도 됩니다.'].forEach((x) => line(x, T.note));
   return sh;
 }
 // 모든 통화 합계
@@ -1601,9 +1601,9 @@ const ffRatesOf = (j) => { const o = {}; Object.keys(j.rates).forEach((c) => { o
 // 자동 환율표 + 올린 환율. 같은 날이면 자동 환율표가 먼저
 function ffTables(auto, user) { const T = {}; FF_CUR.forEach(([c, , unit]) => { T[c] = { unit, rates: { ...((user[c] || {}).rates || {}), ...(auto[c] || {}) } }; }); Object.keys(user).forEach((c) => { if (!T[c]) T[c] = user[c]; }); return T; }
 async function ffReadFile(f) {
-  const no = '이 계산기에서 내려받은 엑셀이나 엑셀 배포본 ver.3.0.0을 올려 주세요.', u8 = new Uint8Array(await f.arrayBuffer()); if (isPdf(u8)) return { err: f.name + ': PDF로는 이어서 작업할 수 없습니다. ' + no }; if (!(u8[0] === 0x50 && u8[1] === 0x4B)) return { err: f.name + ': 엑셀(.xlsx) 파일이 아닙니다. ' + no };
+  const no = '이 화면이나 블로그에서 받은 엑셀 ver.3.0.0을 올려 주세요.', u8 = new Uint8Array(await f.arrayBuffer()); if (isPdf(u8)) return { err: f.name + ': PDF로는 이어서 작업할 수 없습니다. ' + no }; if (!(u8[0] === 0x50 && u8[1] === 0x4B)) return { err: f.name + ': 엑셀(.xlsx) 파일이 아닙니다. ' + no };
   const files = await unzipMap(u8), o = unpackState(Object.entries(files).filter(([k]) => /worksheets/.test(k)).map(([, v]) => v).join('\n')); if (o) return o.app === FF_APP ? { state: o.state || {}, from: (o.state || {}).base ? '차년도 기초파일' : '내려받은 파일' } : { err: f.name + ': 다른 계산기에서 받은 파일이라 불러올 수 없습니다.' };
-  const x = ffReadXl(files); if (x) return { state: x, from: '엑셀 배포본' }; if (/업로드용 양식/.test(Object.values(files).join(''))) return { err: f.name + ': 업로드용 양식입니다. 4번의 \'거래내역 올리기\'로 올려 주세요.' }; return { err: f.name + ': ' + no };
+  const x = ffReadXl(files); if (x) return { state: x, from: '블로그 엑셀' }; if (/업로드용 양식/.test(Object.values(files).join(''))) return { err: f.name + ': 업로드용 양식입니다. 4번의 \'거래내역 올리기\'로 올려 주세요.' }; return { err: f.name + ': ' + no };
 }
 const FF_KEYS = Object.keys(ffEmpty());
 saveReady(FF_PUBLIC);
@@ -1628,7 +1628,7 @@ class Component extends DCLogic {
     try { const r = await ffReadFile(f); try { e.target.value = ''; } catch (_) {} if (r.err) { this.setState({ dl: r.err, undo: null }); return; }
       const d = ffLoad(r.state), before = this.input(); if (r.state._er && ffFrac(r.state._er)) { const t = ffTable(ffTables(this.state.auto, d.user)[r.state._cur]), at = ffOkDate(d.evDate || d.end) ? t.at(d.evDate || d.end) : null; if (!at || at.v !== Number(r.state._er)) d.evRate[r.state._cur] = ffClean(r.state._er); }
       this.setState({ ...d, p: 0, only: false, pv: null, up: '', undo: before, dl: f.name + ' 불러옴(' + r.from + ') · 계좌 ' + d.accts.filter((a) => a.name).length + '개 · 거래 ' + d.rows.filter((x) => !ffRowBlank(x)).length + '건' });
-    } catch (x) { this.setState({ dl: f.name + '을(를) 읽지 못했습니다. 이 계산기에서 내려받은 엑셀이나 엑셀 배포본인지 확인해 주세요.', undo: null }); }
+    } catch (x) { this.setState({ dl: f.name + '을(를) 읽지 못했습니다. 이 화면이나 블로그에서 받은 엑셀인지 확인해 주세요.', undo: null }); }
   }
   async upload(e) {
     const f = e.target.files && e.target.files[0]; if (!f) return; const fail = (t) => this.setState({ up: t, upBad: true, pv: null });
@@ -1651,7 +1651,7 @@ class Component extends DCLogic {
   async base() {
     const S = this.input(), R = ffCalc(S, this.tables()); if (!R.ok || !R.res.length) { this.setState({ baseMsg: '확인할 내용이 남아 있어 만들지 않았습니다. ' + (R.top[0] || '계좌와 거래를 먼저 넣으세요.'), baseBad: true }); return; }
     const N = ffNext(S, R), m = await rfSave('외화관리_차년도기초_' + (S.name.trim() ? safeName(S.name) + '_' : '') + N.start.replace(/-/g, '') + '.xlsx', () => buildBook([ffBase(S, N, ffCalc(N, this.tables())), rfPack(FF_APP, { ...N, base: 1 })]), FF_PUBLIC);
-    this.setState({ baseMsg: /요청했습니다/.test(m) ? '차년도 기초파일을 내려받았습니다(' + N.start + ' ~ ' + N.end + '). 다음 기간에는 1번의 \'파일 불러오기\'로 이 파일을 올리세요. 이 화면의 거래를 고치면 다시 받아야 합니다.' : m, baseBad: false });
+    this.setState({ baseMsg: /요청했습니다|다운로드 폴더/.test(m) ? '차년도 기초파일을 내려받았습니다(' + N.start + ' ~ ' + N.end + '). 다음 기간에는 1번의 \'파일 불러오기\'로 이 파일을 올리세요. 이 화면의 거래를 고치면 다시 받아야 합니다.' : m, baseBad: false });
   }
   renderVals() {
     const S = this.state, T = this.tables(), R = ffCalc(S, T), w0 = (n) => (n ? ffWon(n) : ''), on = (k, f) => (e) => this.setState({ [k]: f ? f(e.target.value) : e.target.value });
@@ -1684,13 +1684,13 @@ class Component extends DCLogic {
       ver: FF_VER, name: S.name, method: S.method, start: S.start, end: S.end, ev: S.ev, filed: S.filed, evDate: S.evDate || S.end, onName: on('name', (s) => s.slice(0, 60)), onMethod: on('method'), onStart: on('start'), onEnd: on('end'), onEv: on('ev'), onFiled: on('filed'), onEvDate: on('evDate', (v) => (v === this.state.end ? '' : v)),
       hasDl: !!S.dl, dl: S.dl, canUndo: !!S.undo, undo: () => this.setState({ ...this.state.undo, undo: null, dl: '되돌렸습니다.', p: 0, pv: null, up: '' }), stCls: blank ? 'info' : R.ok ? 'info' : 'warn', st: blank ? '기간을 넣고 계좌와 통화를 등록한 뒤 거래를 넣으세요. 처음이면 \'예시 불러오기\'를 눌러 보세요.' : R.ok ? '정상 · 거래 ' + R.cnt + '건을 계산했습니다.' : R.top.join(' '), hasInfo: !!R.info.length, info: R.info.join(' '),
       curOpt: Object.keys(T).map((v) => ({ v })), acctV, priorV, resV, hasRes: !!resV.length, rowsV, addAcct: () => this.more('accts', 'addAcctN', ffAcct), addPrior: () => this.more('prior', 'addPriorN', ffPrior), addRow: () => this.more('rows', 'addRowN', ffRow), addAcctN: S.addAcctN, addPriorN: S.addPriorN, addRowN: S.addRowN, on_addAcctN: on('addAcctN'), on_addPriorN: on('addPriorN'), on_addRowN: on('addRowN'),
-      rateText: '서울외국환중개 매매기준율을 자동으로 씁니다(2025-12-31 ~ ' + S.last + ', USD · JPY · EUR · CNH · GBP). RUB은 ' + rub + '까지 들어 있습니다. 그 밖의 기간이나 통화는 서울외국환중개에서 받은 파일을 올리세요. 휴일은 바로 전 고시일 환율을 씁니다.' + (userC.length ? ' 올린 환율: ' + userC.join(' · ') + '.' : ''), hasRateMsg: !!S.rateMsg, rateMsg: S.rateMsg, reloadRates: () => this.loadAuto(true), onRateFile: (e) => this.rateFile(e),
-      dlTpl: async () => { const m = await rfSave('외화_거래내역_업로드용_양식.xlsx', () => ffTemplate(this.state), FF_PUBLIC); this.setState({ up: /요청했습니다/.test(m) ? '업로드용 양식을 내려받았습니다. 거래내역을 붙여 넣고 저장한 뒤 \'거래내역 올리기\'로 올리세요.' : m, upBad: false }); }, onUpload: (e) => this.upload(e), hasUp: !!S.up, up: S.up, upCls: S.upBad ? 'warn' : 'info',
+      rateText: '서울외국환중개 매매기준율을 자동으로 씁니다(2025-12-31 ~ ' + S.last + ', USD · JPY · EUR · CNH · GBP). RUB은 ' + rub + '까지 들어 있습니다. 그 밖의 기간이나 통화는 파일을 올리세요. 휴일은 바로 전 고시일 환율입니다.' + (userC.length ? ' 올린 환율: ' + userC.join(' · ') + '.' : ''), hasRateMsg: !!S.rateMsg, rateMsg: S.rateMsg, reloadRates: () => this.loadAuto(true), onRateFile: (e) => this.rateFile(e),
+      dlTpl: async () => { const m = await rfSave('외화_거래내역_업로드용_양식.xlsx', () => ffTemplate(this.state), FF_PUBLIC); this.setState({ up: /요청했습니다|다운로드 폴더/.test(m) ? '업로드용 양식을 내려받았습니다. 거래내역을 붙여 넣고 저장한 뒤 \'거래내역 올리기\'로 올리세요.' : m, upBad: false }); }, onUpload: (e) => this.upload(e), hasUp: !!S.up, up: S.up, upCls: S.upBad ? 'warn' : 'info',
       sortRows: () => { const a = this.state.rows.filter((x) => !ffRowBlank(x)); this.setState({ rows: a.length ? ffSort(a, false).rows : this.state.rows, p: 0, up: '날짜순으로 정렬했습니다. 같은 날은 시각이 모두 있을 때만 시각순이고, 아니면 넣은 순서 그대로입니다.', upBad: false }); }, dropBlank: () => { const a = this.state.rows.filter((x) => !ffRowBlank(x)); this.setState({ rows: a.length ? a : [ffRow()], p: 0 }); },
       hasPv: !!S.pv, pvName: S.pvName, pvMsg, pvV, pvPaged: pvPages > 1, pvPage: (pp + 1) + ' / ' + pvPages + '쪽', pvPrev: () => this.setState({ pvP: Math.max(0, pp - 1) }), pvNext: () => this.setState({ pvP: Math.min(pvPages - 1, pp + 1) }), pvGo: onN + '건 반영하기', pvApply: () => this.applyPv(), pvCancel: () => this.setState({ pv: null, up: '', upBad: false }),
       cntText: '입력한 거래 ' + n.toLocaleString('ko-KR') + '건 · 전체 ' + S.rows.length.toLocaleString('ko-KR') + '줄', only: S.only, onOnly: () => this.setState({ only: !this.state.only, p: 0 }), paged: pages > 1, page: (p + 1) + ' / ' + pages + '쪽', prev: () => this.setState({ p: Math.max(0, p - 1) }), next: () => this.setState({ p: Math.min(pages - 1, p + 1) }),
       tGain: R.res.length ? ffWon(t.gain) + '원' : '—', tLoss: R.res.length ? ffWon(t.loss) + '원' : '—', tNet: R.res.length ? ffWon(t.gain - t.loss) + '원' : '—', tEv: R.res.length && R.evOn ? ffWon(t.V - t.W) + '원' : '—', hasEst: R.est > 0, estText: '실제 원화금액이 없어 매매기준율로 추정한 환전이 ' + R.est + '건 있습니다. 은행에서 실제로 주고받은 원화를 넣어야 정확합니다.', plV, evV, txV: R.res.map((v) => ({ cur: v.cur, b: ffWon(v.Db), r: ffWon(-v.Db || 0), a: ffWon(v.De), e: ffWon(v.De - v.Db) })), hasRest: R.res.some((v) => v.rest), restText: '기말 유보에는 아직 출금하지 않은 전기 외화의 유보가 들어 있습니다: ' + R.res.filter((v) => v.rest).map((v) => v.cur + ' ' + ffWon(v.rest) + '원').join(' · ') + '.', cyV,
-      carryText: (R.evOn ? '장부 원화는 기말평가를 한 뒤의 금액입니다. ' : '') + '차년도 기초파일을 받아 두었다가 다음 기간에 \'파일 불러오기\'로 올리면 계좌 잔액과 이 명세가 전기이월로 들어갑니다. 지금 화면의 거래는 그대로 남습니다.', base: () => this.base(), hasBase: !!S.baseMsg, baseMsg: S.baseMsg, baseCls: S.baseBad ? 'warn' : 'info', fifo: R.fifo, abN: al.length.toLocaleString('ko-KR'), abV, abMore: al.length > 300,
+      carryText: (R.evOn ? '장부 원화는 기말평가를 한 뒤의 금액입니다. ' : '') + '차년도 기초파일을 받아 두었다가 다음 기간에 \'파일 불러오기\'로 올리면 전기이월이 채워집니다.', base: () => this.base(), hasBase: !!S.baseMsg, baseMsg: S.baseMsg, baseCls: S.baseBad ? 'warn' : 'info', fifo: R.fifo, abN: al.length.toLocaleString('ko-KR'), abV, abMore: al.length > 300,
       dlPdf: () => this.download('pdf'), dlXlsx: () => this.download('xlsx'), onImport: (e) => this.importFile(e), loadSample: () => this.setState({ undo: n ? this.input() : null, ...ffSample(), p: 0, only: false, pv: null, up: '', dl: n ? '예시를 불러왔습니다.' : '' }), clearAll: () => this.setState({ undo: n ? this.input() : null, ...ffEmpty(), p: 0, only: false, pv: null, up: '', dl: n ? '모두 지웠습니다.' : '' })
     };
   }
