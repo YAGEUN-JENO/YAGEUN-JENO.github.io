@@ -117,7 +117,7 @@ html{scroll-behavior:smooth}
         <span style="font-size: 13px; color: #E3E6EA">웹 계산기 · 2026.12.20 기준</span>
       </div>
       <h1 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 36px; line-height: 1.3">도소매 상품 누진원가율 사용방법</h1>
-      <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #E3E6EA">엑셀 배포본(도소매 상품 누진원가율 ver.2.0.0)과 같은 계산을 웹 계산기 화면에 맞게 정리했습니다. 처음이라면 1~3장을 읽고, 입력을 마친 뒤에는 5장 체크리스트로 점검하세요.</p>
+      <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #E3E6EA">처음이라면 1~3장을 읽고, 입력을 마친 뒤에는 5장 체크리스트로 점검하세요.</p>
     </div>
     <a href="cost-rate-calc.html" style="flex: none; min-height: 52px; padding: 0 28px; display: flex; align-items: center; gap: 8px; border-radius: 10px; box-sizing: border-box; border: 2px solid #1F5A9C; background: #DCEBFA; color: #1B2230; font-size: 16px; font-weight: 700; text-decoration: none">계산기 열기 →</a>
   </div>
@@ -141,7 +141,6 @@ html{scroll-behavior:smooth}
       <h2 id="m1h"><span class="no">1</span>이 계산기는 무엇을 하는 파일인가요?</h2>
       <p>도소매업의 연도별 상품매출 · 상품매입 · 기말재고를 넣으면 해마다의 <b>매입률</b>과 <b>상품원가율</b>, 여러 해를 합친 <b>누진원가율</b>을 보여 주는 참고용 계산기입니다. 결산연도 원가율이 직전연도까지의 누진원가율과 얼마나 다른지도 함께 보여 줍니다.</p>
       <p>해마다의 원가율은 그해 기말재고에 따라 크게 흔들리지만, 여러 해를 합치면 중간 해의 재고가 서로 지워져(어느 해의 기말재고는 다음 해의 기초재고) 흐름이 보입니다. 이 계산기는 원가율에 맞춰 재고를 정하는 도구가 아니라, 확인한 재고로 계산한 원가율이 흐름과 맞는지 점검하는 데 씁니다.</p>
-      <p class="info">계산식은 야근의 서식저장소 엑셀 배포본(도소매 상품 누진원가율 ver.2.0.0)과 같습니다. 배포본을 LibreOffice로 다시 계산한 154가지 입력(연도 1~7개 · 빈 행 · 기초재고 빈칸 · 매출 0 · 반올림 경계 포함)과 칸마다 같은 결과인지 대조했습니다.</p>
     </section>
 
     <section id="m2" class="card" aria-labelledby="m2h">
@@ -164,7 +163,7 @@ html{scroll-behavior:smooth}
         <li><span class="ui">개업일</span> — 2016.04.01처럼 넣습니다. 넣으면 시작연도가 개업연도보다 앞서는지, 개업연도부터 넣었는데 기초재고가 있는지 확인해 안내합니다.</li>
         <li><span class="ui">결산연도</span> — 지금 결산하는 연도입니다. 표의 맨 위 줄이 됩니다.</li>
         <li><span class="ui">시작연도</span> — 표의 맨 아래 줄입니다. 개업연도로 고르는 것이 기본이고, 최근 몇 해만 보려면 그 해를 고릅니다(최대 30년). 연도를 바꿔도 이미 넣은 금액은 연도별로 남아 있습니다.</li>
-        <li><span class="ui">예시 불러오기</span>는 엑셀 배포본과 같은 가상 예시(야근컴퍼니 2020~2026)를, <span class="ui">전체 지우기</span>는 모든 칸을 비웁니다.</li>
+        <li><span class="ui">예시 불러오기</span>는 가상 예시(야근컴퍼니 2020~2026)를, <span class="ui">전체 지우기</span>는 모든 칸을 비웁니다.</li>
       </ul>
 
       <h3>3.2 누진합계</h3>
@@ -190,7 +189,7 @@ html{scroll-behavior:smooth}
       <ul>
         <li><span class="ui">결산연도 점검</span> — 결산연도 원가율, 직전연도까지(시작연도 ~ 결산연도 직전)의 누진원가율, 그 차이(%p)를 보여 주고 확인할 곳을 안내합니다. 결산연도 재고는 결산연도 원가율에만 들어가므로 재고를 바꾸면 차이가 그대로 드러납니다. 차이는 판정 기준이 아닙니다.</li>
         <li><span class="ui">계산 과정</span> — 누진 매출원가, 누진원가율, 결산연도 원가율, 직전연도까지 누진원가율을 금액으로 보여 줍니다.</li>
-        <li><span class="ui">엑셀 내려받기</span> — 화면의 입력과 결과를 <b>값으로만</b> 담은 엑셀 한 장을 받습니다. 수식이 없어 엑셀에서 고쳐도 다시 계산되지 않습니다. 숫자를 바꾸려면 이 계산기에서 고친 뒤 다시 받으세요. Claude 공유 링크에서는 Claude에 로그인해야 받을 수 있고, 로그인 없이 받으려면 공개 주소(yageun-jeno.github.io)에서 여세요.</li>
+        <li><span class="ui">엑셀 내려받기</span> — 화면의 입력과 결과를 엑셀 한 장으로 받습니다. 엑셀에서 숫자를 고쳐도 다시 계산되지 않습니다. 숫자를 바꾸려면 이 계산기에서 고친 뒤 다시 받으세요. Claude 공유 링크에서는 Claude에 로그인해야 받을 수 있고, 로그인 없이 받으려면 공개 주소(yageun-jeno.github.io)에서 여세요.</li>
       </ul>
       <p class="note">누진원가율로 기말재고를 거꾸로 계산하는 기능은 넣지 않았습니다. 재고를 원가율에 맞추면 실제 재고와 장부가 어긋나고, 원가율 점검도 의미가 없어집니다.</p>
     </section>
@@ -241,11 +240,10 @@ html{scroll-behavior:smooth}
       <h2 id="m7h"><span class="no">7</span>버전별 달라진 점</h2>
       <h3>7.1 웹 계산기 (26.12.20)</h3>
       <ul>
-        <li><b>엑셀 배포본 ver.2.0.0과 같은 식</b>으로 계산합니다(매입률 · 상품원가율 · 누진합계 · 기초재고 이름).</li>
         <li><b>웹에만 있는 것:</b> 결산연도 · 시작연도로 연도 줄 만들기(최대 30년), 결산연도 점검(직전연도까지 누진원가율과의 차이), 결산연도 재고를 비우면 '재고 입력 전' 표시, 개업일 · 기초재고 확인 안내, 계산 과정.</li>
         <li><b>저장:</b> 화면에는 저장되지 않으므로 엑셀로 내려받아 보관합니다.</li>
       </ul>
-      <h3>7.2 엑셀 배포본 ver.2.0.0 (26.12.20)</h3>
+      <h3>7.2 엑셀 ver.2.0.0 (26.12.20)</h3>
       <ul>
         <li>파일 이름을 '도소매 상품 누진원가율'로 바꾸고, 도소매 상품 기준이라는 안내를 넣었습니다.</li>
         <li>첫 연도 원가율이 표 아래 빈칸 대신 기초재고 칸을 쓰게 고쳐, 누진원가율과 같은 기초재고를 씁니다.</li>
