@@ -157,7 +157,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px;color:#1B2230;font-va
 
 <div class="noprint" style="max-width: 1100px; margin: 0 auto; padding: 24px 32px 0; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between">
   <p style="margin: 0; padding: 8px 16px; border: 1px solid #C9C2B4; border-radius: 10px; background: #FFFFCC; font-size: 14px; font-weight: 700">노란 칸에 입력하세요 <span class="ys">파란 칸</span>은 자동으로 채워지고 고칠 수 있습니다</p>
-  <p style="margin: 0; padding: 8px 16px; border-radius: 10px; background: #FBEBD3; color: #5B3A0C; font-size: 14px; font-weight: 700">참고용 · 입력 정보는 저장되지 않고 이 브라우저 안에서만 계산합니다</p>
+  <p style="margin: 0; padding: 8px 16px; border-radius: 10px; background: #FBEBD3; color: #5B3A0C; font-size: 14px; font-weight: 700">참고용 · 입력한 내용은 저장하거나 보내지 않습니다</p>
 </div>
 
 <div style="max-width: 1100px; margin: 0 auto; padding: 20px 32px 56px; display: flex; flex-direction: column; gap: 20px">
@@ -168,7 +168,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px;color:#1B2230;font-va
       <div class="noprint" style="display: flex; flex-wrap: wrap; gap: 8px">
         <button type="button" class="btn" onClick="{{loadSample}}">예시 불러오기</button>
         <button type="button" class="btn" onClick="{{clearAll}}">전체 지우기</button>
-        <label class="file">파일 불러오기<input type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" onChange="{{onImport}}" aria-label="내려받은 엑셀이나 엑셀 배포본 불러오기"></label>
+        <label class="file">파일 불러오기<input type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" onChange="{{onImport}}" aria-label="이 화면이나 블로그에서 받은 엑셀 불러오기"></label>
         <button type="button" class="btn dk" onClick="{{dlPdf}}">PDF 내려받기</button>
         <button type="button" class="btn dk" onClick="{{dlXlsx}}">엑셀 내려받기</button>
       </div>
@@ -197,7 +197,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px;color:#1B2230;font-va
           <label><span>면적(㎡)</span><span class="in"><input class="r" aria-label="{{r.lbl}} 면적" value="{{r.area}}" onChange="{{r.onArea}}" inputmode="decimal"></span></label>
           <label><span>㎡당 개별공시지가(원)</span><span class="in"><input class="r" aria-label="{{r.lbl}} 공시지가" value="{{r.price}}" onChange="{{r.onPrice}}" inputmode="numeric"></span></label>
           <sc-if value="{{isApp}}" hint-placeholder-val="{{false}}"><label class="s2"><span>감정평가액(원)</span><span class="in"><input class="r" aria-label="{{r.lbl}} 감정평가액" value="{{r.app}}" onChange="{{r.onApp}}" inputmode="numeric"></span></label></sc-if>
-          <label class="{{dirCls}}"><span>기준시가(원) · 자동 계산, 바꿀 수 있음</span><span class="in au"><input class="r" aria-label="{{r.lbl}} 기준시가" value="{{r.direct}}" onChange="{{r.onDirect}}" inputmode="numeric"></span></label>
+          <label class="{{dirCls}}"><span>기준시가(원)</span><span class="in au"><input class="r" aria-label="{{r.lbl}} 기준시가" value="{{r.direct}}" onChange="{{r.onDirect}}" inputmode="numeric"></span></label>
         </div>
         <sc-if value="{{r.bad}}" hint-placeholder-val="{{false}}"><p class="cal er" role="status">{{r.bad}}</p></sc-if>
       </div>
@@ -208,7 +208,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px;color:#1B2230;font-va
   <section class="card" aria-labelledby="lb-h3">
     <h2 id="lb-h3">3. 건물</h2>
     <p>구조 · 용도 · 신축연도가 다르면 줄을 나눕니다. 홈택스에서 조회한 기준시가가 있으면 파란 기준시가 칸에 바로 넣어도 됩니다.</p>
-    <p class="note">토지와 건물 값을 묶어 고시 · 공시한 <b>오피스텔 · 상업용 건물 · 주택</b>도 매입 안분에는 이 계산을 씁니다. 토지는 개별공시지가, 건물은 이 계산식으로 구하고 묶어 고시된 금액은 넣지 않습니다(국세청고시 제2025-26호 제2조). <b>상속 · 증여 평가</b>에는 고시 · 공시된 금액을 쓰므로 이런 건물에 이 계산식을 쓸 수 없습니다(국세청 건물 기준시가 고시 제3조).</p>
+    <p class="note"><b>오피스텔 · 상업용 건물 · 주택</b>처럼 토지와 건물 값을 묶어 고시 · 공시한 금액은 매입 안분에 넣지 마세요(국세청고시 제2025-26호 제2조). <b>상속 · 증여 평가</b>에는 이 계산식이 아니라 그 고시 · 공시된 금액을 씁니다(국세청 건물 기준시가 고시 제3조).</p>
     <sc-for list="{{bldsV}}" as="r" hint-placeholder-count="1">
       <div class="bl" role="group" aria-label="{{r.lbl}}">
         <div class="hd"><span>{{r.lbl}}</span><button type="button" class="x noprint" aria-label="{{r.lbl}} 지우기" onClick="{{r.onDel}}">×</button></div>
@@ -218,8 +218,8 @@ table.t{width:100%;border-collapse:collapse;font-size:14px;color:#1B2230;font-va
           <label class="s2"><span>용도</span><span class="in"><select aria-label="{{r.lbl}} 용도" value="{{r.use}}" onChange="{{r.onUse}}"><option value="">고르세요</option><sc-for list="{{uses}}" as="o" hint-placeholder-count="1"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></span></label>
           <label><span>신축연도</span><span class="in"><input aria-label="{{r.lbl}} 신축연도" value="{{r.year}}" onChange="{{r.onYear}}" inputmode="numeric" placeholder="예: 2008"></span></label>
           <label><span>{{r.areaLbl}}</span><span class="in"><input class="r" aria-label="{{r.lbl}} 면적" value="{{r.area}}" onChange="{{r.onArea}}" inputmode="decimal"></span></label>
-          <label><span>㎡당 공시지가 · 바꿀 수 있음</span><span class="in au"><input class="r" aria-label="{{r.lbl}} 공시지가" value="{{r.price}}" onChange="{{r.onPrice}}" inputmode="numeric"></span></label>
-          <label><span>기준시가(원) · 바꿀 수 있음</span><span class="in au"><input class="r" aria-label="{{r.lbl}} 기준시가" value="{{r.direct}}" onChange="{{r.onDirect}}" inputmode="numeric"></span></label>
+          <label><span>㎡당 공시지가</span><span class="in au"><input class="r" aria-label="{{r.lbl}} 공시지가" value="{{r.price}}" onChange="{{r.onPrice}}" inputmode="numeric"></span></label>
+          <label><span>기준시가(원)</span><span class="in au"><input class="r" aria-label="{{r.lbl}} 기준시가" value="{{r.direct}}" onChange="{{r.onDirect}}" inputmode="numeric"></span></label>
           <sc-if value="{{isApp}}" hint-placeholder-val="{{false}}"><label class="s4"><span>감정평가액(원)</span><span class="in"><input class="r" aria-label="{{r.lbl}} 감정평가액" value="{{r.app}}" onChange="{{r.onApp}}" inputmode="numeric"></span></label></sc-if>
           <sc-if value="{{isInh}}" hint-placeholder-val="{{false}}"><label class="s2"><span>개별건물 조정률(%) · 비우면 100</span><span class="in"><input aria-label="{{r.lbl}} 조정률" value="{{r.adj}}" onChange="{{r.onAdj}}" inputmode="decimal"></span></label></sc-if>
           <sc-if value="{{isInh}}" hint-placeholder-val="{{false}}"><label class="s2"><span>리모델링(대수선) 연도 · 없으면 비움</span><span class="in"><input aria-label="{{r.lbl}} 리모델링 연도" value="{{r.rem}}" onChange="{{r.onRem}}" inputmode="numeric"></span></label></sc-if>
@@ -272,7 +272,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px;color:#1B2230;font-va
 
   <sc-if value="{{isBuy}}" hint-placeholder-val="{{true}}"><section class="card" aria-labelledby="lb-h5">
     <h2 id="lb-h5">5. 취득 부대비용</h2>
-    <p>총액만 넣으면 안분한 매입가액 비율로 전액을 나눕니다. 토지분을 알면 파란 칸을 고치세요. 나머지가 건물분이 됩니다. 공제받는 부가세는 빼고 넣습니다.</p>
+    <p>총액만 넣으면 매입가액 비율로 나눕니다. 토지분을 알면 파란 칸을 고치세요. 공제받는 부가세는 빼고 넣습니다.</p>
     <p>중개수수료 등의 부가세 중 <b>토지분은 공제되지 않습니다</b>(부가가치세법 시행령 제80조). 그 금액은 '기타' 줄의 총액과 토지분에 똑같이 넣으세요.</p>
     <div class="tw"><div class="gt" role="table" aria-label="취득 부대비용" style="min-width: 700px">
       <div class="gr gc h" role="row"><span role="columnheader">항목</span><span role="columnheader">총액</span><span role="columnheader">토지분</span><span role="columnheader">건물분</span><span role="columnheader">배분 방법</span></div>
@@ -284,7 +284,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px;color:#1B2230;font-va
       <div class="gr gc ft" role="row"><span role="rowheader">계</span><span role="cell" class="n">{{cT}}</span><span role="cell" class="n">{{cL}}</span><span role="cell" class="n">{{cB}}</span><span></span></div>
     </div></div>
     <div class="xs" role="group" aria-label="취득세 시가표준액"><label for="lb-tl" class="lb">시가표준액: 토지</label><span class="in"><input id="lb-tl" class="r" value="{{taxL}}" onChange="{{onTaxL}}" inputmode="numeric" placeholder="선택"></span><label for="lb-tb" class="lb">시가표준액: 건물</label><span class="in"><input id="lb-tb" class="r" value="{{taxB}}" onChange="{{onTaxB}}" inputmode="numeric" placeholder="선택"></span></div>
-    <p style="font-size: 13px">일괄 취득의 취득세는 시가표준액 비율로 나누어 부과됩니다(지방세법 시행령 제19조). 두 칸을 모두 넣으면 취득세만 이 비율로 나눕니다. 납부서에 토지 · 건물별 금액이 있으면 그 금액이 우선이니 토지분에 넣으세요.</p>
+    <p style="font-size: 13px">두 칸을 모두 넣으면 취득세를 이 비율로 나눕니다(지방세법 시행령 제19조). 납부서에 토지 · 건물별 금액이 있으면 그 금액을 토지분에 넣으세요.</p>
   </section></sc-if>
 
   <sc-if value="{{isBuy}}" hint-placeholder-val="{{true}}"><section class="card" aria-labelledby="lb-h6">
@@ -304,7 +304,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px;color:#1B2230;font-va
     <ul>
       <li>감정평가액이 있으면 그 비율이 먼저이고, 없으면 기준일(공급계약일) 현재 기준시가 비율로 나눕니다(부가가치세법 시행령 제64조 제1항, 소득세법 시행령 제166조 제6항). 감정평가액은 공급시기가 속하는 과세기간이나 그 직전 과세기간에 평가한 것이어야 합니다.</li>
       <li>개별공시지가는 기준일 현재 고시된 것을 넣습니다. 그해 공시지가가 나오기 전이면 지난해 것입니다.</li>
-      <li>한 건물의 부속토지가 여러 필지면 위치지수에는 면적으로 가중평균한 공시지가가 들어갑니다(국세청 해설의 방법). 별도 나대지나 다른 건물의 토지가 섞여 있으면 그 건물의 부속토지만 평균해 파란 공시지가 칸을 고치세요.</li>
+      <li>부속토지가 여러 필지면 면적으로 가중평균한 공시지가를 씁니다. 나대지나 다른 건물의 토지가 섞여 있으면 그 건물의 부속토지만 평균해 파란 공시지가 칸을 고치세요.</li>
       <li>취득 전 이자는 취득원가에 넣을 대상인지 먼저 확인합니다(법인세법 시행령 제52조, 매입에 쓴 차입금도 포함). 넣을지는 계산기가 판단하지 않습니다.</li>
       <li>결과는 참고용입니다. 신고 전에 계약서 · 건축물대장 · 취득세 납부서와 대조하세요.</li>
     </ul>
@@ -320,7 +320,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px;color:#1B2230;font-va
 
 <div style="border-top: 1px solid #CDD3DA">
   <div style="max-width: 1100px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #4B5563">
-    <span>야근의 서식저장소 · 부동산 토지·건물 안분 계산기 (배포본 {{ver}} 기반)</span>
+    <span>야근의 서식저장소 · 부동산 토지·건물 안분 계산기</span>
     <span style="display: flex; flex-wrap: wrap; gap: 6px 18px"><a href="https://blog.naver.com/jeno7304">blog.naver.com/jeno7304</a><a href="https://cafe.naver.com/jeno7304" target="_blank" rel="noopener">cafe.naver.com/jeno7304</a><a href="mailto:jeno7304@naver.com">메일 jeno7304@naver.com</a><a href="https://open.kakao.com/o/sSGli6jg" target="_blank" rel="noopener">오픈카톡 문의</a></span>
   </div>
 </div>
@@ -979,7 +979,7 @@ async function rfSave(fname, make, url) {
   const xl = /\.xlsx$/.test(fname);
   try {
     const how = await saveFile(fname, await make());
-    return (how === 'browser' ? fname + ' 저장을 요청했습니다. 브라우저의 다운로드 폴더를 확인하세요.' : fname + ' 내려받기를 요청했습니다. 저장 확인 창이 뜨면 [Save file]을 눌러 주세요.') +
+    return (how === 'browser' ? fname + ': 다운로드 폴더를 확인하세요.' : fname + ' 내려받기를 요청했습니다. 저장 확인 창이 뜨면 [Save file]을 눌러 주세요.') +
       (xl ? ' 결과를 값으로만 담은 파일이라 엑셀에서 고쳐도 다시 계산되지 않습니다. 이어서 작업하려면 이 파일을 \'파일 불러오기\'로 올리세요.' : ' 나중에 이어서 작업하려면 \'엑셀 내려받기\'로도 받아 두세요.');
   } catch (e) {
     const c = e && e.code;
@@ -1398,7 +1398,7 @@ function lbIsoOf(cell) {
 }
 // 불러오기: ① 이 계산기에서 받은 엑셀(복원 데이터) ② 엑셀 배포본(안분계산기 시트의 노란 칸)
 async function lbReadFile(f) {
-  const no = '이 계산기에서 내려받은 엑셀이나 엑셀 배포본을 올려 주세요.', u8 = new Uint8Array(await f.arrayBuffer());
+  const no = '이 화면이나 블로그에서 받은 엑셀을 올려 주세요.', u8 = new Uint8Array(await f.arrayBuffer());
   const own = (o) => (o && o.app === LB_APP ? { state: o.state || {}, from: '내려받은 파일' } : { err: f.name + ': 다른 계산기에서 받은 파일이라 불러올 수 없습니다.' });
   if (isPdf(u8)) return { err: f.name + ': PDF로는 이어서 작업할 수 없습니다. ' + no };
   if (!(u8[0] === 0x50 && u8[1] === 0x4B)) return { err: f.name + ': 엑셀(.xlsx) 파일이 아닙니다. ' + no };
@@ -1410,7 +1410,7 @@ async function lbReadFile(f) {
   for (let y = 10; y <= 14; y++) { const a = { name: T('B' + y), area: T('D' + y), price: T('E' + y), direct: T('G' + y), app: T('I' + y) }; if (Object.values(a).some(Boolean)) st.lands.push(a); }
   for (let y = 19; y <= 28; y++) { const a = { name: T('B' + y), struct: T('C' + y), use: (T('D' + y).match(/^\d+/) || [''])[0], year: T('E' + y), area: T('F' + y), price: T('G' + y), direct: T('H' + y), app: T('I' + y), adj: T('J' + y), rem: T('K' + y) }; if (Object.values(a).some(Boolean)) st.blds.push(a); }
   for (let i = 0; i < 7; i++) st.costs.push({ name: T('A' + (58 + i)), amt: T('E' + (58 + i)), land: T('G' + (58 + i)) });
-  return { state: st, from: '엑셀 배포본' };
+  return { state: st, from: '블로그 엑셀' };
 }
 // 불러온 값을 화면 상태로(모르는 값은 기본값, 글자로만)
 function lbClean(st) {
@@ -1439,7 +1439,7 @@ class Component extends DCLogic {
       const r = await lbReadFile(f); try { e.target.value = ''; } catch (_) {}
       if (r.err) { this.setState({ dl: r.err }); return; }
       const d = lbClean(r.state); this.setState({ ...d, dl: f.name + ' 불러옴(' + r.from + ') · 토지 ' + d.lands.length + '줄 · 건물 ' + d.blds.length + '줄' });
-    } catch (err) { this.setState({ dl: f.name + '을(를) 읽지 못했습니다. 이 계산기에서 내려받은 엑셀이나 엑셀 배포본인지 확인해 주세요.' }); }
+    } catch (err) { this.setState({ dl: f.name + '을(를) 읽지 못했습니다. 이 화면이나 블로그에서 받은 엑셀인지 확인해 주세요.' }); }
   }
   setRow(list, i, k, v) { const a = this.state[list].slice(); a[i] = { ...a[i], [k]: v }; this.setState({ [list]: a }); }
   renderVals() {

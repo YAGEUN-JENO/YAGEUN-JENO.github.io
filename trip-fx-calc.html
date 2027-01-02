@@ -124,7 +124,7 @@ button,select,input,textarea{font-family:inherit}
 <div style="max-width: 1400px; margin: 0 auto; padding: 24px 32px 0; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between">
   <p style="margin: 0; padding: 8px 16px; border: 1px solid #C9C2B4; border-radius: 10px; background: #FFFFCC; font-size: 14px; font-weight: 700">노란 칸에 입력하세요</p>
   <p data-blue style="margin: 0; padding: 8px 16px; border: 1px solid #C9C2B4; border-radius: 10px; background: #DDEBF7; font-size: 14px; font-weight: 700">파란 칸은 자동으로 채워지고 고칠 수 있습니다</p>
-  <p style="margin: 0 0 0 auto; padding: 8px 16px; border-radius: 10px; background: #FBEBD3; color: #5B3A0C; font-size: 14px; font-weight: 700">참고용 · 입력 정보는 서버로 보내지 않고 이 브라우저 안에서만 계산합니다</p>
+  <p style="margin: 0 0 0 auto; padding: 8px 16px; border-radius: 10px; background: #FBEBD3; color: #5B3A0C; font-size: 14px; font-weight: 700">참고용 · 입력한 내용은 저장하거나 보내지 않습니다</p>
 </div>
 
 <sc-if value="{{dlNoSave}}" hint-placeholder-val="{{false}}">
@@ -137,8 +137,8 @@ button,select,input,textarea{font-family:inherit}
   <div role="group" aria-label="내려받기 · 불러오기" style="position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 14px; background: #FFFFFF; border: 1px solid #E3DED3; border-radius: 12px">
     <div style="flex: 1 1 320px; min-width: 0"><div style="font-size: 13px; font-weight: 700; color: #1B2230">내려받기 · 불러오기 <span style="font-weight: 400; color: #6B7280">(엑셀 .xlsx)</span></div>
       <div style="margin: 2px 0 4px; font-size: 13px; font-weight: 700; color: #9A1B1B">작업을 이어 하려면 엑셀로 내려받아 두세요. 창을 닫으면 입력한 내용이 사라집니다.</div>
-      <div style="font-size: 12px; line-height: 1.55; color: #4B5563">출장비 내역(엑셀 배포본과 같은 열 순서) · 통화별 합계 · 사용한 환율표를 담습니다. 다시 올리면 이어서 작업하고, 엑셀에서 고친 <span style="background: #FFFFCC; padding: 0 3px">노란 칸</span>(날짜 ~ 결제수단, 업로드 여부)도 반영됩니다. 직접 넣거나 올린 환율과 추가한 통화도 함께 저장됩니다.</div>
-      <div style="font-size: 12px; line-height: 1.55; color: #4B5563">엑셀 배포본(ver.1.0.3) 파일을 올리면 입력한 줄과 매매기준율 시트의 환율을 읽어 옵니다.</div></div>
+      <div style="font-size: 12px; line-height: 1.55; color: #4B5563">받은 엑셀을 다시 올리면 이어서 작업합니다. 엑셀에서 고친 <span style="background: #FFFFCC; padding: 0 3px">노란 칸</span>도 반영됩니다.</div>
+      <div style="font-size: 12px; line-height: 1.55; color: #4B5563">블로그에서 받은 엑셀(ver.1.0.3)도 올릴 수 있습니다.</div></div>
     <div id="tf-msg" role="status" aria-live="polite" style="order: 9; flex: 1 1 100%; font-size: 12px; color: #B45309">{{expMsg}}</div>
     <label class="file" style="min-height: 44px; padding: 0 16px">파일 불러오기<input type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" onChange="{{onImport}}" aria-label="내려받은 엑셀 파일 불러오기"></label>
     <sc-if value="{{dlCanSave}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{download}}" style="min-height: 44px; padding: 0 16px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; border: 1px solid #4A4F57; background: #4A4F57; color: #FFFFFF">엑셀로 내려받기</button></sc-if>
@@ -182,7 +182,7 @@ button,select,input,textarea{font-family:inherit}
       <label class="file">서울외국환중개 파일 올리기<input type="file" multiple accept=".xls,.xlsx,.htm,.html" onChange="{{onRateFiles}}" aria-label="서울외국환중개 기간별 매매기준율 파일 올리기"></label>
       <button type="button" class="btn" onClick="{{reloadAuto}}">자동 환율표 다시 불러오기</button>
     </div>
-    <p>미국 · 일본 · 유로 · 중국 · 영국은 서울외국환중개 매매기준율을 평일 09:37 · 10:37 · 13:07에 자동으로 모아 둔 표를 씁니다. 그 밖의 통화나 자동표 이전 기간은 서울외국환중개 <b>기간별 매매기준율</b>에서 내려받은 파일을 올리거나(통화명의 코드로 통화를 알아봅니다), 통화별로 날짜 · 환율을 붙여 넣으세요. 자동표와 날짜가 겹치면 자동표 값을 씁니다.</p>
+    <p>미국 · 일본 · 유로 · 중국 · 영국은 서울외국환중개 매매기준율이 자동으로 들어갑니다. 그 밖의 통화나 이전 기간은 서울외국환중개 <b>기간별 매매기준율</b>에서 받은 파일을 올리거나 날짜 · 환율을 붙여 넣으세요. 날짜가 겹치면 자동으로 들어간 값을 씁니다.</p>
     <sc-if value="{{hasRateMsg}}" hint-placeholder-val="{{false}}"><p id="tf-rate-msg" role="status" style="padding: 8px 12px; border-radius: 8px; background: #EEF1F5; font-size: 13px">{{rateMsg}}</p></sc-if>
     <div class="tw" role="table" aria-label="통화 목록">
       <div class="g g-cur gh" role="row"><span role="columnheader">국가코드</span><span role="columnheader">국가(통화)</span><span role="columnheader">코드</span><span role="columnheader">고시 단위</span><span role="columnheader">환율 자료</span><span role="columnheader"></span><span role="columnheader"></span></div>
@@ -232,7 +232,7 @@ button,select,input,textarea{font-family:inherit}
         <button type="button" class="btn" onClick="{{clearAll}}">전체 지우기</button>
       </div>
     </div>
-    <p>한 줄에 한 건씩 넣습니다. <b>국가코드</b>는 0 원화(환율 1) · 1 미국 · 2 일본 · 3 유로 · 4 중국 · 5 영국이고, 1. 환율표에서 추가한 통화는 6번부터입니다. 외화 사용금액은 그 통화 금액 그대로(엔화도 100으로 나누지 않음), 환불은 음수로 넣습니다. 해외 카드 결제는 카드사 청구 원화가 있으면 국가코드 0으로 넣으세요.</p>
+    <p>외화 사용금액은 쓴 금액 그대로(엔화도 100으로 나누지 않음), 환불은 음수로 넣습니다. 해외 카드는 카드사 청구 원화가 있으면 국가코드 0으로 넣으세요.</p>
     <sc-if value="{{hasRowMsg}}" hint-placeholder-val="{{false}}"><p id="tf-row-msg" role="status" style="padding: 8px 12px; border-radius: 8px; background: #EEF1F5; font-size: 13px">{{rowMsg}}</p></sc-if>
     <sc-if value="{{showPaste}}" hint-placeholder-val="{{false}}">
     <div id="tf-paste" style="border: 2px solid #1B2230; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; background: #FAF8F3">
@@ -287,8 +287,8 @@ button,select,input,textarea{font-family:inherit}
     <ul style="margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.8; color: #3F4654">
       <li>비용으로 잡을 금액(사용일 매매기준율로 바꾼 금액)만 계산합니다. 환전할 때 실제로 낸 원화와의 차이(외환차손익) 정산은 다루지 않습니다.</li>
       <li>고시가 없는 날(주말 · 공휴일)은 그 전 영업일 환율을 씁니다. 환율표 마지막 날 뒤의 평일은 '환율표 갱신'으로 표시합니다.</li>
-      <li>원 미만은 줄마다 0 쪽으로 버립니다(환불 같은 음수도 같은 방식). 회사가 합계 뒤 버림을 쓰면 몇 원 차이가 날 수 있습니다.</li>
-      <li>날짜(업로드서식)는 세무사랑 업로드 양식(YYYYMMDD)이고, 업로드 적요는 자유 양식입니다. 계정코드는 회사 계정과목 코드를 그대로 씁니다.</li>
+      <li>원 미만은 줄마다 버립니다. 회사가 합계에서 버리면 몇 원 차이가 날 수 있습니다.</li>
+      <li>계정코드는 회사 계정과목 코드를 그대로 씁니다.</li>
       <li>결과는 참고용입니다. 장부 반영 전 회사의 환산 기준과 증빙을 확인하세요.</li>
     </ul>
   </section>
@@ -303,7 +303,7 @@ button,select,input,textarea{font-family:inherit}
 
 <div style="border-top: 1px solid #CDD3DA">
   <div style="max-width: 1400px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #4B5563">
-    <span>야근의 서식저장소 · 해외출장비 원화환산 (배포본 ver.1.0.3 기반)</span>
+    <span>야근의 서식저장소 · 해외출장비 원화환산</span>
     <span style="display: flex; flex-wrap: wrap; gap: 6px 18px"><a href="https://blog.naver.com/jeno7304">blog.naver.com/jeno7304</a><a href="https://cafe.naver.com/jeno7304" target="_blank" rel="noopener">cafe.naver.com/jeno7304</a><a href="mailto:jeno7304@naver.com">메일 jeno7304@naver.com</a><a href="https://open.kakao.com/o/sSGli6jg" target="_blank" rel="noopener">오픈카톡 문의</a></span>
   </div>
 </div>
@@ -1301,7 +1301,7 @@ class Component extends DCLogic {
     sh.list(H0 + 1, 6, H0 + Math.max(1, S.rows.length), 6, TF_PAY); sh.list(H0 + 1, 12, H0 + Math.max(1, S.rows.length), 12, ['O']);
     // 사용 환율표
     const rt = new XSheet('매매기준율', { freeze: 4, footer: '해외출장비 원화환산' });
-    rt.put(1, 1, '매매기준율 (서울외국환중개 고시 · ' + (S.auto.mode === 'live' ? '자동 수집' : '내장 환율표') + ' 마지막 고시일 ' + S.auto.last + ' + 직접 넣거나 올린 환율)', TFS.title);
+    rt.put(1, 1, '매매기준율 (서울외국환중개 고시 · ' + (S.auto.mode === 'live' ? '자동 수집' : '기본 환율표') + ' 마지막 고시일 ' + S.auto.last + ' + 직접 넣거나 올린 환율)', TFS.title);
     rt.put(2, 1, '고시 단위', TFS.th); rt.put(3, 1, '통화 코드', TFS.th); rt.put(4, 1, '날짜', TFS.th);
     const all = {}; C.list.forEach((c) => Object.keys(c.rates).forEach((dd) => { all[dd] = 1; }));
     const dates = Object.keys(all).sort();
@@ -1322,7 +1322,7 @@ class Component extends DCLogic {
       const fname = '해외출장비_원화환산_' + ymd + '.xlsx';
       say(S.dlMode === 'claude' ? '저장 확인 창(Let this artifact download a file?)이 뜨면 [Save file]을 눌러 주세요.' : '엑셀 파일을 만드는 중입니다…');
       const how = await saveFile(fname, buildBook(sheets));
-      say((how === 'browser' ? fname + ' 저장을 요청했습니다. 브라우저의 다운로드 폴더를 확인하세요.' : fname + ' 내려받기를 요청했습니다.') + ' 이 파일을 다시 올리면 이어서 작업할 수 있습니다.');
+      say((how === 'browser' ? fname + ': 다운로드 폴더를 확인하세요.' : fname + ' 내려받기를 요청했습니다.') + ' 이 파일을 다시 올리면 이어서 작업할 수 있습니다.');
     } catch (e) {
       const c = e && e.code;
       say(c === 'unavailable' ? '이 화면에서는 내려받을 수 없습니다. 로그인 없이 받으려면 ' + PUBLIC_URL + ' 에서 여세요.' : c === 'declined' ? '내려받기를 취소했습니다.' : c === 'rate_limited' ? '이미 열린 저장 확인 창이 있습니다. 잠시 뒤 다시 눌러 주세요.' : '파일을 만들지 못했습니다' + (e && e.message ? ': ' + e.message : '.'));
@@ -1335,7 +1335,7 @@ class Component extends DCLogic {
     const say = (t) => this.setState({ expMsg: t });
     try {
       const u8 = new Uint8Array(await f.arrayBuffer());
-      if (!(u8[0] === 0x50 && u8[1] === 0x4B)) { say(f.name + ': 엑셀(.xlsx) 파일이 아닙니다. 이 계산기에서 내려받은 엑셀이나 엑셀 배포본을 올려 주세요.'); return; }
+      if (!(u8[0] === 0x50 && u8[1] === 0x4B)) { say(f.name + ': 엑셀(.xlsx) 파일이 아닙니다. 이 화면이나 블로그에서 받은 엑셀을 올려 주세요.'); return; }
       const files = await unzipMap(u8);
       const all = Object.values(files).join('\n'); const parts = {}; let total = 0; const re = /YGD\|(\d+)\|(\d+)\|([A-Za-z0-9+\/=]+)/g; let m;
       while ((m = re.exec(all))) { parts[+m[1]] = m[3]; total = +m[2]; }
@@ -1368,14 +1368,14 @@ class Component extends DCLogic {
       if (fromSheet) patch.rows = fromSheet;
       if (!o) { // 엑셀 배포본: 매매기준율 시트도 읽음
         const rc = readSheet(files, '매매기준율');
-        if (!fromSheet || !rc) { say(f.name + ': 이 계산기에서 내려받은 엑셀이나 엑셀 배포본(ver.1.0.3)이 아니라 불러올 수 없습니다.'); return; }
+        if (!fromSheet || !rc) { say(f.name + ': 이 화면이나 블로그에서 받은 엑셀(ver.1.0.3)이 아니라 불러올 수 없습니다.'); return; }
         const T = (a) => cellText(rc[a]); const user = {}; let cnt = 0;
         TF_BASE.forEach((b, k) => { const col = 'CDEFG'[k]; if (T(col + '6') && T(col + '6') !== b.name) warn.push('매매기준율 ' + col + '열 "' + T(col + '6') + '"을 ' + b.name + '(으)로 읽음'); user[b.code] = {}; });
         const maxR = Object.keys(rc).reduce((mx, k) => Math.max(mx, parseInt(k.replace(/^[A-Z]+/, ''), 10) || 0), 0);
         for (let y = 7; y <= maxR; y++) { const b = rc['B' + y]; const ymd = tfYmd(b && b.num ? Number(T('B' + y)) : T('B' + y)); if (ymd.length !== 8) continue;
           TF_BASE.forEach((bb, k) => { const v = tfNum(T('CDEFG'[k] + y)); if (v > 0) { user[bb.code][tfIso(ymd)] = v; cnt++; } }); }
         patch.user = user; patch.extra = []; patch.sym = {};
-        warn.unshift('엑셀 배포본에서 환율 ' + cnt + '개를 읽음(자동표와 겹치는 날은 자동표 값)');
+        warn.unshift('블로그 엑셀에서 환율 ' + cnt + '개를 읽음(날짜가 겹치면 자동으로 들어간 값을 씀)');
       }
       patch.rows = (patch.rows && patch.rows.length ? patch.rows : [TF_BLANK()]).slice(0, TF_MAX_ROWS);
       patch.expMsg = f.name + ' 불러옴 · ' + patch.rows.filter((r) => r.amt !== '' || r.date !== '').length + '줄' + (fromSheet && o ? ' · 엑셀 노란 칸 반영' : '') + (warn.length ? ' · ' + warn.join(' · ') : '');
@@ -1429,10 +1429,10 @@ class Component extends DCLogic {
         more: ds.length > 30 ? '전체 ' + ds.length + '일 중 30일만 표시' : '' };
     }
     const a = S.auto; const last = a.last ? fd(a.last) : '';
-    const autoTitle = a.mode === 'live' ? '자동 수집 · ' + last + '까지' : '내장 환율표 · ' + last + '까지';
+    const autoTitle = a.mode === 'live' ? '자동 수집 · ' + last + '까지' : '기본 환율표 · ' + last + '까지';
     const upd = a.updated ? String(a.updated).replace('T', ' ').slice(0, 16) : '';
     const autoSub = a.mode === 'live' ? '서울외국환중개 매매기준율(미국 · 일본 · 유로 · 중국 · 영국), ' + upd + ' 수집' + (C.conflicts ? ' · 직접 넣은 환율 중 ' + C.conflicts + '개가 자동값과 달라 자동값을 씀' : '')
-      : (a.err ? '최신 자동 환율표를 불러오지 못해 이 화면에 들어 있는 표를 씁니다.' : '최신 자동 환율표를 확인하는 중입니다…');
+      : (a.err ? '최신 환율을 받지 못했습니다. 위 날짜까지의 환율만 있습니다.' : '최신 자동 환율표를 확인하는 중입니다…');
     // 접어 둔 환율표에서도 환율을 더 넣어야 하는지 알 수 있게 건수를 보여 줍니다
     const needN = R.rows.filter((o) => o.h === '환율표 갱신' || o.h === '환율 없음').length;
     const filled = S.rows.filter((r) => r.amt !== '' && r.amt != null).length;

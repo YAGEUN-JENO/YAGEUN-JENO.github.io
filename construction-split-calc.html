@@ -143,7 +143,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px;color:#1B2230;font-va
 
 <div class="noprint" style="max-width: 1100px; margin: 0 auto; padding: 24px 32px 0; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between">
   <p style="margin: 0; padding: 8px 16px; border: 1px solid #C9C2B4; border-radius: 10px; background: #FFFFCC; font-size: 14px; font-weight: 700">노란 칸에 입력하세요</p>
-  <p style="margin: 0; padding: 8px 16px; border-radius: 10px; background: #FBEBD3; color: #5B3A0C; font-size: 14px; font-weight: 700">참고용 · 입력 정보는 저장되지 않고 이 브라우저 안에서만 계산합니다</p>
+  <p style="margin: 0; padding: 8px 16px; border-radius: 10px; background: #FBEBD3; color: #5B3A0C; font-size: 14px; font-weight: 700">참고용 · 입력한 내용은 저장하거나 보내지 않습니다</p>
 </div>
 
 <div style="max-width: 1100px; margin: 0 auto; padding: 20px 32px 56px; display: flex; flex-direction: column; gap: 20px">
@@ -154,13 +154,13 @@ table.t{width:100%;border-collapse:collapse;font-size:14px;color:#1B2230;font-va
       <div class="noprint" style="display: flex; flex-wrap: wrap; gap: 8px">
         <button type="button" class="btn" onClick="{{loadSample}}">예시 불러오기</button>
         <button type="button" class="btn" onClick="{{clearAll}}">전체 지우기</button>
-        <label class="file">파일 불러오기<input type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" onChange="{{onImport}}" aria-label="내려받은 엑셀이나 엑셀 배포본 불러오기"></label>
+        <label class="file">파일 불러오기<input type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" onChange="{{onImport}}" aria-label="이 화면이나 블로그에서 받은 엑셀 불러오기"></label>
         <button type="button" class="btn dk" onClick="{{dlPdf}}">PDF 내려받기</button>
         <button type="button" class="btn dk" onClick="{{dlXlsx}}">엑셀 내려받기</button>
       </div>
     </div>
     <sc-if value="{{hasDl}}" hint-placeholder-val="{{false}}"><p role="status" class="info" id="cs-dl">{{dl}}</p></sc-if>
-    <p>계약서의 VAT 구분과 계약금액을 넣습니다. '별도'면 공급가액, '포함'이면 VAT를 포함한 총액입니다. 계약서에서 VAT 포함 여부를 아직 확인하지 못했으면 '미확인'을 고르세요. 그때는 두 경우를 나란히 보여 주고 확정 결과는 내지 않습니다. 결과는 PDF나 엑셀로 받습니다. 엑셀은 결과를 값으로만 담은 파일이고(고쳐도 다시 계산되지 않음), 그 엑셀이나 엑셀 배포본을 '파일 불러오기'로 올리면 이어서 작업합니다.</p>
+    <p>VAT 포함 여부를 아직 확인하지 못했으면 '미확인'을 고르세요. 두 경우를 나란히 보여 줍니다.</p>
     <div class="xs" role="group" aria-label="계약 정보">
       <label for="cs-name" class="lb">공사명</label>
       <span class="in w3"><input id="cs-name" value="{{name}}" onChange="{{onName}}" placeholder="야근빌딩 신축공사" autocomplete="off"></span>
@@ -178,7 +178,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px;color:#1B2230;font-va
 
   <section class="card" aria-labelledby="cs-h2">
     <h2 id="cs-h2">2. 층별 면적</h2>
-    <p>과세 · 면세는 한쪽에만 쓰는 면적이고, 공용은 양쪽이 함께 쓰는 면적(계단실 · 복도 · 주차장 등)입니다. 공용면적은 과세 · 면세 귀속면적 비율로 나눕니다.</p>
+    <p>공용은 과세 · 면세가 함께 쓰는 면적(계단실 · 복도 · 주차장 등)이며, 과세 · 면세 면적 비율로 나눕니다.</p>
     <p class="warn" role="note">면세는 국민주택규모(1세대당 주거전용면적 85㎡, 수도권 밖 도시지역이 아닌 읍 · 면은 100㎡) 이하 주택의 건설용역입니다. 이를 넘는 주택은 과세이므로 그 면적은 '과세'로 넣으세요. 다가구주택은 가구당 전용면적으로 봅니다(주택법 제2조 제6호, 조특령 제106조 제4항 제1호).</p>
     <div class="tw"><div class="gt" role="table" aria-label="층별 면적" style="min-width: 760px">
       <div class="gr ga h" role="row"><span role="columnheader">층별</span><span role="columnheader">용도</span><span role="columnheader">면적(㎡)</span><span role="columnheader">구분</span><span role="columnheader">비고</span><span role="columnheader" class="noprint"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">삭제</span></span></div>
@@ -234,13 +234,13 @@ table.t{width:100%;border-collapse:collapse;font-size:14px;color:#1B2230;font-va
       </div>
     </sc-if>
     <sc-if value="{{hasMsg}}" hint-placeholder-val="{{false}}"><p role="status" class="warn" id="cs-msg">{{msg}}</p></sc-if>
-    <p style="font-size: 13px; color: #4B5563">비율 · 공용면적은 절사하지 않고 금액만 원 미만 절사합니다. 부가세는 과세 공급가액 × 10%(원 미만 절사)이고, 끝수 차이는 면세분이 있으면 면세 공급가액, 전부 과세이면서 VAT 포함이면 부가세에 반영합니다. 계약서나 발급한 증빙에 공급가액 · 세액이 이미 나뉘어 있으면 그 값과 먼저 대조하세요.</p>
+    <p style="font-size: 13px; color: #4B5563">금액은 원 미만을 버리고, 끝수 차이는 면세분이 있으면 면세 공급가액에 넣습니다. 계약서나 발급한 증빙에 공급가액 · 세액이 이미 나뉘어 있으면 그 값과 먼저 대조하세요.</p>
   </section>
 
   <section class="card" aria-labelledby="cs-h5">
     <h2 id="cs-h5">5. 기성 회차별 안분</h2>
-    <p>회차마다 청구할 {{gUnit}}을 넣으면, 누계를 위 비율로 나눈 뒤 직전 누계와의 차이를 그 회차 금액으로 보여 줍니다. 회차를 모두 넣으면 합계가 계약 전체 결과와 1원까지 같습니다.</p>
-    <p class="info">수정계약이 나오면 1 · 2번(계약금액 · 면적)을 수정 후 기준으로 고치고, 그 전까지 발행한 금액을 '기발행 누계'에 넣은 뒤 그 뒤 회차만 넣으세요. 남은 계약금액만 새 비율로 나누고, 이미 발행한 기성은 고치지 않습니다. 중간지급조건부 공사는 대가의 각 부분을 받기로 한 때가 공급시기입니다(부가세법 시행령 제29조 제1항 제3호).</p>
+    <p>회차마다 청구할 {{gUnit}}을 넣으세요. 회차를 모두 넣으면 합계가 계약 전체 결과와 같습니다.</p>
+    <p class="info">수정계약이 나오면 1 · 2번(계약금액 · 면적)을 수정 후 기준으로 고치고, 그 전까지 발행한 금액을 '기발행 누계'에 넣은 뒤 그 뒤 회차만 넣으세요. 남은 계약금액만 새 비율로 나눕니다.</p>
     <div class="tw"><div class="gt" role="table" aria-label="기성 회차별 안분" style="min-width: 900px">
       <div class="gr gg h" role="row"><span role="columnheader">회차</span><span role="columnheader">청구일</span><span role="columnheader">{{gHead}}</span><span role="columnheader">과세 공급가액</span><span role="columnheader">면세 공급가액</span><span role="columnheader">부가세</span><span role="columnheader">청구 합계</span><span role="columnheader" class="noprint"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">삭제</span></span></div>
       <div class="gr gg" role="row"><span role="rowheader" class="lb">기발행</span><span role="cell" style="font-size: 12px; color: #4B5563">수정계약 전 누계(선택)</span><span role="cell" class="n">{{bBase}}</span>
@@ -270,7 +270,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px;color:#1B2230;font-va
     <ul>
       <li>과세 · 면세 공사대가를 계약서에서 구분할 수 있으면 그 금액을 먼저 쓰고, 구분하기 어려울 때 이 계산기로 면적 안분합니다.</li>
       <li>면세는 건설산업기본법 · 전기공사업법 등에 따라 등록한 사업자가 공급하는 국민주택 건설용역에만 적용됩니다(조특령 제106조 제4항 제2호). 면세 여부는 계산기가 판정하지 않습니다.</li>
-      <li>면적은 같은 기준(건축물대장 · 설계도서의 층별 면적 등)으로 넣으세요. 공용면적만으로는 나눌 수 없습니다.</li>
+      <li>면적은 같은 기준(건축물대장 · 설계도서의 층별 면적 등)으로 넣으세요.</li>
       <li>결과는 참고용입니다. 발급 전에 계약서 · 도면과 대조하세요.</li>
     </ul>
   </section>
@@ -285,7 +285,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px;color:#1B2230;font-va
 
 <div style="border-top: 1px solid #CDD3DA">
   <div style="max-width: 1100px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #4B5563">
-    <span>야근의 서식저장소 · 건설공사대금 과세·면세 안분 계산기 (배포본 {{ver}} 기반)</span>
+    <span>야근의 서식저장소 · 건설공사대금 과세·면세 안분 계산기</span>
     <span style="display: flex; flex-wrap: wrap; gap: 6px 18px"><a href="https://blog.naver.com/jeno7304">blog.naver.com/jeno7304</a><a href="https://cafe.naver.com/jeno7304" target="_blank" rel="noopener">cafe.naver.com/jeno7304</a><a href="mailto:jeno7304@naver.com">메일 jeno7304@naver.com</a><a href="https://open.kakao.com/o/sSGli6jg" target="_blank" rel="noopener">오픈카톡 문의</a></span>
   </div>
 </div>
@@ -944,7 +944,7 @@ async function rfSave(fname, make, url) {
   const xl = /\.xlsx$/.test(fname);
   try {
     const how = await saveFile(fname, await make());
-    return (how === 'browser' ? fname + ' 저장을 요청했습니다. 브라우저의 다운로드 폴더를 확인하세요.' : fname + ' 내려받기를 요청했습니다. 저장 확인 창이 뜨면 [Save file]을 눌러 주세요.') +
+    return (how === 'browser' ? fname + ': 다운로드 폴더를 확인하세요.' : fname + ' 내려받기를 요청했습니다. 저장 확인 창이 뜨면 [Save file]을 눌러 주세요.') +
       (xl ? ' 결과를 값으로만 담은 파일이라 엑셀에서 고쳐도 다시 계산되지 않습니다. 이어서 작업하려면 이 파일을 \'파일 불러오기\'로 올리세요.' : ' 나중에 이어서 작업하려면 \'엑셀 내려받기\'로도 받아 두세요.');
   } catch (e) {
     const c = e && e.code;
@@ -1193,18 +1193,18 @@ function csIsoOf(cell) {
 // 불러오기: ① 이 계산기에서 받은 엑셀(_복원데이터) ② 엑셀 배포본 ver.2.0.0(안분계산기 시트의 노란 칸)
 async function csReadFile(f) {
   const u8 = new Uint8Array(await f.arrayBuffer());
-  if (!(u8[0] === 0x50 && u8[1] === 0x4B)) return { err: f.name + ': 엑셀(.xlsx) 파일이 아닙니다. 이 계산기에서 내려받은 엑셀이나 엑셀 배포본을 올려 주세요.' };
+  if (!(u8[0] === 0x50 && u8[1] === 0x4B)) return { err: f.name + ': 엑셀(.xlsx) 파일이 아닙니다. 이 화면이나 블로그에서 받은 엑셀을 올려 주세요.' };
   const files = await unzipMap(u8);
   const all = Object.values(files).join('\n'), parts = {}; let total = 0, m; const re = /YGD\|(\d+)\|(\d+)\|([A-Za-z0-9+\/=]+)/g;
   while ((m = re.exec(all))) { parts[+m[1]] = m[3]; total = +m[2]; }
   if (total) {
-    let b64 = ''; for (let i = 0; i < total; i++) { if (parts[i] == null) return { err: f.name + ': 복원 데이터가 깨져 불러올 수 없습니다.' }; b64 += parts[i]; }
+    let b64 = ''; for (let i = 0; i < total; i++) { if (parts[i] == null) return { err: f.name + ': 파일이 손상되어 불러올 수 없습니다.' }; b64 += parts[i]; }
     const o = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))));
     if (!o || o.app !== CS_APP) return { err: f.name + ': 다른 계산기에서 받은 파일이라 불러올 수 없습니다.' };
     return { state: o.state || {}, from: '내려받은 파일' };
   }
   const c = readSheet(files, '안분계산기');
-  if (!c) return { err: f.name + ': 이 계산기에서 내려받은 엑셀이나 엑셀 배포본(ver.2.0.0)이 아니라 불러올 수 없습니다.' };
+  if (!c) return { err: f.name + ': 이 화면이나 블로그에서 받은 엑셀(ver.2.0.0)이 아니라 불러올 수 없습니다.' };
   const T = (a) => cellText(c[a]);
   const st = { name: T('B3'), start: csIsoOf(c.B4), end: csIsoOf(c.D4), mode: T('B5'), amount: T('E5'), areas: [], base: { s: T('D54'), e: T('E54'), v: T('F54') }, gs: [] };
   for (let y = 9; y <= 28; y++) {
@@ -1213,7 +1213,7 @@ async function csReadFile(f) {
   }
   for (let y = 55; y <= 78; y++) { const g = { date: csIsoOf(c['B' + y]), amount: T('C' + y) }; if (g.date || g.amount) st.gs.push(g); }
   const ver = T('G2');
-  return { state: st, from: '엑셀 배포본' + (ver && ver !== CS_VER ? '(' + ver + ', 이 계산기는 ' + CS_VER + ' 기준)' : '') };
+  return { state: st, from: '블로그 엑셀' + (ver && ver !== CS_VER ? '(' + ver + ', 이 계산기는 ' + CS_VER + ' 기준)' : '') };
 }
 const csBlankArea = () => ({ floor: '', use: '', area: '', kind: '', note: '' });
 const csBlankG = () => ({ date: '', amount: '' });
@@ -1257,7 +1257,7 @@ class Component extends DCLogic {
       this.setState({ name: str(st.name).slice(0, 60), start: csIsoOf({ v: str(st.start) }), end: csIsoOf({ v: str(st.end) }), mode: ['별도', '포함', '미확인'].includes(str(st.mode)) ? str(st.mode) : '', amount: csTidy(str(st.amount)),
         areas, gs, base: { s: csTidy(str(b.s)), e: csTidy(str(b.e)), v: csTidy(str(b.v)) },
         dl: f.name + ' 불러옴(' + r.from + ') · 면적 ' + areas.filter((a) => a.area || a.kind).length + '줄 · 기성 ' + gs.filter((g) => g.amount).length + '회' });
-    } catch (err) { this.setState({ dl: f.name + '을(를) 읽지 못했습니다. 이 계산기에서 내려받은 엑셀이나 엑셀 배포본인지 확인해 주세요.' }); }
+    } catch (err) { this.setState({ dl: f.name + '을(를) 읽지 못했습니다. 이 화면이나 블로그에서 받은 엑셀인지 확인해 주세요.' }); }
   }
   setArea(i, k, v) { const areas = this.state.areas.slice(); areas[i] = { ...areas[i], [k]: v }; this.setState({ areas }); }
   setG(i, k, v) { const gs = this.state.gs.slice(); gs[i] = { ...gs[i], [k]: v }; this.setState({ gs }); }

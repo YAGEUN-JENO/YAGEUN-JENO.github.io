@@ -114,7 +114,7 @@ button,select,input{font-family:inherit}
 
 <div style="max-width: 1100px; margin: 0 auto; padding: 24px 32px 0; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between">
   <p style="margin: 0; padding: 8px 16px; border: 1px solid #C9C2B4; border-radius: 10px; background: #FFFFCC; font-size: 14px; font-weight: 700">노란 칸에 입력하세요</p>
-  <p style="margin: 0; padding: 8px 16px; border-radius: 10px; background: #FBEBD3; color: #5B3A0C; font-size: 14px; font-weight: 700">참고용 · 입력 정보는 저장되지 않고 이 브라우저 안에서만 계산합니다</p>
+  <p style="margin: 0; padding: 8px 16px; border-radius: 10px; background: #FBEBD3; color: #5B3A0C; font-size: 14px; font-weight: 700">참고용 · 입력한 내용은 저장하거나 보내지 않습니다</p>
 </div>
 
 <div style="max-width: 1100px; margin: 0 auto; padding: 20px 32px 56px; display: flex; flex-direction: column; gap: 20px">
@@ -128,7 +128,7 @@ button,select,input{font-family:inherit}
         <button type="button" class="btn dk" onClick="{{download}}">엑셀 내려받기</button>
       </div>
     </div>
-    <p>같은 기간(보통 한 사업연도)의 금액을 넣습니다. 총 주유비는 그 차량의 주유 결제액 합계, 단가는 그 기간의 평균 단가입니다.</p>
+    <p>같은 기간(보통 한 사업연도)의 금액을 넣습니다. 단가는 그 기간의 평균입니다.</p>
     <div class="xs" role="group" aria-label="차량 · 주유 정보">
       <label for="ml-plate">차량번호</label>
       <span class="in"><input id="ml-plate" value="{{plate}}" onChange="{{onPlate}}" placeholder="12가3456" autocomplete="off"></span>
@@ -151,7 +151,7 @@ button,select,input{font-family:inherit}
 
   <section class="card" aria-labelledby="ml-h2">
     <h2 id="ml-h2">2. 계기판 주행거리와 대조 <span style="font-size: 14px; font-weight: 500; color: #6B7280">(선택)</span></h2>
-    <p>같은 기간의 계기판 주행거리(기말 계기판 숫자 − 기초 계기판 숫자) 또는 운행기록부의 총 주행거리를 넣으면, 추정 운행거리와의 차이와 그 거리를 달리는 데 필요한 {{L.costWord}}를 보여 줍니다. 적정 · 과다를 판정하지는 않습니다.</p>
+    <p>같은 기간의 계기판 주행거리(기말 − 기초)나 운행기록부의 총 주행거리를 넣으세요.</p>
     <div class="xs" role="group" aria-label="계기판 주행거리와 대조">
       <label for="ml-odo">계기판 거리</label>
       <span class="in s2"><input id="ml-odo" value="{{odo}}" onChange="{{onOdo}}" inputmode="numeric" placeholder="km"></span>
@@ -170,7 +170,7 @@ button,select,input{font-family:inherit}
     <dl class="kv">
       <sc-for list="{{steps}}" as="s" hint-placeholder-count="3"><dt>{{s.k}}</dt><dd>{{s.v}}</dd></sc-for>
     </dl>
-    <p style="font-size: 13px; color: #4B5563">엑셀 배포본(운행거리 간이계산 {{ver}})과 같은 식입니다. 추정 운행거리는 소수점 이하를 버리고, 예상 {{L.costWord}}는 원 미만을 반올림합니다.</p>
+    <p style="font-size: 13px; color: #4B5563">추정 운행거리는 소수점 이하를 버리고, 예상 {{L.costWord}}는 원 미만을 반올림합니다.</p>
   </section>
 
   <section class="card" aria-labelledby="ml-h4">
@@ -178,7 +178,7 @@ button,select,input{font-family:inherit}
     <ul>
       <li>추정 운행거리는 주유비로 거꾸로 계산한 값이며 실제 주행거리가 아닙니다.</li>
       <li>표시연비와 실제 주행 연비는 다릅니다. 도심 위주로 달리면 대개 실제 연비가 더 낮아 추정 거리가 크게 나옵니다.</li>
-      <li>단가는 기간 평균값을 넣고, 주유소 결제액에 세차 · 편의점 결제나 다른 차량 주유가 섞이지 않았는지 확인하세요.</li>
+      <li>주유소 결제액에 세차 · 편의점 결제나 다른 차량 주유가 섞이지 않았는지 확인하세요.</li>
       <li>업무용승용차의 업무사용비율은 운행기록 등으로 확인되는 총 주행거리로 계산합니다(법인세법 시행령 제50조의2 제5항). 이 값으로 운행기록부를 대신하지 말고, 기록과 주유비가 맞는지 점검하는 데 쓰세요.</li>
       <li>차이율은 판정 기준이 아닙니다. 차이가 크면 입력값과 운행기록을 다시 확인하세요. 결과는 참고용입니다.</li>
     </ul>
@@ -194,7 +194,7 @@ button,select,input{font-family:inherit}
 
 <div style="border-top: 1px solid #CDD3DA">
   <div style="max-width: 1100px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #4B5563">
-    <span>야근의 서식저장소 · 운행거리 간이계산 (배포본 {{ver}} 기반)</span>
+    <span>야근의 서식저장소 · 운행거리 간이계산</span>
     <span style="display: flex; flex-wrap: wrap; gap: 6px 18px"><a href="https://blog.naver.com/jeno7304">blog.naver.com/jeno7304</a><a href="https://cafe.naver.com/jeno7304" target="_blank" rel="noopener">cafe.naver.com/jeno7304</a><a href="mailto:jeno7304@naver.com">메일 jeno7304@naver.com</a><a href="https://open.kakao.com/o/sSGli6jg" target="_blank" rel="noopener">오픈카톡 문의</a></span>
   </div>
 </div>
@@ -658,7 +658,7 @@ class Component extends DCLogic {
     const fname = '운행거리_간이계산_결과' + (S.plate.trim() ? '_' + safeName(S.plate) : '') + '_' + day + '.xlsx';
     try {
       const how = await saveFile(fname, buildBook(mlBook(S, day)));
-      this.setState({ dl: how === 'browser' ? fname + ' 저장을 요청했습니다. 브라우저의 다운로드 폴더를 확인하세요. 값만 담은 파일이라 고쳐도 다시 계산되지 않습니다.' : fname + ' 내려받기를 요청했습니다. 저장 확인 창이 뜨면 [Save file]을 눌러 주세요.' });
+      this.setState({ dl: how === 'browser' ? fname + ': 다운로드 폴더를 확인하세요. 값만 담은 파일이라 고쳐도 다시 계산되지 않습니다.' : fname + ' 내려받기를 요청했습니다. 저장 확인 창이 뜨면 [Save file]을 눌러 주세요.' });
     } catch (e) {
       const c = e && e.code;
       this.setState({ dl: c === 'unavailable' ? '이 화면에서는 내려받을 수 없습니다. Claude 공유 링크는 Claude에 로그인한 사람만 내려받을 수 있습니다. 로그인 없이 받으려면 ' + ML_PUBLIC + ' 에서 여세요.' : c === 'declined' ? '내려받기를 취소했습니다.' : '파일을 만들지 못했습니다' + (e && e.message ? ': ' + e.message : '.') });

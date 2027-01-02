@@ -157,7 +157,7 @@ button,select,input{font-family:inherit}
   <section id="tx-start" class="card" aria-labelledby="tx-start-h" style="padding: 26px 28px; gap: 18px">
     <div style="display: flex; flex-direction: column; gap: 6px">
       <h2 id="tx-start-h">사업자 정보</h2>
-      <p>먼저 사업자를 알려 주세요. 개인사업자는 종합소득세, 법인은 법인세로 계산 화면이 바뀝니다.</p>
+      <p>사업자 정보를 넣고 개인 · 법인을 고르세요.</p>
     </div>
     <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center"><label class="file">파일 불러오기<input type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" onChange="{{onImport}}" aria-label="내려받은 엑셀 불러오기"></label><span style="font-size: 13px; color: #4B5563">전에 내려받은 엑셀이 있으면 올려서 이어서 작업하세요.</span></div>
     <sc-if value="{{hasDl}}" hint-placeholder-val="{{false}}"><p role="status" style="margin: 0; padding: 10px 14px; border-radius: 8px; background: #EEF1F5; font-size: 14px; line-height: 1.7" id="tx-dl">{{dl}}</p></sc-if>
@@ -188,7 +188,7 @@ button,select,input{font-family:inherit}
   <div class="noprint" style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between">
     <p style="margin: 0; padding: 8px 16px; border: 1px solid #C9C2B4; border-radius: 10px; background: #FFFFCC; font-size: 14px; font-weight: 700">노란 칸에 입력하세요</p>
   <p data-blue style="margin: 0; padding: 8px 16px; border: 1px solid #C9C2B4; border-radius: 10px; background: #DDEBF7; font-size: 14px; font-weight: 700">파란 칸은 자동으로 채워지고 고칠 수 있습니다</p>
-    <p style="margin: 0 0 0 auto; padding: 8px 16px; border-radius: 10px; background: #FBEBD3; color: #5B3A0C; font-size: 14px; font-weight: 700">참고용 · 입력 정보는 저장되지 않고 이 브라우저 안에서만 계산합니다</p>
+    <p style="margin: 0 0 0 auto; padding: 8px 16px; border-radius: 10px; background: #FBEBD3; color: #5B3A0C; font-size: 14px; font-weight: 700">참고용 · 입력한 내용은 저장하거나 보내지 않습니다</p>
   </div>
 
   <div class="noprint" style="display: flex; flex-direction: column; gap: 10px">
@@ -240,10 +240,10 @@ button,select,input{font-family:inherit}
       <button type="button" id="tx-in-file" onClick="{{modeFile}}" aria-pressed="{{fileP}}" style="background: {{fileBg}}; color: {{fileFg}}">손익계산서 · 원가명세서 올리기</button>
       <button type="button" id="tx-in-direct" onClick="{{modeDirect}}" aria-pressed="{{directP}}" style="background: {{directBg}}; color: {{directFg}}">직접 입력</button>
     </div>
-    <sc-if value="{{modeIsDirect}}" hint-placeholder-val="{{true}}"><p>아래 손익 표의 노란 칸에 <b>전년(1년)</b>과 <b>당기 실적</b>을 넣으세요. 남은 기간(파란 칸)은 비워 두면 월할로 채워지고, 예상 매출 · 매입이 있으면 직접 넣으면 됩니다.</p></sc-if>
+    <sc-if value="{{modeIsDirect}}" hint-placeholder-val="{{true}}"><p>아래 손익 표의 노란 칸에 <b>전년(1년)</b>과 <b>당기 실적</b>을 넣으세요.</p></sc-if>
     <sc-if value="{{modeIsFile}}" hint-placeholder-val="{{false}}">
     <div style="display: flex; flex-direction: column; gap: 12px">
-      <p>위하고 · 세무사랑 등에서 내려받은 <b>손익계산서</b>와 <b>제조원가명세서(공사원가명세서)</b> 엑셀(.xlsx · .xls)을 올리면 계정을 읽어 아래 손익 표 항목에 자동으로 연결합니다. 과목별 내보내기와 인쇄 화면에서 내려받은 파일 모두 됩니다. 한 파일에 두 표가 시트로 함께 있어도 됩니다. 연결이 틀린 줄은 고쳐서 반영하세요.</p>
+      <p><b>손익계산서</b>와 <b>원가명세서</b> 엑셀(.xlsx · .xls)을 올리면 아래 손익 표에 자동으로 연결합니다. 연결이 틀린 줄은 고쳐서 반영하세요.</p>
       <div style="display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center">
         <div class="seg" role="group" aria-label="올릴 자료의 기간">
           <button type="button" onClick="{{roleCur}}" aria-pressed="{{roleCurP}}" style="background: {{roleCurBg}}; color: {{roleCurFg}}">당기 실적({{periodShort}})</button>
@@ -383,7 +383,7 @@ button,select,input{font-family:inherit}
       <h2 id="tx-h-cr">세액공제</h2>
       <button type="button" class="btn dk" onClick="{{addCredit}}">공제 추가</button>
     </div>
-    <p>공제 종류마다 <b>공제 대상 세액(이월분 포함)</b>을 넣으세요. 최저한세 적용 · 농특세 과세 여부는 법령으로 정리한 4번 탭 '공제 · 감면 기준표'를 따르고{{crCorpNote}}, 목록에 없는 공제는 '직접 입력'으로 이름과 구분을 고릅니다. 기준표 구분이 사정과 다르면 구분 버튼을 눌러 바꾸면 되고, 바꾼 줄에는 '기준표와 다름'이 붙습니다. 공제세액은 최저한세 적용 공제 → 미적용 공제 순서로 자동 배분하며, 신고서대로 나누려면 '공제세액 직접'에 넣으세요.</p>
+    <p>공제 종류마다 <b>공제 대상 세액(이월분 포함)</b>을 넣으세요. 목록에 없는 공제는 '직접 입력'을 고르세요. 구분이 사정과 다르면 구분 버튼으로 바꿉니다. 신고서대로 나누려면 '공제세액 직접'에 넣으세요.</p>
     <div class="tw" role="table" aria-label="세액공제">
       <div class="g g-cr gh" role="row"><span role="columnheader">공제 종류</span><span role="columnheader" class="num">공제 대상 세액</span><span role="columnheader" class="num">공제세액 직접<br>(선택)</span><span role="columnheader" class="num">공제세액</span><span role="columnheader" class="num">이월 예상</span><span role="columnheader">구분</span><span role="columnheader"><span class="sr">삭제</span></span></div>
       <sc-for list="{{crRows}}" as="c" hint-placeholder-count="2">
@@ -457,7 +457,7 @@ button,select,input{font-family:inherit}
   <sc-if value="{{tabDb}}" hint-placeholder-val="{{false}}">
   <section class="card" aria-labelledby="tx-h-db">
     <h2 id="tx-h-db">공제 · 감면 기준표</h2>
-    <p>최저한세 적용 여부는 조세특례제한법 제132조(①법인 · ②개인, 3호 세액공제 · 4호 세액감면)에 열거됐는지로, 농특세는 농어촌특별세법 제5조①1호(조특법 감면세액 × 20%)를 원칙으로 같은 법 제4조와 시행령 제4조⑦1호에 열거된 비과세인지로 정했습니다. 계산기는 이 표를 그대로 씁니다. 자주 쓰는 공제 · 감면만 실었고, 나머지는 세금 계산 탭에서 '직접 입력'으로 넣습니다.</p>
+    <p>최저한세는 조세특례제한법 제132조, 농특세는 농어촌특별세법 제4조 · 제5조와 시행령 제4조를 따랐습니다. 자주 쓰는 공제 · 감면만 실었고, 나머지는 세금 계산 탭에서 '직접 입력'으로 넣습니다.</p>
     <p id="tx-db-asof" style="padding: 8px 12px; border-radius: 8px; background: #EEF1F5; font-size: 13px">법령 기준: {{dbAsof}}</p>
     <div class="tw" role="table" aria-label="공제 · 감면 기준표">
       <div class="g g-db gh" role="row"><span role="columnheader">구분</span><span role="columnheader">법령 · 조항</span><span role="columnheader">이름</span><span role="columnheader">대상</span><span role="columnheader">최저한세<br>(개인)</span><span role="columnheader">최저한세<br>(법인)</span><span role="columnheader">농특세</span><span role="columnheader">사업소득분만<br>(개인)</span><span role="columnheader">계산</span><span role="columnheader">근거 · 비고</span></div>
@@ -502,7 +502,7 @@ button,select,input{font-family:inherit}
 
 <div style="border-top: 1px solid #CDD3DA">
   <div style="max-width: 1240px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #4B5563">
-    <span>야근의 서식저장소 · 법인세 · 소득세 간이계산기 (배포본 2 · 2-1 ver.5.0.5 기반)</span>
+    <span>야근의 서식저장소 · 법인세 · 소득세 간이계산기</span>
     <span style="display: flex; flex-wrap: wrap; gap: 6px 18px"><a href="https://blog.naver.com/jeno7304">blog.naver.com/jeno7304</a><a href="https://cafe.naver.com/jeno7304" target="_blank" rel="noopener">cafe.naver.com/jeno7304</a><a href="mailto:jeno7304@naver.com">메일 jeno7304@naver.com</a><a href="https://open.kakao.com/o/sSGli6jg" target="_blank" rel="noopener">오픈카톡 문의</a></span>
   </div>
 </div>
@@ -1292,7 +1292,7 @@ async function rfSave(fname, make, url) {
   const xl = /\.xlsx$/.test(fname);
   try {
     const how = await saveFile(fname, await make());
-    return (how === 'browser' ? fname + ' 저장을 요청했습니다. 브라우저의 다운로드 폴더를 확인하세요.' : fname + ' 내려받기를 요청했습니다. 저장 확인 창이 뜨면 [Save file]을 눌러 주세요.') +
+    return (how === 'browser' ? fname + ': 다운로드 폴더를 확인하세요.' : fname + ' 내려받기를 요청했습니다. 저장 확인 창이 뜨면 [Save file]을 눌러 주세요.') +
       (xl ? ' 결과를 값으로만 담은 파일이라 엑셀에서 고쳐도 다시 계산되지 않습니다. 이어서 작업하려면 이 파일을 \'파일 불러오기\'로 올리세요.' : ' 나중에 이어서 작업하려면 \'엑셀 내려받기\'로도 받아 두세요.');
   } catch (e) {
     const c = e && e.code;
@@ -1392,8 +1392,8 @@ const TX_DB = [
   { id: 'marry', kind: 'credit', law: '조특법', art: '제92조', name: '혼인에 대한 세액공제', who: 'ind', min: false, nong: false, biz: false, use: 'guide', minB: '제132조 열거 없음', nongB: NG_ENF, note: '한 번 50만원으로 금액이 작아 계산하지 않음' },
   { id: 'efile', kind: 'credit', law: '조특법', art: '제104조의8', name: '전자신고 세액공제', who: 'both', min: true, nong: false, biz: false, use: 'guide', minB: M132C, nongB: NG_ENF + '(①항 · ③항)', note: '납세자 직접 신고 2만원으로 금액이 작아 계산하지 않음' },
   // 세액감면
-  { id: 'r7', kind: 'reduce', law: '조특법', art: '제7조', name: '중소기업에 대한 특별세액감면', who: 'both', min: true, nong: false, biz: true, use: 'rate', minB: M132R, nongB: '농특세법 제4조 3호', note: '감면 한도 1억원(배포본 기준). 감면율 · 감면배제 소득으로 계산' },
-  { id: 'r6', kind: 'reduce', law: '조특법', art: '제6조', name: '창업중소기업 등에 대한 세액감면', who: 'both', min: true, nong: false, biz: true, use: 'rate', minB: M132R + ' · 100% 감면 과세연도는 제외(①4호 가목 단서)', nongB: '농특세법 제4조 3호', note: '2025년 귀속부터 감면 한도 5억원(배포본 기준)' },
+  { id: 'r7', kind: 'reduce', law: '조특법', art: '제7조', name: '중소기업에 대한 특별세액감면', who: 'both', min: true, nong: false, biz: true, use: 'rate', minB: M132R, nongB: '농특세법 제4조 3호', note: '감면 한도 1억원. 감면율 · 감면배제 소득으로 계산' },
+  { id: 'r6', kind: 'reduce', law: '조특법', art: '제6조', name: '창업중소기업 등에 대한 세액감면', who: 'both', min: true, nong: false, biz: true, use: 'rate', minB: M132R + ' · 100% 감면 과세연도는 제외(①4호 가목 단서)', nongB: '농특세법 제4조 3호', note: '2025년 귀속부터 감면 한도 5억원' },
   { id: 'r96', kind: 'reduce', law: '조특법', art: '제96조', name: '소형주택 임대사업자 세액감면', who: 'both', min: true, nong: true, biz: false, use: 'apply', minB: M132R, nongB: NG_TAX, note: '임대사업 소득세 · 법인세의 30%(2호 이상 20%), 장기일반민간임대주택등 75%(50%)' }
 ];
 // 직접 입력할 때 판단 기준(조문 열거)
@@ -1914,7 +1914,7 @@ function txBook(S, V, pdf) {
   list('세액공제', V.crRows, V.crOpts, ['공제 종류', '공제 대상 세액', '공제세액', '이월 예상', '구분'], 'carry');
   list('그 밖의 감면', V.rdRows, V.rdOpts, ['감면 종류', '감면 대상 세액', '감면 적용액', '한도로 빠진 금액', '구분'], 'cut');
   if (V.taxWarns.length) { b.box(r, 1, r, 5, '확인할 점', T.sec); r++; V.taxWarns.forEach((t) => { long(b, r, t, T.warn); r++; }); r++; }
-  V.notes.forEach((t) => { long(b, r, '※ ' + t.replace('4번 탭 공제', '웹 계산기 4번 탭의 공제'), T.note); r++; });
+  V.notes.forEach((t) => { long(b, r, '※ ' + t, T.note); r++; });
   return [a, b, rfPack(TX_APP, txSnap(S))];
 }
 const txPdf = (S, V) => sheetPdf(txBook(S, V, true).slice(0, 2), { portrait: true, foot: '야근의 서식저장소 · 법인세·소득세 간이계산기' });
@@ -2128,7 +2128,7 @@ class Component extends DCLogic {
       plRows.push({ cls: '', lv: 'lv1', label: '법인세비용', nameEdit: false, nameFix: true, inp: false, out: true, prevS: txW(pl.taxPrev), actS: '—', futOn: false, futOff: true, futS: '계산 결과', annS: txW(taxCost), futUsed: false, chg: txChange(taxCost, pl.taxPrev) });
       plRows.push({ ...sumRow('당기순이익', txW(netD), txW(netE), txW(netF), 'gt'), chg: txChange(netE, netF) });
     }
-    const plNote = '연간 추정 = 당기 실적 + 남은 기간 예상. 남은 기간 칸을 비워 두면 월할(실적 ÷ ' + pl.months + '개월 × 사업 ' + months + '개월)로 채웁니다. 기초재고는 비우면 전년 기말재고를, 기말재고는 연말 예상 재고를 넣지 않으면 현재 재고를 씁니다. 결산 전 자료는 기말 원재료가 기초 + 매입 그대로인 경우가 많으니 현재 재고를 실사 · 추정 금액으로 고치세요(파일을 다시 반영하면 파일 금액으로 돌아갑니다).' + (isCorp ? ' 법인세비용(연간)은 2단계 계산 결과(결정세액 + 농특세 + 지방소득세)이고, 전년 법인세비용은 2단계의 전년 법인세비용 칸에 넣습니다.' : '');
+    const plNote = '연간 추정 = 당기 실적 + 남은 기간 예상. 남은 기간 칸을 비워 두면 월할(실적 ÷ ' + pl.months + '개월 × 사업 ' + months + '개월)로 채웁니다. 결산 전 자료는 쓴 재고가 원가에 덜 들어간 경우가 많으니 기말재고를 실사 · 추정 금액으로 고치세요.' + (isCorp ? ' 법인세비용(연간)은 2단계 계산 결과(결정세액 + 농특세 + 지방소득세)이고, 전년 법인세비용은 2단계의 전년 법인세비용 칸에 넣습니다.' : '');
     // ----- 세금 계산 입력 -----
     const fld = (id, label, key, ph, note, kind) => ({ id, label, v: S[key], ph: ph || '0', note: note || '', cls: 'num' + (S.auto[key] && txHas(S[key]) ? ' au' : ''),
       on: (e) => this.setState({ [key]: kind === 'pct' ? txPctIn(e.target.value) : txIn(e.target.value) }) });
@@ -2262,7 +2262,7 @@ class Component extends DCLogic {
       isCorp ? '법인세 지방소득세는 산출세액의 10%로 어림합니다. 실제로는 과세표준에 지방소득세율을 적용하고 국세 공제 · 감면은 빼지 않습니다.' : '지방소득세는 결정세액의 10%로 어림합니다.',
       '세무조정은 연간 예상액 한 줄로만 받습니다. 접대비 · 감가상각 · 업무용승용차 한도 등은 따로 계산해 넣으세요.',
       isCorp ? '토지등 양도소득에 대한 법인세, 소규모 성실신고확인대상 법인(법인세법 제60조의2①1호)의 세율, 외국납부세액 한도는 계산하지 않습니다.' : '종합소득공제는 합계로 받습니다. 금융소득 종합과세 비교과세, 분리과세 선택은 계산하지 않습니다.',
-      '세액공제 · 감면의 최저한세 적용 여부와 농특세 과세 여부는 4번 탭 공제 · 감면 기준표(법령 기준)를 따릅니다. 실제 신고 시 공제 순서와 이월공제 기간을 확인하세요.',
+      '실제 신고 때 공제 순서와 이월공제 기간을 확인하세요.',
       '고향사랑 기부금 · 혼인 · 전자신고 세액공제처럼 금액이 작은 공제는 기준표에 안내만 하고 계산에는 넣지 않습니다. 신고할 때 따로 반영하세요.',
       '결과는 참고용입니다. 신고 전에 사실관계와 최신 법령을 확인하고 필요하면 세무전문가의 검토를 받으세요.'
     ];
@@ -2335,7 +2335,7 @@ class Component extends DCLogic {
       addEmp: !!S.addEmp, onAddEmp: (e) => this.setState({ addEmp: !!e.target.checked }),
       reduceRate: S.reduceRate, onRedRate: (e) => this.setState({ reduceRate: txPctIn(e.target.value) }),
       exclCls: txHas(S.excl) ? '' : 'au', excl: S.excl, onExcl: (e) => this.setState({ excl: txIn(e.target.value) }), exclPh: '비우면 ' + txW(exclDefault),
-      exclNote: (isCorp ? '감면 대상이 아닌 소득. 비우면 영업외수익 연간 추정액을 씁니다(배포본과 같음).' : '감면 대상이 아닌 소득. 비우면 다른 종합소득금액을 씁니다.') + ' 사업장별로 감면율이 다르거나 감면 사업과 비감면 사업이 섞이면 실제 신고 금액과 차이가 클 수 있습니다.',
+      exclNote: (isCorp ? '감면 대상이 아닌 소득. 비우면 영업외수익 연간 추정액을 씁니다.' : '감면 대상이 아닌 소득. 비우면 다른 종합소득금액을 씁니다.') + ' 사업장별로 감면율이 다르거나 감면 사업과 비감면 사업이 섞이면 실제 신고 금액과 차이가 클 수 있습니다.',
       minRate: S.minRate, minOpts: TX_MIN_CORP, onMinRate: (e) => this.setState({ minRate: e.target.value }),
       crOpts, crRows, crCorpNote: isCorp ? '(개인 전용 공제는 법인 목록에서 뺐습니다)' : '',
       rdOpts, rdRows, hasReduces: S.reduces.length > 0, addReduce: () => this.setState({ reduces: this.state.reduces.concat([{ id: (txReduceList(T)[0] || {}).id || 'custom', amt: '', name: '', min: true, nong: true }]) }),

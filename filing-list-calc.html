@@ -212,7 +212,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
       <h2 id="fl-h3">현재 화면 내려받기</h2>
       <span class="row"><button type="button" class="btn dk" id="fl-pdf1" onClick="{{dlPdf}}">PDF 내려받기</button><button type="button" class="btn dk" id="fl-xls1" onClick="{{dlXlsx}}">엑셀 내려받기</button></span>
     </div>
-    <p class="hint"><b>{{title}}</b>만 담습니다. 이어서 쓰려면 맨 위의 [파일 올리기]로 이 파일을 올리세요. 파일에는 거래처 이름이 들어 있고, PDF를 다른 프로그램에서 다시 저장하면 이어쓰기용 자료가 빠질 수 있습니다.</p>
+    <p class="hint"><b>{{title}}</b>만 담습니다. 이어서 쓰려면 맨 위의 [파일 올리기]로 올리세요. PDF를 다른 프로그램에서 다시 저장하면 이어 쓰지 못할 수 있습니다.</p>
     <sc-if value="{{hasFmsg1}}" hint-placeholder-val="{{false}}"><p role="status" class="info" id="fl-fmsg1">{{fmsg}}</p></sc-if>
   </section></sc-if>
 
@@ -224,7 +224,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
       <h2 id="fl-h5">거래처 등록 · {{regSide}}</h2>
       <span class="row"><b id="fl-regsum">{{regSum}}</b><button type="button" class="btn" onClick="{{undo}}" disabled="{{noUndo}}">되돌리기</button></span>
     </div>
-    <p>여기에 한 번 등록하면 세목별 {{regSide}} 목록에 자동으로 들어갑니다. 상호를 적고 <b>부가세 구분</b>을 고르면 바로 반영됩니다.</p>
+    <p>상호를 적고 <b>부가세 구분</b>을 고르면 세목별 {{regSide}} 목록에 들어갑니다.</p>
     <p class="warn" id="fl-need" style="display: {{needD}}">{{need}}</p>
     <div class="row"><label class="f">찾기<input id="fl-rq" value="{{rq}}" onChange="{{onRq}}" placeholder="상호 · 대표자 · 사업자번호" autocomplete="off"></label></div>
     <div class="tw"><div role="table" aria-label="등록 거래처" class="g" style="min-width: 1570px">
@@ -258,10 +258,9 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
     </sc-if>
     <ul class="hint" style="margin: 0; padding-left: 18px">
       <li>법인은 부가세 · 법인세, 개인은 부가세 · 종합소득세, 면세(개인)은 면세현황 · 종합소득세, 면세(법인)은 법인세로 갑니다. 원천세는 '없음'이 아니면 갑니다.</li>
-      <li>사업자번호 · 전화번호 · 주소는 넣지 않아도 됩니다. 넣어 두면 신고 결과서에서 거래처를 찾아 기초정보를 채울 수 있습니다. 주민등록번호는 넣지 마세요.</li>
+      <li>사업자번호 · 전화번호 · 주소를 넣어 두면 신고 결과서에서 불러 쓸 수 있습니다. 주민등록번호는 넣지 마세요.</li>
       <li>맡지 않는 세목은 '보내는 곳'에서 눌러 끕니다. 예: 종합소득세만 맡는 거래처.</li>
       <li>거래종료를 표시하면 지금 목록에는 남고, 다음 신고부터 빠집니다.</li>
-      <li>등록 거래처는 맨 위의 [모두 내려받기] 파일에 함께 담깁니다.</li>
     </ul>
   </section></sc-if>
 
@@ -278,7 +277,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
       <label class="f">완료 반영일<input aria-describedby="fl-stamph" id="fl-stamp" class="au" type="date" max="9999-12-31" data-date="iso" data-date-label="완료 반영일" value="{{stamp}}" onChange="{{onStamp}}"></label>
       <span class="hint" id="fl-stamph" style="flex: 1 1 240px; align-self: center">자료수거 · 입력 등 단계 칸을 누르면 이 날짜에 완료한 것으로 적힙니다.</span>
     </div>
-    <p>단계 칸을 누르면 <span class="lg y">미완료</span> → <span class="lg">완료(날짜)</span> → <span class="lg n">해당없음</span> 순서로 바뀝니다. 보류 사유는 비고에 적으세요. 비고에 적은 것은 완료로 세지 않습니다.</p>
+    <p>단계 칸을 누르면 <span class="lg y">미완료</span> → <span class="lg">완료(날짜)</span> → <span class="lg n">해당없음</span> 순서로 바뀝니다. 보류 사유는 비고에 적으세요.</p>
     <p id="fl-tip">{{tip}}</p>
     <div class="tw"><div role="table" aria-label="거래처 진행 상황" class="g" style="min-width: {{minW}}px">
       <div class="gr h" role="row" style="grid-template-columns: {{cols}}"><span role="columnheader">번호</span><span role="columnheader" class="st">상호</span><span role="columnheader">대표자</span><sc-if value="{{hasKind}}" hint-placeholder-val="{{true}}"><span role="columnheader">구분</span></sc-if><sc-for list="{{heads}}" as="h" hint-placeholder-count="7"><span role="columnheader" class="hd">{{h.name}}<b data-left="{{h.id}}">남음 {{h.left}}</b></span></sc-for><span role="columnheader">비고</span><span role="columnheader">이번 신고</span><span role="columnheader">삭제</span></div>
@@ -1503,7 +1502,7 @@ class Component extends DCLogic {
     this.setState({ fAt, fmsg: '파일을 만들고 있습니다.' });
     try {
       const how = await saveFile(fname, kind === 'pdf' ? await flPdf(lists, today, reg) : flBook(lists, today, reg));
-      this.setState({ fmsg: (how === 'browser' ? fname + ' 저장을 요청했습니다. 다운로드 폴더를 확인하세요.' : fname + ' 내려받기를 요청했습니다. 저장 확인 창이 뜨면 [Save file]을 눌러 주세요.') + ' 담은 목록 ' + keys.length + '개' + (reg ? ' · 등록 거래처' : '') + '.' });
+      this.setState({ fmsg: (how === 'browser' ? fname + ': 다운로드 폴더를 확인하세요.' : fname + ' 내려받기를 요청했습니다. 저장 확인 창이 뜨면 [Save file]을 눌러 주세요.') + ' 담은 목록 ' + keys.length + '개' + (reg ? ' · 등록 거래처' : '') + '.' });
     } catch (e) {
       const c = e && e.code;
       this.setState({ fmsg: c === 'unavailable' ? '이 화면에서는 내려받을 수 없습니다. Claude 공유 링크는 Claude에 로그인한 사람만 내려받을 수 있습니다.' : c === 'declined' ? '내려받기를 취소했습니다.' : c === 'rate_limited' ? '이미 열린 저장 확인 창이 있습니다. 잠시 뒤 다시 눌러 주세요.' : '파일을 만들지 못했습니다' + (e && e.message ? ': ' + e.message : '.') });
