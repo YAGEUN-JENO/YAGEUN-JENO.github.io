@@ -1,0 +1,1702 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="yageun-templates beta">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%231B2230%22/%3E%3Cpath d=%22M9 6h10l5 5v15H9z%22 fill=%22none%22 stroke=%22%23E3A04A%22 stroke-width=%222%22/%3E%3C/svg%3E">
+<title>통화별 통합 외화관리 선입선출 자동계산 · 야근의 서식저장소 (BETA)</title>
+<meta name="claude:search" content="통화별 통합 외화관리 선입선출 자동계산 화면입니다. 기본 정보와 계좌 등록, 전기이월 명세, 환율, 거래 내역, 외환차손익, 기말평가와 세무조정, 다음 기간 이월 명세, 선입선출 배분 카드가 있습니다.">
+<meta name="description" content="통화별 통합 외화관리 선입선출 자동계산: 외화통장 거래내역을 올려 선입선출 원가 · 외환차손익 · 기말평가 · 이월 명세를 통화별로 계산합니다. 입력 정보는 서버로 전송되지 않습니다. (베타)">
+<script>
+/* 방문자 수(TODAY · TOTAL) — 공개 주소(yageun-jeno.github.io)에서만 셉니다.
+   - GitHub Pages는 숫자를 저장할 곳이 없어 무료 카운터 Abacus(abacus.jasoncameron.dev)를 씁니다.
+   - 같은 브라우저는 한국 시간 하루 한 번만 셉니다(그 날 처음 연 페이지에서 +1, 그다음은 읽기만).
+   - TOTAL = 하루 방문자 수의 누적, TODAY = 오늘(한국 시간 0시부터) 방문자 수. 키는 total, d20261218 처럼 날짜별.
+   - 주소 뒤 ?nocount 로 한 번 열면 그 브라우저는 이후 세지 않습니다(관리자 본인용). ?count 로 되돌립니다.
+   - 계산 입력값은 보내지 않습니다. 실패하면 null(허브는 칸을 숨김).
+   결과: window.YG_VISITS = Promise<{ today, total } | null> */
+(function () {
+  var HOST = 'yageun-jeno.github.io';
+  var API = 'https://abacus.jasoncameron.dev';
+  var NS = 'yageunjenohub';
+  function done(v) { window.YG_VISITS = Promise.resolve(v); }
+  try {
+    if (location.hostname !== HOST || typeof fetch !== 'function' || typeof Promise !== 'function') return done(null);
+  } catch (e) { return done(null); }
+
+  var day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, '');
+  function getMark(k) {
+    try { return window.localStorage.getItem(k); } catch (e) {}
+    var m = document.cookie.match(new RegExp('(?:^|; )' + k + '=([^;]*)'));
+    return m ? m[1] : null;
+  }
+  function setMark(k, v) {
+    try { if (v === null) window.localStorage.removeItem(k); else window.localStorage.setItem(k, v); return; } catch (e) {}
+    try { document.cookie = k + '=' + (v === null ? '' : v) + '; path=/; max-age=' + (v === null ? 0 : 400 * 86400) + '; SameSite=Lax'; } catch (e) {}
+  }
+  try {
+    var q = location.search || '';
+    if (/[?&]nocount(?:[=&]|$)/.test(q)) setMark('yg-nocount', '1');
+    else if (/[?&]count(?:[=&]|$)/.test(q)) setMark('yg-nocount', null);
+  } catch (e) {}
+
+  var hit = getMark('yg-nocount') !== '1' && getMark('yg-visit-day') !== day;
+  if (hit) setMark('yg-visit-day', day);   // 보내기 전에 표시: 다시 열어도 두 번 세지 않음
+  function call(key) {
+    var ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, 6000) : 0;
+    return fetch(API + '/' + (hit ? 'hit' : 'get') + '/' + NS + '/' + key, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', signal: ctl ? ctl.signal : undefined })
+      .then(function (r) {
+        clearTimeout(timer);
+        if (r.status === 404) return 0;               // 아직 아무도 안 센 날
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json().then(function (j) { var n = Number(j && j.value); if (!isFinite(n) || n < 0) throw new Error('bad'); return n; });
+      });
+  }
+  window.YG_VISITS = Promise.all([call('d' + day), call('total')])
+    .then(function (v) { return { today: v[0], total: v[1] }; })
+    .catch(function () { return null; });
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF;word-break:keep-all}
+a{color:#1B2230}a:hover{color:#9A5512}
+button,select,input{font-family:inherit}
+.card{min-width:0;background:#FFFFFF;border:1px solid #CDD3DA;border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.card h2{margin:0;font-family:'IBM Plex Sans KR',sans-serif;font-size:19px}
+.card p{margin:0;font-size:14px;line-height:1.7;color:#3F4654}
+.card ul{margin:0;padding-left:20px;font-size:14px;line-height:1.8;color:#3F4654}
+.btn{min-height:40px;padding:0 14px;border:1px solid #C9C2B4;border-radius:8px;background:#FFFFFF;color:#1B2230;font-size:14px;cursor:pointer}
+.btn.dk{border-color:#4A4F57;background:#4A4F57;color:#FFFFFF;font-weight:700}
+.btn.sm{min-height:32px;padding:0 10px;font-size:13px}
+.xs{display:grid;grid-template-columns:repeat(2,minmax(110px,0.6fr) minmax(170px,1fr));border-top:1px solid #1B2230;border-left:1px solid #1B2230}
+.xs>*{box-sizing:border-box;min-width:0;min-height:50px;display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 8px;border-right:1px solid #1B2230;border-bottom:1px solid #1B2230;font-size:15px;text-align:center;color:#1B2230}
+.xs .lb{background:#F2F2F2;font-weight:700}
+.xs .w3{grid-column:span 3}
+.in{padding:0 !important;background:#FFFFCC !important}
+.in input,.in select{box-sizing:border-box;width:100%;height:48px;padding:0 10px;border:0;background:transparent;color:#1B2230;font-size:15px;text-align:center;text-align-last:center;font-variant-numeric:tabular-nums}
+.in input.r{text-align:right}
+.in input:focus,.in select:focus{outline:2px solid #9A5512;outline-offset:-2px}
+.bad{background:#FCE8E6 !important}
+.tw{position:relative;overflow-x:auto;max-width:100%;min-width:0}
+.gt{border-top:1px solid #1B2230;border-left:1px solid #1B2230;font-size:14px;font-variant-numeric:tabular-nums;color:#1B2230}
+.gr{display:grid}
+.gr>*{box-sizing:border-box;min-width:0;min-height:44px;display:flex;align-items:center;justify-content:center;padding:0 8px;border-right:1px solid #1B2230;border-bottom:1px solid #1B2230;text-align:center}
+.gr.h>*,.gr .lb{background:#F2F2F2;font-weight:700}
+.gr.ft>*{background:#FAF8F3;font-weight:700}
+.gr .n{justify-content:flex-end;white-space:nowrap}
+.gr .l{justify-content:flex-start;text-align:left;font-size:13px}
+.gr .in input,.gr .in select{height:42px;font-size:14px}
+.res{background:#4A4F57 !important;color:#F6F4EF !important;font-weight:700}
+.x{min-width:32px;min-height:32px;border:1px solid #C9C2B4;border-radius:6px;background:#FFFFFF;color:#6B7280;cursor:pointer}
+.note{margin:0;padding:10px 14px;border-radius:8px;background:#FBEBD3;color:#5B3A0C;font-size:14px;line-height:1.7}
+.warn{margin:0;padding:10px 14px;border-radius:8px;background:#FCE8E6;color:#8A1C1C;font-size:14px;font-weight:700;line-height:1.7}
+.info{margin:0;padding:10px 14px;border-radius:8px;background:#EEF1F5;color:#262F40;font-size:14px;line-height:1.7}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.two h3{margin:0 0 6px;font-size:15px}
+.file{position:relative;min-height:40px;padding:0 14px;display:inline-flex;align-items:center;border:1px solid #C9C2B4;border-radius:8px;background:#FFFFFF;color:#1B2230;font-size:14px;cursor:pointer;overflow:hidden}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.in.au{background:#DDEBF7 !important}
+.ys{padding:2px 8px;border-radius:6px;background:#DDEBF7;font-weight:700}
+@media (max-width:820px){.xs{grid-template-columns:minmax(96px,0.7fr) 1fr}.xs .w3{grid-column:span 1}.two{grid-template-columns:1fr}}
+.wrap{max-width:1600px;margin:0 auto}
+.gr.v>*{min-height:38px}
+.gr .in input,.gr .in select{height:36px;font-size:13.5px;padding:0 6px}
+.gr .c{font-size:13px}
+.gr .w{justify-content:flex-start;text-align:left;font-size:12.5px;line-height:1.4;color:#B42318;font-weight:700}
+.gr .neg{color:#B42318}
+.gr.er>*{background:#FCE8E6}
+.gr.it>*{color:#1F5A9C}
+.ac{grid-template-columns:minmax(150px,1.5fr) 96px repeat(2,minmax(116px,1fr)) repeat(4,minmax(110px,1fr)) minmax(110px,1fr) 44px}
+.ap{grid-template-columns:96px 140px repeat(4,minmax(116px,1fr)) repeat(2,minmax(104px,0.8fr)) minmax(130px,1fr) 44px}
+.al{grid-template-columns:40px 124px 126px 124px 86px 96px 96px 78px 108px 104px 104px 98px 102px minmax(140px,1fr) 100px;min-width:1526px}
+.in input.r{text-align-last:right}.in input.l{text-align:left;text-align-last:left}
+.pl{grid-template-columns:80px 90px 60px repeat(5,minmax(120px,1fr))}
+.ev{grid-template-columns:70px 100px repeat(7,minmax(112px,1fr))}
+.r0{grid-template-columns:70px 170px minmax(260px,1fr)}.r0 .w0{justify-content:flex-start;text-align:left;font-size:13px}
+.tx{grid-template-columns:70px repeat(4,minmax(120px,1fr))}
+.cy{grid-template-columns:70px 120px repeat(4,minmax(120px,1fr))}
+.ab{grid-template-columns:64px 72px 108px 116px 72px 108px 116px 92px 124px 116px 116px}
+.pv{grid-template-columns:52px 50px 108px 84px 150px 92px 112px 112px 88px 116px minmax(150px,1fr) 190px 80px;min-width:1290px}
+.row{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.cnt{display:inline-flex;align-items:center;border:1px solid #1B2230}
+.cnt input{width:72px !important;height:38px !important}
+.mv{min-width:26px;min-height:30px;padding:0;border:1px solid #C9C2B4;border-radius:6px;background:#FFFFFF;color:#1B2230;cursor:pointer}
+.box{display:flex;flex-direction:column;gap:12px;padding:14px 16px;border:2px solid #1F5A9C;border-radius:10px;min-width:0}
+.tot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tot .info h3{margin:0 0 4px;font-size:14px}.tot b{font-size:21px;font-variant-numeric:tabular-nums}
+details.card>summary{cursor:pointer;font-family:'IBM Plex Sans KR',sans-serif;font-size:19px;font-weight:700}
+@media (max-width:820px){.tot{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.tot{grid-template-columns:1fr}}
+</style>
+
+</head>
+<body>
+
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div style="min-height: 100vh; background: #FFFFFF; color: #1B2230; font-family: 'Noto Sans KR', system-ui, sans-serif">
+
+<div style="background: #4A4F57; color: #FFFFFF">
+  <div style="max-width: 1600px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+    <a href="index.html#list" aria-label="야근의 서식저장소 · 서식 목록으로" style="display: flex; align-items: center; gap: 12px; color: #FFFFFF; text-decoration: none">
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="#F2BE73" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h11l5 5v19H8z"></path><path d="M19 4v5h5"></path><path d="M12 15h8M12 19h8M12 23h5"></path></svg>
+      <span style="font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 17px">야근의 서식저장소</span>
+      <span style="flex: none; padding: 2px 8px; border-radius: 999px; border: 1px solid #F2BE73; color: #F2BE73; font-size: 11px; font-weight: 700; letter-spacing: 0.06em">BETA</span>
+    </a>
+    <span style="display: flex; flex-wrap: wrap; gap: 18px"><a href="fx-fifo-manual.html" style="color: #FFFFFF; font-size: 14px; text-decoration: none">사용방법</a><a href="fx-fifo.html" style="color: #FFFFFF; font-size: 14px; text-decoration: none">외화관리 안내로</a></span>
+  </div>
+  <div style="max-width: 1600px; margin: 0 auto; padding: 16px 32px 32px; display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 13px; color: #E3E6EA">외화통장 · 선입선출 / 이동평균 · 외환차손익 · 기말평가</span>
+    <h1 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 34px; line-height: 1.3">통화별 통합 외화관리 선입선출 자동계산</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #E3E6EA">외화통장 거래를 넣으면 출금 원가, 외환차손익, 기말평가, 세무조정과 다음 기간 이월 명세까지 통화별로 계산합니다.</p>
+  </div>
+</div>
+
+<div class="noprint" style="max-width: 1600px; margin: 0 auto; padding: 24px 32px 0; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between">
+  <p style="margin: 0; padding: 8px 16px; border: 1px solid #C9C2B4; border-radius: 10px; background: #FFFFCC; font-size: 14px; font-weight: 700">노란 칸에 입력하세요 <span class="ys">파란 칸</span>은 자동으로 채워지고 고칠 수 있습니다</p>
+  <p style="margin: 0; padding: 8px 16px; border-radius: 10px; background: #FBEBD3; color: #5B3A0C; font-size: 14px; font-weight: 700">참고용 · 입력 정보는 저장되지 않고 이 브라우저 안에서만 계산합니다</p>
+</div>
+
+<div style="max-width: 1600px; margin: 0 auto; padding: 20px 32px 56px; display: flex; flex-direction: column; gap: 20px">
+
+  <section class="card" aria-labelledby="ff-h1">
+    <div class="row" style="justify-content: space-between">
+      <h2 id="ff-h1">1. 기본 정보와 계좌 등록</h2>
+      <div class="row noprint">
+        <button type="button" class="btn" onClick="{{loadSample}}">예시 불러오기</button>
+        <button type="button" class="btn" onClick="{{clearAll}}">전체 지우기</button>
+        <label class="file">파일 불러오기<input type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" onChange="{{onImport}}" aria-label="내려받은 엑셀이나 엑셀 배포본 불러오기"></label>
+        <button type="button" class="btn dk" onClick="{{dlPdf}}">PDF 내려받기</button>
+        <button type="button" class="btn dk" onClick="{{dlXlsx}}">엑셀 내려받기</button>
+      </div>
+    </div>
+    <sc-if value="{{hasDl}}" hint-placeholder-val="{{false}}"><div role="status" class="info row" id="ff-dl"><span style="flex: 1 1 300px">{{dl}}</span><sc-if value="{{canUndo}}" hint-placeholder-val="{{false}}"><button type="button" class="btn sm" onClick="{{undo}}">되돌리기</button></sc-if></div></sc-if>
+    <div class="xs" role="group" aria-label="기본 정보">
+      <label for="ff-name" class="lb">상호</label><span class="in"><input id="ff-name" value="{{name}}" onChange="{{onName}}" placeholder="야근컴퍼니" autocomplete="off"></span>
+      <label for="ff-method" class="lb">출금 원가 계산</label><span class="in"><select id="ff-method" value="{{method}}" onChange="{{onMethod}}"><option value="fifo">선입선출</option><option value="avg">이동평균(계속 써 온 경우)</option></select></span>
+      <label for="ff-start" class="lb">기간 시작</label><span class="in"><input id="ff-start" type="date" max="9999-12-31" data-date="iso" data-date-label="기간 시작" value="{{start}}" onChange="{{onStart}}"></span>
+      <label for="ff-end" class="lb">기간 끝</label><span class="in"><input id="ff-end" type="date" max="9999-12-31" data-date="iso" data-date-label="기간 끝" value="{{end}}" onChange="{{onEnd}}"></span>
+    </div>
+    <p role="status" class="{{stCls}}" id="ff-st">{{st}}</p>
+    <sc-if value="{{hasInfo}}" hint-placeholder-val="{{false}}"><p class="note" id="ff-info">{{info}}</p></sc-if>
+    <div class="tw"><div class="gt" role="table" aria-label="계좌 등록" id="ff-acct" style="min-width: 1100px"><div class="gr ac v h" role="row"><span role="columnheader">계좌명</span><span role="columnheader">통화</span><span role="columnheader">전기이월 외화</span><span role="columnheader">전기이월 원화</span><span role="columnheader">외화 출금</span><span role="columnheader">외화 입금</span><span role="columnheader">외화 잔액</span><span role="columnheader">원화 잔액(참고)</span><span role="columnheader">확인</span><span role="columnheader"></span></div><sc-for list="{{acctV}}" as="a" hint-placeholder-count="1"><div class="{{a.cls}}" role="row"><span role="cell" class="in"><input class="" aria-label="{{a.lbl}} 계좌명" value="{{a.name}}" onChange="{{a.on_name}}" autocomplete="off"></span><span role="cell" class="in"><select aria-label="{{a.lbl}} 통화" value="{{a.cur}}" onChange="{{a.on_cur}}"><option value="">고르세요</option><sc-for list="{{curOpt}}" as="o" hint-placeholder-count="1"><option value="{{o.v}}">{{o.v}}</option></sc-for></select></span><span role="cell" class="{{a.qC}}"><input class="r" aria-label="{{a.lbl}} 전기이월 외화" value="{{a.q}}" onChange="{{a.on_q}}" autocomplete="off" inputmode="decimal"></span><span role="cell" class="{{a.wC}}"><input class="r" aria-label="{{a.lbl}} 전기이월 원화" value="{{a.w}}" onChange="{{a.on_w}}" autocomplete="off" inputmode="numeric"></span><span role="cell" class="n">{{a.out}}</span><span role="cell" class="n">{{a.in}}</span><span role="cell" class="n">{{a.bal}}</span><span role="cell" class="n">{{a.won}}</span><span role="cell" class="w">{{a.bad}}</span><span role="cell"><button type="button" class="x noprint" aria-label="{{a.lbl}} 지우기" onClick="{{a.onDel}}">×</button></span></div></sc-for></div></div>
+    <div class="row noprint"><span class="cnt in"><input id="ff-acct-n" aria-label="계좌 추가할 줄 수" value="{{addAcctN}}" onChange="{{on_addAcctN}}" inputmode="numeric"></span><button type="button" class="btn sm" id="ff-acct-add" onClick="{{addAcct}}">줄 추가</button><span style="font-size: 13px; color: #3F4654">계좌 하나에 여러 통화가 있으면 통화마다 다른 이름으로 등록하세요(예: A은행_1234 USD).</span></div>
+  </section>
+
+  <section class="card" aria-labelledby="ff-h2">
+    <h2 id="ff-h2">2. 전기이월 명세</h2>
+    <p>전기 말에 남은 외화를 넣습니다. 지난 기간의 '차년도 기초파일'을 불러오면 자동으로 채워집니다. 처음 쓰는 해에는 입금분별로 오래된 것부터 한 줄씩 넣어야 가장 정확합니다. 입금분을 나누기 어려우면 통화마다 전체 외화를 한 줄로 넣고 아래에 기초 유보를 적으세요. 그 외화가 기간 안에 모두 나가면 결과가 같습니다. 이월이 없으면 비워 두세요.</p>
+    <div class="tw"><div class="gt" role="table" aria-label="전기이월 명세" id="ff-prior" style="min-width: 1130px"><div class="gr ap v h" role="row"><span role="columnheader">통화</span><span role="columnheader">입금일</span><span role="columnheader">외화 잔액</span><span role="columnheader">장부 환율</span><span role="columnheader">장부 원화</span><span role="columnheader">입금 원화<br>(평가 전, 선택)</span><span role="columnheader">쓴 외화</span><span role="columnheader">남은 외화</span><span role="columnheader">확인</span><span role="columnheader"></span></div><sc-for list="{{priorV}}" as="p" hint-placeholder-count="1"><div class="{{p.cls}}" role="row"><span role="cell" class="in"><select aria-label="{{p.lbl}} 통화" value="{{p.cur}}" onChange="{{p.on_cur}}"><option value="">고르세요</option><sc-for list="{{curOpt}}" as="o" hint-placeholder-count="1"><option value="{{o.v}}">{{o.v}}</option></sc-for></select></span><span role="cell" class="in"><input class="" aria-label="{{p.lbl}} 입금일" value="{{p.d}}" onChange="{{p.on_d}}" autocomplete="off" type="date" max="9999-12-31" data-date="iso" data-date-label="입금일"></span><span role="cell" class="in"><input class="r" aria-label="{{p.lbl}} 외화 잔액" value="{{p.q}}" onChange="{{p.on_q}}" autocomplete="off" inputmode="decimal"></span><span role="cell" class="in"><input class="r" aria-label="{{p.lbl}} 장부 환율" value="{{p.rt}}" onChange="{{p.on_rt}}" autocomplete="off" inputmode="decimal"></span><span role="cell" class="in au"><input class="r" aria-label="{{p.lbl}} 장부 원화" value="{{p.w}}" onChange="{{p.on_w}}" autocomplete="off" inputmode="numeric"></span><span role="cell" class="in"><input class="r" aria-label="{{p.lbl}} 입금 원화" value="{{p.tax}}" onChange="{{p.on_tax}}" autocomplete="off" inputmode="numeric"></span><span role="cell" class="n">{{p.used}}</span><span role="cell" class="n">{{p.left}}</span><span role="cell" class="w">{{p.bad}}</span><span role="cell"><button type="button" class="x noprint" aria-label="{{p.lbl}} 지우기" onClick="{{p.onDel}}">×</button></span></div></sc-for></div></div>
+    <div class="row noprint"><span class="cnt in"><input id="ff-prior-n" aria-label="전기이월 추가할 줄 수" value="{{addPriorN}}" onChange="{{on_addPriorN}}" inputmode="numeric"></span><button type="button" class="btn sm" id="ff-prior-add" onClick="{{addPrior}}">줄 추가</button></div>
+    <sc-if value="{{hasRes}}" hint-placeholder-val="{{false}}"><div class="tw"><div class="gt" role="table" aria-label="기초 유보" id="ff-res0" style="min-width: 620px; max-width: 760px"><div class="gr r0 v h" role="row"><span role="columnheader">통화</span><span role="columnheader">기초 유보</span><span role="columnheader">계산 방법</span></div><sc-for list="{{resV}}" as="z" hint-placeholder-count="1"><div class="{{z.cls}}" role="row"><span role="cell" class="c">{{z.cur}}</span><span role="cell" class="{{z.c}}"><input class="r" aria-label="{{z.cur}} 기초 유보" value="{{z.val}}" onChange="{{z.on}}" autocomplete="off"></span><span role="cell" class="w0">{{z.t}}</span></div></sc-for></div></div>
+    <p style="font-size: 13px">입금 원화는 기말평가를 하기 전의 원화입니다. 지난 기간 명세에서 함께 옮겨 오므로 따로 넣지 않아도 됩니다. 처음 쓰는 해에 입금 원화를 모르면 비워 두고, 전기 '자본금과 적립금 조정명세서(을)'의 외화예금 기말잔액을 기초 유보에 넣으세요. △유보는 마이너스입니다. 개인사업자는 비워 둡니다.</p></sc-if>
+  </section>
+
+  <section class="card" aria-labelledby="ff-h3">
+    <h2 id="ff-h3">3. 환율</h2>
+    <p id="ff-rate">{{rateText}}</p>
+    <sc-if value="{{hasRateMsg}}" hint-placeholder-val="{{false}}"><p role="status" class="info" id="ff-ratemsg">{{rateMsg}}</p></sc-if>
+    <div class="row noprint"><button type="button" class="btn sm" onClick="{{reloadRates}}">환율표 새로 받기</button><label class="file" style="min-height: 32px; font-size: 13px">서울외국환중개 파일 올리기<input type="file" multiple accept=".xls,.xlsx,.html,.htm" onChange="{{onRateFile}}" aria-label="서울외국환중개 기간별 매매기준율 파일 올리기"></label><a href="http://www.smbs.biz/ExRate/StdExRate.jsp" target="_blank" rel="noopener" style="font-size: 13px">서울외국환중개 기간별 매매기준율</a></div>
+  </section>
+
+  <section class="card" aria-labelledby="ff-h4">
+    <h2 id="ff-h4">4. 거래 내역</h2>
+    <p>거래구분을 비우면 일반 입출금입니다. <b>환전</b>은 은행에서 실제로 받은(낸) 원화를, <b>채무상환</b>은 갚은 외상매입금 · 차입금의 원화 장부금액을 '실제 원화금액'에 넣습니다. <b>내부거래</b>는 같은 날짜 · 같은 금액의 출금과 입금을 한 쌍으로 넣습니다.</p>
+    <div class="row noprint"><button type="button" class="btn" onClick="{{dlTpl}}">업로드용 양식 받기</button><label class="file">거래내역 올리기<input type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" onChange="{{onUpload}}" aria-label="거래내역을 붙여 넣은 업로드용 양식 올리기"></label><button type="button" class="btn" onClick="{{sortRows}}">날짜순 정렬</button><button type="button" class="btn" onClick="{{dropBlank}}">빈 줄 지우기</button><span class="cnt in"><input id="ff-row-n" aria-label="거래 추가할 줄 수" value="{{addRowN}}" onChange="{{on_addRowN}}" inputmode="numeric"></span><button type="button" class="btn sm" id="ff-row-add" onClick="{{addRow}}">줄 추가</button></div>
+    <sc-if value="{{hasUp}}" hint-placeholder-val="{{false}}"><p role="status" class="{{upCls}}" id="ff-up">{{up}}</p></sc-if>
+    <sc-if value="{{hasPv}}" hint-placeholder-val="{{false}}"><div class="box" id="ff-pv" role="group" aria-label="올린 거래 확인">
+      <b>{{pvName}} · 아직 반영하지 않았습니다</b>
+      <p id="ff-pvmsg">{{pvMsg}}</p>
+      <div class="tw"><div class="gt" role="table" aria-label="올린 거래 미리보기" style="min-width: 1290px"><div class="gr pv v h" role="row"><span role="columnheader">반영</span><span role="columnheader">순서</span><span role="columnheader">날짜</span><span role="columnheader">시각</span><span role="columnheader">계좌명</span><span role="columnheader">거래구분</span><span role="columnheader">출금</span><span role="columnheader">입금</span><span role="columnheader">환율</span><span role="columnheader">실제 원화금액</span><span role="columnheader">적요</span><span role="columnheader">확인</span><span role="columnheader">옮기기</span></div><sc-for list="{{pvV}}" as="r" hint-placeholder-count="1"><div class="{{r.cls}}" role="row"><span role="cell"><input type="checkbox" aria-label="{{r.no}}번째 거래 반영" checked="{{r.on}}" onChange="{{r.onOn}}"></span><span role="cell" class="c">{{r.no}}</span><span role="cell" class="c">{{r.d}}</span><span role="cell" class="c">{{r.t}}</span><span role="cell" class="c">{{r.a}}</span><span role="cell" class="c">{{r.k}}</span><span role="cell" class="n">{{r.o}}</span><span role="cell" class="n">{{r.n}}</span><span role="cell" class="n">{{r.x}}</span><span role="cell" class="n">{{r.j}}</span><span role="cell" class="l">{{r.memo}}</span><span role="cell" class="w">{{r.w}}</span><span role="cell" style="gap: 4px"><button type="button" class="mv" aria-label="{{r.no}}번째 거래 위로" onClick="{{r.onUp}}">↑</button><button type="button" class="mv" aria-label="{{r.no}}번째 거래 아래로" onClick="{{r.onDown}}">↓</button></span></div></sc-for></div></div>
+      <sc-if value="{{pvPaged}}" hint-placeholder-val="{{false}}"><div class="row"><button type="button" class="btn sm" onClick="{{pvPrev}}">이전</button><span>{{pvPage}}</span><button type="button" class="btn sm" onClick="{{pvNext}}">다음</button></div></sc-if>
+      <div class="row"><button type="button" class="btn dk" onClick="{{pvApply}}">{{pvGo}}</button><button type="button" class="btn" onClick="{{pvCancel}}">취소</button></div>
+    </div></sc-if>
+    <div class="row noprint" style="font-size: 14px"><span id="ff-cnt">{{cntText}}</span><label class="row" style="gap: 6px"><input type="checkbox" id="ff-only" checked="{{only}}" onChange="{{onOnly}}">확인할 거래만 보기</label><sc-if value="{{paged}}" hint-placeholder-val="{{false}}"><span class="row"><button type="button" class="btn sm" id="ff-prev" onClick="{{prev}}">이전</button><span id="ff-page">{{page}}</span><button type="button" class="btn sm" id="ff-next" onClick="{{next}}">다음</button></span></sc-if></div>
+    <div class="tw"><div class="gt" role="table" aria-label="거래 내역" id="ff-rows" style="min-width: 1526px"><div class="gr al v h" role="row"><span role="columnheader">번호</span><span role="columnheader">확인</span><span role="columnheader">날짜</span><span role="columnheader">계좌명</span><span role="columnheader">거래구분</span><span role="columnheader">출금</span><span role="columnheader">입금</span><span role="columnheader">환율</span><span role="columnheader">실제 원화금액</span><span role="columnheader">출금 원가</span><span role="columnheader">입금 환산</span><span role="columnheader">외환차손익</span><span role="columnheader">외화 잔액</span><span role="columnheader">적요</span><span role="columnheader"></span></div><sc-for list="{{rowsV}}" as="r" hint-placeholder-count="5"><div class="{{r.cls}}" role="row"><span role="cell" class="c">{{r.no}}</span><span role="cell" class="w">{{r.w}}</span><span role="cell" class="in"><input class="" aria-label="{{r.lbl}} 날짜" value="{{r.d}}" onChange="{{r.on_d}}" autocomplete="off" type="date" max="9999-12-31" data-date="iso" data-date-label="{{r.lbl}} 날짜"></span><span role="cell" class="in"><select aria-label="{{r.lbl}} 계좌명" value="{{r.a}}" onChange="{{r.on_a}}"><option value=""></option><sc-for list="{{r.acctOpt}}" as="o" hint-placeholder-count="1"><option value="{{o.v}}">{{o.v}}</option></sc-for></select></span><span role="cell" class="in"><select aria-label="{{r.lbl}} 거래구분" value="{{r.k}}" onChange="{{r.on_k}}"><option value=""></option><option value="환전">환전</option><option value="채무상환">채무상환</option><option value="내부거래">내부거래</option></select></span><span role="cell" class="in"><input class="r" aria-label="{{r.lbl}} 출금" value="{{r.o}}" onChange="{{r.on_o}}" autocomplete="off" inputmode="decimal"></span><span role="cell" class="in"><input class="r" aria-label="{{r.lbl}} 입금" value="{{r.n}}" onChange="{{r.on_n}}" autocomplete="off" inputmode="decimal"></span><span role="cell" class="in au"><input class="r" aria-label="{{r.lbl}} 환율" value="{{r.x}}" onChange="{{r.on_x}}" autocomplete="off" inputmode="decimal"></span><span role="cell" class="in"><input class="r" aria-label="{{r.lbl}} 실제 원화금액" value="{{r.j}}" onChange="{{r.on_j}}" autocomplete="off" inputmode="numeric"></span><span role="cell" class="n">{{r.K}}</span><span role="cell" class="n">{{r.L}}</span><span role="cell" class="{{r.mC}}">{{r.M}}</span><span role="cell" class="n">{{r.Q}}</span><span role="cell" class="in"><input class="l" aria-label="{{r.lbl}} 적요" value="{{r.memo}}" onChange="{{r.on_memo}}" autocomplete="off"></span><span role="cell" style="gap: 3px"><button type="button" class="mv noprint" aria-label="{{r.lbl}} 위로" onClick="{{r.onUp}}">↑</button><button type="button" class="mv noprint" aria-label="{{r.lbl}} 아래로" onClick="{{r.onDown}}">↓</button><button type="button" class="x noprint" aria-label="{{r.lbl}} 지우기" onClick="{{r.onDel}}">×</button></span></div></sc-for></div></div>
+    <p style="font-size: 13px">파란 환율 칸은 그날의 매매기준율입니다. 이자처럼 은행이 정한 환율이 있으면 고치세요. 외화 잔액은 같은 통화 모든 계좌의 합계입니다.</p>
+  </section>
+
+  <section class="card" aria-labelledby="ff-h5">
+    <h2 id="ff-h5">5. 외환차손익</h2>
+    <div class="tot">
+      <div class="info"><h3>외환차익</h3><b id="ff-gain">{{tGain}}</b></div><div class="info"><h3>외환차손</h3><b id="ff-loss">{{tLoss}}</b></div>
+      <div class="info"><h3>순액</h3><b id="ff-net">{{tNet}}</b></div><div class="info"><h3>기말평가 손익</h3><b id="ff-ev">{{tEv}}</b></div>
+    </div>
+    <sc-if value="{{hasEst}}" hint-placeholder-val="{{false}}"><p class="note" id="ff-est">{{estText}}</p></sc-if>
+    <div class="tw"><div class="gt" role="table" aria-label="외환차손익" id="ff-pl" style="min-width: 860px"><div class="gr pl v h" role="row"><span role="columnheader">통화</span><span role="columnheader">구분</span><span role="columnheader">건수</span><span role="columnheader">받은 원화 · 갚은 채무</span><span role="columnheader">출금 원가</span><span role="columnheader">외환차익</span><span role="columnheader">외환차손</span><span role="columnheader">순액</span></div><sc-for list="{{plV}}" as="g" hint-placeholder-count="1"><div class="{{g.cls}}" role="row"><span role="cell" class="c">{{g.cur}}</span><span role="cell" class="c">{{g.k}}</span><span role="cell" class="c">{{g.n}}</span><span role="cell" class="n">{{g.got}}</span><span role="cell" class="n">{{g.cost}}</span><span role="cell" class="n">{{g.gain}}</span><span role="cell" class="n">{{g.loss}}</span><span role="cell" class="{{g.netC}}">{{g.net}}</span></div></sc-for></div></div>
+  </section>
+
+  <section class="card" aria-labelledby="ff-h6">
+    <h2 id="ff-h6">6. 기말평가와 세무조정</h2>
+    <div class="xs" role="group" aria-label="기말평가 방법">
+      <label for="ff-evq" class="lb">기말평가를 할까요?</label><span class="in"><select id="ff-evq" value="{{ev}}" onChange="{{onEv}}"><option value="yes">평가함</option><option value="no">평가 안 함(기간을 나눠 쓰는 중간 파일)</option></select></span>
+      <label for="ff-evd" class="lb">평가일</label><span class="in au"><input id="ff-evd" type="date" max="9999-12-31" data-date="iso" data-date-label="평가일" value="{{evDate}}" onChange="{{onEvDate}}"></span>
+      <label for="ff-filed" class="lb">평가방법을 신고했나요?</label><span class="in w3"><select id="ff-filed" value="{{filed}}" onChange="{{onFiled}}"><option value="no">신고 안 함: 평가손익을 유보로 조정</option><option value="yes">신고함: 평가손익을 익금 · 손금에 산입</option></select></span>
+    </div>
+    <p style="font-size: 13px">회계상 기말평가는 신고 여부와 관계없이 합니다. 화폐성외화자산등평가방법신고서로 기말 매매기준율 평가를 신고한 법인만 그 손익이 익금 · 손금이 됩니다(법인세법 시행령 제76조 제2항). 개인사업자는 세무조정 표를 쓰지 않습니다.</p>
+    <div class="tw"><div class="gt" role="table" aria-label="기말평가" id="ff-evt" style="min-width: 1010px"><div class="gr ev v h" role="row"><span role="columnheader">통화</span><span role="columnheader">평가환율</span><span role="columnheader">환율 날짜</span><span role="columnheader">기말 외화</span><span role="columnheader">평가 전 장부</span><span role="columnheader">평가한 금액</span><span role="columnheader">외화환산이익</span><span role="columnheader">외화환산손실</span><span role="columnheader">차손익 + 평가</span></div><sc-for list="{{evV}}" as="e" hint-placeholder-count="1"><div class="{{e.cls}}" role="row"><span role="cell" class="c">{{e.cur}}</span><sc-if value="{{e.edit}}" hint-placeholder-val="{{true}}"><span role="cell" class="in au"><input class="r" aria-label="{{e.cur}} 평가환율" value="{{e.rate}}" onChange="{{e.onRate}}" inputmode="decimal" autocomplete="off"></span></sc-if><sc-if value="{{e.noEdit}}" hint-placeholder-val="{{false}}"><span role="cell"></span></sc-if><span role="cell" class="c">{{e.rd}}</span><span role="cell" class="n">{{e.Q}}</span><span role="cell" class="n">{{e.W}}</span><span role="cell" class="n">{{e.V}}</span><span role="cell" class="n">{{e.g}}</span><span role="cell" class="n">{{e.l}}</span><span role="cell" class="{{e.sC}}">{{e.s}}</span></div></sc-for></div></div>
+    <div class="tw"><div class="gt" role="table" aria-label="세무조정" id="ff-tx" style="min-width: 620px"><div class="gr tx v h" role="row"><span role="columnheader">통화</span><span role="columnheader">기초 유보</span><span role="columnheader">① 기초 유보 추인(전액)</span><span role="columnheader">② 기말 유보 설정</span><span role="columnheader">올해 세무조정(① + ②)</span></div><sc-for list="{{txV}}" as="x" hint-placeholder-count="1"><div class="gr tx v" role="row"><span role="cell" class="c">{{x.cur}}</span><span role="cell" class="n">{{x.b}}</span><span role="cell" class="n">{{x.r}}</span><span role="cell" class="n">{{x.a}}</span><span role="cell" class="n">{{x.e}}</span></div></sc-for></div></div>
+    <sc-if value="{{hasRest}}" hint-placeholder-val="{{false}}"><p class="info" id="ff-rest">{{restText}}</p></sc-if>
+    <p style="font-size: 13px">플러스는 익금산입 · 손금불산입(유보), 마이너스는 손금산입 · 익금불산입(△유보)입니다.</p>
+  </section>
+
+  <section class="card" aria-labelledby="ff-h7">
+    <div class="row" style="justify-content: space-between"><h2 id="ff-h7">7. 다음 기간 이월 명세</h2><button type="button" class="btn sm noprint" id="ff-base" onClick="{{base}}">차년도 기초파일 받기</button></div>
+    <p>{{carryText}}</p>
+    <sc-if value="{{hasBase}}" hint-placeholder-val="{{false}}"><p role="status" class="{{baseCls}}" id="ff-basemsg">{{baseMsg}}</p></sc-if>
+    <div class="tw"><div class="gt" role="table" aria-label="다음 기간 이월 명세" id="ff-carry" style="min-width: 680px"><div class="gr cy v h" role="row"><span role="columnheader">통화</span><span role="columnheader">입금일</span><span role="columnheader">외화 잔액</span><span role="columnheader">장부 환율</span><span role="columnheader">장부 원화</span><span role="columnheader">입금 원화</span></div><sc-for list="{{cyV}}" as="c" hint-placeholder-count="1"><div class="{{c.cls}}" role="row"><span role="cell" class="c">{{c.cur}}</span><span role="cell" class="c">{{c.d}}</span><span role="cell" class="n">{{c.q}}</span><span role="cell" class="n">{{c.rate}}</span><span role="cell" class="n">{{c.w}}</span><span role="cell" class="n">{{c.tax}}</span></div></sc-for></div></div>
+  </section>
+
+  <sc-if value="{{fifo}}" hint-placeholder-val="{{true}}"><details class="card" id="ff-alloc"><summary>8. 선입선출 배분 내역 ({{abN}}줄)</summary>
+    <div class="tw"><div class="gt" role="table" aria-label="선입선출 배분" style="min-width: 1104px"><div class="gr ab v h" role="row"><span role="columnheader">통화</span><span role="columnheader">출금번호</span><span role="columnheader">출금일</span><span role="columnheader">출금액</span><span role="columnheader">입금번호</span><span role="columnheader">입금일</span><span role="columnheader">배분 외화</span><span role="columnheader">환율</span><span role="columnheader">원화 원가</span><span role="columnheader">출금 잔액</span><span role="columnheader">입금 잔액</span></div><sc-for list="{{abV}}" as="b" hint-placeholder-count="1"><div class="gr ab v" role="row"><span role="cell" class="c">{{b.cur}}</span><span role="cell" class="c">{{b.no}}</span><span role="cell" class="c">{{b.d}}</span><span role="cell" class="n">{{b.q}}</span><span role="cell" class="c">{{b.id}}</span><span role="cell" class="c">{{b.ld}}</span><span role="cell" class="n">{{b.part}}</span><span role="cell" class="n">{{b.rate}}</span><span role="cell" class="n">{{b.cost}}</span><span role="cell" class="n">{{b.ol}}</span><span role="cell" class="n">{{b.il}}</span></div></sc-for></div></div>
+    <sc-if value="{{abMore}}" hint-placeholder-val="{{false}}"><p style="font-size: 13px">화면에는 300줄까지 보입니다. 전체는 엑셀로 내려받아 보세요.</p></sc-if>
+  </details></sc-if>
+
+  <section class="card" aria-labelledby="ff-h9">
+    <h2 id="ff-h9">확인할 점</h2>
+    <ul>
+      <li>외화 일부를 찾으면 먼저 입금된 외화부터 인출한 것으로 보아 원가를 계산하는 것이 원칙입니다. 이동평균은 계속 적용해 온 경우에 고르세요(국세청 법인세과-792, 2010.8.25).</li>
+      <li>출금 원가는 같은 통화의 모든 계좌를 합쳐 계산합니다. 계좌별 원화 잔액은 참고값이고, 통화별 합계가 장부와 맞출 금액입니다.</li>
+      <li>같은 날 입금과 출금이 섞여 있으면 순서에 따라 원가가 달라집니다. 통장의 거래 시각과 맞는지 확인하세요.</li>
+      <li>결과는 참고용입니다. 신고 전에 통장 잔액증명서 · 환전영수증과 대조하고 세무대리인과 확인하세요.</li>
+    </ul>
+  </section>
+</div>
+
+<div class="noprint" style="max-width: 1600px; margin: 0 auto; padding: 0 32px 32px">
+<div class="fb noprint" style="padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; background: #F4F5F7; border: 1px solid #CDD3DA; border-radius: 14px">
+  <div style="flex: 1 1 300px; min-width: 0"><p style="margin: 0; font-size: 16px; font-weight: 700; color: #1B2230">써 보니 어떠셨나요?</p><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.7; color: #4B5563">블로그 글의 댓글로 이어집니다. 누구나 볼 수 있으니 <b>개인정보와 거래처 자료는 적지 마세요.</b> 자료를 보여 줘야 하는 오류는 <a href="versions.html#ask-fx-fifo" target="_blank" rel="noopener">오류 제보</a>로 알려 주세요.</p></div>
+  <a href="https://blog.naver.com/jeno7304/223679665972" target="_blank" rel="noopener" style="flex: none; box-sizing: border-box; min-height: 44px; padding: 0 18px; display: inline-flex; align-items: center; gap: 8px; border-radius: 10px; border: 2px solid #03C75A; background: #FFFFFF; color: #1B2230; font-size: 15px; font-weight: 700; text-decoration: none"><svg class="nblog" width="31" height="22" viewBox="0 0 62 44" fill="none" style="flex: none" aria-hidden="true"><path fill="#03C75A" d="M9 1h44a8 8 0 0 1 8 8v19a8 8 0 0 1-8 8H37l-6 7-6-7H9a8 8 0 0 1-8-8V9a8 8 0 0 1 8-8z"></path><g stroke="#FFFFFF" stroke-width="4.4" stroke-linecap="round"><path d="M10 8v16"></path><circle cx="14.6" cy="20" r="4.6"></circle><path d="M25.5 8v16.6"></path><circle cx="35.2" cy="20" r="4.6"></circle><circle cx="48.4" cy="20" r="4.6"></circle><path d="M53 15.4v10.4c0 3-2 4.4-4.6 4.4-1.700 0-3-.5-3.900-1.400"></path></g></svg>댓글 달기</a>
+</div>
+</div>
+
+<div style="border-top: 1px solid #CDD3DA">
+  <div style="max-width: 1600px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #4B5563">
+    <span>야근의 서식저장소 · 통화별 통합 외화관리 선입선출 자동계산 (배포본 {{ver}} 기반)</span>
+    <span style="display: flex; flex-wrap: wrap; gap: 6px 18px"><a href="https://blog.naver.com/jeno7304">blog.naver.com/jeno7304</a><a href="https://cafe.naver.com/jeno7304" target="_blank" rel="noopener">cafe.naver.com/jeno7304</a><a href="mailto:jeno7304@naver.com">메일 jeno7304@naver.com</a><a href="https://open.kakao.com/o/sSGli6jg" target="_blank" rel="noopener">오픈카톡 문의</a></span>
+  </div>
+</div>
+
+</div>
+</template>
+<noscript><p style="padding:24px">이 페이지는 자바스크립트가 필요합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</p></noscript>
+<script>
+/* 야근의 서식저장소 · 독립 실행기 (Claude 없이 일반 브라우저에서 계산기 화면을 그립니다)
+   - <template id="dc-tpl"> 안의 화면 정의를 읽어 {{값}}을 채우고, <sc-for>(반복) · <sc-if>(조건)을 처리합니다.
+   - 상태가 바뀌면 화면을 다시 만들되, 기존 요소를 최대한 재사용해 입력 중인 칸의 커서가 튀지 않게 합니다. */
+(function () {
+  'use strict';
+  var HOLE = /\{\{\s*([\w.$]+)\s*\}\}/g;
+  var PURE = /^\{\{\s*([\w.$]+)\s*\}\}$/;
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var comp = null, root = null, tpl = null, pending = false;
+
+  function lookup(path, scope) {
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    var ks = path.split('.'), v = scope[ks[0]];
+    for (var i = 1; i < ks.length; i++) { if (v == null) return undefined; v = v[ks[i]]; }
+    return v;
+  }
+  function fill(str, scope) {
+    return str.replace(HOLE, function (_, p) { var v = lookup(p, scope); return v == null || typeof v === 'function' ? '' : String(v); });
+  }
+  function child(scope, name, val) { var s = Object.create(scope); s[name] = val; return s; }
+
+  function buildList(nodes, scope, svg, out) {
+    for (var i = 0; i < nodes.length; i++) build(nodes[i], scope, svg, out);
+    return out;
+  }
+  function build(node, scope, svg, out) {
+    if (node.nodeType === 3) { out.push(document.createTextNode(fill(node.data, scope))); return; }
+    if (node.nodeType !== 1) return;
+    var tag = node.localName;
+    if (tag === 'sc-for') {
+      var m = PURE.exec(node.getAttribute('list') || ''); var list = m ? lookup(m[1], scope) : null; var as = node.getAttribute('as') || 'item';
+      (list || []).forEach(function (it, idx) { var s = child(scope, as, it); s.$index = idx; buildList(node.childNodes, s, svg, out); });
+      return;
+    }
+    if (tag === 'sc-if') {
+      var mv = PURE.exec(node.getAttribute('value') || '');
+      if (mv && lookup(mv[1], scope)) buildList(node.childNodes, scope, svg, out);
+      return;
+    }
+    var isSvg = svg || tag === 'svg';
+    var el = isSvg ? document.createElementNS(SVG_NS, node.nodeName.toLowerCase() === node.localName ? node.localName : node.nodeName) : document.createElement(tag);
+    var h = {}, val, hasVal = false;
+    for (var a = 0; a < node.attributes.length; a++) {
+      var at = node.attributes[a], name = at.name, raw = at.value;
+      if (name.indexOf('hint-') === 0) continue;
+      var pm = PURE.exec(raw);
+      if (/^on(click|change|input)$/.test(name)) {
+        var fn = pm ? lookup(pm[1], scope) : null; if (typeof fn !== 'function') continue;
+        var ev = name.slice(2);
+        if (ev === 'change' && (tag === 'textarea' || (tag === 'input' && !/^(checkbox|radio|file)$/i.test(node.getAttribute('type') || '')))) ev = 'input';
+        h[ev] = fn; continue;
+      }
+      if (name === 'value' && (tag === 'input' || tag === 'select' || tag === 'textarea')) { val = pm ? lookup(pm[1], scope) : fill(raw, scope); hasVal = true; continue; }
+      if (pm && (name === 'disabled' || name === 'checked' || name === 'selected' || name === 'readonly' || name === 'hidden')) {
+        if (lookup(pm[1], scope)) el.setAttribute(name, ''); continue;
+      }
+      el.setAttribute(name, pm ? (function (v) { return v == null ? '' : String(v); })(lookup(pm[1], scope)) : fill(raw, scope));
+    }
+    el.__h = h;
+    var kids = buildList((tag === 'template' ? node.content : node).childNodes, scope, isSvg && tag !== 'foreignObject', []);
+    for (var k = 0; k < kids.length; k++) el.appendChild(kids[k]);
+    if (hasVal) { el.__v = val; setVal(el, val); }
+    out.push(el);
+  }
+  function setVal(el, v) {
+    if (el.type === 'file') return;
+    var s = v == null ? '' : String(v);
+    if (el.value !== s) el.value = s;
+  }
+
+  function same(o, n) {
+    if (o.nodeType !== n.nodeType) return false;
+    if (o.nodeType !== 1) return true;
+    return o.nodeName === n.nodeName && (o.getAttribute('type') || '') === (n.getAttribute('type') || '');
+  }
+  function patch(o, n) {
+    if (o.nodeType === 3) { if (o.data !== n.data) o.data = n.data; return; }
+    var i, at;
+    for (i = o.attributes.length - 1; i >= 0; i--) { at = o.attributes[i]; if (!n.hasAttribute(at.name)) o.removeAttribute(at.name); }
+    for (i = 0; i < n.attributes.length; i++) { at = n.attributes[i]; if (o.getAttribute(at.name) !== at.value) o.setAttribute(at.name, at.value); }
+    o.__h = n.__h;
+    morph(o, Array.prototype.slice.call(n.childNodes));
+    if ('__v' in n) { o.__v = n.__v; setVal(o, n.__v); }
+  }
+  function morph(parent, kids) {
+    for (var i = 0; i < kids.length; i++) {
+      var o = parent.childNodes[i], n = kids[i];
+      if (!o) parent.appendChild(n);
+      else if (same(o, n)) patch(o, n);
+      else parent.replaceChild(n, o);
+    }
+    while (parent.childNodes.length > kids.length) parent.removeChild(parent.lastChild);
+  }
+
+  function render() {
+    pending = false;
+    var vals = comp.renderVals();
+    morph(root, buildList(tpl.content.childNodes, vals, false, []));
+  }
+  function schedule() { if (!pending) { pending = true; Promise.resolve().then(render); } }
+
+  window.DCLogic = function DCLogic(props) { this.props = props || {}; this.state = {}; };
+  window.DCLogic.prototype.setState = function (p) {
+    var next = typeof p === 'function' ? p(this.state) : p;
+    this.state = Object.assign({}, this.state, next);
+    if (comp === this) schedule();
+  };
+
+  function dispatch(type) {
+    return function (e) {
+      for (var el = e.target; el && el !== root.parentNode; el = el.parentNode) {
+        if (el.__h && el.__h[type]) { el.__h[type].call(null, e); return; }
+      }
+    };
+  }
+
+  window.DCStart = function (Component, props) {
+    tpl = document.getElementById('dc-tpl');
+    root = document.getElementById('dc-root');
+    comp = new Component(props || {}); window.__dc = comp;
+    ['click', 'change', 'input'].forEach(function (t) { root.addEventListener(t, dispatch(t)); });
+    render();
+  };
+})();
+
+</script>
+<script>
+
+// ---- 부품: 날짜 입력 검사 · 입력중지 경고 (모든 서식 공통) ----
+// 칸에 data-date="ymd8|rrn|iso|text"를 달면, 칸을 벗어날 때 없는 날짜(2026-02-30, 2025-04-31, 13월 등)이면
+// 엑셀 데이터 유효성 검사의 '중지'처럼 경고창을 띄우고 값을 받지 않습니다.
+//   [다시 입력] → 그 칸으로 돌아가 고칩니다. [취소] → 칸에 들어오기 전 값으로 되돌립니다.
+//   ymd8 : YYYYMMDD 8자리(통합고용 입사일 등). 2026-02-28처럼 써도 숫자만 봅니다.
+//   rrn  : 주민등록번호 앞 7자리(앞 6자리 생년월일 + 성별 숫자). 6자리부터 생년월일을 봅니다.
+//   iso  : 달력 칸(<input type="date">). 브라우저가 받지 못한 날짜(validity.badInput)를 잡습니다.
+//   text : 2016.04.01 · 2016-04-01 · 2016/4/1 · 20160401 · 2016년 4월 1일
+//   그 밖 : 서식이 DG_KINDS[이름] = (값, 칸) => 이유 문장 으로 직접 정한 검사(예: 해외출장비 'trip')
+// 붙여넣기 · 파일 불러오기는 칸마다 멈출 수 없으므로 dgReport로 모아서 알립니다(값은 빨간 칸으로 남고 계산에서 빠짐).
+// data-date-label="입사일"을 달면 경고 문장에 그 이름을, data-date-fmt를 달면 '다시 넣으세요' 앞의 모양 안내를 씁니다.
+const DG_KINDS = {};
+const DG_MIN_Y = 1900;
+function dgReal(y, m, d) {
+  if (!(y >= DG_MIN_Y && y <= 9999 && m >= 1 && m <= 12 && d >= 1)) return false;
+  const t = new Date(Date.UTC(y, m - 1, d));
+  return t.getUTCFullYear() === y && t.getUTCMonth() === m - 1 && t.getUTCDate() === d;
+}
+// 칸 값 → 잘못이면 이유 문장, 맞거나 비었으면 ''
+function dgWhy(kind, v, el) {
+  const s = String(v == null ? '' : v).trim();
+  if (kind === 'iso') {
+    if (el && el.validity && el.validity.badInput) return '없는 날짜이거나 연 · 월 · 일을 끝까지 넣지 않았습니다.';
+    if (!s) return '';
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+    return m && dgReal(+m[1], +m[2], +m[3]) ? '' : '없는 날짜입니다.';
+  }
+  if (!s) return '';
+  if (DG_KINDS[kind]) return DG_KINDS[kind](s, el) || '';
+  if (kind === 'ymd8') {
+    const t = s.replace(/[^0-9]/g, '');
+    if (t.length !== 8) return 'YYYYMMDD 8자리로 넣어야 합니다(지금 ' + t.length + '자리).';
+    return dgReal(+t.slice(0, 4), +t.slice(4, 6), +t.slice(6, 8)) ? '' : '없는 날짜입니다(' + t.slice(0, 4) + '년 ' + (+t.slice(4, 6)) + '월 ' + (+t.slice(6, 8)) + '일).';
+  }
+  if (kind === 'rrn') {
+    const t = s.replace(/[^0-9]/g, '');
+    if (t.length < 6) return '';
+    const yy = +t.slice(0, 2), mo = +t.slice(2, 4), dd = +t.slice(4, 6), g = t[6];
+    const ok = g ? dgReal((['1', '2', '5', '6'].indexOf(g) >= 0 ? 1900 : 2000) + yy, mo, dd) : dgReal(1900 + yy, mo, dd) || dgReal(2000 + yy, mo, dd);
+    return ok ? '' : '앞 6자리 생년월일이 없는 날짜입니다(' + mo + '월 ' + dd + '일).';
+  }
+  // text
+  const p = dgParts(s);
+  if (!p) return '날짜 모양을 읽을 수 없습니다. 2016.04.01처럼 연 · 월 · 일을 모두 넣으세요.';
+  return dgReal(p.y, p.m, p.d) ? '' : '없는 날짜입니다(' + p.y + '년 ' + p.m + '월 ' + p.d + '일).';
+}
+function dgParts(s) {
+  const t = String(s || '').replace(/\s+/g, '');
+  let m = /^(\d{4})(\d{2})(\d{2})$/.exec(t) || /^(\d{4})[.\-/년](\d{1,2})[.\-/월](\d{1,2})[.일]?$/.exec(t);
+  return m ? { y: +m[1], m: +m[2], d: +m[3] } : null;
+}
+// 맞는 날짜만 {y, m, d}, 아니면 null (text 모양)
+function dgDate(s) { const p = dgParts(s); return p && dgReal(p.y, p.m, p.d) ? p : null; }
+
+// ---- 경고창
+let DG_OPEN = null, DG_PENDING = false;
+function dgEsc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function dgBox(title, html, buttons) {
+  const doc = document;
+  if (DG_OPEN) DG_OPEN.close();
+  const back = doc.createElement('div');
+  back.setAttribute('data-dg', 'stop');
+  back.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:rgba(27,34,48,.45);display:flex;align-items:center;justify-content:center;padding:16px;font-family:"Noto Sans KR",system-ui,sans-serif';
+  const id = 'dg-t-' + Date.now();
+  back.innerHTML = '<div role="alertdialog" aria-modal="true" aria-labelledby="' + id + '" style="box-sizing:border-box;width:100%;max-width:440px;background:#FFFFFF;border-radius:12px;border-top:6px solid #C0261D;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:20px 22px;color:#1B2230">'
+    + '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><span aria-hidden="true" style="flex:none;width:28px;height:28px;border-radius:50%;background:#C0261D;color:#FFFFFF;font-weight:700;display:flex;align-items:center;justify-content:center">✕</span>'
+    + '<h2 id="' + id + '" style="margin:0;font-size:17px;font-weight:700">' + dgEsc(title) + '</h2></div>'
+    + '<div style="font-size:14px;line-height:1.65">' + html + '</div>'
+    + '<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px">' + buttons.map((b, i) => '<button type="button" data-i="' + i + '" style="min-width:88px;height:38px;padding:0 14px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;'
+      + (b.main ? 'border:1px solid #4A4F57;background:#4A4F57;color:#F6F4EF' : 'border:1px solid #C9C2B4;background:#FFFFFF;color:#1B2230') + '">' + dgEsc(b.label) + '</button>').join('') + '</div></div>';
+  const btns = Array.prototype.slice.call(back.querySelectorAll('button'));
+  const box = { el: back, close() { if (DG_OPEN !== box) return; DG_OPEN = null; doc.removeEventListener('keydown', key, true); back.remove(); } };
+  const pick = (i) => { box.close(); buttons[i].run && buttons[i].run(); };
+  btns.forEach((b, i) => b.addEventListener('click', (e) => { e.preventDefault(); pick(i); }));
+  const key = (e) => {
+    if (DG_OPEN !== box) return;
+    if (e.key === 'Escape') { e.preventDefault(); pick(buttons.length - 1); }
+    else if (e.key === 'Tab') { e.preventDefault(); const k = btns.indexOf(doc.activeElement); btns[(k + (e.shiftKey ? btns.length - 1 : 1)) % btns.length].focus(); }
+  };
+  doc.addEventListener('keydown', key, true);
+  (doc.body || doc.documentElement).appendChild(back);
+  DG_OPEN = box;
+  const main = buttons.findIndex((b) => b.main);
+  btns[main >= 0 ? main : 0].focus();
+  return box;
+}
+// 칸 하나: 입력중지
+function dgStop(el, why) {
+  const label = el.getAttribute('data-date-label') || el.getAttribute('aria-label') || '날짜';
+  const shown = el.type === 'date' ? '' : String(el.value || '').trim();
+  const fmt = el.getAttribute('data-date-fmt') || { ymd8: 'YYYYMMDD 8자리(예: 20260228)', rrn: '900101-1처럼 생년월일 6자리 + 성별 숫자', iso: '연 · 월 · 일(예: 2026. 02. 28.)', text: '2016.04.01처럼 연 · 월 · 일' }[el.getAttribute('data-date')] || '';
+  dgBox('입력 중지 · 날짜 확인',
+    '<p style="margin:0 0 6px"><b>' + dgEsc(label) + '</b>' + (shown ? ' <b style="color:#C0261D">' + dgEsc(shown) + '</b>' : '') + ': ' + dgEsc(why) + '</p>'
+    + '<p style="margin:0;color:#4B5563">이 값은 받지 않습니다. ' + dgEsc(fmt) + '로 다시 넣으세요.</p>',
+    [{ label: '다시 입력', main: true, run: () => { if (!el.isConnected) return; el.__dgRetry = true; el.focus(); try { if (el.select && el.type !== 'date') el.select(); } catch (e) {} } },
+     { label: '취소', run: () => { dgSet(el, el.__dgPrev == null ? '' : el.__dgPrev); delete el.__dgPrev; } }]);
+}
+// 여러 줄(붙여넣기 · 불러오기): 알림만
+function dgReport(title, lines, tail) {
+  if (!lines || !lines.length) return;
+  const shown = lines.slice(0, 8);
+  dgBox(title, '<ul style="margin:0 0 8px;padding-left:20px">' + shown.map((l) => '<li>' + dgEsc(l) + '</li>').join('') + '</ul>'
+    + (lines.length > shown.length ? '<p style="margin:0 0 6px">외 ' + (lines.length - shown.length) + '건</p>' : '')
+    + '<p style="margin:0;color:#4B5563">' + dgEsc(tail || '빨간 칸을 고치기 전까지 그 줄은 계산에서 빠집니다.') + '</p>',
+    [{ label: '확인', main: true }]);
+}
+// 화면 틀(독립 실행기 · 캔버스)이 모두 알아듣도록 값을 바꾸고 input 이벤트를 보냅니다.
+function dgSet(el, v) {
+  const proto = el.tagName === 'TEXTAREA' ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+  const set = Object.getOwnPropertyDescriptor(proto, 'value').set;
+  set.call(el, v);
+  el.dispatchEvent(new Event('input', { bubbles: true }));
+}
+(function dgInstall() {
+  if (typeof document === 'undefined' || window.__dgOn) return;
+  window.__dgOn = true;
+  const target = (e) => { const p = e.composedPath ? e.composedPath() : []; const t = p[0] || e.target; return t && t.getAttribute && t.getAttribute('data-date') ? t : null; };
+  document.addEventListener('focusin', (e) => {
+    const el = target(e); if (!el) return;
+    if (el.__dgRetry) { el.__dgRetry = false; return; }
+    if (el.__dgPrev === undefined) el.__dgPrev = el.value;   // 이 칸에 들어오기 전 값(취소하면 되돌림)
+  }, true);
+  document.addEventListener('focusout', (e) => {
+    const el = target(e); if (!el || DG_OPEN) return;
+    if (!document.hasFocus()) return;                       // 다른 창으로 옮겨 간 것: 돌아오면 이어서 봄
+    const kind = el.getAttribute('data-date');
+    const changed = el.value !== el.__dgPrev || (kind === 'iso' && el.validity && el.validity.badInput);
+    const why = changed ? dgWhy(kind, el.value, el) : '';
+    if (!why) { delete el.__dgPrev; return; }
+    DG_PENDING = true;                                       // 경고창이 뜰 때까지 다른 버튼 누름을 막음
+    setTimeout(() => { DG_PENDING = false; if (!DG_OPEN) dgStop(el, why); }, 0);
+  }, true);
+  // 경고창이 떠 있는 동안(또는 뜨기 직전) 화면의 다른 버튼 · 탭은 눌리지 않게 합니다.
+  const block = (e) => { if (!(DG_PENDING || DG_OPEN)) return; if (DG_OPEN && DG_OPEN.el.contains(e.target)) return; e.preventDefault(); e.stopPropagation(); };
+  ['click', 'mousedown', 'mouseup'].forEach((t) => document.addEventListener(t, block, true));
+})();
+// ===== 저장 도움: 앱 안에서 열린 화면이나 태블릿 · 휴대폰에서 파일이 저장되지 않을 때의 안내 =====
+// 쓰는 법: 서식 스크립트 끝에서 saveReady(공개 주소)를 한 번 부릅니다. saveFile(core/file-io)이 안내 상자를 띄웁니다.
+const SAVE = { url: '', blob: '', box: null, tm: 0 };
+const saveInClaude = () => !!(window.claude && typeof window.claude.use === 'function');
+// 앱 안의 화면: 안드로이드 웹뷰(; wv) · 이름이 드러나는 앱 · 아이폰과 아이패드의 앱 안 화면(Safari 표시 없음)
+function saveInApp() {
+  const u = navigator.userAgent || '';
+  return /; wv\)|NAVER\(inapp|KAKAOTALK|DaumApps|FBAN|FBAV|Instagram|\bLine\//i.test(u) || (/iPhone|iPad|iPod/.test(u) && !/Safari\//.test(u) && !navigator.standalone);
+}
+const saveTouch = () => !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+function saveEl(tag, css, text) { const e = document.createElement(tag); e.style.cssText = css; if (text) e.textContent = text; return e; }
+const SAVE_BTN = 'box-sizing:border-box;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;border:1px solid #1B2230;border-radius:8px;background:#FFFFFF;color:#1B2230;font:700 14px/1.4 inherit;font-family:inherit;text-decoration:none;cursor:pointer';
+// 주소와 [주소 복사]. 복사가 막힌 앱에서는 주소를 골라 두고 길게 눌러 복사하도록 알림
+function saveAddr() {
+  const row = saveEl('div', 'display:flex;flex-wrap:wrap;gap:8px;align-items:center'), inp = saveEl('input', 'box-sizing:border-box;flex:1 1 240px;min-width:0;height:44px;padding:0 10px;border:1px solid #C9C2B4;border-radius:8px;background:#FFFFFF;color:#1B2230;font-size:14px;font-family:inherit'), b = saveEl('button', SAVE_BTN, '주소 복사');
+  inp.readOnly = true; inp.value = SAVE.url; inp.setAttribute('aria-label', '크롬에서 열 주소'); b.type = 'button';
+  b.onclick = async () => {
+    let ok = false; try { await navigator.clipboard.writeText(SAVE.url); ok = true; } catch (e) { /* 아래 방법으로 */ }
+    if (!ok) { inp.focus(); inp.select(); inp.setSelectionRange(0, inp.value.length); try { ok = document.execCommand('copy'); } catch (e) { ok = false; } }
+    b.textContent = ok ? '복사했습니다' : '주소를 길게 눌러 복사하세요';
+  };
+  row.append(inp, b); return row;
+}
+function saveBox(id, text, css) {
+  const box = saveEl('div', 'box-sizing:border-box;padding:14px 16px;display:flex;flex-direction:column;gap:10px;border:2px solid #9A5512;background:#FBEBD3;color:#1B2230;font-family:"Noto Sans KR",system-ui,sans-serif;font-size:15px;line-height:1.6;' + css), top = saveEl('div', 'display:flex;gap:10px;align-items:flex-start;justify-content:space-between'), x = saveEl('button', SAVE_BTN + ';flex:none', '닫기');
+  box.id = id; box.className = 'noprint save-help'; box.setAttribute('role', 'status'); x.type = 'button'; x.onclick = () => box.remove(); top.append(saveEl('span', 'min-width:0', text), x); box.append(top);
+  if (!document.getElementById('save-help-css')) { const s = document.createElement('style'); s.id = 'save-help-css'; s.textContent = '@media print{.save-help{display:none !important}}'; document.head.append(s); }
+  return box;
+}
+function saveHide() { clearTimeout(SAVE.tm); if (SAVE.box) SAVE.box.remove(); SAVE.box = null; }
+// 화면 아래에 붙는 상자. o.addr 주소와 복사, o.file 다시 저장 · 공유
+function saveShow(text, o) {
+  saveHide(); const box = SAVE.box = saveBox('save-help', text, 'position:fixed;left:12px;right:12px;bottom:12px;max-width:760px;margin:0 auto;z-index:9999;border-radius:12px;box-shadow:0 6px 24px rgba(27,34,48,.25)');
+  if (o && o.file) {
+    const row = saveEl('div', 'display:flex;flex-wrap:wrap;gap:8px'), a = saveEl('a', SAVE_BTN, '다시 저장'); a.href = SAVE.blob; a.download = o.file.name; row.append(a);
+    let can = false; try { can = !!(navigator.canShare && navigator.canShare({ files: [o.file] })); } catch (e) { can = false; }
+    if (can) { const s = saveEl('button', SAVE_BTN, '공유'); s.type = 'button'; s.onclick = () => { navigator.share({ files: [o.file], title: o.file.name }).catch((e) => { if (!e || e.name !== 'AbortError') s.textContent = '이 기기에서는 공유할 수 없습니다'; }); }; row.append(s); }
+    box.append(row);
+  }
+  if (o && o.addr && SAVE.url) box.append(saveAddr());
+  document.body.append(box);
+}
+const SAVE_MOVE = '크롬이나 삼성 인터넷(아이패드 · 아이폰은 사파리) 앱을 직접 열고 아래 주소로 들어가세요. 입력한 내용은 옮겨지지 않습니다.';
+const saveFail = () => saveShow('이 화면에서는 파일이 저장되지 않습니다. ' + SAVE_MOVE, { addr: 1 });
+// Claude 화면: 바로 준비 중이라고 알리고, 5초 안에 끝나지 않으면 다른 브라우저로 여는 방법을 보여 줌
+function saveWait() {
+  saveShow('파일을 준비하고 있습니다. 저장 확인 창이 뜨면 [Save file]을 눌러 주세요.');
+  SAVE.tm = setTimeout(() => saveShow('저장 확인 창이 보이지 않으면 이 앱에서는 저장되지 않는 것입니다. ' + SAVE_MOVE, { addr: 1 }), 5000);
+}
+// 일반 브라우저에서 저장을 요청한 뒤. PC에서는 띄우지 않음
+function saveDone(blob, fname) {
+  const app = saveInApp(); if (!app && !saveTouch()) return;
+  const file = typeof File === 'function' ? new File([blob], fname, { type: blob.type }) : { name: fname };
+  saveShow(fname + ' 저장을 요청했습니다. ' + (app ? '파일이 없으면 이 앱에서는 저장되지 않는 것입니다. ' + SAVE_MOVE : '파일이 보이지 않으면 [다시 저장]을 누르세요.'), { file, addr: app });
+}
+// 앱 안에서 열렸으면 입력하기 전에 화면 맨 위에 알림
+function saveReady(url) {
+  SAVE.url = url; if (!saveInApp() || document.getElementById('save-top')) return;
+  const box = saveBox('save-top', '앱 안에서 열린 화면입니다. 파일 저장이 안 될 수 있으니, 입력하기 전에 크롬이나 삼성 인터넷(아이패드 · 아이폰은 사파리) 앱에서 아래 주소로 여세요.', 'border-width:0 0 2px'); box.append(saveAddr()); document.body.prepend(box);
+}
+// ===== 내보내기(엑셀 전용) · 불러오기 =====
+const XE = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
+const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(b) { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC_T[(c ^ b[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function zipStore(files) { // files: [{name, data:Uint8Array}] → Uint8Array (무압축 zip)
+  const enc = new TextEncoder(); const chunks = []; const cen = []; let off = 0;
+  const u16 = (v) => [v & 255, (v >>> 8) & 255], u32 = (v) => [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255];
+  files.forEach((f) => {
+    const nm = enc.encode(f.name), crc = crc32(f.data), sz = f.data.length;
+    const lh = new Uint8Array([0x50, 0x4B, 3, 4, ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(sz), ...u32(sz), ...u16(nm.length), ...u16(0)]);
+    chunks.push(lh, nm, f.data);
+    cen.push(new Uint8Array([0x50, 0x4B, 1, 2, ...u16(20), ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(sz), ...u32(sz), ...u16(nm.length), ...u16(0), ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(off)]), nm);
+    off += lh.length + nm.length + sz;
+  });
+  const cenLen = cen.reduce((a, b) => a + b.length, 0);
+  const end = new Uint8Array([0x50, 0x4B, 5, 6, 0, 0, 0, 0, ...u16(files.length), ...u16(files.length), ...u32(cenLen), ...u32(off), 0, 0]);
+  const all = chunks.concat(cen, [end]); const out = new Uint8Array(all.reduce((a, b) => a + b.length, 0)); let p = 0; all.forEach((b) => { out.set(b, p); p += b.length; }); return out;
+}
+const colName = (i) => { let s = ''; i++; while (i) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
+function packState(obj) { const u = new TextEncoder().encode(JSON.stringify(obj)); let b = ''; for (let i = 0; i < u.length; i += 8192) b += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); b = btoa(b); const n = Math.max(1, Math.ceil(b.length / 30000)); const out = []; for (let i = 0; i < n; i++) out.push('YGD|' + i + '|' + n + '|' + b.slice(i * 30000, (i + 1) * 30000)); return out; }
+const MIME = { pdf: 'application/pdf', xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' };
+// 이 화면에서 파일로 저장할 수 있는지: 'claude'(Claude 저장 확인 창) · 'browser'(일반 브라우저 내려받기) · 'none'(Claude 공유 링크에 로그인 안 함 등)
+async function saveMode() {
+  if (!(window.claude && typeof window.claude.use === 'function')) return 'browser';
+  try { const d = await window.claude.use('downloads'); return d && typeof d.save === 'function' ? 'claude' : 'none'; } catch (e) { return 'none'; }
+}
+// 저장이 안 되는 화면의 안내 상자는 core/save-help(함께 넣어야 함)
+async function saveFile(fname, data) {
+  const inClaude = saveInClaude();
+  if (inClaude) {
+    let dl = null; saveWait();
+    try { dl = await window.claude.use('downloads'); } catch (e) { dl = null; }
+    // Claude 화면 안인데 저장 기능이 없으면 브라우저 다운로드도 막혀 있으므로, 성공한 것처럼 안내하지 않습니다.
+    if (!dl) { saveFail(); const err = new Error('unavailable'); err.code = 'unavailable'; throw err; }
+    try { await dl.save({ filename: fname, data }); saveHide(); return 'claude'; } catch (e) { if (e && (e.code === 'declined' || e.code === 'rate_limited')) saveHide(); else saveFail(); throw e; }
+  }
+  const ext = fname.split('.').pop().toLowerCase();
+  const blob = new Blob([data], { type: MIME[ext] || 'application/octet-stream' });
+  if (SAVE.blob) URL.revokeObjectURL(SAVE.blob);
+  SAVE.blob = URL.createObjectURL(blob); const a = document.createElement('a');   // 주소는 [다시 저장]에 쓰므로 다음 저장 때 지움
+  a.href = SAVE.blob; a.download = fname; a.rel = 'noopener'; a.style.display = 'none'; document.body.appendChild(a); a.click();
+  setTimeout(() => a.remove(), 4000); saveDone(blob, fname);
+  return 'browser';
+}
+const safeName = (s) => String(s || '').replace(/[^0-9A-Za-zㄱ-ㆎ가-힣 ._-]/g, '').trim() || '회사';
+const pDate = (d) => (d ? d.getUTCFullYear() + '.' + String(d.getUTCMonth() + 1).padStart(2, '0') + '.' + String(d.getUTCDate()).padStart(2, '0') : '');
+// ===== 엑셀(.xlsx) 작성기: 서식·병합·보호·드롭다운·인쇄 설정까지 직접 만듭니다 (외부 라이브러리 없음) =====
+const XN = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+// 스타일 이름 → 속성. fill: 배경색, b: 굵게, sz: 글자 크기, col: 글자색, h: 가로 정렬, wrap, bd: 테두리, nf: 숫자 서식, un: 잠금 해제(입력칸)
+const XST = {
+  base: {},
+  title: { b: 1, sz: 16, h: 'center' },
+  sub: { sz: 9, col: '1F3B8C' },
+  brand: { sz: 8, col: '1F3B8C' },
+  warn: { b: 1, sz: 10, col: 'C00000' },
+  note: { sz: 9, col: '555555', wrap: 1 },
+  noteBox: { b: 1, sz: 10, col: 'C00000', h: 'center', bd: 1 },
+  cap: { b: 1, sz: 10 },
+  th: { b: 1, fill: 'F2F2F2', h: 'center', wrap: 1, bd: 1 },
+  thG: { b: 1, fill: 'C6E0B4', h: 'center', wrap: 1, bd: 1 },
+  td: { h: 'center', bd: 1 },
+  tdL: { h: 'left', bd: 1 },
+  tdN: { h: 'right', bd: 1, nf: '0.00' },
+  tdD: { h: 'right', bd: 1, nf: '0.00;-0.00;"-"' },
+  sumD: { b: 1, h: 'right', bd: 1, fill: 'FDF6EA', nf: '0.00;-0.00;"-"' },
+  tdB: { h: 'center', bd: 1, b: 1 },
+  inp: { h: 'center', bd: 1, fill: 'FFFFCC', un: 1, nf: '@' },
+  inpL: { h: 'left', bd: 1, fill: 'FFFFCC', un: 1, nf: '@' },
+  blue: { h: 'center', bd: 1, fill: 'DDEBF7' },
+  yel: { h: 'center', bd: 1, fill: 'FFFFCC' },
+  sum: { b: 1, h: 'center', bd: 1, fill: 'FDF6EA' },
+  sumN: { b: 1, h: 'right', bd: 1, fill: 'FDF6EA', nf: '0.00' },
+};
+class XSheet {
+  constructor(name, opt) { this.name = name; this.opt = opt || {}; this.cells = {}; this.widths = {}; this.heights = {}; this.merges = []; this.vals = []; this.breaks = []; this.maxR = 0; this.maxC = 0; }
+  // r, c 는 1부터. v: 문자열·숫자·{f:수식}. st: XST 이름
+  put(r, c, v, st) { this.cells[r + ',' + c] = { r, c, v, st: st || 'base' }; if (r > this.maxR) this.maxR = r; if (c > this.maxC) this.maxC = c; return this; }
+  // 병합 범위 전체에 같은 스타일(테두리)을 깔고 왼쪽 위에 값
+  box(r1, c1, r2, c2, v, st) { for (let r = r1; r <= r2; r++) for (let c = c1; c <= c2; c++) this.put(r, c, r === r1 && c === c1 ? v : '', st); if (r1 !== r2 || c1 !== c2) this.merges.push([r1, c1, r2, c2]); return this; }
+  w(c, wd) { this.widths[c] = wd; return this; }
+  h(r, ht) { this.heights[r] = ht; return this; }
+  list(r1, c1, r2, c2, items) { this.vals.push({ ref: colName(c1 - 1) + r1 + ':' + colName(c2 - 1) + r2, items }); return this; }
+  brk(r) { this.breaks.push(r); return this; }
+}
+const ref = (r, c) => colName(c - 1) + r;
+function buildBook(sheets) {
+  const enc = new TextEncoder();
+  // 스타일 등록
+  const fonts = ['<font><sz val="10"/><name val="맑은 고딕"/><family val="2"/></font>'], fills = ['<fill><patternFill patternType="none"/></fill>', '<fill><patternFill patternType="gray125"/></fill>'];
+  const borders = ['<border><left/><right/><top/><bottom/><diagonal/></border>', '<border><left style="thin"><color rgb="FF000000"/></left><right style="thin"><color rgb="FF000000"/></right><top style="thin"><color rgb="FF000000"/></top><bottom style="thin"><color rgb="FF000000"/></bottom><diagonal/></border>'];
+  const numFmts = []; const xfs = ['<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>']; const xfIdx = { base: 0 };
+  const idxOf = (arr, x) => { let i = arr.indexOf(x); if (i < 0) { arr.push(x); i = arr.length - 1; } return i; };
+  Object.keys(XST).forEach((k) => {
+    if (k === 'base') return; const s = XST[k];
+    const fid = idxOf(fonts, `<font>${s.b ? '<b/>' : ''}<sz val="${s.sz || 10}"/>${s.col ? `<color rgb="FF${s.col}"/>` : ''}<name val="맑은 고딕"/><family val="2"/></font>`);
+    const flid = s.fill ? idxOf(fills, `<fill><patternFill patternType="solid"><fgColor rgb="FF${s.fill}"/><bgColor indexed="64"/></patternFill></fill>`) : 0;
+    let nf = 0; if (s.nf === '@') nf = 49; else if (s.nf === '0.00') nf = 2; else if (s.nf) nf = 164 + idxOf(numFmts, s.nf);
+    const al = `<alignment horizontal="${s.h || 'general'}" vertical="center"${s.wrap ? ' wrapText="1"' : ''}/>`;
+    xfs.push(`<xf numFmtId="${nf}" fontId="${fid}" fillId="${flid}" borderId="${s.bd ? 1 : 0}" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1" applyNumberFormat="1" applyProtection="1">${al}<protection locked="${s.un ? 0 : 1}"/></xf>`);
+    xfIdx[k] = xfs.length - 1;
+  });
+  // 계산내역 시트: 칸마다 정한 스타일(글꼴·채우기·테두리·표시 형식, un: 잠금 해제)
+  sheets.forEach((sh) => Object.values(sh.cells || {}).forEach((c) => {
+    const s = c.st; if (!s || typeof s !== 'object' || xfIdx[s.k] != null) return;
+    const fid = idxOf(fonts, s.font); const flid = s.fill ? idxOf(fills, s.fill) : 0; const bid = s.border ? idxOf(borders, s.border) : 0;
+    const nf = !s.nf || s.nf === 'General' ? 0 : s.nf === '0.00' ? 2 : 164 + idxOf(numFmts, s.nf);
+    xfs.push(`<xf numFmtId="${nf}" fontId="${fid}" fillId="${flid}" borderId="${bid}" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1" applyNumberFormat="1" applyProtection="1">${s.al}<protection locked="${s.un ? 0 : 1}"/></xf>`);
+    xfIdx[s.k] = xfs.length - 1;
+  }));
+  const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="${XN}">${numFmts.length ? `<numFmts count="${numFmts.length}">${numFmts.map((f, i) => `<numFmt numFmtId="${164 + i}" formatCode="${XE(f)}"/>`).join('')}</numFmts>` : ''}<fonts count="${fonts.length}">${fonts.join('')}</fonts><fills count="${fills.length}">${fills.join('')}</fills><borders count="${borders.length}">${borders.join('')}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${xfs.length}">${xfs.join('')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  const sheetXml = (sh) => {
+    if (sh.opt.raw) return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="${XN}"><sheetData>${sh.opt.raw.map((t, i) => `<row r="${i + 1}"><c r="A${i + 1}" t="inlineStr"><is><t>${XE(t)}</t></is></c></row>`).join('')}</sheetData></worksheet>`;
+    const rows = {}; Object.values(sh.cells).forEach((c) => { (rows[c.r] = rows[c.r] || []).push(c); });
+    const data = Object.keys(rows).map(Number).sort((a, b) => a - b).map((r) => {
+      const cs = rows[r].sort((a, b) => a.c - b.c).map((c) => {
+        const s = (c.st && typeof c.st === 'object' ? xfIdx[c.st.k] : xfIdx[c.st]) || 0, rf = ref(c.r, c.c), v = c.v;
+        if (v && typeof v === 'object' && v.f) return `<c r="${rf}" s="${s}" t="str"><f>${XE(v.f)}</f><v></v></c>`;
+        if (typeof v === 'number' && isFinite(v)) return `<c r="${rf}" s="${s}"><v>${v}</v></c>`;
+        if (v === '' || v == null) return `<c r="${rf}" s="${s}"/>`;
+        return `<c r="${rf}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${XE(v)}</t></is></c>`;
+      }).join('');
+      return `<row r="${r}"${sh.heights[r] ? ` ht="${sh.heights[r]}" customHeight="1"` : ''}>${cs}</row>`;
+    }).join('');
+    const cols = Object.keys(sh.widths).map(Number).sort((a, b) => a - b).map((c) => `<col min="${c}" max="${c}" width="${sh.widths[c]}" customWidth="1"/>`).join('');
+    const o = sh.opt;
+    const pane = o.freeze ? `<pane ySplit="${o.freeze - 1}" topLeftCell="A${o.freeze}" activePane="bottomLeft" state="frozen"/>` : '';
+    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="${XN}" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">`
+      + `<sheetPr>${o.tab ? `<tabColor rgb="FF${o.tab}"/>` : ''}<pageSetUpPr fitToPage="1"/></sheetPr>`
+      + `<dimension ref="A1:${ref(Math.max(1, sh.maxR), Math.max(1, sh.maxC))}"/>`
+      + `<sheetViews><sheetView workbookViewId="0" zoomScale="90">${pane}</sheetView></sheetViews><sheetFormatPr defaultRowHeight="16.5"/>`
+      + (cols ? `<cols>${cols}</cols>` : '') + `<sheetData>${data}</sheetData>`
+      + (o.protect ? '<sheetProtection sheet="1" objects="1" scenarios="1" formatColumns="0" formatRows="0"/>' : '')
+      + (sh.merges.length ? `<mergeCells count="${sh.merges.length}">${sh.merges.map(([a, b, c, d]) => `<mergeCell ref="${ref(a, b)}:${ref(c, d)}"/>`).join('')}</mergeCells>` : '')
+      + (sh.vals.length ? `<dataValidations count="${sh.vals.length}">${sh.vals.map((v) => `<dataValidation type="list" allowBlank="1" showErrorMessage="1" errorTitle="목록에서 고르세요" error="목록에 있는 값만 입력할 수 있습니다." sqref="${v.ref}"><formula1>"${XE(v.items.join(','))}"</formula1></dataValidation>`).join('')}</dataValidations>` : '')
+      + '<printOptions horizontalCentered="1"/><pageMargins left="0.3" right="0.3" top="0.4" bottom="0.5" header="0.2" footer="0.25"/>'
+      + `<pageSetup paperSize="9" orientation="${o.portrait ? 'portrait' : 'landscape'}" fitToWidth="1" fitToHeight="${o.onePage ? 1 : 0}"/>`
+      + `<headerFooter><oddFooter>${XE('&L&8야근의 서식저장소 · ' + (o.footer || '상시근로자 수 계산기') + ' (BETA)&R&8&P / &N')}</oddFooter></headerFooter>`
+      + (sh.breaks.length ? `<rowBreaks count="${sh.breaks.length}" manualBreakCount="${sh.breaks.length}">${sh.breaks.map((r) => `<brk id="${r}" max="16383" man="1"/>`).join('')}</rowBreaks>` : '')
+      + '</worksheet>';
+  };
+  const used = {};
+  const names = sheets.map((s) => { let n = String(s.name).replace(/[\[\]:*?\/\\]/g, ' ').slice(0, 31) || 'Sheet'; let k = n, i = 2; while (used[k]) k = n.slice(0, 28) + ' ' + i++; used[k] = 1; return k; });
+  const defined = sheets.map((s, i) => (s.opt.titles ? `<definedName name="_xlnm.Print_Titles" localSheetId="${i}">'${names[i].replace(/'/g, "''")}'!$${s.opt.titles[0]}:$${s.opt.titles[1]}</definedName>` : '')).join('');
+  const files = [
+    { name: '[Content_Types].xml', s: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>` },
+    { name: '_rels/.rels', s: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>` },
+    { name: 'xl/workbook.xml', s: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="${XN}" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView activeTab="0"/></bookViews><sheets>${names.map((n, i) => `<sheet name="${XE(n)}" sheetId="${i + 1}"${sheets[i].opt.hidden ? ' state="veryHidden"' : ''} r:id="rId${i + 1}"/>`).join('')}</sheets>${defined ? `<definedNames>${defined}</definedNames>` : ''}<calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>` },
+    { name: 'xl/_rels/workbook.xml.rels', s: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>` },
+    { name: 'xl/styles.xml', s: styles },
+  ].concat(sheets.map((sh, i) => ({ name: `xl/worksheets/sheet${i + 1}.xml`, s: sheetXml(sh) })));
+  return zipStore(files.map((f) => ({ name: f.name, data: enc.encode(f.s) })));
+}
+
+// ===== 엑셀 읽기: 근로자 정보 시트의 노란 칸 =====
+async function unzipMap(u8) {
+  const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength); let e = -1;
+  for (let i = u8.length - 22; i >= Math.max(0, u8.length - 70000); i--) if (dv.getUint32(i, true) === 0x06054b50) { e = i; break; }
+  if (e < 0) throw new Error('zip');
+  const cnt = dv.getUint16(e + 10, true); let p = dv.getUint32(e + 16, true); const dec = new TextDecoder(); const out = {};
+  for (let k = 0; k < cnt; k++) {
+    const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true), nlen = dv.getUint16(p + 28, true), xlen = dv.getUint16(p + 30, true), clen = dv.getUint16(p + 32, true), lo = dv.getUint32(p + 42, true);
+    const name = dec.decode(u8.subarray(p + 46, p + 46 + nlen)); p += 46 + nlen + xlen + clen;
+    if (!/\.(xml|rels)$/i.test(name)) continue;
+    const ds = lo + 30 + dv.getUint16(lo + 26, true) + dv.getUint16(lo + 28, true); const raw = u8.subarray(ds, ds + csize);
+    if (method === 0) out[name.replace(/^\//, '')] = dec.decode(raw);
+    else if (method === 8) { const st = new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw')); out[name.replace(/^\//, '')] = await new Response(st).text(); }
+  }
+  return out;
+}
+const xmlDoc = (t) => new DOMParser().parseFromString(t, 'application/xml');
+const byTag = (node, tag) => Array.prototype.filter.call(node.getElementsByTagName('*'), (n) => n.localName === tag);
+// 시트 이름으로 셀 값 지도 {A6: '값'} 를 돌려줍니다.
+function readSheet(files, sheetName) {
+  const wb = xmlDoc(files['xl/workbook.xml'] || '');
+  const sh = byTag(wb, 'sheet').find((s) => s.getAttribute('name') === sheetName); if (!sh) return null;
+  const rid = sh.getAttribute('r:id') || sh.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id');
+  const rels = xmlDoc(files['xl/_rels/workbook.xml.rels'] || '');
+  const rel = byTag(rels, 'Relationship').find((r) => r.getAttribute('Id') === rid); if (!rel) return null;
+  let target = rel.getAttribute('Target').replace(/^\//, ''); if (!target.startsWith('xl/')) target = 'xl/' + target;
+  const sst = files['xl/sharedStrings.xml'] ? byTag(xmlDoc(files['xl/sharedStrings.xml']), 'si').map((si) => byTag(si, 't').filter((t) => !byTag(si, 'rPh').some((ph) => ph.contains(t))).map((t) => t.textContent).join('')) : [];
+  const doc = xmlDoc(files[target] || ''); const cells = {};
+  byTag(doc, 'c').forEach((c) => {
+    const r = c.getAttribute('r'), t = c.getAttribute('t'); const v = byTag(c, 'v')[0];
+    let val = '';
+    if (t === 's') val = v ? (sst[+v.textContent] || '') : '';
+    else if (t === 'inlineStr') val = byTag(c, 't').map((x) => x.textContent).join('');
+    else if (t === 'b') val = v ? (v.textContent === '1' ? 'TRUE' : 'FALSE') : '';
+    else val = v ? v.textContent : '';
+    cells[r] = { v: val, num: !t || t === 'n' };
+  });
+  return cells;
+}
+// 날짜 칸: 20250331 · 2025-03-31 · 2025.3.31 · 엑셀 날짜 숫자 모두 YYYYMMDD 로
+function normDate(cell) {
+  if (!cell) return '';
+  let s = String(cell.v || '').trim(); if (!s) return '';
+  if (cell.num && /^\d+(\.\d+)?$/.test(s) && Number(s) > 0 && Number(s) < 100000) { const d = new Date(Date.UTC(1899, 11, 30) + Math.floor(Number(s)) * 86400000); return d.toISOString().slice(0, 10).replace(/-/g, ''); }
+  const m = s.match(/^(\d{4})\D+(\d{1,2})\D+(\d{1,2})/); if (m) return m[1] + m[2].padStart(2, '0') + m[3].padStart(2, '0');
+  const t = s.replace(/[^0-9]/g, ''); return t.length >= 8 ? t.slice(0, 8) : s;
+}
+const cellText = (cell) => (cell ? String(cell.v == null ? '' : cell.v).trim() : '');
+
+
+// ===== 엑셀 97-2003(.xls) 읽기: 복합 문서(CFB) → Workbook 스트림 → BIFF8/BIFF5 셀 값 =====
+// 세무사랑 · 위하고 등이 내려 주는 .xls 의 셀 값만 읽습니다(서식 · 수식은 읽지 않고 저장된 결과값을 씁니다).
+// 돌려주는 모양은 xlsx-reader 의 readSheet 와 같습니다: [{ name, cells: { A1: { v, num } } }]
+function cfbStreams(u8) {
+  const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+  const sig = [0xD0, 0xCF, 0x11, 0xE0, 0xA1, 0xB1, 0x1A, 0xE1];
+  if (u8.length < 512 || sig.some((b, i) => u8[i] !== b)) throw new Error('cfb');
+  const ssz = 1 << dv.getUint16(0x1E, true), msz = 1 << dv.getUint16(0x20, true);
+  const nFat = dv.getUint32(0x2C, true), dir0 = dv.getUint32(0x30, true), cutoff = dv.getUint32(0x38, true);
+  const mfat0 = dv.getUint32(0x3C, true), nMfat = dv.getUint32(0x40, true);
+  let difat = dv.getUint32(0x44, true); const nDifat = dv.getUint32(0x48, true);
+  const off = (id) => (id + 1) * ssz;
+  const END = 0xFFFFFFFE, FREE = 0xFFFFFFFF;
+  const fatIds = [];
+  for (let i = 0; i < 109 && fatIds.length < nFat; i++) { const id = dv.getUint32(0x4C + i * 4, true); if (id !== FREE) fatIds.push(id); }
+  for (let k = 0; k < nDifat && difat !== END && difat !== FREE && fatIds.length < nFat; k++) {
+    const per = ssz / 4 - 1; for (let i = 0; i < per && fatIds.length < nFat; i++) { const id = dv.getUint32(off(difat) + i * 4, true); if (id !== FREE) fatIds.push(id); }
+    difat = dv.getUint32(off(difat) + per * 4, true);
+  }
+  const fat = [];
+  fatIds.forEach((id) => { for (let i = 0; i < ssz / 4; i++) { const p = off(id) + i * 4; fat.push(p + 4 <= u8.length ? dv.getUint32(p, true) : END); } });
+  const chain = (start, tbl) => { const out = []; let s = start; const seen = new Set(); while (s !== END && s !== FREE && s < tbl.length && !seen.has(s)) { seen.add(s); out.push(s); s = tbl[s]; } return out; };
+  const readBig = (start, size) => { const ids = chain(start, fat); const out = new Uint8Array(ids.length * ssz); ids.forEach((id, i) => out.set(u8.subarray(off(id), Math.min(off(id) + ssz, u8.length)), i * ssz)); return size == null ? out : out.subarray(0, size); };
+  const dirB = readBig(dir0);
+  const ddv = new DataView(dirB.buffer, dirB.byteOffset, dirB.byteLength);
+  const ents = [];
+  for (let p = 0; p + 128 <= dirB.length; p += 128) {
+    const nl = ddv.getUint16(p + 0x40, true); let name = '';
+    for (let i = 0; i + 1 < Math.min(nl, 64) - 1; i += 2) name += String.fromCharCode(ddv.getUint16(p + i, true));
+    ents.push({ name, type: dirB[p + 0x42], start: ddv.getUint32(p + 0x74, true), size: ddv.getUint32(p + 0x78, true) });
+  }
+  const root = ents[0] || { start: END, size: 0 };
+  const mini = root.start !== END ? readBig(root.start, root.size) : new Uint8Array(0);
+  const mfatB = nMfat ? readBig(mfat0) : new Uint8Array(0); const mdv = new DataView(mfatB.buffer, mfatB.byteOffset, mfatB.byteLength);
+  const mfat = []; for (let i = 0; i + 4 <= mfatB.length; i += 4) mfat.push(mdv.getUint32(i, true));
+  const readMini = (start, size) => { const ids = chain(start, mfat); const out = new Uint8Array(ids.length * msz); ids.forEach((id, i) => out.set(mini.subarray(id * msz, id * msz + msz), i * msz)); return out.subarray(0, size); };
+  const streams = {};
+  ents.forEach((e) => { if (e.type !== 2) return; streams[e.name] = e.size < cutoff ? readMini(e.start, e.size) : readBig(e.start, e.size); });
+  return streams;
+}
+function xlsColName(c) { let s = ''; c += 1; while (c > 0) { const m = (c - 1) % 26; s = String.fromCharCode(65 + m) + s; c = Math.floor((c - 1) / 26); } return s; }
+function xlsRk(rk) {
+  let n;
+  if (rk & 2) n = rk >> 2;
+  else { const b = new DataView(new ArrayBuffer(8)); b.setUint32(4, rk & 0xFFFFFFFC, true); b.setUint32(0, 0, true); n = b.getFloat64(0, true); }
+  return rk & 1 ? n / 100 : n;
+}
+function xlsNum(n) { if (!isFinite(n)) return ''; const r = Math.round(n * 1e6) / 1e6; return String(Math.abs(r - Math.round(r)) < 1e-9 ? Math.round(r) : r); }
+// 셀 값 지도를 시트별로 돌려줍니다.
+function xlsSheets(u8) {
+  const st = cfbStreams(u8); const wb = st.Workbook || st.Book; if (!wb) throw new Error('Workbook 스트림 없음');
+  const dv = new DataView(wb.buffer, wb.byteOffset, wb.byteLength);
+  let biff = 8, cp = 1252; const sheets = [], sst = [];
+  const dec8 = (bytes) => { try { return new TextDecoder(cp === 949 ? 'euc-kr' : cp === 1200 ? 'utf-16le' : cp === 65001 ? 'utf-8' : 'windows-' + cp).decode(bytes); } catch (e) { return Array.from(bytes, (b) => String.fromCharCode(b)).join(''); } };
+  const latin = (bytes) => { let s = ''; for (let i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]); return s; };
+  const u16le = (bytes) => { let s = ''; for (let i = 0; i + 1 < bytes.length; i += 2) s += String.fromCharCode(bytes[i] | (bytes[i + 1] << 8)); return s; };
+  // 레코드 목록
+  const recs = [];
+  for (let p = 0; p + 4 <= wb.length;) { const t = dv.getUint16(p, true), l = dv.getUint16(p + 2, true); recs.push({ t, p: p + 4, l }); p += 4 + l; }
+  // 여러 레코드(CONTINUE)에 걸친 문자열 읽기
+  const reader = (segs) => {
+    let si = 0, pos = 0;
+    const left = () => (si < segs.length ? segs[si].length - pos : 0);
+    const next = () => { si++; pos = 0; };
+    const bytes = (n) => { const out = new Uint8Array(n); let k = 0; while (k < n) { if (left() <= 0) { if (si >= segs.length - 1) break; next(); continue; } const m = Math.min(n - k, left()); out.set(segs[si].subarray(pos, pos + m), k); pos += m; k += m; } return out; };
+    const u8r = () => bytes(1)[0]; const u16 = () => { const b = bytes(2); return b[0] | (b[1] << 8); }; const u32 = () => { const b = bytes(4); return (b[0] | (b[1] << 8) | (b[2] << 16)) + b[3] * 16777216; };
+    const chars = (cch, high) => { let s = ''; let rem = cch; let hi = high;
+      while (rem > 0) { if (left() <= 0) { if (si >= segs.length - 1) break; next(); hi = u8r() & 1; continue; }
+        const can = hi ? Math.floor(left() / 2) : left(); const m = Math.min(rem, can); if (m <= 0) { next(); hi = u8r() & 1; continue; }
+        const b = bytes(hi ? m * 2 : m); s += hi ? u16le(b) : latin(b); rem -= m; }
+      return s; };
+    const str8 = () => { const cch = u16(), fl = u8r(); const rich = fl & 8 ? u16() : 0, ext = fl & 4 ? u32() : 0; const s = chars(cch, fl & 1); if (rich) bytes(rich * 4); if (ext) bytes(ext); return s; };
+    return { u8r, u16, u32, bytes, chars, str8, done: () => si >= segs.length || (si === segs.length - 1 && left() <= 0) };
+  };
+  const seg = (r) => wb.subarray(r.p, r.p + r.l);
+  const withCont = (i) => { const segs = [seg(recs[i])]; for (let j = i + 1; j < recs.length && recs[j].t === 0x003C; j++) segs.push(seg(recs[j])); return segs; };
+  const bounds = [];
+  for (let i = 0; i < recs.length; i++) {
+    const r = recs[i];
+    if (r.t === 0x0809 && i === 0) { const v = dv.getUint16(r.p, true); biff = v === 0x0500 ? 5 : 8; }
+    else if (r.t === 0x002F) throw new Error('암호가 걸린 파일');
+    else if (r.t === 0x0042) cp = dv.getUint16(r.p, true);
+    else if (r.t === 0x0085) {
+      const pos = dv.getUint32(r.p, true), typ = wb[r.p + 5]; let name;
+      if (biff === 8) { const cch = wb[r.p + 6], fl = wb[r.p + 7]; const b = wb.subarray(r.p + 8, r.p + 8 + (fl & 1 ? cch * 2 : cch)); name = fl & 1 ? u16le(b) : latin(b); }
+      else { const cch = wb[r.p + 6]; name = dec8(wb.subarray(r.p + 7, r.p + 7 + cch)); }
+      if (typ === 0) bounds.push({ pos, name });
+    } else if (r.t === 0x00FC) { const rd = reader(withCont(i)); rd.u32(); const n = rd.u32(); for (let k = 0; k < n && !rd.done(); k++) sst.push(rd.str8()); }
+    else if (r.t === 0x000A) break;   // 통합 문서 머리 끝
+  }
+  const at = {}; recs.forEach((r, i) => { at[r.p - 4] = i; });
+  bounds.forEach((b) => {
+    const cells = {}; let i = at[b.pos]; if (i == null) return; i++;
+    const put = (row, col, v, num) => { cells[xlsColName(col) + (row + 1)] = { v, num }; };
+    let pendStr = null;
+    for (; i < recs.length; i++) {
+      const r = recs[i], p = r.p; if (r.t === 0x000A) break;
+      const row = r.l >= 4 ? dv.getUint16(p, true) : 0, col = r.l >= 4 ? dv.getUint16(p + 2, true) : 0;
+      if (r.t === 0x00FD) put(row, col, sst[dv.getUint32(p + 6, true)] || '', false);
+      else if (r.t === 0x0203) put(row, col, xlsNum(dv.getFloat64(p + 6, true)), true);
+      else if (r.t === 0x027E) put(row, col, xlsNum(xlsRk(dv.getUint32(p + 6, true))), true);
+      else if (r.t === 0x00BD) { const last = dv.getUint16(p + r.l - 2, true); for (let c = col, q = p + 4; c <= last && q + 6 <= p + r.l - 2; c++, q += 6) put(row, c, xlsNum(xlsRk(dv.getUint32(q + 2, true))), true); }
+      else if (r.t === 0x0204 || r.t === 0x00D6) {
+        if (biff === 8) { const rd = reader([wb.subarray(p + 6, p + r.l)]); const cch = rd.u16(), fl = rd.u8r(); put(row, col, rd.chars(cch, fl & 1), false); }
+        else { const cch = dv.getUint16(p + 6, true); put(row, col, dec8(wb.subarray(p + 8, p + 8 + cch)), false); }
+      } else if (r.t === 0x0006) {
+        if (wb[p + 12] === 0xFF && wb[p + 13] === 0xFF) { const k = wb[p + 6]; if (k === 0) pendStr = { row, col }; else if (k === 1) put(row, col, wb[p + 8] ? 'TRUE' : 'FALSE', false); else if (k === 3) put(row, col, '', false); }
+        else put(row, col, xlsNum(dv.getFloat64(p + 6, true)), true);
+      } else if (r.t === 0x0207 && pendStr) {
+        let s; if (biff === 8) s = reader(withCont(i)).str8(); else { const cch = dv.getUint16(p, true); s = dec8(wb.subarray(p + 2, p + 2 + cch)); }
+        put(pendStr.row, pendStr.col, s, false); pendStr = null;
+      } else if (r.t === 0x0205) { if (!wb[p + 7]) put(row, col, wb[p + 6] ? 'TRUE' : 'FALSE', false); }
+    }
+    sheets.push({ name: b.name, cells });
+  });
+  return sheets;
+}
+// .xls 라고 저장된 HTML 표(일부 프로그램의 내보내기)를 같은 모양으로 읽습니다.
+function htmlSheets(text) {
+  const doc = new DOMParser().parseFromString(text, 'text/html'); const out = [];
+  Array.prototype.forEach.call(doc.querySelectorAll('table'), (tb, ti) => {
+    const cells = {}; const taken = {};
+    Array.prototype.forEach.call(tb.rows, (tr, r) => { let c = 0;
+      Array.prototype.forEach.call(tr.cells, (td) => { while (taken[r + ':' + c]) c++;
+        const rs = Math.max(1, +td.rowSpan || 1), cs = Math.max(1, +td.colSpan || 1);
+        const v = (td.textContent || '').replace(/\u00A0/g, ' ').trim(); if (v) cells[xlsColName(c) + (r + 1)] = { v, num: false };
+        for (let a = 0; a < rs; a++) for (let b = 0; b < cs; b++) taken[(r + a) + ':' + (c + b)] = true; c += cs; }); });
+    out.push({ name: 'Sheet' + (ti + 1), cells });
+  });
+  return out;
+}
+// ===== PDF 만들기 · 이어쓰기 자료 읽기 (모든 서식 공통, 외부 라이브러리 없음) =====
+// 쪽마다 캔버스로 그린 JPEG 한 장을 넣고, 복원 데이터(core/file-io의 packState 줄)를 PDF 안에 따로 담습니다.
+// 한글 글꼴을 파일에 넣지 않아도 되지만, 글자는 그림이라 PDF에서 검색 · 복사되지 않습니다.
+// 다른 프로그램에서 다시 저장 · 인쇄한 PDF는 복원 데이터가 빠질 수 있습니다.
+// pages: [{ w, h, data: Uint8Array(JPEG) }] (w · h는 그림 픽셀), size: 쪽 크기(pt, 기본 A4 세로)
+function pdfBuild(pages, pack, size) {
+  const [PW, PH] = size || [595.28, 841.89], enc = new TextEncoder(), chunks = [], off = []; let pos = 0;
+  const put = (d) => { const b = typeof d === 'string' ? enc.encode(d) : d; chunks.push(b); pos += b.length; };
+  const obj = (n, head, stream) => {
+    off[n] = pos; put(n + ' 0 obj\n' + head + '\n');
+    if (stream) { put('stream\n'); put(stream); put('\nendstream\n'); }
+    put('endobj\n');
+  };
+  put('%PDF-1.4\n'); put(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+  const data = enc.encode((pack || []).join('\n') + '\n'), first = 4;
+  obj(1, '<< /Type /Catalog /Pages 2 0 R /YGData 3 0 R >>');
+  obj(2, '<< /Type /Pages /Count ' + pages.length + ' /Kids [' + pages.map((_, i) => (first + i * 3) + ' 0 R').join(' ') + '] >>');
+  obj(3, '<< /Length ' + data.length + ' >>', data);
+  pages.forEach((p, i) => {
+    const n = first + i * 3, c = enc.encode('q ' + PW + ' 0 0 ' + PH + ' 0 0 cm /Im0 Do Q');
+    obj(n, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + PW + ' ' + PH + '] /Resources << /XObject << /Im0 ' + (n + 2) + ' 0 R >> >> /Contents ' + (n + 1) + ' 0 R >>');
+    obj(n + 1, '<< /Length ' + c.length + ' >>', c);
+    obj(n + 2, '<< /Type /XObject /Subtype /Image /Width ' + p.w + ' /Height ' + p.h + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + p.data.length + ' >>', p.data);
+  });
+  const total = first + pages.length * 3, x = pos;
+  put('xref\n0 ' + total + '\n0000000000 65535 f \n');
+  for (let n = 1; n < total; n++) put(String(off[n]).padStart(10, '0') + ' 00000 n \n');
+  put('trailer\n<< /Size ' + total + ' /Root 1 0 R >>\nstartxref\n' + x + '\n%%EOF\n');
+  const out = new Uint8Array(pos); let q = 0; chunks.forEach((b) => { out.set(b, q); q += b.length; });
+  return out;
+}
+// packState로 담은 줄(YGD|순서|개수|내용)을 글에서 찾아 되살립니다. 없으면 null, 깨졌으면 오류
+function unpackState(text) {
+  const parts = {}, re = /YGD\|(\d+)\|(\d+)\|([A-Za-z0-9+\/=]+)/g; let total = 0, m;
+  while ((m = re.exec(text))) { parts[+m[1]] = m[3]; total = +m[2]; }
+  if (!total) return null;
+  let b64 = ''; for (let i = 0; i < total; i++) { if (parts[i] == null) throw new Error('broken'); b64 += parts[i]; }
+  return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))));
+}
+const isPdf = (u8) => u8[0] === 0x25 && u8[1] === 0x50 && u8[2] === 0x44 && u8[3] === 0x46;
+const pdfState = (u8) => unpackState(new TextDecoder('latin1').decode(u8));
+// ===== 내려받기용 엑셀(XSheet 한 장이나 여러 장)을 같은 모양의 PDF로 그리기. 장마다 새 쪽에서 시작 =====
+// 쓰는 부품: core/pdf-writer(pdfBuild). 칸 스타일은 book.js의 객체(font · fill · border · al · nf 글)를 읽습니다. 병합은 가로만 지원합니다.
+// 구역 제목(스타일 이름이 sec로 끝나는 칸)부터 다음 제목 앞까지는 되도록 한 쪽에 둡니다. 글이 길면 줄을 바꾸고 행을 높입니다.
+// 시트의 opt.pdfHead(행 번호)가 있으면 그 행(표 제목)을 다음 쪽 맨 위에 다시 그립니다.
+// o: { portrait, foot: 쪽 아래 글 }
+function shFmt(v, nf) {
+  if (typeof v !== 'number') return String(v == null ? '' : v);
+  const d = /\.(0+)/.exec(nf || ''), p = /%$/.test(nf || ''), n = d ? d[1].length : 0;
+  return (p ? v * 100 : v).toLocaleString('ko-KR', nf ? { minimumFractionDigits: n, maximumFractionDigits: n, useGrouping: /,/.test(nf) } : { useGrouping: false, maximumFractionDigits: 10 }) + (p ? '%' : '');
+}
+async function sheetPdf(list, o) {
+  const shs = [].concat(list);
+  const size = o.portrait ? [595.28, 841.89] : [841.89, 595.28], PX = 2, K = 1.5, W = Math.round(size[0] * PX), H = Math.round(size[1] * PX), M = 26 * PX, FF = '"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif';
+  const pick = (re, s) => { const m = re.exec(s || ''); return m ? m[1] : ''; }, foot = o.foot || '';
+  const all = [...new Set(shs.map((sh) => Object.values(sh.cells).map((c) => shFmt(c.v, c.st.nf)).join('')).join('') + foot + '0123456789 / ')].join('');
+  try { await Promise.race([Promise.all([400, 700].map((w) => document.fonts.load(w + ' 20px "Noto Sans KR"', all))), new Promise((r) => setTimeout(r, 6000))]); } catch (e) { /* 기본 글꼴로 */ }
+  const m = document.createElement('canvas').getContext('2d'), setFont = (g, c, z) => { g.font = (c.b ? 700 : 400) + ' ' + z + 'px ' + FF; };
+  const layout = (sh) => {
+  const span = {}, cells = Object.values(sh.cells);
+  sh.merges.forEach(([r, c, r2, c2]) => { if (r !== r2) throw new Error('세로 병합은 그리지 않습니다'); span[r + ',' + c] = c2; for (let k = c + 1; k <= c2; k++) span[r + ',' + k] = 0; });
+  let tw = 0; for (let c = 1; c <= sh.maxC; c++) tw += sh.widths[c] || 9;
+  const X = [0, M]; for (let c = 1; c <= sh.maxC; c++) X[c + 1] = X[c] + (sh.widths[c] || 9) * (W - 2 * M) / tw;
+  const Z = (W - 2 * M) / (tw * 5.6);   // Z: 1pt의 화면 크기(엑셀 열 너비 1 ≈ 5.6pt)
+  // 줄 바꿈: 띄어쓰기에서 나누고, 한 낱말이 칸보다 길면 글자에서 나눔
+  const wrap = (t, w) => {
+    const out = [];
+    t.split('\n').forEach((p) => {
+      let line = '';
+      p.split(/(?<= )/).forEach((word) => {
+        if (m.measureText((line + word).trimEnd()).width <= w) { line += word; return; }
+        if (line.trim()) out.push(line.trimEnd()); line = '';
+        for (const ch of word) { if (line && m.measureText(line + ch).width > w) { out.push(line); line = ''; } line += ch; }
+      });
+      out.push(line.trimEnd());
+    });
+    return out;
+  };
+  const rows = []; for (let r = 1; r <= sh.maxR; r++) rows[r] = { r, h: (sh.heights[r] || 16.5) * Z, cs: [], sec: false };
+  cells.forEach((c) => {
+    const to = span[c.r + ',' + c.c]; if (to === 0) return;
+    const s = c.st, t = shFmt(c.v, s.nf), x = X[c.c], w = X[(to || c.c) + 1] - x, q = { x, w, b: /<b\/>/.test(s.font), col: '#' + (pick(/rgb="FF([0-9A-F]{6})"/, s.font) || '1B2230'), fill: pick(/fgColor rgb="FF([0-9A-F]{6})"/, s.fill), bd: !!s.border, h: pick(/horizontal="(\w+)"/, s.al) };
+    const pad = 3.5 * Z; q.pad = pad; q.z = (+pick(/<sz val="([\d.]+)"/, s.font) || 10) * Z; setFont(m, q, q.z);
+    if (typeof c.v === 'number' || !/wrapText/.test(s.al)) { const mw = m.measureText(t).width; if (mw > w - 2 * pad) q.z *= (w - 2 * pad) / mw; q.ls = [t]; } else q.ls = t ? wrap(t, w - 2 * pad) : [''];
+    const row = rows[c.r]; row.cs.push(q); row.h = Math.max(row.h, q.ls.length * q.z * 1.32 + 3 * Z); if (/sec$/.test(s.k)) row.sec = true;
+  });
+  // 쪽 나누기
+  const room = H - M - 30 * PX, pages = [[]]; let y = M;
+  const groups = []; for (let r = 1; r <= sh.maxR; r++) { if (!groups.length || rows[r].sec) groups.push([]); groups[groups.length - 1].push(rows[r]); }
+  const top = sh.opt.pdfHead ? rows[sh.opt.pdfHead] : null, next = (r) => { pages.push([]); y = M; if (top && r > top.r) { pages[pages.length - 1].push({ ...top, y }); y += top.h; } };
+  groups.forEach((g) => {
+    const gh = g.reduce((a, r) => a + (r.cs.length ? r.h : 0), 0), fits = y + gh <= room; if (!fits && y > M && (gh <= room - M || y + g.slice(0, 3).reduce((a, r) => a + r.h, 0) > room)) next(g[0].r);
+    g.forEach((r) => { if (y + r.h > room && r.cs.length) next(r.r); if (!r.cs.length && y === M) return; r.y = y; pages[pages.length - 1].push(r); y += r.h; });
+  });
+  return pages.filter((p) => p.some((r) => r.cs.length));
+  };
+  const out = [], full = shs.flatMap(layout);
+  for (let i = 0; i < full.length; i++) {
+    const cv = document.createElement('canvas'); cv.width = Math.round(W * K); cv.height = Math.round(H * K);
+    const g = cv.getContext('2d'); g.scale(K, K); g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, W, H); g.textBaseline = 'middle';
+    full[i].forEach((r) => r.cs.forEach((c) => {
+      if (c.fill) { g.fillStyle = '#' + c.fill; g.fillRect(c.x, r.y, c.w, r.h); }
+      if (c.bd) { g.strokeStyle = '#1B2230'; g.lineWidth = 1; g.strokeRect(c.x, r.y, c.w, r.h); }
+      setFont(g, c, c.z); g.fillStyle = c.col; g.textAlign = c.h === 'right' ? 'right' : c.h === 'left' ? 'left' : 'center';
+      const tx = c.h === 'right' ? c.x + c.w - c.pad : c.h === 'left' ? c.x + c.pad : c.x + c.w / 2, lh = c.z * 1.32, y0 = r.y + r.h / 2 - (c.ls.length - 1) * lh / 2;
+      c.ls.forEach((t, k) => g.fillText(t, tx, y0 + k * lh));
+    }));
+    g.font = '400 ' + 8 * PX + 'px ' + FF; g.fillStyle = '#4B5563'; g.textAlign = 'left'; g.fillText(foot, M, H - 16 * PX); g.textAlign = 'right'; g.fillText((i + 1) + ' / ' + full.length, W - M, H - 16 * PX);
+    const blob = await new Promise((r) => cv.toBlob(r, 'image/jpeg', 0.9)); out.push({ w: cv.width, h: cv.height, data: new Uint8Array(await blob.arrayBuffer()) });
+  }
+  return pdfBuild(out, [], size);
+}
+// ===== 결과 파일: PDF · 엑셀 내려받기 안내와 '내려받은 엑셀' 다시 읽기 =====
+// 규칙(2027-01-01 사용자): 결과는 PDF와 엑셀로 받고, 이어서 작업할 때는 내려받은 엑셀을 올립니다. PDF에는 이어쓰기 자료를 넣지 않습니다.
+// 쓰는 부품: core/save-help · core/file-io · core/xlsx-writer · core/xlsx-reader(unzipMap) · core/pdf-writer(unpackState · isPdf)
+const rfToday = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const rfStamp = (pdf) => '웹 계산 결과' + (pdf ? '' : '(값)') + ' · ' + rfToday() + ' 작성' + (pdf ? '' : ' · 고쳐도 다시 계산되지 않습니다. 이어서 작업하려면 웹 계산기의 \'파일 불러오기\'로 이 파일을 올리세요.');
+// make: 파일 내용을 만드는 함수. 화면에 보여 줄 안내 글을 돌려줌
+async function rfSave(fname, make, url) {
+  const xl = /\.xlsx$/.test(fname);
+  try {
+    const how = await saveFile(fname, await make());
+    return (how === 'browser' ? fname + ' 저장을 요청했습니다. 브라우저의 다운로드 폴더를 확인하세요.' : fname + ' 내려받기를 요청했습니다. 저장 확인 창이 뜨면 [Save file]을 눌러 주세요.') +
+      (xl ? ' 결과를 값으로만 담은 파일이라 엑셀에서 고쳐도 다시 계산되지 않습니다. 이어서 작업하려면 이 파일을 \'파일 불러오기\'로 올리세요.' : ' 나중에 이어서 작업하려면 \'엑셀 내려받기\'로도 받아 두세요.');
+  } catch (e) {
+    const c = e && e.code;
+    return c === 'unavailable' ? '이 화면에서는 내려받을 수 없습니다. Claude 공유 링크는 Claude에 로그인한 사람만 내려받을 수 있습니다. 로그인 없이 받으려면 ' + url + ' 에서 여세요.' : c === 'declined' ? '내려받기를 취소했습니다.' : c === 'rate_limited' ? '이미 열린 저장 확인 창이 있습니다. 잠시 뒤 다시 눌러 주세요.' : '파일을 만들지 못했습니다' + (e && e.message ? ': ' + e.message : '.');
+  }
+}
+// 내려받은 엑셀의 입력 자료. { state } 또는 { err }
+async function rfLoad(f, app) {
+  const no = ' 이 계산기의 \'엑셀 내려받기\'로 받은 엑셀(.xlsx)을 올려 주세요.';
+  try {
+    const u8 = new Uint8Array(await f.arrayBuffer());
+    if (isPdf(u8)) return { err: f.name + ': PDF로는 이어서 작업할 수 없습니다.' + no };
+    if (!(u8[0] === 0x50 && u8[1] === 0x4B)) return { err: f.name + ': 엑셀(.xlsx) 파일이 아닙니다.' + no };
+    const o = unpackState(Object.values(await unzipMap(u8)).join('\n'));
+    if (!o) return { err: f.name + ': 이어쓰기 자료가 없는 엑셀입니다.' + no };
+    if (o.app !== app || !o.state || typeof o.state !== 'object') return { err: f.name + ': 다른 계산기에서 받은 파일이라 불러올 수 없습니다.' };
+    return { state: o.state };
+  } catch (e) { return { err: f.name + '을(를) 읽지 못했습니다.' + no }; }
+}
+const rfPack = (app, state) => new XSheet('_복원데이터', { hidden: true, raw: packState({ app, v: 1, saved: new Date().toISOString(), state }) });
+// 칸 모양. p: 서식마다 다른 앞 글자
+function rfStyles(p) {
+  const font = (o) => `<font>${o.b ? '<b/>' : ''}<sz val="${o.sz || 10}"/>${o.col ? `<color rgb="FF${o.col}"/>` : ''}<name val="맑은 고딕"/><family val="2"/><charset val="129"/></font>`;
+  const fill = (rgb) => `<fill><patternFill patternType="solid"><fgColor rgb="FF${rgb}"/><bgColor indexed="64"/></patternFill></fill>`;
+  const side = (n) => `<${n} style="thin"><color rgb="FF000000"/></${n}>`, BOX = `<border>${side('left')}${side('right')}${side('top')}${side('bottom')}<diagonal/></border>`;
+  const mk = (k, o) => ({ k: p + '_' + k, font: font(o), fill: o.fill ? fill(o.fill) : '', border: o.bd ? BOX : '', nf: o.nf || '', al: `<alignment horizontal="${o.h || 'center'}" vertical="center"${o.nw ? '' : ' wrapText="1"'}/>`, un: 0 });
+  return {
+    title: mk('title', { b: 1, sz: 16 }), ver: mk('ver', { h: 'right', nw: 1 }), stamp: mk('stamp', { b: 1, col: '9A5512', h: 'left' }), sec: mk('sec', { b: 1, sz: 11, bd: 1, h: 'left' }),
+    lb: mk('lb', { b: 1, fill: 'F2F2F2', bd: 1 }), lbL: mk('lbL', { b: 1, fill: 'F2F2F2', bd: 1, h: 'left' }), td: mk('td', { bd: 1 }), tdB: mk('tdB', { b: 1, bd: 1, fill: 'FAF8F3' }), tdL: mk('tdL', { bd: 1, h: 'left' }),
+    num: mk('num', { bd: 1, h: 'right', nf: '#,##0', nw: 1 }), numB: mk('numB', { b: 1, bd: 1, h: 'right', nf: '#,##0', fill: 'FAF8F3', nw: 1 }), pct: mk('pct', { bd: 1, h: 'right', nf: '0.00%', nw: 1 }), dec: mk('dec', { bd: 1, h: 'right', nf: '0.00', nw: 1 }),
+    warn: mk('warn', { b: 1, col: 'C00000', bd: 1, h: 'left' }), note: mk('note', { sz: 9, h: 'left' })
+  };
+}
+// 글이 여러 줄로 나뉠 때의 행 높이. w: 그 칸의 열 너비 합
+const rfH = (t, w) => 4 + 14.5 * String(t == null ? '' : t).split('\n').reduce((n, l) => n + Math.max(1, Math.ceil([...l].reduce((a, c) => a + (c > '\u1100' ? 2.05 : 1.1), 0) / (w - 1))), 0);
+// ===== 해외출장비 원화환산: 계산 규칙 (엑셀 배포본 ver.1.0.3과 같음) =====
+// 국가코드 0 = 원화(환율 1), 1~5 = 기본 통화, 6부터 = 웹에서 추가한 통화
+const TF_BASE = [
+  { code: 'USD', name: '미국', unit: 1, sym: '＄' },
+  { code: 'JPY', name: '일본', unit: 100, sym: '￥' },
+  { code: 'EUR', name: '유로', unit: 1, sym: '€' },
+  { code: 'CNH', name: '중국', unit: 1, sym: 'CN¥' },
+  { code: 'GBP', name: '영국', unit: 1, sym: '£' }
+];
+const TF_PAY = ['현금', '이체', '카드', '기타1', '기타2'];
+const TF_AUTO_URL = 'https://raw.githubusercontent.com/YAGEUN-JENO/fx-rates/main/rates.json';
+
+// 날짜 → 'YYYYMMDD' (빈칸이면 '', 읽을 수 없으면 '날짜 확인')
+// 2026.1.2 · 2026. 1. 2. · 2026-01-02 · 2026/1/2 · 20260102 · 엑셀 날짜 일련번호(숫자)
+function tfYmd(v) {
+  if (v == null) return '';
+  if (typeof v === 'number') {
+    if (!isFinite(v)) return '날짜 확인';
+    if (v > 19000000) return tfYmdParts(Math.floor(v / 10000), Math.floor(v / 100) % 100, v % 100);
+    const d = new Date(Date.UTC(1899, 11, 30) + Math.floor(v) * 86400000);
+    return d.toISOString().slice(0, 10).replace(/-/g, '');
+  }
+  let s = String(v).replace(/\s+/g, '');
+  if (!s) return '';
+  if (/^\d{8}$/.test(s)) return tfYmdParts(+s.slice(0, 4), +s.slice(4, 6), +s.slice(6, 8));
+  if (s.endsWith('.')) s = s.slice(0, -1);
+  const m = s.replace(/[./]/g, '-').match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+  return m ? tfYmdParts(+m[1], +m[2], +m[3]) : '날짜 확인';
+}
+// 없는 날짜(20260230 등)는 넘겨 계산하지 않고 '날짜 확인'입니다(2026-12-20, 웹만).
+// 엑셀 배포본 1.0.3은 숫자 8자리를 DATE()로 넘겨 계산하지만 고치지 않기로 함(docs/decisions.md 7장).
+function tfYmdParts(y, mo, d) {
+  const t = new Date(Date.UTC(y, mo - 1, d));
+  if (t.getUTCFullYear() !== y || t.getUTCMonth() !== mo - 1 || t.getUTCDate() !== d) return '날짜 확인';
+  if (isNaN(t)) return '날짜 확인';
+  return t.toISOString().slice(0, 10).replace(/-/g, '');
+}
+const tfIso = (ymd) => ymd.slice(0, 4) + '-' + ymd.slice(4, 6) + '-' + ymd.slice(6, 8);
+const tfDot = (ymd) => ymd.slice(0, 4) + '.' + ymd.slice(4, 6) + '.' + ymd.slice(6, 8);
+function tfWeekdays(a, b) { // a < 날짜 ≤ b 사이(a 다음날부터 b까지)의 평일 수, ISO 문자열
+  let n = 0; const d = new Date(a + 'T00:00:00Z'); const e = new Date(b + 'T00:00:00Z');
+  for (d.setUTCDate(d.getUTCDate() + 1); d <= e; d.setUTCDate(d.getUTCDate() + 1)) { const w = d.getUTCDay(); if (w && w !== 6) n++; }
+  return n;
+}
+// 금액: 쉼표 · 공백 제거. 빈칸 → null, 숫자가 아니면 NaN
+function tfNum(v) {
+  if (v == null) return null; if (typeof v === 'number') return v;
+  const s = String(v).replace(/[,\s]/g, ''); if (!s) return null;
+  return /^-?(\d+\.?\d*|\.\d+)$/.test(s) ? Number(s) : NaN;
+}
+// 정렬된 배열에서 x 이하 가장 큰 값의 위치(-1: 없음)
+function tfFloor(arr, x) { let lo = 0, hi = arr.length - 1, r = -1; while (lo <= hi) { const m = (lo + hi) >> 1; if (arr[m] <= x) { r = m; lo = m + 1; } else hi = m - 1; } return r; }
+
+// 통화 목록 + 환율표 → 계산용 표
+// cur: [{ name, unit, sym, rates: { 'YYYY-MM-DD': 값 } }] (순서 = 국가코드 1, 2, …)
+function tfTables(cur) {
+  const good = (c) => Object.keys(c.rates || {}).filter((d) => isFinite(c.rates[d]) && c.rates[d] > 0);
+  const baseDates = {}; cur.slice(0, 5).forEach((c) => good(c).forEach((d) => { baseDates[d] = 1; }));
+  const baseCal = Object.keys(baseDates).sort();
+  return cur.map((c, n) => {
+    const own = good(c).sort();
+    let cal = baseCal;
+    if (n >= 5 && own.some((d) => !baseDates[d])) { const u = Object.assign({}, baseDates); own.forEach((d) => { u[d] = 1; }); cal = Object.keys(u).sort(); }
+    return { name: c.name, unit: Math.max(1, Number(c.unit) || 1), sym: c.sym || '', own, cal, rates: c.rates || {} };
+  });
+}
+// 사용일의 환율: 고시가 없는 날은 그 전 영업일(달력 = 기본 통화 날짜 + 그 통화 날짜)
+function tfRate(t, ymd) {
+  const d = tfIso(ymd);
+  if (!t.cal.length || d < t.cal[0]) return '환율 없음';
+  const last = t.cal[t.cal.length - 1];
+  if (d > last && tfWeekdays(last, d) > 0) return '환율표 갱신';
+  const c = t.cal[tfFloor(t.cal, d)];
+  const v = t.rates[c];
+  return isFinite(v) && v > 0 ? v : '환율 없음';
+}
+const tfR6 = (x) => Math.sign(x) * Math.round(Math.abs(x) * 1e6) / 1e6;
+const tfKrw = (amt, unit, rate) => Math.trunc(tfR6(amt / unit * rate)); // 원 미만 0 쪽으로 버림
+function tfFmt(n, dec) {
+  const s = Math.abs(n).toFixed(dec).split('.');
+  return (n < 0 ? '-' : '') + s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (dec ? '.' + s[1] : '');
+}
+// 한 줄 계산: G 국가 · H 환율 · I 원화환산 · J 업로드 적요 · K 날짜(업로드서식)
+function tfRow(r, tabs) {
+  const k = tfYmd(r.date);
+  const amt = tfNum(r.amt);
+  const code = r.code === '' || r.code == null ? null : Number(r.code);
+  let g = '';
+  if (code == null) g = amt == null ? '' : '코드 확인';
+  else if (code === 0) g = '한국';
+  else if (Number.isInteger(code) && code >= 1 && code <= tabs.length) g = tabs[code - 1].name || '코드 확인';
+  else g = '코드 확인';
+  let h = '';
+  if (amt != null && g && g !== '코드 확인') {
+    if (Number.isNaN(amt)) h = '금액 확인';
+    else if (g === '한국') h = 1;
+    else if (k.length !== 8) h = '날짜 확인';
+    else h = tfRate(tabs[code - 1], k);
+  }
+  const unit = code > 0 && code <= tabs.length ? tabs[code - 1].unit : 1;
+  const i = typeof h === 'number' ? tfKrw(amt, unit, h) : '';
+  let j = '';
+  if (amt && !Number.isNaN(amt)) {
+    const memo = r.memo || '';
+    j = g === '한국' || typeof h !== 'number' ? memo
+      : memo + '( ' + tabs[code - 1].sym + tfFmt(amt, 2) + ' x @' + tfFmt(h, 2) + (unit === 1 ? '' : '/' + unit) + ' )';
+  }
+  return { g, h, i, j, k, amt, code };
+}
+// 전체 계산: 줄별 결과 · 통화별 합계 · 확인 필요 · 중복
+function tfCalc(rows, cur) {
+  const tabs = tfTables(cur);
+  const out = rows.map((r) => tfRow(r, tabs));
+  // 중복: 날짜 · 국가코드 · 금액 · 계정코드 · 적요 · 결제수단이 모두 같은 줄(금액이 있는 줄만)
+  const key = (r, o) => [o.k, String(r.code == null ? '' : r.code), o.amt == null ? '' : String(o.amt), String(r.acct || '').trim(), String(r.memo || '').trim(), String(r.pay || '')].join('\u0001');
+  const cnt = {}; rows.forEach((r, n) => { if (out[n].amt != null) { const x = key(r, out[n]); cnt[x] = (cnt[x] || 0) + 1; } });
+  out.forEach((o, n) => { o.dup = o.amt != null && cnt[key(rows[n], o)] > 1; o.warn = o.amt != null && o.i === ''; });
+  const sum = [{ code: 0, name: '한국', sym: '￦', unit: 1, fx: 0, krw: 0 }].concat(tabs.map((t, n) => ({ code: n + 1, name: t.name, sym: t.sym, unit: t.unit, fx: 0, krw: 0 })));
+  out.forEach((o) => { if (o.code == null || !Number.isInteger(o.code) || o.code < 0 || o.code > tabs.length) return;
+    const s = sum[o.code]; if (o.amt != null && !Number.isNaN(o.amt)) s.fx += o.amt; if (typeof o.i === 'number') s.krw += o.i; });
+  sum.forEach((s) => { s.fx = tfR6(s.fx); });
+  const total = sum.reduce((a, s) => a + s.krw, 0);
+  return { rows: out, sum, total, warnN: out.filter((o) => o.warn).length, dupN: out.filter((o) => o.dup).length, tabs };
+}
+
+// ===== 서울외국환중개 '기간별 매매기준율' 파일 읽기 =====
+// 셀 지도 → { code, name, unit, rates: { 'YYYY-MM-DD': 값 } }. A열 날짜 · B열 통화명(예: '일본 엔 (JPY) (100)') · C열 환율
+function tfSmbsCells(cells) {
+  const T = (a) => (cells[a] ? String(cells[a].v == null ? '' : cells[a].v).trim() : '');
+  const rows = Object.keys(cells).reduce((m, k) => Math.max(m, parseInt(k.replace(/^[A-Z]+/, ''), 10) || 0), 0);
+  const rates = {}; let label = '';
+  for (let r = 1; r <= rows; r++) {
+    const ymd = tfYmd(cells['A' + r] && cells['A' + r].num ? Number(T('A' + r)) : T('A' + r));
+    const v = tfNum(T('C' + r));
+    if (ymd.length !== 8 || v == null || Number.isNaN(v) || v <= 0) continue;
+    rates[tfIso(ymd)] = v; if (!label) label = T('B' + r);
+  }
+  if (!Object.keys(rates).length) return null;
+  const cm = label.match(/\(([A-Z]{3})\)/); const um = label.match(/\((\d+)\)\s*$/);
+  return { code: cm ? cm[1] : '', name: label.replace(/\s*\([^)]*\)/g, '').trim() || label, unit: um ? Number(um[1]) : 1, rates, label };
+}
+// 파일 바이트 → [{ code, name, unit, rates }] (.xls로 저장된 HTML 표 · .xls · .xlsx)
+async function tfReadSmbs(u8) {
+  let sheets = [];
+  if (u8[0] === 0x50 && u8[1] === 0x4B) {
+    const files = await unzipMap(u8);
+    const wb = xmlDoc(files['xl/workbook.xml'] || '');
+    sheets = byTag(wb, 'sheet').map((s) => ({ name: s.getAttribute('name'), cells: readSheet(files, s.getAttribute('name')) || {} }));
+  } else if (u8[0] === 0xD0 && u8[1] === 0xCF && u8[2] === 0x11 && u8[3] === 0xE0) sheets = xlsSheets(u8);
+  else {
+    let text = new TextDecoder().decode(u8); const cs = (text.slice(0, 4000).match(/charset\s*=\s*["']?([\w-]+)/i) || [])[1];
+    if (cs && !/utf-?8/i.test(cs)) { try { text = new TextDecoder(cs.toLowerCase() === 'ks_c_5601-1987' ? 'euc-kr' : cs).decode(u8); } catch (e) { /* 그대로 */ } }
+    if (!/<table/i.test(text)) throw new Error('표를 찾지 못했습니다');
+    sheets = htmlSheets(text);
+  }
+  return sheets.map((s) => tfSmbsCells(s.cells)).filter(Boolean);
+}
+// 붙여 넣은 글(날짜 · 환율 두 칸) → { 'YYYY-MM-DD': 값 }
+function tfPasteRates(text) {
+  const rates = {}; let bad = 0;
+  String(text || '').split(/\r?\n/).forEach((line) => {
+    if (!line.trim()) return;
+    let date = '', v = null;
+    const p = line.split('\t').map((x) => x.trim());
+    if (p.length >= 2) { date = p[0]; const hit = p.slice(1).map(tfNum).find((x) => x != null && !Number.isNaN(x)); v = hit == null ? null : hit; }
+    else { const m = line.trim().match(/^(.+?)\s+(-?[\d,]*\.?\d+)$/); if (m) { date = m[1]; v = tfNum(m[2]); } }
+    const ymd = tfYmd(date);
+    if (ymd.length === 8 && v > 0) rates[tfIso(ymd)] = v; else bad++;
+  });
+  return { rates, bad };
+}
+// 붙여 넣은 출장비(엑셀 A~F열 순서: 날짜 · 국가코드 · 외화 사용금액 · 계정코드 · 적요 · 결제수단 [· 업로드 여부])
+function tfPasteRows(text) {
+  return String(text || '').split(/\r?\n/).map((l) => l.split('\t')).filter((p) => p.some((x) => x.trim())).map((p) => ({
+    date: (p[0] || '').trim(), code: (p[1] || '').trim(), amt: (p[2] || '').trim(), acct: (p[3] || '').trim(),
+    memo: (p[4] || '').trim(), pay: (p[5] || '').trim(), up: /^o$/i.test((p[6] || '').trim()) }));
+}
+// 자동 생성(tools/fx-fifo/make_snapshot.py): 서울외국환중개 매매기준율 · 마지막 고시일 2026-12-31
+const FF_SNAPSHOT = {"last_date":"2026-12-31","dates":["2025-12-31","2026-01-02","2026-01-05","2026-01-06","2026-01-07","2026-01-08","2026-01-09","2026-01-12","2026-01-13","2026-01-14","2026-01-15","2026-01-16","2026-01-19","2026-01-20","2026-01-21","2026-01-22","2026-01-23","2026-01-26","2026-01-27","2026-01-28","2026-01-29","2026-01-30","2026-02-02","2026-02-03","2026-02-04","2026-02-05","2026-02-06","2026-02-09","2026-02-10","2026-02-11","2026-02-12","2026-02-13","2026-02-19","2026-02-20","2026-02-23","2026-02-24","2026-02-25","2026-02-26","2026-02-27","2026-03-03","2026-03-04","2026-03-05","2026-03-06","2026-03-09","2026-03-10","2026-03-11","2026-03-12","2026-03-13","2026-03-16","2026-03-17","2026-03-18","2026-03-19","2026-03-20","2026-03-23","2026-03-24","2026-03-25","2026-03-26","2026-03-27","2026-03-30","2026-03-31","2026-04-01","2026-04-02","2026-04-03","2026-04-06","2026-04-07","2026-04-08","2026-04-09","2026-04-10","2026-04-13","2026-04-14","2026-04-15","2026-04-16","2026-04-17","2026-04-20","2026-04-21","2026-04-22","2026-04-23","2026-04-24","2026-04-27","2026-04-28","2026-04-29","2026-04-30","2026-05-04","2026-05-06","2026-05-07","2026-05-08","2026-05-11","2026-05-12","2026-05-13","2026-05-14","2026-05-15","2026-05-18","2026-05-19","2026-05-20","2026-05-21","2026-05-22","2026-05-26","2026-05-27","2026-05-28","2026-05-29","2026-06-01","2026-06-02","2026-06-04","2026-06-05","2026-06-08","2026-06-09","2026-06-10","2026-06-11","2026-06-12","2026-06-15","2026-06-16","2026-06-17","2026-06-18","2026-06-19","2026-06-22","2026-06-23","2026-06-24","2026-06-25","2026-06-26","2026-06-29","2026-06-30","2026-07-01","2026-07-02","2026-07-03","2026-07-06","2026-07-07","2026-07-08","2026-07-09","2026-07-10","2026-07-13","2026-07-14","2026-07-15","2026-07-16","2026-07-20","2026-07-21","2026-07-22","2026-07-23","2026-07-24","2026-07-27","2026-07-28","2026-07-29","2026-07-30","2026-07-31","2026-08-03","2026-08-04","2026-08-05","2026-08-06","2026-08-07","2026-08-10","2026-08-11","2026-08-12","2026-08-13","2026-08-14","2026-08-18","2026-08-19","2026-08-20","2026-08-21","2026-08-24","2026-08-25","2026-08-26","2026-08-27","2026-08-28","2026-08-31","2026-09-01","2026-09-02","2026-09-03","2026-09-04","2026-09-07","2026-09-08","2026-09-09","2026-09-10","2026-09-11","2026-09-14","2026-09-15","2026-09-16","2026-09-17","2026-09-18","2026-09-21","2026-09-22","2026-09-23","2026-09-28","2026-09-29","2026-09-30","2026-10-01","2026-10-02","2026-10-06","2026-10-07","2026-10-08","2026-10-12","2026-10-13","2026-10-14","2026-10-15","2026-10-16","2026-10-19","2026-10-20","2026-10-21","2026-10-22","2026-10-23","2026-10-26","2026-10-27","2026-10-28","2026-10-29","2026-10-30","2026-11-02","2026-11-03","2026-11-04","2026-11-05","2026-11-06","2026-11-09","2026-11-10","2026-11-11","2026-11-12","2026-11-13","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27","2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-04","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-28","2026-12-29","2026-12-30","2026-12-31"],"rates":{"USD":[1434.9,1434.9,1442.1,1446.8,1445.7,1448.3,1449.4,1455.7,1464.1,1472.8,1477.5,1469.7,1473.5,1473.6,1477.0,1472.8,1468.4,1467.2,1442.8,1448.8,1428.6,1427.0,1436.7,1457.3,1449.0,1451.2,1464.1,1470.3,1464.3,1457.7,1454.4,1443.4,1443.1,1450.7,1448.7,1442.0,1445.8,1435.3,1424.5,1435.4,1464.5,1478.8,1464.3,1474.5,1493.1,1472.8,1467.3,1479.8,1489.5,1496.0,1491.6,1486.0,1499.7,1494.9,1509.6,1498.3,1495.6,1506.2,1508.1,1513.4,1530.5,1507.8,1518.8,1507.6,1507.2,1506.8,1476.1,1481.1,1479.8,1489.8,1481.4,1473.1,1472.6,1480.0,1475.6,1470.8,1477.6,1480.6,1482.9,1473.1,1473.3,1476.1,1484.8,1470.5,1456.8,1450.8,1466.0,1473.0,1484.3,1495.1,1491.8,1499.8,1503.4,1503.8,1509.7,1503.5,1513.3,1507.9,1501.6,1505.8,1503.2,1511.3,1515.6,1528.6,1543.0,1546.5,1518.4,1522.4,1527.0,1520.4,1510.0,1513.5,1512.8,1523.4,1535.0,1535.7,1537.2,1538.3,1545.3,1544.2,1541.5,1548.4,1554.4,1554.1,1539.7,1531.8,1526.6,1509.9,1504.2,1507.1,1504.9,1492.2,1488.8,1484.3,1482.0,1475.6,1480.9,1469.4,1466.3,1465.4,1466.2,1450.1,1441.1,1433.6,1429.9,1428.2,1424.8,1418.8,1420.1,1415.3,1415.0,1415.0,1414.9,1415.2,1411.0,1402.5,1393.0,1383.6,1380.6,1383.1,1384.6,1380.3,1376.5,1373.6,1370.3,1369.4,1359.5,1355.2,1342.6,1341.1,1337.9,1338.2,1346.4,1345.3,1353.3,1368.3,1380.3,1383.8,1384.3,1360.0,1352.0,1360.0,1358.4,1355.7,1359.6,1358.5,1343.4,1339.2,1338.0,1335.8,1340.5,1338.6,1348.5,1342.4,1332.1,1328.0,1325.5,1324.6,1324.3,1322.6,1324.3,1336.3,1335.3,1337.2,1341.0,1341.2,1340.7,1342.0,1357.9,1355.7,1343.3,1336.7,1332.4,1333.7,1335.0,1338.8,1331.1,1330.8,1337.3,1346.6,1343.6,1343.9,1342.7,1341.1,1333.7,1324.7,1326.1,1321.0,1317.3,1315.2,1316.8,1320.0,1319.6,1331.5,1321.5,1335.7,1350.8,1349.9,1340.9,1337.2,1337.6,1338.2,1335.4,1336.7,1332.8,1334.8],"JPY":[917.63,915.06,919.79,924.21,923.06,924.46,923.89,921.01,925.62,925.33,933.47,926.52,934.58,931.74,934.01,930.41,927.02,948.88,935.7,950.81,931.32,932.89,924.01,936.66,930.19,925.39,932.46,932.81,938.89,943.62,949.29,944.73,932.63,936.15,935.55,932.91,927.66,918.39,913.38,912.35,929.28,941.58,929.33,931.61,946.17,931.21,922.86,928.94,933.62,939.82,938.26,929.71,949.93,939.45,953.51,944.08,938.18,943.47,940.09,946.73,964.22,950.9,952.11,944.23,944.01,948.6,930.88,931.19,925.83,935.1,932.55,927.62,925.35,930.73,929.31,922.45,926.51,927.0,929.63,924.24,923.26,920.58,946.67,932.79,931.82,924.69,934.44,937.02,941.75,947.47,941.76,944.4,946.52,945.52,950.39,945.51,952.21,946.7,941.41,945.56,943.21,946.63,947.55,955.35,962.54,965.51,946.6,948.18,954.29,950.76,942.04,943.55,942.03,944.33,950.88,950.49,951.53,950.92,955.13,954.45,951.98,952.25,956.32,963.69,953.61,945.41,941.04,928.85,926.55,930.08,926.52,919.83,918.36,913.27,912.0,904.11,907.83,896.82,895.81,895.01,894.79,887.92,902.13,910.66,908.88,905.16,903.72,895.51,899.45,888.56,888.4,887.84,887.33,888.02,884.31,886.45,876.43,870.44,867.95,868.64,869.42,866.12,859.27,859.49,855.21,862.15,871.2,867.66,871.54,873.23,872.42,866.49,876.25,872.07,871.97,875.96,885.29,881.01,879.84,863.68,857.9,863.9,863.16,861.28,860.32,860.16,849.1,847.46,845.42,842.3,846.57,846.65,853.02,850.24,840.18,839.07,838.26,846.12,843.83,839.83,838.3,846.89,846.41,848.21,849.03,845.17,846.35,852.31,856.72,858.42,846.44,837.45,833.45,834.37,837.17,839.45,835.23,833.73,842.95,846.76,843.41,844.37,842.95,840.92,835.39,823.82,824.84,820.9,819.7,820.1,819.13,819.44,816.53,824.82,816.57,825.58,832.75,835.72,828.87,827.01,827.62,826.79,824.5,821.7,819.08,821.87],"EUR":[1685.72,1685.72,1688.99,1695.5,1689.95,1691.18,1690.0,1693.42,1708.09,1715.0,1720.62,1706.1,1709.55,1715.79,1731.71,1720.89,1726.62,1744.06,1713.9,1743.05,1707.75,1708.33,1701.2,1718.59,1712.5,1713.43,1724.49,1736.72,1743.98,1733.28,1726.59,1713.39,1701.27,1708.13,1709.47,1700.26,1702.28,1695.59,1680.7,1678.48,1701.09,1720.58,1699.54,1700.84,1736.48,1709.48,1694.51,1704.73,1702.72,1720.03,1721.23,1702.66,1736.58,1728.48,1753.1,1739.75,1728.99,1737.93,1732.81,1733.37,1769.33,1748.14,1752.85,1735.7,1739.84,1757.68,1721.58,1732.22,1727.0,1752.68,1747.46,1738.92,1735.31,1737.89,1739.44,1726.5,1729.6,1729.86,1736.4,1726.84,1726.19,1723.57,1741.97,1722.54,1712.03,1701.14,1724.75,1735.86,1742.49,1751.81,1740.18,1742.92,1752.59,1745.76,1755.18,1746.69,1761.86,1754.22,1745.91,1754.48,1752.05,1758.47,1758.7,1775.09,1777.38,1783.73,1752.01,1754.87,1768.57,1764.73,1750.24,1757.7,1740.63,1746.04,1760.03,1754.92,1749.64,1746.66,1756.47,1758.38,1761.09,1768.2,1768.75,1776.1,1760.49,1753.3,1741.24,1724.0,1719.9,1717.34,1712.88,1704.39,1707.36,1695.96,1691.41,1682.11,1689.48,1672.03,1670.12,1666.16,1668.98,1663.7,1661.16,1655.09,1645.67,1647.07,1646.36,1634.81,1641.28,1633.68,1633.41,1631.07,1631.87,1638.87,1633.59,1637.49,1627.72,1615.49,1610.54,1614.91,1613.68,1608.53,1594.47,1595.23,1588.52,1586.59,1580.35,1573.93,1561.04,1559.23,1556.98,1553.52,1560.81,1554.09,1561.44,1569.17,1584.31,1588.6,1587.1,1556.93,1538.04,1546.46,1540.29,1536.14,1528.67,1524.1,1512.27,1500.04,1498.43,1490.42,1500.96,1495.48,1512.14,1505.17,1493.48,1491.14,1488.6,1486.4,1483.81,1477.87,1473.81,1490.51,1494.0,1492.72,1499.91,1500.53,1506.14,1505.86,1513.65,1521.43,1500.47,1483.47,1472.97,1470.14,1468.63,1471.94,1460.68,1459.62,1467.69,1468.8,1472.72,1475.06,1472.94,1466.9,1451.87,1438.69,1437.23,1428.93,1425.78,1429.56,1430.37,1437.48,1420.29,1436.42,1419.42,1437.68,1441.17,1448.31,1431.01,1431.21,1431.37,1428.39,1428.81,1426.26,1416.43,1414.55],"CNH":[204.76,204.76,206.92,207.52,207.26,207.47,207.26,208.44,210.64,211.25,211.83,211.18,211.63,211.87,212.48,211.43,211.26,210.93,207.21,208.18,205.78,205.46,206.79,209.87,208.9,209.23,210.86,211.82,211.4,210.84,210.66,209.26,208.96,210.24,210.04,209.58,209.8,209.27,207.91,209.51,212.82,213.71,212.7,213.29,215.67,213.94,213.8,215.16,216.22,216.97,216.74,215.99,217.25,217.13,218.26,217.53,217.17,218.1,217.91,218.7,221.35,219.24,220.93,219.26,219.11,219.25,216.32,216.67,216.59,218.0,217.55,216.06,216.01,216.81,216.4,215.96,216.72,216.83,216.83,215.4,215.76,215.9,217.14,215.76,213.76,213.49,215.33,216.91,218.74,220.28,219.94,220.47,220.76,221.08,221.48,221.01,221.97,222.12,221.57,222.18,221.9,224.0,224.45,225.57,228.02,228.23,224.07,224.84,225.3,224.64,223.85,223.78,223.98,225.09,226.42,226.84,226.82,226.04,227.17,227.66,226.97,227.81,229.19,228.74,227.41,225.86,224.34,222.12,221.37,222.43,222.05,219.93,220.23,219.26,218.78,218.31,218.8,216.71,216.07,216.66,216.7,214.41,213.56,212.63,211.7,211.69,211.23,210.22,210.32,209.77,209.83,209.75,209.75,209.61,209.24,207.82,207.38,205.55,205.25,205.63,205.9,205.4,205.05,204.54,204.08,203.79,202.22,201.9,200.6,199.72,199.65,199.42,200.59,200.54,201.8,204.14,205.49,206.76,207.0,203.28,201.73,202.2,202.51,202.19,202.55,202.69,200.31,199.71,199.58,199.34,200.23,199.94,201.61,201.03,199.41,198.85,198.66,198.37,198.29,198.43,198.69,200.21,200.39,200.93,202.09,201.41,200.52,201.34,203.43,203.67,201.74,200.37,199.98,199.78,200.12,200.79,199.59,199.65,200.62,201.76,201.7,201.57,201.43,201.24,199.92,199.28,199.06,198.33,197.55,197.2,197.5,197.62,197.73,199.39,197.57,199.48,200.82,200.75,200.28,198.81,199.41,199.35,199.72,199.91,199.87,200.51],"GBP":[1932.31,1933.31,1940.2,1958.61,1951.98,1949.19,1947.63,1950.57,1971.26,1977.23,1985.98,1966.46,1971.4,1977.79,1985.46,1977.9,1983.44,2007.06,1973.53,2004.27,1971.83,1970.62,1963.18,1991.76,1984.99,1980.82,1981.0,1999.61,2005.21,1987.21,1981.18,1966.13,1947.9,1953.8,1955.6,1945.91,1951.18,1946.12,1920.58,1924.51,1956.13,1977.23,1955.28,1963.67,2005.91,1975.69,1964.49,1975.46,1972.17,1991.48,1992.55,1970.36,2013.87,1993.08,2027.54,2009.97,1998.5,2008.82,1996.65,1993.37,2025.23,2006.88,2008.92,1988.52,1994.7,2015.12,1977.83,1988.97,1981.38,2013.32,2010.11,1999.0,1992.58,1996.59,1997.45,1986.02,1994.91,1993.7,2004.36,1994.06,1992.2,1989.56,2017.69,1995.17,1980.74,1965.62,1992.37,2004.61,2009.82,2022.42,1997.52,1997.66,2019.67,2014.94,2028.51,2019.58,2043.41,2028.2,2016.35,2024.4,2021.8,2034.13,2034.01,2052.07,2056.59,2063.11,2030.78,2032.78,2049.62,2045.01,2025.59,2032.55,2011.8,2011.73,2027.74,2034.73,2029.18,2025.1,2038.1,2037.88,2044.11,2052.79,2064.17,2073.79,2055.11,2052.54,2038.39,2021.83,2017.51,2015.52,2008.97,1998.5,2015.69,1995.57,1990.03,1973.62,1980.19,1956.43,1956.63,1947.37,1947.26,1939.44,1940.15,1934.14,1920.36,1921.14,1918.78,1908.71,1915.86,1911.79,1911.74,1909.75,1908.7,1917.03,1909.93,1908.24,1899.77,1887.78,1882.52,1887.79,1882.57,1876.72,1863.09,1860.54,1851.89,1846.29,1838.79,1831.82,1818.48,1816.12,1813.06,1807.91,1820.8,1816.76,1823.37,1830.92,1844.08,1852.63,1850.88,1814.51,1788.09,1802.54,1796.76,1798.2,1794.13,1796.07,1782.83,1770.02,1770.64,1764.12,1776.63,1767.69,1789.66,1788.61,1772.49,1776.0,1775.04,1775.56,1770.26,1764.55,1762.11,1780.55,1787.23,1790.64,1797.41,1798.55,1806.39,1805.46,1814.09,1822.26,1792.97,1775.2,1763.5,1762.42,1760.4,1767.95,1750.2,1741.55,1750.73,1755.16,1761.46,1762.79,1759.68,1756.71,1739.61,1724.43,1725.72,1713.67,1710.84,1709.43,1713.49,1722.27,1703.8,1720.3,1697.8,1715.64,1723.28,1726.52,1712.66,1708.34,1711.46,1706.54,1707.84,1707.3,1696.72,1695.33],"RUB":[18.05,18.22,17.96,17.89,17.96,17.99,18.09,18.43,18.69,18.7,18.82,18.78,18.89,19.01,18.92,19.13,19.32,19.43,18.85,19,18.66,18.79,18.9,19,18.82,18.91,19.08,19.09,19.02,18.87,18.86,18.69,18.8,18.9,18.88,18.75,18.87,18.72,18.53,18.53,18.86,18.99,18.61,18.66,19.08,18.63,18.54,18.61,18.6,18.35,18.11,17.72,17.41,17.98,18.43,18.61,18.46,18.51,18.5,18.62,18.83,18.78,18.94,18.84,19.08,19.21,18.79,19.08,19.2,19.59,19.65,19.38,19.28,19.47,19.69,19.59,19.68,19.51,19.71,19.67,19.6,19.67,19.81,19.48,19.49,19.43,19.76,20.01,20.11,20.31,20.37,20.59,20.75,21.12,21.11,21.11,21.13,20.94,21.18,21.18,21.17,21,20.53,20.83,20.94,21.19,21.1,21.07,21.13,20.97,20.84,20.88,20.75,20.78,21.03,20.68,20.63,20.54,20.37,19.58,20.02,19.67,20.06,20.05,19.92,19.89,19.97,19.66,19.75,19.57,19.64,19.24,19.21,18.98,18.86,18.83,18.99,18.77,18.88,18.79,18.64,18.16,18.01,18.01,17.78,17.56,17.6,17.09,17.34,17.15,17.13,17.11,17.03,16.66,16.6,16.51,16.63,16.73,16.55,16.52,16.41,15.99,15.98,15.92,15.79,15.7,15.69,15.79,15.62,15.62,15.74,15.94,16,15.92,16.07,16.19,16.33,16.43,16.53,16.14,16.07,16.11,16.17,16.26,16.28,15.92,15.85,15.67,15.72,15.91,16.02,16.01,16.08,16.16,16.1,16.1,16.18,16.17,16.42,16.37,16.44,16.6,16.43,16.58,16.57,16.48,16.39,16.47,16.57,16.43,16.15,16.17,16.09,16.13,16.17,16.32,16.15,16.19,16.29,16.44,16.38,16.28,16.36,16.33,16.2,16.0,15.97,15.99,15.79,15.8,15.91,16.08,16.0,16.09,15.87,16.09,16.12,16.19,16.16,16.18,16.18,16.15,16.28,16.3,16.25,16.01]}};
+// ===== 통화별 통합 외화관리 선입선출: 계산 규칙(엑셀 배포본 ver.3.0.0과 같음, 웹은 여러 통화를 함께) =====
+// 외화는 0.01 단위 정수, 환율은 분수(BigInt)로 계산해 소수 오차가 없습니다. 원 미만은 버립니다.
+const FF_VER = 'ver.3.0.0', FF_KINDS = ['내부거래', '환전', '채무상환'];
+const FF_CUR = [['USD', '미국 달러', 1], ['JPY', '일본 엔(100엔)', 100], ['EUR', '유로', 1], ['CNH', '중국 위안', 1], ['GBP', '영국 파운드', 1], ['RUB', '러시아 루블', 1]];
+const ffBlank = (v) => v === null || v === undefined || String(v).trim() === '';
+const ffClean = (v) => String(v == null ? '' : v).replace(/[,\s]/g, '');
+// 외화 → 0.01 단위 BigInt. 빈칸 null, 글자 NaN, 셋째 자리부터 있으면 'dec', 음수 'neg'
+function ffQty(v) {
+  const s = ffClean(v); if (!s) return null; if (!/^-?(\d+\.?\d*|\.\d+)$/.test(s)) return NaN; if (s[0] === '-') return Number(s) === 0 ? 0n : 'neg';
+  const [a, b = ''] = s.split('.'), f = b.replace(/0+$/, ''); if (f.length > 2) return 'dec'; return a.length > 13 ? NaN : BigInt((a || '0') + f.padEnd(2, '0'));
+}
+const ffWonOf = (v) => { const s = ffClean(v).replace(/원$/, ''); return !s ? null : /^-?\d{1,15}(\.0+)?$/.test(s) ? Number(s) : NaN; };
+// 환율 → [분자, 분모]. 잘못이면 null
+function ffFrac(v) { const s = ffClean(v); if (!/^(\d+\.?\d*|\.\d+)$/.test(s) || !(Number(s) > 0) || s.length > 18) return null; const [a, b = ''] = s.split('.'); return [BigInt((a || '0') + b), 10n ** BigInt(b.length)]; }
+const ffMin = (a, b) => (a < b ? a : b), ffBig = (x) => BigInt(x);
+const ffRound = (n, d) => { const neg = n < 0n, a = neg ? -n : n, r = (2n * a + d) / (2n * d); return neg ? -r : r; };
+const ffKrw = (q, rt, unit) => q * rt[0] / (rt[1] * 100n * ffBig(unit));
+const ffN = (q) => Number(q) / 100;
+const ffOkDate = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); if (!m || +m[1] < 2000 || +m[1] > 2099) return false; const t = new Date(Date.UTC(+m[1], m[2] - 1, +m[3])); return t.getUTCMonth() === m[2] - 1 && t.getUTCDate() === +m[3]; };
+const ffDays = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
+function ffBizBetween(a, b) { const d = new Date(a + 'T00:00:00Z'), e = new Date(b + 'T00:00:00Z'); for (d.setUTCDate(d.getUTCDate() + 1); d <= e; d.setUTCDate(d.getUTCDate() + 1)) if (d.getUTCDay() % 6) return true; return false; }
+// 환율표: { unit, rates: {날짜: 값} } → 그날 또는 바로 전 고시일의 환율. 10일 넘게 비었거나, 표가 끝난 뒤 평일이 지났으면 null
+function ffTable(t) {
+  const r = (t && t.rates) || {}, ds = Object.keys(r).filter((d) => r[d] > 0).sort();
+  return { unit: (t && t.unit) || 1, last: ds[ds.length - 1] || '', first: ds[0] || '', at(d) {
+    let lo = 0, hi = ds.length - 1, k = -1; while (lo <= hi) { const m = (lo + hi) >> 1; if (ds[m] <= d) { k = m; lo = m + 1; } else hi = m - 1; }
+    if (k < 0 || ffDays(ds[k], d) > 10 || (k === ds.length - 1 && d > ds[k] && ffBizBetween(ds[k], d))) return null; return { d: ds[k], v: r[ds[k]] };
+  } };
+}
+// 거래 한 줄의 입력 검사(엑셀 '확인' 칸과 같은 글)
+function ffCheck(r, S, acct) {
+  const o = ffQty(r.o), n = ffQty(r.n), bad = (f) => f(o) || f(n);
+  if (!r.d) return '날짜 없음'; if (!ffOkDate(r.d)) return '날짜 형식 오류'; if ((S.start && r.d < S.start) || (S.end && r.d > S.end)) return '기간 밖 날짜';
+  if (ffBlank(r.a)) return '계좌명 없음'; if (!acct[r.a.trim()]) return '등록 안 된 계좌명'; if (!acct[r.a.trim()].cur) return '계좌의 통화 없음';
+  if (bad((x) => typeof x === 'number')) return '금액 형식 오류'; if (bad((x) => x === 'neg')) return '마이너스 금액';
+  if (o && n) return '입금 · 출금을 함께 입력'; if (!o && !n) return '금액 없음'; if (bad((x) => x === 'dec')) return '외화는 소수 둘째 자리까지';
+  const k = (r.k || '').trim(), j = ffWonOf(r.j); if (k && !FF_KINDS.includes(k)) return '거래구분 확인';
+  if (!ffBlank(r.x) && !ffFrac(r.x)) return '직접입력 환율 확인'; if (j !== null && !(j > 0)) return '실제 원화금액 확인';
+  if (k === '채무상환' && n) return '채무상환은 출금만 가능'; if (k === '채무상환' && j === null) return '채무 장부금액 입력';
+  return '';
+}
+const ffRowBlank = (r) => ['d', 'o', 'n', 'x', 'j', 'memo', 'k'].every((c) => ffBlank(r[c]));
+// S: { start, end, method: fifo|avg, accts:[{name,cur,q,w}], prior:[{cur,d,q,rt,w,tax}], rows:[{d,t,a,k,o,n,x,j,memo}], ev: yes|no, evDate, evRate:{통화: 값}, filed: yes|no, res0:{통화: 기초 유보} }
+// T: { 통화: { unit, rates } }
+function ffCalc(S, T) {
+  const fifo = S.method !== 'avg', acct = {}, curs = [], P = {}, tab = {}, top = [], info = [];
+  const use = (c) => { if (c && !P[c]) { curs.push(c); tab[c] = ffTable(T[c]); P[c] = { cur: c, unit: tab[c].unit, lay: [], head: 0, Q: 0n, W: 0n, D: 0n, Dr: 0n, alloc: [], nIn: 0, nOut: 0, pl: {}, cnt: 0, lastD: '', errs: [] }; ['환전', '채무상환'].forEach((k) => { P[c].pl[k] = { n: 0, got: 0, cost: 0, gain: 0, loss: 0, est: 0 }; }); } return P[c]; };
+  if (!ffOkDate(S.start) || !ffOkDate(S.end) || S.start > S.end) top.push('기간 시작일과 끝일을 확인하세요.');
+  const accts = S.accts.map((a) => {
+    const name = (a.name || '').trim(), any = name || !ffBlank(a.q) || !ffBlank(a.w), v = { name, cur: a.cur || '', any, bad: '', in: 0n, out: 0n, cost: 0, conv: 0, q0: 0n, w0: 0 };
+    if (!any) return v; if (!name) v.bad = '계좌명 없음'; else if (acct[name]) v.bad = '계좌명 중복'; else { acct[name] = v; if (!v.cur) v.bad = '통화를 고르세요'; else use(v.cur); } return v;
+  });
+  // ① 전기이월
+  const add = (p, q, w, rt, diff, d, id) => { p.lay.push({ id, d, q, w, left: q, rn: rt && ffKrw(q, rt, p.unit) === w ? rt[0] : null, rd: rt ? rt[1] * 100n * ffBig(p.unit) : 1n, diff, uw: 0n, ud: 0n }); };
+  const prior = S.prior.map((x, i) => {
+    const any = ['d', 'q', 'rt', 'w', 'tax'].some((c) => !ffBlank(x[c])), v = { any, bad: '', w: null, used: null, left: null }; if (!any) return v;
+    const only = curs.length === 1 ? curs[0] : '', cur = x.cur || only, q = ffQty(x.q), rt = ffBlank(x.rt) ? null : ffFrac(x.rt), w = ffWonOf(x.w), tax = ffWonOf(x.tax); v.cur = cur;
+    if (!cur || !P[cur]) v.bad = '통화 확인(계좌 등록)'; else if (!ffBlank(x.d) && !ffOkDate(x.d)) v.bad = '날짜 확인'; else if (typeof q !== 'bigint' || q <= 0n) v.bad = '외화 잔액 확인'; else if (!ffBlank(x.rt) && !rt) v.bad = '장부 환율 확인';
+    else if (w === null && !rt) v.bad = '장부 환율이나 장부 원화를 넣으세요'; else if (w !== null && !(w >= 0)) v.bad = '장부 원화 확인'; else if (tax !== null && !(tax >= 0)) v.bad = '입금 원화 확인';
+    else if (!ffBlank(x.d) && ffOkDate(S.start) && x.d >= S.start) v.bad = '기간 시작 전 날짜여야 함';
+    if (v.bad) return v;
+    const p = P[cur]; v.auto = rt ? Number(ffKrw(q, rt, p.unit)) : null; const W = w !== null ? ffBig(w) : ffBig(v.auto), D = tax === null ? 0n : W - ffBig(tax);
+    v.w = Number(W); add(p, q, W, rt, D, x.d || '', -(i + 1)); v.lay = p.lay[p.lay.length - 1]; p.Q += q; p.W += W; p.D += D; if (tax !== null) p.tax = true; return v;
+  });
+  curs.forEach((c) => {
+    const p = P[c], L = accts.filter((a) => a.cur === c && acct[a.name] === a), src = L.map((a) => S.accts[accts.indexOf(a)]), qs = src.map((a) => ffQty(a.q)), ws = src.map((a) => ffWonOf(a.w));
+    if (qs.some((q) => q !== null && typeof q !== 'bigint') || ws.some((w) => Number.isNaN(w) || w < 0)) { p.errs.push(c + ': 전기이월 금액을 확인하세요.'); return; }
+    const sq = qs.reduce((a, q) => a + (q || 0n), 0n), noQ = qs.every((q) => q === null), noW = ws.every((w) => w === null), sw = ws.reduce((a, w) => a + (w || 0), 0);
+    if (!p.lay.length) {
+      if (sq > 0n && noW) p.errs.push(c + ': 전기이월 원화를 넣거나 전기이월 명세를 채우세요.'); else if (sq > 0n) { add(p, sq, ffBig(sw), null, 0n, '', -1); p.Q = sq; p.W = ffBig(sw); if (fifo) info.push(c + ': 전기이월 명세가 없어 이월액 전체를 한 묶음으로 계산했습니다.'); } else if (sw) p.errs.push(c + ': 전기이월 외화가 없는데 원화가 있습니다.');
+      L.forEach((a, i) => { a.q0 = qs[i] || 0n; a.w0 = ws[i] || 0; });
+    } else {
+      if (noQ && L.length === 1) qs[0] = p.Q; else if (sq !== p.Q) p.errs.push(c + ': 전기이월 외화가 다릅니다. 계좌 합계 ' + ffFx(ffN(sq)) + ' / 명세 합계 ' + ffFx(ffN(p.Q)));
+      if (noW) { let rest = Number(p.W); L.forEach((a, i) => { ws[i] = p.Q > 0n ? Number(p.W * (qs[i] || 0n) / p.Q) : 0; rest -= ws[i]; }); const k = qs.findIndex((q) => q); if (rest && k >= 0) ws[k] += rest; } else if (sw !== Number(p.W)) p.errs.push(c + ': 전기이월 원화가 다릅니다. 계좌 합계 ' + ffWon(sw) + ' / 명세 합계 ' + ffWon(Number(p.W)));
+      L.forEach((a, i) => { a.q0 = qs[i] || 0n; a.w0 = ws[i] || 0; a.autoQ = noQ && L.length === 1; a.autoW = noW; });
+    }
+    // 기초 유보: 입금 원화를 넣은 줄이 있으면 명세가 먼저, 없으면 넣은 합계를 외화 비율로 입금분에 나눔
+    const raw = (S.res0 || {})[c], r0 = ffWonOf(raw);
+    if (Number.isNaN(r0)) p.errs.push(c + ': 기초 유보를 숫자로 넣으세요.');
+    else if (r0 !== null && p.tax) { if (r0 !== -Number(p.D)) p.errs.push(c + ': 기초 유보가 명세와 다릅니다. 넣은 금액 ' + ffWon(r0) + ' / 명세 ' + ffWon(-Number(p.D))); }
+    else if (r0 && !p.Q) p.errs.push(c + ': 전기이월 외화가 없는데 기초 유보가 있습니다.');
+    else if (r0) { let cum = 0n, was = 0n; p.lay.forEach((l) => { cum += l.q; const d = ffRound(ffBig(r0) * cum, p.Q); l.diff = was - d; was = d; }); p.D = -ffBig(r0); }
+    p.Q0 = p.Q; p.W0 = Number(p.W); p.Db = -p.D;
+  });
+  // ② 거래
+  const cumW = (l, used) => (used >= l.q ? l.w : ffMin(l.w, l.rn !== null ? used * l.rn / l.rd : used * l.w / l.q)), cumD = (l, used) => (used >= l.q ? l.diff : ffRound(used * l.diff, l.q));
+  const take = (p, need, dry, out) => { let c = 0n, dd = 0n, k = p.head;
+    while (need > 0n && k < p.lay.length) { const l = p.lay[k], t = ffMin(need, l.left);
+      if (t > 0n) { need -= t; const left = l.left - t, w = cumW(l, l.q - left), d = cumD(l, l.q - left), cost = w - l.uw; c += cost; dd += d - l.ud; if (!dry) { l.left = left; l.uw = w; l.ud = d; p.alloc.push({ no: out.no, d: out.d, q: ffN(out.q), id: l.id, ld: l.d, part: ffN(t), cost: Number(cost), rate: l.rn !== null ? Number(l.rn) / Number(l.rd) * 100 * p.unit : Number(l.w) / ffN(l.q) * p.unit, outLeft: ffN(need), inLeft: ffN(left) }); } }
+      if (!dry && !p.lay[k].left) p.head = k + 1; k++; }
+    return [c, dd]; };
+  const rows = S.rows.map((r) => (ffRowBlank(r) ? { blank: true } : { bad: ffCheck(r, S, acct), cur: r.a && acct[r.a.trim()] ? acct[r.a.trim()].cur : '', K: 0, L: 0, M: 0, warn: '' }));
+  // 내부거래 짝: 같은 통화 · 같은 날 · 같은 금액을 순서대로
+  const pair = {}; rows.forEach((v, i) => { const r = S.rows[i]; if (v.blank || v.bad || (r.k || '').trim() !== '내부거래') return; const o = ffQty(r.o), key = [v.cur, r.d, o || ffQty(r.n)].join('|'); (pair[key] = pair[key] || { o: [], n: [] })[o ? 'o' : 'n'].push(i); });
+  const mate = {}; Object.values(pair).forEach((g) => { for (let i = 0; i < Math.max(g.o.length, g.n.length); i++) { const a = g.o[i], b = g.n[i]; if (a === undefined || b === undefined) rows[a === undefined ? b : a].bad = '내부거래 짝 없음'; else { mate[a] = b; mate[b] = a; } } });
+  const inner = {};
+  rows.forEach((v, i) => {
+    if (v.blank || v.bad) return; const r = S.rows[i], p = P[v.cur], A = acct[r.a.trim()], k = (r.k || '').trim(), o = ffQty(r.o) || 0n, n = ffQty(r.n) || 0n, j = ffWonOf(r.j), x = ffBlank(r.x) ? null : ffFrac(r.x);
+    if (p.lastD && r.d < p.lastD) v.warn = '날짜 순서 확인'; else p.lastD = r.d;
+    if (k === '내부거래') {
+      if (inner[i] === undefined) { const a = o ? i : mate[i], q = o || n; if (q > p.Q) { v.bad = '외화 부족(순서 · 이월 확인)'; rows[mate[i]].bad = v.bad; return; } inner[i] = inner[mate[i]] = Number(fifo ? take(p, q, true)[0] : q >= p.Q ? p.W : q * p.W / p.Q); }
+      v[o ? 'K' : 'L'] = inner[i]; v.rate = inner[i] / ffN(o || n) * p.unit;
+    } else {
+      const need = !(k === '환전' && j > 0) && (n || k === '환전'), t = need && !x ? tab[v.cur].at(r.d) : null, rt = x || (t && ffFrac(t.v));
+      if (need && !rt) { v.bad = '환율 없음(환율표 확인)'; return; }
+      if (need) v.mid = t ? t.v : Number(ffClean(r.x));
+      if (n) { const w = k === '환전' && j > 0 ? ffBig(j) : ffKrw(n, rt, p.unit); add(p, n, w, rt, 0n, r.d, ++p.nIn); p.Q += n; p.W += w; v.L = Number(w); v.rate = need ? v.mid : v.L / ffN(n) * p.unit; v.no = '입' + p.nIn; }
+      else {
+        if (o > p.Q) { v.bad = '외화 부족(순서 · 이월 확인)'; return; }
+        p.nOut++; const [c, d] = fifo ? take(p, o, false, { no: p.nOut, d: r.d, q: o }) : o >= p.Q ? [p.W, p.D] : [o * p.W / p.Q, ffRound(p.D * o, p.Q)];
+        p.Q -= o; p.W -= c; p.D -= d; p.Dr += d; v.K = Number(c); v.rate = v.K / ffN(o) * p.unit; v.no = '출' + p.nOut;
+        if (k) { const got = j > 0 ? j : Number(ffKrw(o, rt, p.unit)), g = p.pl[k]; v.M = got - v.K; v.got = got; g.n++; g.got += got; g.cost += v.K; if (v.M >= 0) g.gain += v.M; else g.loss -= v.M; }
+      }
+      if (k === '환전' && !(j > 0)) { v.est = true; if (!v.warn) v.warn = '추정(실제 원화금액 없음)'; p.pl['환전'].est++; }
+    }
+    p.cnt++; v.Q = ffN(p.Q); v.W = Number(p.W); A.in += n; A.out += o; A.cost += v.K; A.conv += v.L;
+  });
+  // ③ 기말평가 · 세무조정 · 이월 명세
+  const evDate = ffOkDate(S.evDate) ? S.evDate : S.end, evOn = S.ev !== 'no', filed = S.filed === 'yes';
+  const res = curs.map((c) => {
+    const p = P[c], t = ffOkDate(evDate) ? tab[c].at(evDate) : null, own = S.evRate && !ffBlank(S.evRate[c]) ? ffFrac(S.evRate[c]) : null, rt = own || (t && ffFrac(t.v)), W = Number(p.W), D = Number(p.D);
+    const R = { cur: c, byTax: !!p.tax, rest: evOn && filed ? 0 : -D, /* 기말 유보 중 남은 전기 외화의 몫 */ unit: p.unit, cnt: p.cnt, Q: ffN(p.Q), W, Q0: ffN(p.Q0 || 0n), W0: p.W0 || 0, pl: p.pl, alloc: p.alloc, autoRate: t ? t.v : null, rate: own ? Number(ffClean(S.evRate[c])) : t ? t.v : null, rateD: own ? '' : t ? t.d : '', V: W, errs: p.errs, last: tab[c].last, first: tab[c].first };
+    R.all = Object.values(p.pl).reduce((a, g) => ({ n: a.n + g.n, got: a.got + g.got, cost: a.cost + g.cost, gain: a.gain + g.gain, loss: a.loss + g.loss, est: a.est + g.est }), { n: 0, got: 0, cost: 0, gain: 0, loss: 0, est: 0 }); R.pnl = R.all.gain - R.all.loss;
+    if (evOn && p.Q > 0n && !rt) R.errs.push(c + ': 평가환율이 없습니다. 평가환율을 직접 넣거나 환율표를 올리세요.');
+    // 한 줄로 넣은 기초 외화가 일부만 나가고 남으면 안내(신고한 법인이고 기초 유보가 없으면 한 줄도 정확)
+    const op = p.lay.filter((l) => l.id < 0); if (fifo && op.length === 1 && op[0].left > 0n && op[0].left < op[0].q && !(filed && !p.Db)) info.push(c + ': 기초 외화가 남았습니다. 여러 입금분을 한 줄로 합쳐 넣었다면 입금분별로 나누면 더 정확합니다.');
+    const ok = evOn && (rt || !p.Q); if (ok) R.V = p.Q ? Number(ffKrw(p.Q, rt, p.unit)) : 0;
+    R.evGain = R.V - W; R.Db = Number(p.Db || 0n); R.Dr = Number(p.Dr); R.De = evOn && filed ? 0 : -D - R.evGain; R.adj = R.De - R.Db - R.Dr; if (!R.adj) R.adj = 0; if (!R.De) R.De = 0;
+    let cum = 0n, prev = 0n; R.carry = [];
+    if (fifo) p.lay.forEach((l) => { if (!l.left) return; const cost = l.w - l.uw, diff = l.diff - l.ud; let w = cost; cum += l.left; if (ok) { const z = ffKrw(cum, rt, p.unit); w = z - prev; prev = z; }
+      R.carry.push({ d: l.d, q: ffN(l.left), rate: ok ? R.rate : l.rn !== null ? Number(l.rn) / Number(l.rd) * 100 * p.unit : Number(l.w) / ffN(l.q) * p.unit, w: Number(w), tax: evOn && filed ? Number(w) : Number(cost - diff) }); });
+    else if (p.Q > 0n) R.carry.push({ d: S.end || '', q: R.Q, rate: ok ? R.rate : W / R.Q * p.unit, w: R.V, tax: evOn && filed ? R.V : W - D });
+    return R;
+  });
+  accts.forEach((a) => { a.bal = ffN(a.q0 + a.in - a.out); a.won = a.w0 + a.conv - a.cost; a.q0n = ffN(a.q0); a.inN = ffN(a.in); a.outN = ffN(a.out); if (!a.bad && a.any && a.bal < 0) a.bad = '외화 잔액 마이너스'; });
+  prior.forEach((v) => { if (v.lay) { v.left = fifo ? ffN(v.lay.left) : null; v.used = fifo ? ffN(v.lay.q - v.lay.left) : null; } });
+  const errN = rows.filter((v) => v.bad || v.warn === '날짜 순서 확인').length, est = rows.filter((v) => v.est && !v.bad).length, cnt = rows.filter((v) => !v.blank && !v.bad).length;
+  const A = accts.find((a) => a.bad), B = prior.find((a) => a.bad); if (errN) top.push('확인할 거래 ' + errN + '건이 있습니다. 확인 칸을 보세요. 입력 오류가 있는 거래는 계산에서 빠집니다.');
+  if (A) top.push('계좌 등록을 확인하세요: ' + (A.name ? A.name + ' ' : '') + A.bad); if (B) top.push('전기이월 명세를 확인하세요: ' + B.bad); res.forEach((r) => top.push(...r.errs));
+  return { fifo, accts, prior, rows, res, top, info, errN, est, cnt, curs, evOn, filed, evDate, ok: !top.length };
+}
+const ffFx = (n) => (n === null || n === undefined ? '' : (n < 0 ? '-' : '') + Math.abs(n).toLocaleString('ko-KR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+const ffWon = (n) => (n === null || n === undefined ? '' : (n < 0 ? '-' : '') + Math.abs(n).toLocaleString('ko-KR'));
+// ----- 올린 거래의 순서: 날짜순. 최신순 파일이면 뒤집고, 같은 날은 모두 시각이 있을 때만 시각순 -----
+function ffSort(rows, flip) {
+  const a = rows.slice(), ds = a.map((r) => r.d).filter(Boolean); let rev = false;
+  if (flip && ds.length > 1 && ds[0] > ds[ds.length - 1]) { a.reverse(); rev = true; }
+  else if (flip && ds.length > 1 && ds[0] === ds[ds.length - 1] && a.every((r) => r.t) && a[0].t > a[a.length - 1].t) { a.reverse(); rev = true; }
+  const day = {}; a.forEach((r) => { (day[r.d] = day[r.d] || []).push(r); });
+  const out = []; Object.keys(day).sort((x, y) => (x || '9') < (y || '9') ? -1 : 1).forEach((d) => { const g = day[d]; if (g.every((r) => r.t)) { const z = g.map((r, i) => [r, i]); z.sort((x, y) => (x[0].t < y[0].t ? -1 : x[0].t > y[0].t ? 1 : x[1] - y[1])); out.push(...z.map((q) => q[0])); } else out.push(...g); });
+  return { rows: out, rev };
+}
+// 같은 날 입금과 출금이 섞였는데 시각이 없는 날(순서를 사람이 확인)
+function ffMixed(rows) { const g = {}; rows.forEach((r) => { const k = r.d + '|' + (r.cur || ''), x = (g[k] = g[k] || { i: 0, o: 0, t: true }); if (!ffBlank(r.n)) x.i++; if (!ffBlank(r.o)) x.o++; if (!r.t) x.t = false; }); return rows.map((r) => { const x = g[r.d + '|' + (r.cur || '')]; return !!(x.i && x.o && !x.t); }); }
+const ffDupKey = (r) => [r.d, r.t && r.t.length === 5 ? r.t + ':00' : r.t || '', (r.a || '').trim(), String(ffQty(r.o) || ''), String(ffQty(r.n) || ''), (r.memo || '').trim()].join('|');
+// 허용한 날짜만: 엑셀 날짜 칸, 2026-01-15, 2026-01-15 14:23(:11). 돌려주는 값 { d, t } 또는 null
+function ffWhen(cell) {
+  const s = String(cell && cell.v != null ? cell.v : '').trim(); if (!s) return null;
+  if (cell.num && /^\d+(\.\d+)?([eE]-?\d+)?$/.test(s)) { const v = Number(s); if (v < 36526 || v >= 73051) return null; const sec = Math.round((v - Math.floor(v)) * 86400), d = new Date(Date.UTC(1899, 11, 30) + Math.floor(v) * 86400000 + (sec === 86400 ? 86400000 : 0)).toISOString().slice(0, 10); return { d, t: sec && sec < 86400 ? ffHms(sec) : '' }; }
+  const m = /^(\d{4}-\d{2}-\d{2})(?:[ T](\d{2}:\d{2}(?::\d{2})?))?$/.exec(s); if (!m || !ffOkDate(m[1])) return null; if (m[2] && !ffClock(m[2])) return null; return { d: m[1], t: m[2] ? ffClock(m[2]) : '' };
+}
+const ffHms = (s) => [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map((x) => String(x).padStart(2, '0')).join(':');
+const ffClock = (s) => { const m = /^(\d{1,2}):(\d{2})(?::(\d{2}))?$/.exec(s); return m && +m[1] < 24 && +m[2] < 60 && +(m[3] || 0) < 60 ? m[1].padStart(2, '0') + ':' + m[2] + ':' + (m[3] || '00') : ''; };
+// ===== 외화관리 선입선출 · 엑셀 · PDF 내려받기(값만) + 업로드용 양식 =====
+// 쓰는 부품: core/xlsx-writer(XSheet · buildBook) · core/sheet-pdf · core/result-file · fxfifo/engine
+const FF_APP = 'yageun-fxfifo', FF_NAME = '통화별 통합 외화관리 선입선출 자동계산';
+function ffStyles() {
+  const T = rfStyles('ff'), re = (k, b, o) => ({ ...b, ...o, k: 'ff_' + k });
+  T.fx = re('fx', T.num, { nf: '#,##0.00' }); T.fxB = re('fxB', T.numB, { nf: '#,##0.00' }); T.ver = re('ver2', T.ver, {}); return T;
+}
+const ffMethod = (S) => (S.method === 'avg' ? '이동평균' : '선입선출');
+function ffBook(S, R, pdf) {
+  const T = ffStyles(), foot = FF_NAME + ' ' + FF_VER + ' 웹 결과(값)', blank = (v) => (v === null || v === undefined || v === 0 ? '' : v), who = (S.name || '').trim();
+  const start = (name, cols, ws) => { const sh = new XSheet(name, { portrait: false, protect: true, footer: foot }); ws.forEach((w, i) => sh.w(i + 1, w)); sh.box(1, 1, 1, cols, FF_NAME + (name === '결과 요약' ? '' : ' · ' + name), T.title).h(1, 32); sh.box(2, 1, 2, cols - 2, rfStamp(pdf), T.stamp).box(2, cols - 1, 2, cols, FF_VER, T.ver); return sh; };
+  const line = (sh, r, cols, t, st) => { sh.box(r, 1, r, cols, t, st).h(r, Math.max(18, rfH(t, Object.values(sh.widths).reduce((a, b) => a + b, 0)))); };
+  // 1장: 요약
+  const a = start('결과 요약', 10, [20, 15, 15, 15, 15, 16, 16, 15, 16, 16]); let r = 3;
+  const sec = (sh, t, cols) => { r++; sh.box(r, 1, r, cols, t, T.sec); r++; }, head = (sh, h) => { h.forEach((t, i) => sh.put(r, i + 1, t, T.lb)); sh.h(r, 30); r++; }, row = (sh, v, st) => { v.forEach((x, i) => sh.put(r, i + 1, x === null || x === undefined ? '' : x, st[i])); r++; };
+  a.put(r, 1, '상호', T.lb).box(r, 2, r, 4, who, T.tdL).put(r, 5, '기간', T.lb).box(r, 6, r, 7, (S.start || '') + ' ~ ' + (S.end || ''), T.td).put(r, 8, '출금 원가', T.lb).box(r, 9, r, 10, ffMethod(S), T.td); r++;
+  line(a, r, 10, R.ok ? '정상 · 거래 ' + R.cnt + '건' + (R.est ? ' · 실제 원화금액이 없어 매매기준율로 추정한 환전 ' + R.est + '건' : '') : '확인 필요: ' + R.top.join(' / '), R.ok ? T.tdL : T.warn); r++;
+  R.info.forEach((t) => { line(a, r, 10, t, T.note); r++; });
+  sec(a, '1. 계좌별 잔액', 10); head(a, ['계좌명', '통화', '전기이월 외화', '외화 출금', '외화 입금', '출금 원가(원)', '입금 환산(원)', '외화 잔액', '원화 잔액(참고)', '확인']);
+  R.accts.forEach((v) => { if (v.any) row(a, [v.name, v.cur, v.q0n, v.outN, v.inN, v.cost, v.conv, v.bal, v.won, v.bad], [T.tdL, T.td, T.fx, T.fx, T.fx, T.num, T.num, T.fxB, T.num, v.bad ? T.warn : T.tdL]); });
+  sec(a, '2. 외환차손익', 10); head(a, ['통화', '구분', '건수', '받은 원화 · 갚은 채무', '출금 원가', '외환차익', '외환차손', '순액', '추정 건수', '']);
+  R.res.forEach((v) => { ['환전', '채무상환'].forEach((k) => { const g = v.pl[k]; row(a, [v.cur, k, g.n, g.got, g.cost, g.gain, g.loss, g.gain - g.loss, blank(g.est), ''], [T.td, T.td, T.num, T.num, T.num, T.num, T.num, T.num, T.num, T.td]); }); });
+  const t = ffTotal(R); row(a, ['합계', '', t.n, t.got, t.cost, t.gain, t.loss, t.gain - t.loss, blank(t.est), ''], [T.tdB, T.tdB, T.numB, T.numB, T.numB, T.numB, T.numB, T.numB, T.numB, T.tdB]);
+  sec(a, '3. 기말평가', 10); if (R.evOn) { head(a, ['통화', '평가일', '평가환율', '기말 외화', '평가 전 장부', '평가한 금액', '외화환산이익', '외화환산손실', '차손익 + 평가', '']);
+    R.res.forEach((v) => row(a, [v.cur, R.evDate || '', v.rate === null ? '' : v.rate, v.Q, v.W, v.V, Math.max(0, v.evGain), Math.max(0, -v.evGain), v.pnl + v.evGain, ''], [T.td, T.td, T.fx, T.fx, T.num, T.num, T.num, T.num, T.numB, T.td]));
+    row(a, ['합계', '', '', '', t.W, t.V, t.evG, t.evL, t.pnl, ''], [T.tdB, T.tdB, T.tdB, T.tdB, T.numB, T.numB, T.numB, T.numB, T.numB, T.tdB]); } else { line(a, r, 10, '기말평가를 하지 않음으로 골랐습니다.', T.tdL); r++; }
+  sec(a, '4. 세무조정(법인) · 평가방법 ' + (R.filed ? '신고함' : '신고 안 함'), 10); head(a, ['통화', '기초 유보', '① 기초 유보 추인(전액)', '② 기말 유보 설정', '올해 세무조정(① + ②)', '②에 든 남은 전기 외화분', '', '', '', '']);
+  R.res.forEach((v) => row(a, [v.cur, v.Db, -v.Db || 0, v.De, v.De - v.Db, v.rest, '', '', '', ''], [T.td, T.num, T.num, T.num, T.numB, T.num, T.td, T.td, T.td, T.td]));
+  sec(a, '5. 다음 기간 이월 명세', 10); head(a, ['통화', '입금일', '외화 잔액', '장부 환율', '장부 원화', '입금 원화', '', '', '', '']);
+  R.res.forEach((v) => { v.carry.forEach((c) => row(a, [v.cur, c.d || '전기이월', c.q, c.rate, c.w, c.tax, '', '', '', ''], [T.td, T.td, T.fx, T.fx, T.num, T.num, T.td, T.td, T.td, T.td])); const s = (k) => v.carry.reduce((x, c) => x + c[k], 0); if (v.carry.length) row(a, [v.cur + ' 계', '', Math.round(s('q') * 100) / 100, '', s('w'), s('tax'), '', '', '', ''], [T.tdB, T.tdB, T.fxB, T.tdB, T.numB, T.numB, T.tdB, T.tdB, T.tdB, T.tdB]); });
+  r++; ['※ 출금 원가는 같은 통화의 모든 계좌를 합쳐 계산합니다. 계좌별 원화 잔액은 참고값이고, 통화별 합계가 장부와 맞출 금액입니다. JPY 환율은 100엔 기준입니다.', '※ 기말평가 손익은 평가방법을 신고한 법인만 익금 · 손금에 넣습니다(법인세법 시행령 제76조 제2항). 신고하지 않았으면 유보로 조정합니다. 개인사업자는 4번을 쓰지 않습니다.', '※ 결과는 참고용입니다. 신고 전에 세무대리인과 확인하세요. 야근의 서식저장소 블로그 blog.naver.com/jeno7304'].forEach((x) => { line(a, r, 10, x, T.note); r++; });
+  // 2장: 거래
+  const b = start('거래 내역', 16, [6, 12, 10, 17, 10, 7, 14, 14, 11, 15, 15, 15, 14, 15, 24, 22]); r = 3; b.opt.pdfHead = 3; b.opt.titles = [3, 3]; b.opt.freeze = 4;
+  head(b, ['번호', '날짜', '시각', '계좌명', '거래구분', '통화', '출금', '입금', '적용 환율', '실제 원화금액', '출금 원가', '입금 환산', '외환차손익', '외화 잔액(통화)', '적요', '확인']);
+  const num = (v) => { const s = ffClean(v); return s === '' ? '' : isFinite(Number(s)) ? Number(s) : String(v); }; let n = 0;
+  S.rows.forEach((x, i) => { const v = R.rows[i]; if (v.blank) return; n++; const w = v.bad || v.warn || ''; row(b, [n, x.d || '', x.t || '', x.a || '', x.k || '', v.cur || '', num(x.o) || '', num(x.n) || '', v.rate === undefined ? '' : v.rate, num(x.j), v.bad ? '' : blank(v.K), v.bad ? '' : blank(v.L), v.bad ? '' : blank(v.M), v.Q === undefined ? '' : v.Q, x.memo || '', w], [T.td, T.td, T.td, T.tdL, T.td, T.td, T.fx, T.fx, T.fx, T.num, T.num, T.num, T.num, T.fx, T.tdL, w ? T.warn : T.tdL]); });
+  if (!n) { line(b, r, 16, '거래가 없습니다.', T.tdL); r++; }
+  const out = [a, b];
+  // 3장: 배분
+  if (R.fifo) {
+    const c = start('선입선출 배분', 11, [8, 9, 12, 16, 10, 13, 16, 13, 17, 16, 16]); r = 3; c.opt.pdfHead = 3; c.opt.titles = [3, 3]; c.opt.freeze = 4;
+    head(c, ['통화', '출금번호', '출금일', '출금액', '입금번호', '입금일', '배분 외화', '환율', '원화 원가', '출금 잔액', '입금 잔액']);
+    let m = 0; R.res.forEach((v) => v.alloc.forEach((x) => { m++; row(c, [v.cur, x.no, x.d, x.q, x.id < 0 ? '이월 ' + -x.id : x.id, x.ld || '', x.part, x.rate, x.cost, x.outLeft, x.inLeft], [T.td, T.td, T.td, T.fx, T.td, T.td, T.fx, T.fx, T.num, T.fx, T.fx]); })); if (!m) { line(c, r, 11, '배분한 출금이 없습니다.', T.tdL); r++; } out.push(c);
+  }
+  return out;
+}
+// 차년도 기초파일(웹에 올리거나, 명세를 엑셀 배포본에 값으로 붙여 넣음. 칸 순서는 배포본과 같음)
+function ffBase(S, N, R) {
+  const T = ffStyles(), sh = new XSheet('차년도 기초', { portrait: true, protect: true, footer: FF_NAME + ' ' + FF_VER + ' 차년도 기초파일' }); [20, 18, 18, 18, 18, 18].forEach((w, i) => sh.w(i + 1, w)); let r = 1;
+  const num = (v) => { const s = ffClean(v); return s === '' ? '' : Number(s); }, sec = (t) => { r++; sh.box(r, 1, r, 6, t, T.sec); r++; }, row = (v, st, h) => { v.forEach((x, i) => sh.put(r, i + 1, x === null || x === undefined ? '' : x, st[i] || T.td)); if (h) sh.h(r, h); r++; }, all = (s) => ffMany(6, () => s), line = (t, st) => { sh.box(r, 1, r, 6, t, st).h(r, Math.max(18, rfH(t, 110))); r++; };
+  sh.box(1, 1, 1, 6, FF_NAME + ' · 차년도 기초파일', T.title).h(1, 32); r = 2; sh.box(2, 1, 2, 4, rfStamp(false), T.stamp).box(2, 5, 2, 6, FF_VER, T.ver); r = 3;
+  sh.put(r, 1, '상호', T.lb).box(r, 2, r, 3, (S.name || '').trim(), T.tdL).put(r, 4, '새 기간', T.lb).box(r, 5, r, 6, N.start + ' ~ ' + N.end, T.td); r++;
+  sh.put(r, 1, '출금 원가', T.lb).box(r, 2, r, 3, ffMethod(N), T.tdL).put(r, 4, '지난 기간', T.lb).box(r, 5, r, 6, S.start + ' ~ ' + S.end, T.td); r++;
+  line('웹 계산기의 \'파일 불러오기\'로 이 파일을 올리면 새 기간이 시작됩니다. 지난 기간의 거래를 고쳤으면 이 파일을 다시 받으세요.', T.warn);
+  sec('1. 계좌별 전기이월'); row(['계좌명', '전기이월 외화', '전기이월 원화', '통화', '', ''], all(T.lb), 24);
+  R.accts.forEach((v) => { if (v.any) row([v.name, v.q0n, v.w0, v.cur, '', ''], [T.tdL, T.fx, T.num, T.td, T.td, T.td]); });
+  sec('2. 전기이월 명세'); row(['통화', '입금일', '외화 잔액', '장부 환율', '장부 원화', '입금 원화'], all(T.lb), 24); let n = 0;
+  N.prior.forEach((x) => { if (!ffQty(x.q)) return; n++; row([x.cur, x.d, num(x.q), num(x.rt), num(x.w), num(x.tax)], [T.td, T.td, T.fx, T.fx, T.num, T.num]); }); if (!n) line('넘길 외화가 없습니다.', T.tdL);
+  sec('3. 기초 유보'); row(['통화', '기초 유보', '', '', '', ''], all(T.lb), 24); R.res.forEach((v) => row([v.cur, v.Db, '', '', '', ''], [T.td, T.numB]));
+  r++; ['※ 엑셀 배포본에서 이어 쓰려면 1번의 계좌명 · 외화 · 원화는 \'계좌등록 및 요약\'에, 2번의 입금일부터 입금 원화까지는 \'선입선출 관리\'의 전기이월 명세에 값만 붙여 넣으세요. 통화마다 파일을 나눕니다.', '※ 입금 원화는 기말평가를 하기 전의 원화입니다. 비어 있으면 장부 원화와 같습니다. 기초 유보는 입금 원화 - 장부 원화이고 마이너스는 △유보입니다. 명세에서 자동으로 계산되니 따로 넣지 않아도 됩니다.'].forEach((x) => line(x, T.note));
+  return sh;
+}
+// 모든 통화 합계
+function ffTotal(R) { const t = { n: 0, got: 0, cost: 0, gain: 0, loss: 0, est: 0, W: 0, V: 0, evG: 0, evL: 0, pnl: 0 }; R.res.forEach((v) => { ['n', 'got', 'cost', 'gain', 'loss', 'est'].forEach((k) => { t[k] += v.all[k]; }); t.W += v.W; t.V += v.V; t.evG += Math.max(0, v.evGain); t.evL += Math.max(0, -v.evGain); t.pnl += v.pnl + v.evGain; }); return t; }
+const ffPdf = (S, R) => sheetPdf(ffBook(S, R, true), { foot: '야근의 서식저장소 · ' + FF_NAME + ' ' + FF_VER });
+// ----- 업로드용 양식: 은행 내역을 붙여 넣는 시트 + 작성방법(가짜 예시) -----
+const FF_COLS = ['날짜', '시각(선택)', '계좌명', '거래구분', '출금', '입금', '환율 직접입력', '실제 원화금액', '적요'], FF_TPL = '거래내역', FF_TROWS = 1000;
+function ffTemplate(S) {
+  const T = ffStyles(), yel = '<fill><patternFill patternType="solid"><fgColor rgb="FFFFFFCC"/><bgColor indexed="64"/></patternFill></fill>', inp = (k, b, nf) => ({ ...b, k: 'ffi_' + k, fill: yel, un: 1, nf: nf || b.nf });
+  const I = { d: inp('d', T.td, 'yyyy\\-mm\\-dd'), t: inp('t', T.td, 'hh:mm:ss'), s: inp('s', T.td), l: inp('l', T.tdL), q: inp('q', T.fx), r: inp('r', T.fx), w: inp('w', T.num) };
+  const sh = new XSheet(FF_TPL, { footer: FF_NAME + ' 업로드용 양식', freeze: 5 }); [13, 12, 20, 12, 16, 16, 15, 17, 34].forEach((w, i) => sh.w(i + 1, w));
+  sh.box(1, 1, 1, 9, '외화 거래내역 업로드용 양식', T.title).h(1, 32);
+  sh.box(2, 1, 2, 9, '날짜는 2026-01-15 또는 2026-01-15 14:23:11(엑셀 날짜 칸도 됨)만 받습니다. 다른 형식이 한 줄이라도 있으면 파일 전체를 받지 않고 줄 번호를 알려 줍니다.', T.warn).h(2, 20);
+  sh.box(3, 1, 3, 9, '5행부터 값만 붙여 넣으세요. 순서는 웹에서 날짜순으로 정렬해 보여 드립니다. 제목 줄(4행)은 바꾸지 마세요.', T.tdL).h(3, 20);
+  FF_COLS.forEach((t, i) => sh.put(4, i + 1, t, T.lb)); sh.h(4, 24);
+  const st = [I.d, I.t, I.s, I.s, I.q, I.q, I.r, I.w, I.l]; for (let y = 5; y < 5 + FF_TROWS; y++) st.forEach((s, i) => sh.put(y, i + 1, '', s));
+  const names = S.accts.map((a) => (a.name || '').trim()).filter(Boolean); if (names.length && !names.some((n) => /[",]/.test(n)) && names.join(',').length < 200) sh.list(5, 3, 4 + FF_TROWS, 3, names);
+  sh.list(5, 4, 4 + FF_TROWS, 4, FF_KINDS);
+  const g = new XSheet('작성방법', { footer: FF_NAME + ' 업로드용 양식', protect: true }); [20, 20, 18, 14, 14, 14, 15, 17, 34].forEach((w, i) => g.w(i + 1, w)); g.box(1, 1, 1, 9, '작성방법', T.title).h(1, 32);
+  let r = 2; [['날짜', '2026-01-15 또는 2026-01-15 14:23:11, 엑셀 날짜 칸. 2026.01.15 · 20260115 · 2026/01/15 글자는 받지 않습니다. 은행 파일이 다른 모양이면 [데이터 > 텍스트 나누기 > 날짜(년월일)]로 바꾸세요.'], ['시각(선택)', '14:23 또는 14:23:11. 날짜에 시각이 붙어 있으면 비워 두세요. 같은 날 입금과 출금이 섞였을 때 순서를 맞추는 데 씁니다.'],
+    ['계좌명', '웹의 1번에 등록한 이름과 같게. 등록한 계좌가 하나뿐이면 비워도 됩니다.'], ['거래구분', '비움(일반 입출금) · 환전 · 채무상환 · 내부거래'], ['출금 · 입금', '외화 금액. 한 줄에 하나만. 쉼표가 있어도 되고 0은 빈칸으로 봅니다.'], ['환율 직접입력', '은행이 정한 환율이 있는 입금(이자 등)에만. 비우면 그날 매매기준율을 씁니다. JPY는 100엔 기준입니다.'],
+    ['실제 원화금액', '환전: 은행에서 실제로 받은(낸) 원화. 채무상환: 갚은 외상매입금 · 차입금의 원화 장부금액.']].forEach(([k, t]) => { g.put(r, 1, k, T.lb).box(r, 2, r, 9, t, T.tdL).h(r, rfH(t, 146) + 4); r++; });
+  r++; g.box(r, 1, r, 9, '예시(가짜 자료)', T.sec); r++; FF_COLS.forEach((t, i) => g.put(r, i + 1, t, T.lb)); r++;
+  [['2026-01-20 10:12:05', '', 'A은행_1234', '', '', 25000, '', '', '수출대금 입금'], ['2026-02-10', '', 'A은행_1234', '환전', 15000, '', '', 21855000, '원화로 환전'], ['2026-03-12', '', 'A은행_1234', '채무상환', 9800, '', '', 14308000, '원재료 외상매입금 결제']].forEach((v) => { v.forEach((x, i) => g.put(r, i + 1, x, [T.td, T.td, T.td, T.td, T.fx, T.fx, T.fx, T.num, T.tdL][i])); r++; });
+  return buildBook([sh, g]);
+}
+// 양식 읽기 → { rows } 또는 { err }
+function ffReadTemplate(files, fname, accts) {
+  const wb = xmlDoc(files['xl/workbook.xml'] || ''), names = byTag(wb, 'sheet').map((s) => s.getAttribute('name')), list = names.includes(FF_TPL) ? [FF_TPL] : names; let c = null, H = 0, col = {};
+  for (const n of list) { const x = readSheet(files, n); if (!x || n === '작성방법') continue; for (let y = 1; y <= 20 && !H; y++) { const m = {}; 'ABCDEFGHIJKLMN'.split('').forEach((l) => { const t = cellText(x[l + y]).replace(/\s/g, ''); const k = FF_COLS.findIndex((h) => h.replace(/\s/g, '') === t); if (k >= 0) m[k] = l; }); if (m[0] && m[4] && m[5]) { H = y; col = m; c = x; } } if (H) break; }
+  if (!H) return { err: fname + ': 업로드용 양식의 제목 줄(날짜 · 출금 · 입금)을 찾지 못했습니다. \'업로드용 양식 받기\'로 받은 파일에 붙여 넣어 올려 주세요.' };
+  const max = Object.keys(c).reduce((m, k) => Math.max(m, +k.replace(/\D/g, '')), 0), T = (k, y) => (col[k] ? cellText(c[col[k] + y]) : ''), rows = [], badD = [], badT = [], badA = [], only = accts.filter((a) => (a.name || '').trim()).map((a) => a.name.trim());
+  for (let y = H + 1; y <= max; y++) {
+    const v = FF_COLS.map((_, k) => T(k, y)); if (v.every((x) => !x)) continue; const w = ffWhen(c[col[0] + y]); if (!w) { badD.push(y); continue; }
+    let t = w.t; if (v[1]) { const z = c[col[1] + y], f = Number(v[1]), q = z.num && f >= 0 && f < 1 ? ffHms(Math.round(f * 86400) % 86400) : ffClock(v[1]); if (!q) badT.push(y); else t = q; }
+    const amt = (s) => { const q = ffQty(s); if (q === null || q === 0n) return ''; if (typeof q !== 'bigint') { badA.push(y); return s; } return ffTidyFx(s); }, o = amt(v[4]), n = amt(v[5]), j = ffWonOf(v[7]), x = v[6]; if (Number.isNaN(j) || (x && !ffFrac(x) && Number(ffClean(x)) !== 0)) badA.push(y);
+    rows.push({ d: w.d, t, a: v[2] || (only.length === 1 ? only[0] : ''), k: v[3], o, n, x: x && Number(ffClean(x)) === 0 ? '' : x, j: j ? j.toLocaleString('ko-KR') : '', memo: v[8].slice(0, 100), y });
+  }
+  const show = (a) => [...new Set(a)].slice(0, 10).join(', ') + '행' + (new Set(a).size > 10 ? ' 외 ' + (new Set(a).size - 10) + '줄' : ''), E = [];
+  if (badD.length) E.push('날짜 형식이 맞지 않습니다: ' + show(badD) + '. 2026-01-15 또는 2026-01-15 14:23:11로 바꿔 주세요'); if (badT.length) E.push('시각이 맞지 않습니다: ' + show(badT) + '. 14:23:11로 바꿔 주세요'); if (badA.length) E.push('금액이나 환율이 숫자가 아니거나, 외화가 소수 셋째 자리까지 있거나, 마이너스입니다: ' + show(badA));
+  if (E.length) return { err: fname + '을(를) 반영하지 않았습니다. ' + E.join(' / ') + '.' }; if (!rows.length) return { err: fname + ': 거래가 없습니다. 제목 줄 아래에 거래를 붙여 넣으세요.' }; return { rows };
+}
+function ffTidyFx(s) { const q = ffQty(s); return typeof q === 'bigint' ? (q / 100n).toLocaleString('ko-KR') + (q % 100n ? '.' + String(q % 100n).padStart(2, '0') : '') : String(s == null ? '' : s).trim(); }
+function ffTidyWon(s) { const w = ffWonOf(s); return w === null ? '' : Number.isNaN(w) ? String(s).trim() : w.toLocaleString('ko-KR'); }
+// 엑셀 배포본 ver.3.0.0 읽기 → 화면 상태
+function ffReadXl(files) {
+  const A = readSheet(files, '계좌등록 및 요약'), L = readSheet(files, '외화통장 내역'), F = readSheet(files, '선입선출 관리'), G = readSheet(files, '외환차손익 및 기말평가'), M = readSheet(files, '매매기준율'); if (!A || !L || !F || !G || !M) return null;
+  const T = (c, k) => cellText(c[k]), iso = (c) => { const w = ffWhen(c); return w ? w.d : ''; }, num = (c, k) => { const s = T(c, k); return s !== '' && isFinite(Number(s)) ? String(Number(Number(s).toPrecision(15))) : s; }, cur = T(A, 'E3'), st = ffEmpty();
+  Object.assign(st, { name: T(A, 'B3'), start: iso(A.G3), end: iso(A.I3), method: T(A, 'B4') === '이동평균' ? 'avg' : 'fifo', ev: T(G, 'C11') === '평가 안 함' ? 'no' : 'yes', filed: T(G, 'C22') === '신고함' ? 'yes' : 'no', accts: [], prior: [], rows: [] });
+  for (let y = 8; y <= 27; y++) { const v = { name: T(A, 'A' + y), cur, q: num(A, 'B' + y), w: num(A, 'C' + y) }; if (v.name || v.q || v.w) st.accts.push(v); }
+  const unit = cur === 'JPY' ? 100 : 1; for (let y = 7; y <= 36; y++) { const v = { cur, d: iso(F['B' + y]), q: num(F, 'C' + y), rt: num(F, 'D' + y), w: num(F, 'E' + y), tax: num(F, 'F' + y) }; if (!v.q) continue; const q = ffQty(v.q), rt = ffFrac(v.rt); if (typeof q === 'bigint' && rt && Number(ffKrw(q, rt, unit)) === Number(v.w)) v.w = ''; st.prior.push(v); }
+  for (let y = 10; y <= 109; y++) { const c = L['C' + y], w = ffWhen(c), v = { d: w ? w.d : T(L, 'C' + y), t: w ? w.t : '', a: T(L, 'D' + y), k: T(L, 'E' + y), o: num(L, 'F' + y), n: num(L, 'G' + y), x: num(L, 'I' + y), j: num(L, 'J' + y), memo: T(L, 'P' + y) }; if (!ffRowBlank(v) || v.a) st.rows.push(v); }
+  if (!ffBlank(num(F, 'F5')) && Number.isInteger(ffWonOf(num(F, 'F5')))) st.res0 = { [cur]: num(F, 'F5') };
+  const ed = iso(G.C12), er = num(G, 'C13'); if (ed && ed !== st.end) st.evDate = ed; st._er = er; st._cur = cur;
+  const user = {}; ['C', 'D', 'E', 'F', 'G'].forEach((l) => { const k = T(M, l + '7'); if (!/^[A-Z]{3}$/.test(k)) return; const rates = {}; for (let y = 8; y <= 374; y++) { const d = tfYmd(M['B' + y] && M['B' + y].num ? Number(T(M, 'B' + y)) : T(M, 'B' + y)), v = Number(T(M, l + y)); if (d.length === 8 && v > 0) rates[tfIso(d)] = v; } if (Object.keys(rates).length) user[k] = { unit: k === 'JPY' ? 100 : 1, rates }; });
+  st.user = user; return st;
+}
+// 입력하는 중의 외화 · 환율: 정수 부분에만 쉼표를 넣고 소수점과 뒤의 0은 친 그대로 둠
+const ffType = (s) => { const t = ffClean(s), m = /^(\d{1,13})(\.\d*)?$/.exec(t); return m ? Number(m[1]).toLocaleString('ko-KR') + (m[2] || '') : String(s == null ? '' : s).trim(); };
+// ===== 외화관리 선입선출 계산기 화면 =====
+const FF_PUBLIC = 'https://yageun-jeno.github.io/fx-fifo-calc.html', FF_PAGE = 50, FF_MAX = 5000;
+const ffAcct = () => ({ name: '', cur: '', q: '', w: '' }), ffPrior = () => ({ cur: '', d: '', q: '', rt: '', w: '', tax: '' }), ffRow = () => ({ d: '', t: '', a: '', k: '', o: '', n: '', x: '', j: '', memo: '' });
+const ffMany = (n, f) => Array.from({ length: n }, f);
+const ffEmpty = () => ({ name: '', start: '', end: '', method: 'fifo', accts: ffMany(2, ffAcct), prior: ffMany(2, ffPrior), rows: ffMany(10, ffRow), ev: 'yes', evDate: '', evRate: {}, filed: 'no', res0: {}, user: {} });
+// 예시(가짜 자료): 엑셀 배포본의 예시와 같음
+function ffSample() {
+  const A = 'A은행_1234', B = 'B은행_5678', z = (d, a, k, o, n, x, j, memo) => ({ d, t: '', a, k, o, n, x, j, memo });
+  return { ...ffEmpty(), name: '야근컴퍼니', start: '2026-01-01', end: '2026-12-31', accts: [{ name: A, cur: 'USD', q: '12,000', w: '17,218,800' }, { name: B, cur: 'USD', q: '', w: '' }],
+    prior: [{ cur: 'USD', d: '2025-11-20', q: '7,000', rt: '1,434.9', w: '', tax: '9,905,000' }, { cur: 'USD', d: '2025-12-18', q: '5,000', rt: '1,434.9', w: '', tax: '7,120,000' }],
+    rows: [z('2026-01-20', A, '', '', '25,000', '', '', '수출대금 입금'), z('2026-02-10', A, '환전', '15,000', '', '', '21,855,000', '원화로 환전'), z('2026-02-25', A, '', '', '18,500.50', '', '', '수출대금 입금'), z('2026-03-12', A, '채무상환', '9,800', '', '', '14,308,000', '원재료 외상매입금 결제'), z('2026-03-12', A, '', '25', '', '', '', '송금수수료'),
+      z('2026-03-27', A, '', '', '12.34', '1,495.20', '', '예금이자(원천징수영수증 환율)'), z('2026-04-14', A, '', '', '32,000', '', '', '수출대금 입금'), z('2026-04-28', A, '내부거래', '20,000', '', '', '', 'B은행 계좌로 이체'), z('2026-04-28', B, '내부거래', '', '20,000', '', '', 'A은행 계좌에서 이체'), z('2026-05-19', B, '환전', '10,000', '', '', '14,790,000', '원화로 환전'),
+      z('2026-06-16', A, '', '', '27,400', '', '', '수출대금 입금'), z('2026-06-30', A, '환전', '30,000', '', '', '45,690,000', '원화로 환전'), z('2026-07-21', B, '환전', '', '5,000', '', '7,510,000', '원화로 외화 매입'), z('2026-08-18', B, '채무상환', '14,200.75', '', '', '20,951,000', '설비 미지급금 결제'), z('2026-09-15', A, '', '', '41,000', '', '', '수출대금 입금'),
+      z('2026-10-08', A, '환전', '20,000', '', '', '', '원화로 환전(받은 금액 미입력 예시)'), z('2026-10-27', A, '', '', '16,800', '', '', '수출대금 입금'), z('2026-11-17', A, '채무상환', '22,500', '', '', '30,780,000', '원재료 외상매입금 결제'), z('2026-12-15', A, '', '', '8.90', '1,330.50', '', '예금이자(원천징수영수증 환율)'), z('2026-12-22', A, '환전', '12,000', '', '', '15,918,000', '원화로 환전')] };
+}
+// 불러온 값을 화면 상태로(모르는 값은 버리고 글자로만)
+function ffLoad(st) {
+  const d = ffEmpty(), s = (v, n) => (v === null || v === undefined || typeof v === 'object' ? '' : String(v)).slice(0, n || 100), arr = (x) => (Array.isArray(x) ? x : []), row = (b, x, f) => { const o = {}; Object.keys(b).forEach((k) => { const v = s((x || {})[k]); o[k] = (f[k] || ((y) => y))(v); }); return o; }, date = (v) => (ffOkDate(v) ? v : '');
+  d.name = s(st.name, 60); d.start = date(s(st.start)); d.end = date(s(st.end)); d.evDate = date(s(st.evDate)); d.method = st.method === 'avg' ? 'avg' : 'fifo'; d.ev = st.ev === 'no' ? 'no' : 'yes'; d.filed = st.filed === 'yes' ? 'yes' : 'no';
+  if (arr(st.accts).length) d.accts = st.accts.slice(0, 200).map((x) => row(ffAcct(), x, { q: ffTidyFx, w: ffTidyWon, name: (v) => v.trim() })); if (arr(st.prior).length) d.prior = st.prior.slice(0, FF_MAX).map((x) => row(ffPrior(), x, { q: ffTidyFx, rt: ffType, w: ffTidyWon, tax: ffTidyWon, d: date }));
+  if (arr(st.rows).length) d.rows = st.rows.slice(0, FF_MAX).map((x) => row(ffRow(), x, { o: ffTidyFx, n: ffTidyFx, x: ffType, j: ffTidyWon, d: date, a: (v) => v.trim() }));
+  Object.keys(st.evRate || {}).forEach((k) => { if (/^[A-Z]{3}$/.test(k) && ffFrac(st.evRate[k])) d.evRate[k] = ffType(st.evRate[k]); });
+  Object.keys(st.res0 || {}).forEach((k) => { if (/^[A-Z]{3}$/.test(k) && Number.isInteger(ffWonOf(st.res0[k]))) d.res0[k] = ffTidyWon(st.res0[k]); });
+  Object.keys(st.user || {}).forEach((k) => { const u = st.user[k] || {}, r = {}; if (!/^[A-Z]{3}$/.test(k)) return; Object.keys(u.rates || {}).forEach((x) => { const v = Number(u.rates[x]); if (ffOkDate(x) && v > 0) r[x] = v; }); d.user[k] = { unit: [1, 10, 100, 1000].includes(u.unit) ? u.unit : 1, rates: r }; });
+  return d;
+}
+// 다음 기간의 입력: 이월 명세 → 전기이월, 거래 · 평가환율은 비움. 계좌별 원화는 명세에서 다시 나눔
+function ffNext(S, R) {
+  const nx = new Date(Date.parse(S.end) + 86400000), len = ffDays(S.start, S.end), whole = S.start.slice(5) === '01-01' && S.end.slice(5) === '12-31', iso = (d) => d.toISOString().slice(0, 10), fx = (v) => ffTidyFx(String(Math.round(v * 100) / 100));
+  const prior = R.res.flatMap((v) => { const tx = v.carry.some((c) => c.tax !== c.w); return v.carry.map((c) => { const t = String(Math.round(c.rate * 1e6) / 1e6); return { cur: v.cur, d: c.d, q: fx(c.q), rt: ffFrac(t) ? ffType(t) : '', w: c.w.toLocaleString('ko-KR'), tax: tx ? c.tax.toLocaleString('ko-KR') : '' }; }); });
+  return { ...S, start: iso(nx), end: whole ? nx.getUTCFullYear() + '-12-31' : iso(new Date(nx.getTime() + len * 86400000)), accts: S.accts.map((a, i) => ({ ...a, q: R.accts[i].bal ? fx(R.accts[i].bal) : '', w: '' })), prior: prior.length ? prior : ffEmpty().prior, rows: ffMany(10, ffRow), evDate: '', evRate: {}, res0: {} };
+}
+const ffRatesOf = (j) => { const o = {}; Object.keys(j.rates).forEach((c) => { o[c] = {}; j.dates.forEach((d, i) => { const v = j.rates[c][i]; if (v > 0) o[c][d] = v; }); }); return o; };
+// 자동 환율표 + 올린 환율. 같은 날이면 자동 환율표가 먼저
+function ffTables(auto, user) { const T = {}; FF_CUR.forEach(([c, , unit]) => { T[c] = { unit, rates: { ...((user[c] || {}).rates || {}), ...(auto[c] || {}) } }; }); Object.keys(user).forEach((c) => { if (!T[c]) T[c] = user[c]; }); return T; }
+async function ffReadFile(f) {
+  const no = '이 계산기에서 내려받은 엑셀이나 엑셀 배포본 ver.3.0.0을 올려 주세요.', u8 = new Uint8Array(await f.arrayBuffer()); if (isPdf(u8)) return { err: f.name + ': PDF로는 이어서 작업할 수 없습니다. ' + no }; if (!(u8[0] === 0x50 && u8[1] === 0x4B)) return { err: f.name + ': 엑셀(.xlsx) 파일이 아닙니다. ' + no };
+  const files = await unzipMap(u8), o = unpackState(Object.entries(files).filter(([k]) => /worksheets/.test(k)).map(([, v]) => v).join('\n')); if (o) return o.app === FF_APP ? { state: o.state || {}, from: (o.state || {}).base ? '차년도 기초파일' : '내려받은 파일' } : { err: f.name + ': 다른 계산기에서 받은 파일이라 불러올 수 없습니다.' };
+  const x = ffReadXl(files); if (x) return { state: x, from: '엑셀 배포본' }; if (/업로드용 양식/.test(Object.values(files).join(''))) return { err: f.name + ': 업로드용 양식입니다. 4번의 \'거래내역 올리기\'로 올려 주세요.' }; return { err: f.name + ': ' + no };
+}
+const FF_KEYS = Object.keys(ffEmpty());
+saveReady(FF_PUBLIC);
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { ...ffEmpty(), auto: ffRatesOf(FF_SNAPSHOT), last: FF_SNAPSHOT.last_date, live: false, dl: '', up: '', upBad: false, rateMsg: '', baseMsg: '', baseBad: false, pv: null, pvName: '', pvRev: false, pvP: 0, p: 0, only: false, undo: null, addAcctN: '1', addPriorN: '5', addRowN: '10' }; this.loadAuto(false); }
+  input() { const o = {}; FF_KEYS.forEach((k) => { o[k] = this.state[k]; }); return o; }
+  async loadAuto(manual) {
+    try {
+      if (typeof fetch !== 'function') throw new Error('fetch'); const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 8000), d = new Date(), res = await fetch(TF_AUTO_URL + '?t=' + d.toISOString().slice(0, 13), { signal: ctl.signal, cache: 'no-store' }); clearTimeout(t); if (!res.ok) throw new Error(res.status);
+      const j = await res.json(); if (!j || !Array.isArray(j.dates) || !j.rates || !(j.last_date >= FF_SNAPSHOT.last_date)) throw new Error('old'); const a = ffRatesOf(j), b = ffRatesOf(FF_SNAPSHOT), m = {}; Object.keys({ ...a, ...b }).forEach((c) => { m[c] = { ...(b[c] || {}), ...(a[c] || {}) }; });
+      this.setState({ auto: m, last: j.last_date, live: true, rateMsg: manual ? '환율표를 새로 받았습니다. 마지막 고시일 ' + j.last_date : this.state.rateMsg });
+    } catch (e) { if (manual) this.setState({ rateMsg: '환율표를 새로 받지 못했습니다. 이 화면에 들어 있는 환율표(마지막 고시일 ' + this.state.last + ')를 씁니다.' }); }
+  }
+  tables() { const S = this.state; if (this._a !== S.auto || this._u !== S.user) { this._a = S.auto; this._u = S.user; this._t = ffTables(S.auto, S.user); } return this._t; }
+  async rateFile(e) {
+    const fl = Array.prototype.slice.call(e.target.files || []); if (!fl.length) return; const user = { ...this.state.user }, msg = [];
+    for (const f of fl) { try { const t = await tfReadSmbs(new Uint8Array(await f.arrayBuffer())); if (!t.length) msg.push(f.name + ': 날짜 · 환율 표를 찾지 못함'); t.forEach((x) => { const c = x.code === 'CNY' ? 'CNH' : x.code; if (!c) { msg.push(f.name + ': 통화 이름을 찾지 못함'); return; } const k = FF_CUR.find((q) => q[0] === c), unit = k ? k[2] : x.unit || 1, r = { ...((user[c] || {}).rates || {}) }, ds = Object.keys(x.rates).sort(); ds.forEach((d) => { r[d] = Math.round(x.rates[d] * unit / (x.unit || 1) * 1e6) / 1e6; }); user[c] = { unit, rates: r }; msg.push(c + ' ' + ds.length + '일(' + ds[0] + ' ~ ' + ds[ds.length - 1] + ')'); }); } catch (x) { msg.push(f.name + ': 읽지 못함'); } }
+    try { e.target.value = ''; } catch (_) {} this.setState({ user, rateMsg: '올린 환율: ' + msg.join(' · ') });
+  }
+  async importFile(e) {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    try { const r = await ffReadFile(f); try { e.target.value = ''; } catch (_) {} if (r.err) { this.setState({ dl: r.err, undo: null }); return; }
+      const d = ffLoad(r.state), before = this.input(); if (r.state._er && ffFrac(r.state._er)) { const t = ffTable(ffTables(this.state.auto, d.user)[r.state._cur]), at = ffOkDate(d.evDate || d.end) ? t.at(d.evDate || d.end) : null; if (!at || at.v !== Number(r.state._er)) d.evRate[r.state._cur] = ffClean(r.state._er); }
+      this.setState({ ...d, p: 0, only: false, pv: null, up: '', undo: before, dl: f.name + ' 불러옴(' + r.from + ') · 계좌 ' + d.accts.filter((a) => a.name).length + '개 · 거래 ' + d.rows.filter((x) => !ffRowBlank(x)).length + '건' });
+    } catch (x) { this.setState({ dl: f.name + '을(를) 읽지 못했습니다. 이 계산기에서 내려받은 엑셀이나 엑셀 배포본인지 확인해 주세요.', undo: null }); }
+  }
+  async upload(e) {
+    const f = e.target.files && e.target.files[0]; if (!f) return; const fail = (t) => this.setState({ up: t, upBad: true, pv: null });
+    try { const u8 = new Uint8Array(await f.arrayBuffer()); try { e.target.value = ''; } catch (_) {} if (!(u8[0] === 0x50 && u8[1] === 0x4B)) { fail(f.name + ': 엑셀(.xlsx) 파일이 아닙니다. \'업로드용 양식 받기\'로 받은 파일에 붙여 넣어 올려 주세요.'); return; }
+      const r = ffReadTemplate(await unzipMap(u8), f.name, this.state.accts); if (r.err) { fail(r.err); return; } if (r.rows.length > FF_MAX) { fail('한 번에 ' + FF_MAX.toLocaleString('ko-KR') + '건까지 올릴 수 있습니다.'); return; }
+      const have = {}; this.state.rows.forEach((x) => { if (!ffRowBlank(x)) { const k = ffDupKey(x); have[k] = (have[k] || 0) + 1; } }); const seen = {}, s = ffSort(r.rows, true); s.rows.forEach((x) => { const k = ffDupKey(x), k0 = ffDupKey({ ...x, t: '' }); /* 옮겨서 시각이 지워진 거래도 찾음 */ const hit = have[k] > 0 ? k : have[k0] > 0 ? k0 : null; if (hit) have[hit]--; seen[k] = (seen[k] || 0) + 1; x.dup = hit ? 2 : seen[k] > 1 ? 1 : 0; x.on = x.dup !== 2; });
+      this.setState({ pv: s.rows, pvRev: s.rev, pvName: f.name, pvP: 0, up: '', upBad: false });
+    } catch (x) { fail(f.name + '을(를) 읽지 못했습니다. \'업로드용 양식 받기\'로 받은 파일인지 확인해 주세요.'); }
+  }
+  applyPv() {
+    const add = this.state.pv.filter((x) => x.on).map((x) => { const o = {}; Object.keys(ffRow()).forEach((k) => { o[k] = x[k] || ''; }); return o; }), old = this.state.rows.filter((x) => !ffRowBlank(x)); if (!add.length) return;
+    if (old.length + add.length > FF_MAX) { this.setState({ up: '거래는 모두 ' + FF_MAX.toLocaleString('ko-KR') + '건까지 넣을 수 있습니다.', upBad: true }); return; }
+    const g = ffSort(old.concat(add), false).rows, lim = this.state.pv.length - add.length; this.setState({ rows: g, pv: null, p: 0, only: false, upBad: false, up: '거래 ' + add.length + '건을 날짜순으로 반영했습니다' + (lim ? '(뺀 거래 ' + lim + '건)' : '') + '. 전체 ' + g.length + '건입니다.' });
+  }
+  movePv(i, by) { const a = this.state.pv.slice(), j = i + by; if (j < 0 || j >= a.length) return; if (a[i].d !== a[j].d) { this.setState({ up: '날짜가 다른 거래와는 순서를 바꿀 수 없습니다.', upBad: true }); return; } [a[i], a[j]] = [a[j], { ...a[i], t: '' }]; /* 손으로 옮긴 거래는 시각을 지워 반영할 때 다시 시각순이 되지 않게 함 */ this.setState({ pv: a, up: '', upBad: false }); }
+  set(list, i, k, v) { const a = this.state[list].slice(), old = a[i]; a[i] = { ...old, [k]: v }; const o = { [list]: a }; if (list === 'accts' && k === 'name' && old.name.trim()) { const was = old.name.trim(); if (!a.some((x) => x.name.trim() === was)) o.rows = this.state.rows.map((r) => (r.a === was ? { ...r, a: v.trim() } : r)); } if (k === 'd' && list === 'rows') a[i].t = ''; this.setState(o); }
+  more(list, n, blank) { const k = Math.floor(Number(ffClean(this.state[n]))), have = this.state[list].length, max = list === 'rows' ? FF_MAX : list === 'accts' ? 200 : 1000; if (!(k > 0)) { this.setState({ dl: '추가할 줄 수를 1 이상의 숫자로 넣으세요.', undo: null }); return; } const add = Math.min(k, max - have); this.setState({ [list]: this.state[list].concat(ffMany(Math.max(0, add), blank)), ...(list === 'rows' ? { p: Math.floor(Math.max(0, have) / FF_PAGE), only: false } : {}), ...(add < k ? { dl: max.toLocaleString('ko-KR') + '줄까지 쓸 수 있습니다.', undo: null } : {}) }); }
+  async download(kind) { const S = this.input(), R = ffCalc(S, this.tables()), fname = '외화관리_선입선출_' + (S.name.trim() ? safeName(S.name) + '_' : '') + rfToday().replace(/-/g, '') + '.' + kind; this.setState({ undo: null, dl: await rfSave(fname, () => (kind === 'pdf' ? ffPdf(S, R) : buildBook(ffBook(S, R).concat([rfPack(FF_APP, S)]))), FF_PUBLIC) }); }
+  // 차년도 기초파일: 이월 명세를 전기이월로 옮긴 새 입력을 엑셀로 받음. 지금 화면은 그대로 둠
+  async base() {
+    const S = this.input(), R = ffCalc(S, this.tables()); if (!R.ok || !R.res.length) { this.setState({ baseMsg: '확인할 내용이 남아 있어 만들지 않았습니다. ' + (R.top[0] || '계좌와 거래를 먼저 넣으세요.'), baseBad: true }); return; }
+    const N = ffNext(S, R), m = await rfSave('외화관리_차년도기초_' + (S.name.trim() ? safeName(S.name) + '_' : '') + N.start.replace(/-/g, '') + '.xlsx', () => buildBook([ffBase(S, N, ffCalc(N, this.tables())), rfPack(FF_APP, { ...N, base: 1 })]), FF_PUBLIC);
+    this.setState({ baseMsg: /요청했습니다/.test(m) ? '차년도 기초파일을 내려받았습니다(' + N.start + ' ~ ' + N.end + '). 다음 기간에는 1번의 \'파일 불러오기\'로 이 파일을 올리세요. 이 화면의 거래를 고치면 다시 받아야 합니다.' : m, baseBad: false });
+  }
+  renderVals() {
+    const S = this.state, T = this.tables(), R = ffCalc(S, T), w0 = (n) => (n ? ffWon(n) : ''), on = (k, f) => (e) => this.setState({ [k]: f ? f(e.target.value) : e.target.value });
+    const cell = (list, i, k, f) => (e) => this.set(list, i, k, f ? f(e.target.value) : e.target.value), del = (list, i, blank) => () => { const a = this.state[list].filter((_, k) => k !== i); this.setState({ [list]: a.length ? a : [blank()] }); };
+    const lim = (s) => s.slice(0, 40);
+    // 파란 칸: 지우거나 자동값과 같으면 자동으로 되돌림
+    const auto = (list, i, k, v, f) => (e) => { const t = f(e.target.value); this.set(list, i, k, t === '' || (v !== null && v !== undefined && t === v) ? '' : t); };
+    const acctV = S.accts.map((a, i) => { const v = R.accts[i], aq = v.autoQ && ffBlank(a.q), aw = v.autoW && ffBlank(a.w); return { ...a, lbl: '계좌 ' + (i + 1), cls: 'gr ac v' + (v.bad ? ' er' : ''), q: aq ? ffFx(v.q0n) : a.q, w: aw ? w0(v.w0) : a.w, qC: v.autoQ ? 'in au' : 'in', wC: v.autoW ? 'in au' : 'in', out: v.any ? ffFx(v.outN) : '', in: v.any ? ffFx(v.inN) : '', bal: v.any ? ffFx(v.bal) : '', won: v.any ? ffWon(v.won) : '', bad: v.bad,
+      on_name: cell('accts', i, 'name', lim), on_cur: cell('accts', i, 'cur'), on_q: auto('accts', i, 'q', v.autoQ ? ffFx(v.q0n) : null, ffType), on_w: auto('accts', i, 'w', v.autoW ? w0(v.w0) : null, ffTidyWon), onDel: del('accts', i, ffAcct) }; });
+    const priorV = S.prior.map((x, i) => { const v = R.prior[i]; return { ...x, lbl: '전기이월 ' + (i + 1), cls: 'gr ap v' + (v.bad ? ' er' : ''), cur: x.cur || (v.any ? v.cur || '' : ''), w: ffBlank(x.w) ? w0(v.auto) : x.w, used: v.used === undefined || v.used === null ? '' : ffFx(v.used), left: v.left === null || !v.lay ? '' : ffFx(v.left), bad: v.bad,
+      on_cur: cell('prior', i, 'cur'), on_d: cell('prior', i, 'd'), on_q: cell('prior', i, 'q', ffType), on_rt: cell('prior', i, 'rt', ffType), on_w: auto('prior', i, 'w', w0(v.auto), ffTidyWon), on_tax: cell('prior', i, 'tax', ffTidyWon), onDel: del('prior', i, ffPrior) }; });
+    const resV = R.res.map((v) => { const own = S.res0[v.cur] || '', m = v.byTax; return { cls: 'gr r0 v', cur: v.cur, c: m ? 'in au' : 'in', val: own || (m ? ffWon(v.Db) : ''), t: m ? '명세의 입금 원화 - 장부 원화로 계산했습니다.' : own ? '입금분에 외화 비율로 나눠 계산합니다.' : '비우면 0원입니다.',
+      on: (e) => { const x = ffTidyWon(e.target.value.replace(/^\s*[△▲]/, '-')), o = { ...this.state.res0 }; if (x === '' || (m && x === ffWon(v.Db))) delete o[v.cur]; else o[v.cur] = x; this.setState({ res0: o }); } }; });
+    const names = S.accts.map((a) => a.name.trim()).filter((x, i, a) => x && a.indexOf(x) === i), base = names.map((v) => ({ v })), flag = (v) => !v.blank && (v.bad || v.warn), idx = S.rows.map((_, i) => i).filter((i) => !S.only || flag(R.rows[i])), pages = Math.max(1, Math.ceil(idx.length / FF_PAGE)), p = Math.min(S.p, pages - 1), swap = (i, j) => () => { if (j < 0 || j >= this.state.rows.length) return; const a = this.state.rows.slice(); [a[i], a[j]] = [a[j], a[i]]; this.setState({ rows: a }); };
+    const rowsV = idx.slice(p * FF_PAGE, (p + 1) * FF_PAGE).map((i) => { const r = S.rows[i], v = R.rows[i], good = !v.blank && !v.bad, au = good && ffBlank(r.x) && v.mid ? v.mid : null; return { ...r, no: i + 1, lbl: i + 1 + '번', cls: 'gr al v' + (v.bad || v.warn === '날짜 순서 확인' ? ' er' : r.k === '내부거래' ? ' it' : ''), acctOpt: r.a && !names.includes(r.a) ? base.concat([{ v: r.a }]) : base, x: ffBlank(r.x) ? (au ? ffFx(au) : '') : r.x,
+      K: good ? w0(v.K) : '', L: good ? w0(v.L) : '', M: good && v.got !== undefined ? ffWon(v.M) : '', mC: v.M < 0 ? 'n neg' : 'n', Q: good ? ffFx(v.Q) : '', w: v.bad || v.warn || '',
+      on_d: cell('rows', i, 'd'), on_a: cell('rows', i, 'a'), on_k: cell('rows', i, 'k'), on_o: cell('rows', i, 'o', ffType), on_n: cell('rows', i, 'n', ffType), on_x: auto('rows', i, 'x', null, ffType), on_j: cell('rows', i, 'j', ffTidyWon), on_memo: cell('rows', i, 'memo', (s) => s.slice(0, 100)), onUp: swap(i, i - 1), onDown: swap(i, i + 1), onDel: del('rows', i, ffRow) }; });
+    const t = ffTotal(R), net = (n) => (n < 0 ? 'n neg' : 'n'), plV = []; R.res.forEach((v) => ['환전', '채무상환'].forEach((k) => { const g = v.pl[k]; plV.push({ cls: 'gr pl v', cur: v.cur, k, n: g.n + '건', got: ffWon(g.got), cost: ffWon(g.cost), gain: ffWon(g.gain), loss: ffWon(g.loss), net: ffWon(g.gain - g.loss), netC: net(g.gain - g.loss) }); }));
+    if (R.res.length) plV.push({ cls: 'gr pl v ft', cur: '합계', k: '', n: t.n + '건', got: ffWon(t.got), cost: ffWon(t.cost), gain: ffWon(t.gain), loss: ffWon(t.loss), net: ffWon(t.gain - t.loss), netC: net(t.gain - t.loss) });
+    const evV = R.res.map((v) => ({ cls: 'gr ev v', edit: R.evOn, noEdit: !R.evOn, cur: v.cur, rate: S.evRate[v.cur] || (v.autoRate === null ? '' : ffFx(v.autoRate)), rd: R.evOn ? v.rateD || (v.rate === null ? '환율 없음' : '직접 입력') : '', Q: ffFx(v.Q), W: ffWon(v.W), V: R.evOn ? ffWon(v.V) : '평가 안 함', g: v.evGain > 0 ? ffWon(v.evGain) : '', l: v.evGain < 0 ? ffWon(-v.evGain) : '', s: ffWon(v.pnl + v.evGain), sC: net(v.pnl + v.evGain), onRate: (e) => { const x = ffType(e.target.value), m = { ...this.state.evRate }; if (x === '') delete m[v.cur]; else m[v.cur] = x; this.setState({ evRate: m }); } }));
+    if (R.res.length > 1) evV.push({ cls: 'gr ev v ft', edit: false, noEdit: true, cur: '합계', rd: '', Q: '', W: ffWon(t.W), V: ffWon(t.V), g: w0(t.evG), l: w0(t.evL), s: ffWon(t.pnl), sC: net(t.pnl) });
+    const cyV = R.res.flatMap((v) => v.carry.length ? v.carry.map((c) => ({ cls: 'gr cy v', cur: v.cur, d: c.d || '전기이월', q: ffFx(c.q), rate: ffFx(c.rate), w: ffWon(c.w), tax: ffWon(c.tax) })).concat([{ cls: 'gr cy v ft', cur: v.cur + ' 계', d: '', q: ffFx(v.Q), rate: '', w: ffWon(v.carry.reduce((a, c) => a + c.w, 0)), tax: ffWon(v.carry.reduce((a, c) => a + c.tax, 0)) }]) : []);
+    const al = R.res.flatMap((v) => v.alloc.map((x) => ({ x, cur: v.cur }))), abV = al.slice(0, 300).map(({ x, cur }) => ({ cur, no: x.no, d: x.d, q: ffFx(x.q), id: x.id < 0 ? '이월 ' + -x.id : x.id, ld: x.ld || '', part: ffFx(x.part), rate: ffFx(x.rate), cost: ffWon(x.cost), ol: ffFx(x.outLeft), il: ffFx(x.inLeft) }));
+    // 올린 거래 미리보기
+    const pv = S.pv || [], mix = ffMixed(pv.map((x) => ({ ...x, cur: (R.accts.find((a) => a.name === x.a) || {}).cur || '' }))), pvPages = Math.max(1, Math.ceil(pv.length / 100)), pp = Math.min(S.pvP, pvPages - 1), onN = pv.filter((x) => x.on).length, mixN = mix.filter(Boolean).length, dup2 = pv.filter((x) => x.dup === 2).length, dup1 = pv.filter((x) => x.dup === 1).length, un = [...new Set(pv.filter((x) => !names.includes(x.a)).map((x) => x.a || '(빈칸)'))], outN = pv.filter((x) => (S.start && x.d < S.start) || (S.end && x.d > S.end)).length;
+    const pvV = pv.slice(pp * 100, pp * 100 + 100).map((x, q) => { const i = pp * 100 + q, w = [x.dup === 2 ? '이미 있는 거래' : x.dup === 1 ? '파일 안에서 같은 거래' : '', mix[i] ? '같은 날 입출금: 순서 확인' : '', names.includes(x.a) ? '' : '등록 안 된 계좌명'].filter(Boolean).join(' · '); return { cls: 'gr pv v' + (w ? ' er' : ''), on: x.on, no: i + 1, d: x.d, t: x.t, a: x.a, k: x.k, o: x.o, n: x.n, x: x.x, j: x.j, memo: x.memo, w, onOn: (e) => { const a = this.state.pv.slice(), v = !a[i].on; a[i] = { ...a[i], on: v }; this.setState({ pv: a }); }, onUp: () => this.movePv(i, -1), onDown: () => this.movePv(i, 1) }; });
+    const pvMsg = ['거래 ' + pv.length + '건을 날짜순으로 정렬했습니다' + (S.pvRev ? '(최신순 파일이라 거꾸로 놓음)' : '') + '.', mixN ? '같은 날 입금과 출금이 섞였는데 시각이 없는 거래가 ' + mixN + '건 있습니다. 통장 순서와 다르면 화살표로 옮기세요.' : '', dup2 ? '이미 넣은 거래와 같은 ' + dup2 + '건은 반영에서 뺐습니다. 다른 거래면 체크하세요.' : '', dup1 ? '파일 안에 똑같은 거래가 ' + dup1 + '건 있습니다. 중복이면 체크를 푸세요.' : '', un.length ? '1번에 등록하지 않은 계좌명: ' + un.slice(0, 5).join(', ') + '. 반영한 뒤 등록해도 됩니다.' : '', outN ? '기간 밖 날짜가 ' + outN + '건 있습니다.' : ''].filter(Boolean).join(' ');
+    const userC = Object.keys(S.user), blank = !R.res.length && !R.cnt && !R.errN, n = S.rows.filter((x) => !ffRowBlank(x)).length, rub = Object.keys(S.auto.RUB || {}).sort().pop();
+    return {
+      ver: FF_VER, name: S.name, method: S.method, start: S.start, end: S.end, ev: S.ev, filed: S.filed, evDate: S.evDate || S.end, onName: on('name', (s) => s.slice(0, 60)), onMethod: on('method'), onStart: on('start'), onEnd: on('end'), onEv: on('ev'), onFiled: on('filed'), onEvDate: on('evDate', (v) => (v === this.state.end ? '' : v)),
+      hasDl: !!S.dl, dl: S.dl, canUndo: !!S.undo, undo: () => this.setState({ ...this.state.undo, undo: null, dl: '되돌렸습니다.', p: 0, pv: null, up: '' }), stCls: blank ? 'info' : R.ok ? 'info' : 'warn', st: blank ? '기간을 넣고 계좌와 통화를 등록한 뒤 거래를 넣으세요. 처음이면 \'예시 불러오기\'를 눌러 보세요.' : R.ok ? '정상 · 거래 ' + R.cnt + '건을 계산했습니다.' : R.top.join(' '), hasInfo: !!R.info.length, info: R.info.join(' '),
+      curOpt: Object.keys(T).map((v) => ({ v })), acctV, priorV, resV, hasRes: !!resV.length, rowsV, addAcct: () => this.more('accts', 'addAcctN', ffAcct), addPrior: () => this.more('prior', 'addPriorN', ffPrior), addRow: () => this.more('rows', 'addRowN', ffRow), addAcctN: S.addAcctN, addPriorN: S.addPriorN, addRowN: S.addRowN, on_addAcctN: on('addAcctN'), on_addPriorN: on('addPriorN'), on_addRowN: on('addRowN'),
+      rateText: '서울외국환중개 매매기준율을 자동으로 씁니다(2025-12-31 ~ ' + S.last + ', USD · JPY · EUR · CNH · GBP). RUB은 ' + rub + '까지 들어 있습니다. 그 밖의 기간이나 통화는 서울외국환중개에서 받은 파일을 올리세요. 휴일은 바로 전 고시일 환율을 씁니다.' + (userC.length ? ' 올린 환율: ' + userC.join(' · ') + '.' : ''), hasRateMsg: !!S.rateMsg, rateMsg: S.rateMsg, reloadRates: () => this.loadAuto(true), onRateFile: (e) => this.rateFile(e),
+      dlTpl: async () => { const m = await rfSave('외화_거래내역_업로드용_양식.xlsx', () => ffTemplate(this.state), FF_PUBLIC); this.setState({ up: /요청했습니다/.test(m) ? '업로드용 양식을 내려받았습니다. 거래내역을 붙여 넣고 저장한 뒤 \'거래내역 올리기\'로 올리세요.' : m, upBad: false }); }, onUpload: (e) => this.upload(e), hasUp: !!S.up, up: S.up, upCls: S.upBad ? 'warn' : 'info',
+      sortRows: () => { const a = this.state.rows.filter((x) => !ffRowBlank(x)); this.setState({ rows: a.length ? ffSort(a, false).rows : this.state.rows, p: 0, up: '날짜순으로 정렬했습니다. 같은 날은 시각이 모두 있을 때만 시각순이고, 아니면 넣은 순서 그대로입니다.', upBad: false }); }, dropBlank: () => { const a = this.state.rows.filter((x) => !ffRowBlank(x)); this.setState({ rows: a.length ? a : [ffRow()], p: 0 }); },
+      hasPv: !!S.pv, pvName: S.pvName, pvMsg, pvV, pvPaged: pvPages > 1, pvPage: (pp + 1) + ' / ' + pvPages + '쪽', pvPrev: () => this.setState({ pvP: Math.max(0, pp - 1) }), pvNext: () => this.setState({ pvP: Math.min(pvPages - 1, pp + 1) }), pvGo: onN + '건 반영하기', pvApply: () => this.applyPv(), pvCancel: () => this.setState({ pv: null, up: '', upBad: false }),
+      cntText: '입력한 거래 ' + n.toLocaleString('ko-KR') + '건 · 전체 ' + S.rows.length.toLocaleString('ko-KR') + '줄', only: S.only, onOnly: () => this.setState({ only: !this.state.only, p: 0 }), paged: pages > 1, page: (p + 1) + ' / ' + pages + '쪽', prev: () => this.setState({ p: Math.max(0, p - 1) }), next: () => this.setState({ p: Math.min(pages - 1, p + 1) }),
+      tGain: R.res.length ? ffWon(t.gain) + '원' : '—', tLoss: R.res.length ? ffWon(t.loss) + '원' : '—', tNet: R.res.length ? ffWon(t.gain - t.loss) + '원' : '—', tEv: R.res.length && R.evOn ? ffWon(t.V - t.W) + '원' : '—', hasEst: R.est > 0, estText: '실제 원화금액이 없어 매매기준율로 추정한 환전이 ' + R.est + '건 있습니다. 은행에서 실제로 주고받은 원화를 넣어야 정확합니다.', plV, evV, txV: R.res.map((v) => ({ cur: v.cur, b: ffWon(v.Db), r: ffWon(-v.Db || 0), a: ffWon(v.De), e: ffWon(v.De - v.Db) })), hasRest: R.res.some((v) => v.rest), restText: '기말 유보에는 아직 출금하지 않은 전기 외화의 유보가 들어 있습니다: ' + R.res.filter((v) => v.rest).map((v) => v.cur + ' ' + ffWon(v.rest) + '원').join(' · ') + '.', cyV,
+      carryText: (R.evOn ? '장부 원화는 기말평가를 한 뒤의 금액입니다. ' : '') + '차년도 기초파일을 받아 두었다가 다음 기간에 \'파일 불러오기\'로 올리면 계좌 잔액과 이 명세가 전기이월로 들어갑니다. 지금 화면의 거래는 그대로 남습니다.', base: () => this.base(), hasBase: !!S.baseMsg, baseMsg: S.baseMsg, baseCls: S.baseBad ? 'warn' : 'info', fifo: R.fifo, abN: al.length.toLocaleString('ko-KR'), abV, abMore: al.length > 300,
+      dlPdf: () => this.download('pdf'), dlXlsx: () => this.download('xlsx'), onImport: (e) => this.importFile(e), loadSample: () => this.setState({ undo: n ? this.input() : null, ...ffSample(), p: 0, only: false, pv: null, up: '', dl: n ? '예시를 불러왔습니다.' : '' }), clearAll: () => this.setState({ undo: n ? this.input() : null, ...ffEmpty(), p: 0, only: false, pv: null, up: '', dl: n ? '모두 지웠습니다.' : '' })
+    };
+  }
+}
+
+</script>
+<script>DCStart(Component, {});</script>
+</body>
+</html>

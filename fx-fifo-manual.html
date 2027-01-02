@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="yageun-templates beta">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%231B2230%22/%3E%3Cpath d=%22M9 6h10l5 5v15H9z%22 fill=%22none%22 stroke=%22%23E3A04A%22 stroke-width=%222%22/%3E%3C/svg%3E">
+<title>통화별 통합 외화관리 선입선출 자동계산 사용방법 · 야근의 서식저장소 (BETA)</title>
+<meta name="claude:search" content="통화별 통합 외화관리 선입선출 자동계산 사용방법 화면입니다. 왼쪽 목차와 일곱 장의 카드로 화면별 사용 방법, 입력 시 확인사항, 체크리스트, 자주 발생하는 문제, 버전별 달라진 점을 안내합니다.">
+<meta name="description" content="통화별 통합 외화관리 선입선출 자동계산 화면별 사용방법, 업로드용 양식과 허용 날짜 형식, 검토 체크리스트, 자주 발생하는 문제, 버전별 달라진 점. (베타)">
+<script>
+/* 방문자 수(TODAY · TOTAL) — 공개 주소(yageun-jeno.github.io)에서만 셉니다.
+   - GitHub Pages는 숫자를 저장할 곳이 없어 무료 카운터 Abacus(abacus.jasoncameron.dev)를 씁니다.
+   - 같은 브라우저는 한국 시간 하루 한 번만 셉니다(그 날 처음 연 페이지에서 +1, 그다음은 읽기만).
+   - TOTAL = 하루 방문자 수의 누적, TODAY = 오늘(한국 시간 0시부터) 방문자 수. 키는 total, d20261218 처럼 날짜별.
+   - 주소 뒤 ?nocount 로 한 번 열면 그 브라우저는 이후 세지 않습니다(관리자 본인용). ?count 로 되돌립니다.
+   - 계산 입력값은 보내지 않습니다. 실패하면 null(허브는 칸을 숨김).
+   결과: window.YG_VISITS = Promise<{ today, total } | null> */
+(function () {
+  var HOST = 'yageun-jeno.github.io';
+  var API = 'https://abacus.jasoncameron.dev';
+  var NS = 'yageunjenohub';
+  function done(v) { window.YG_VISITS = Promise.resolve(v); }
+  try {
+    if (location.hostname !== HOST || typeof fetch !== 'function' || typeof Promise !== 'function') return done(null);
+  } catch (e) { return done(null); }
+
+  var day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, '');
+  function getMark(k) {
+    try { return window.localStorage.getItem(k); } catch (e) {}
+    var m = document.cookie.match(new RegExp('(?:^|; )' + k + '=([^;]*)'));
+    return m ? m[1] : null;
+  }
+  function setMark(k, v) {
+    try { if (v === null) window.localStorage.removeItem(k); else window.localStorage.setItem(k, v); return; } catch (e) {}
+    try { document.cookie = k + '=' + (v === null ? '' : v) + '; path=/; max-age=' + (v === null ? 0 : 400 * 86400) + '; SameSite=Lax'; } catch (e) {}
+  }
+  try {
+    var q = location.search || '';
+    if (/[?&]nocount(?:[=&]|$)/.test(q)) setMark('yg-nocount', '1');
+    else if (/[?&]count(?:[=&]|$)/.test(q)) setMark('yg-nocount', null);
+  } catch (e) {}
+
+  var hit = getMark('yg-nocount') !== '1' && getMark('yg-visit-day') !== day;
+  if (hit) setMark('yg-visit-day', day);   // 보내기 전에 표시: 다시 열어도 두 번 세지 않음
+  function call(key) {
+    var ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, 6000) : 0;
+    return fetch(API + '/' + (hit ? 'hit' : 'get') + '/' + NS + '/' + key, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', signal: ctl ? ctl.signal : undefined })
+      .then(function (r) {
+        clearTimeout(timer);
+        if (r.status === 404) return 0;               // 아직 아무도 안 센 날
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json().then(function (j) { var n = Number(j && j.value); if (!isFinite(n) || n < 0) throw new Error('bad'); return n; });
+      });
+  }
+  window.YG_VISITS = Promise.all([call('d' + day), call('total')])
+    .then(function (v) { return { today: v[0], total: v[1] }; })
+    .catch(function () { return null; });
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF;word-break:keep-all}
+a{color:#1B2230}a:hover{color:#9A5512}
+html{scroll-behavior:smooth}
+.card{background:#F4F5F7;border:1px solid #CDD3DA;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:12px;scroll-margin-top:16px}
+.card h2{margin:0;font-family:'IBM Plex Sans KR',sans-serif;font-size:22px;line-height:1.4}
+.card h3{margin:8px 0 0;font-family:'IBM Plex Sans KR',sans-serif;font-size:17px;line-height:1.4}
+.card p{margin:0;font-size:15px;line-height:1.8;color:#3F4654}
+.card ul,.card ol{margin:0;padding-left:20px;font-size:15px;line-height:1.8;color:#3F4654}
+.card li+li{margin-top:2px}
+.no{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;margin-right:10px;border-radius:50%;background:#4A4F57;color:#F6F4EF;font-size:15px;vertical-align:2px}
+.ui{padding:1px 6px;border:1px solid #4A4F57;border-radius:4px;background:#FFFFFF;color:#1B2230;font-weight:700;white-space:nowrap}
+.yl{padding:1px 6px;border-radius:4px;background:#FFFFCC;border:1px solid #C9C2B4;white-space:nowrap}
+.note{margin:0;padding:12px 14px;border-radius:8px;background:#FBEBD3;font-size:14px;line-height:1.7;color:#5B3A0C}
+.info{margin:0;padding:12px 14px;border-radius:8px;background:#E6E9EE;font-size:14px;line-height:1.7;color:#262F40}
+.tw{overflow-x:auto}
+.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;line-height:1.7;color:#1B2230}
+.t th,.t td{padding:10px 12px;border-bottom:1px solid #E3DED3;text-align:left;vertical-align:top}
+.t thead th{background:#4A4F57;color:#F6F4EF;font-weight:500;white-space:nowrap}
+.t thead th:first-child{border-radius:8px 0 0 0}.t thead th:last-child{border-radius:0 8px 0 0}
+.t tbody th{font-weight:700;background:#E6E9EE;min-width:96px}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
+@media (min-width:900px){.toc{position:sticky;top:16px}}
+.toc a{display:flex;align-items:center;min-height:40px;padding:0 10px;border-radius:8px;color:#1B2230;font-size:14px;text-decoration:none}
+.toc a:hover{background:#E6E9EE;color:#1B2230}
+@media (max-width:640px){.t.stack thead{display:none}.t.stack tr{display:block;border-bottom:1px solid #E3DED3}.t.stack tbody tr:last-child{border-bottom:0}.t.stack th,.t.stack td{display:block;border-bottom:0}.t.stack tbody th{padding-bottom:0;background:transparent}}
+.chk{list-style:none;padding-left:0 !important}
+.chk li{position:relative;padding-left:30px}
+.chk li::before{content:'';position:absolute;left:2px;top:6px;width:16px;height:16px;border:2px solid #1B2230;border-radius:4px}
+</style>
+
+</head>
+<body>
+
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div style="min-height: 100vh; background: #FFFFFF; color: #1B2230; font-family: 'Noto Sans KR', system-ui, sans-serif">
+
+<div style="background: #4A4F57; color: #FFFFFF">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+    <a href="index.html#list" aria-label="야근의 서식저장소 · 서식 목록으로" style="display: flex; align-items: center; gap: 12px; color: #FFFFFF; text-decoration: none">
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="#F2BE73" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h11l5 5v19H8z"></path><path d="M19 4v5h5"></path><path d="M12 15h8M12 19h8M12 23h5"></path></svg>
+      <span style="font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 17px">야근의 서식저장소</span>
+      <span style="flex: none; padding: 2px 8px; border-radius: 999px; border: 1px solid #F2BE73; color: #F2BE73; font-size: 11px; font-weight: 700; letter-spacing: 0.06em">BETA</span>
+    </a>
+    <a href="fx-fifo.html" style="color: #FFFFFF; font-size: 14px; text-decoration: none">외화관리 안내로</a>
+  </div>
+  <div style="max-width: 1200px; margin: 0 auto; padding: 24px 32px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+    <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+        <span style="font-size: 13px; font-weight: 500; padding: 4px 10px; border-radius: 6px; background: #F1ECE2; color: #5B4A2E">사용방법</span>
+        <span style="font-size: 13px; color: #E3E6EA">웹 계산기 · 2027.01.01 기준</span>
+      </div>
+      <h1 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 36px; line-height: 1.3">통화별 통합 외화관리 선입선출 자동계산 사용방법</h1>
+      <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #E3E6EA">엑셀 배포본과 같은 계산을 웹 계산기 화면에 맞게 정리했습니다. 처음이라면 1~3장을 읽고, 입력을 마친 뒤에는 5장 체크리스트로 점검하세요.</p>
+    </div>
+    <a href="fx-fifo-calc.html" style="flex: none; min-height: 52px; padding: 0 28px; display: flex; align-items: center; gap: 8px; border-radius: 10px; box-sizing: border-box; border: 2px solid #1F5A9C; background: #DCEBFA; color: #1B2230; font-size: 16px; font-weight: 700; text-decoration: none">계산기 열기 →</a>
+  </div>
+</div>
+
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px 32px 56px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+  <nav class="toc" aria-label="사용방법 목차" style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 2px; padding: 12px; border: 1px solid #CDD3DA; border-radius: 14px; background: #F4F5F7">
+    <p style="margin: 0 0 6px; padding: 0 10px; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 15px; font-weight: 700">목차</p>
+    <a href="#m1">1. 이 계산기는 무엇을 하는 파일인가요?</a>
+    <a href="#m2">2. 사용 전 꼭 확인하세요</a>
+    <a href="#m3">3. 화면별 사용 방법</a>
+    <a href="#m4">4. 입력 시 확인사항</a>
+    <a href="#m5">5. 입력 후 검토 체크리스트</a>
+    <a href="#m6">6. 자주 발생하는 문제</a>
+    <a href="#m7">7. 버전별 달라진 점</a>
+  </nav>
+
+  <div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+
+    <section id="m1" class="card" aria-labelledby="m1h">
+      <h2 id="m1h"><span class="no">1</span>이 계산기는 무엇을 하는 파일인가요?</h2>
+      <p>외화통장의 거래를 넣으면 <b>출금 원가(선입선출)</b>, 환전 · 채무상환의 <b>외환차손익</b>, <b>기말평가</b>와 법인의 <b>세무조정</b>, 다음 기간으로 넘길 <b>이월 명세</b>를 통화별로 계산하는 참고용 계산기입니다.</p>
+      <p class="info">계산식은 엑셀 배포본 ver.3.0.0과 같습니다. 엑셀을 LibreOffice로 계산한 61가지 자료의 거래별 원가 · 환율 · 잔액과 손익, 유보, 이월 명세, 배분 내역을 대조해 모두 같음을 확인했습니다.</p>
+    </section>
+
+    <section id="m2" class="card" aria-labelledby="m2h">
+      <h2 id="m2h"><span class="no">2</span>사용 전 꼭 확인하세요</h2>
+      <ul>
+        <li><b>노란 칸</b><span class="yl" style="margin-left: 6px">예</span>에 입력합니다. <span style="padding: 1px 6px; border-radius: 4px; background: #DDEBF7; border: 1px solid #9DB8D6; white-space: nowrap">파란 칸</span>은 자동으로 채워지고, 다른 값을 알면 고칠 수 있습니다. 지우면 자동 값으로 돌아갑니다.</li>
+        <li><b>환전은 실제로 받은(낸) 원화가 필요합니다.</b> 은행이 적용한 환율은 매매기준율과 다르므로, 비워 두면 매매기준율로 추정하고 '추정'이라고 표시합니다.</li>
+        <li><b>출금 원가는 같은 통화의 모든 계좌를 합쳐 계산합니다.</b> 계좌별 원화 잔액은 참고값이고 통화별 합계가 장부와 맞출 금액입니다.</li>
+        <li><b>입력한 내용은 저장되지 않습니다.</b> 새로고침하거나 창을 닫으면 사라집니다. 이어서 할 때는 <span class="ui">엑셀 내려받기</span>로 받은 엑셀을 <span class="ui">파일 불러오기</span>로 올리세요. PDF로는 이어서 할 수 없습니다.</li>
+        <li>거래내역은 서버로 보내지 않고 이 브라우저 안에서만 계산합니다. 결과는 참고용이니 신고 전에 세무전문가의 검토를 받으세요.</li>
+      </ul>
+    </section>
+
+    <section id="m3" class="card" aria-labelledby="m3h">
+      <h2 id="m3h"><span class="no">3</span>화면별 사용 방법</h2>
+      <p>위에서부터 1. 기본 정보와 계좌 등록 → 2. 전기이월 명세 → 3. 환율 → 4. 거래 내역 → 5. 외환차손익 → 6. 기말평가와 세무조정 → 7. 이월 명세 순서입니다.</p>
+
+      <h3>3.1 기본 정보와 계좌 등록</h3>
+      <ul>
+        <li>기간은 보통 한 해입니다. 기간 밖 날짜의 거래는 계산에서 빠집니다.</li>
+        <li>계좌마다 이름과 통화를 넣습니다. 계좌 하나에 여러 통화가 있으면 통화마다 다른 이름으로 등록합니다.</li>
+        <li>전기이월이 있으면 계좌별 외화 잔액을 넣습니다. 원화는 비워 두면 2번 명세의 합계를 외화 비율로 나눠 채웁니다.</li>
+        <li>줄이 모자라면 줄 수를 적고 <span class="ui">줄 추가</span>를 누릅니다. 전기이월과 거래 내역도 같습니다.</li>
+      </ul>
+
+      <h3>3.2 전기이월 명세</h3>
+      <ul>
+        <li>전기 말에 남은 외화를 <b>입금분별로 오래된 것부터</b> 넣습니다. 지난 기간 결과의 이월 명세와 같은 모양입니다.</li>
+        <li>장부 환율을 넣으면 장부 원화가 계산됩니다. 전기 말에 평가했다면 평가한 뒤의 금액을 넣습니다. </li>
+        <li><b>입금 원화</b>는 기말평가를 하기 전의 원화입니다. 지난 기간의 기초파일에서 함께 옮겨 오므로 따로 넣지 않아도 됩니다. 입금 원화 합계에서 장부 원화 합계를 뺀 금액이 기초 유보입니다.</li>
+        <li>처음 쓰는 해에 입금 원화를 모르면 비워 두고, 지난해 자본금과 적립금 조정명세서(을)의 외화예금 기말잔액을 <b>기초 유보</b>에 넣습니다. △유보는 마이너스입니다. 이때는 입금분에 외화 비율로 나누므로, 이월 외화가 기간 말까지 일부 남으면 풀리는 시기가 입금 원화를 넣었을 때와 다를 수 있습니다.</li>
+        <li>명세를 모르고 계좌의 이월 외화 · 원화만 넣으면 이월액 전체를 한 묶음으로 계산하고 안내합니다.</li>
+        <li>한 줄로 넣은 이월 외화가 기간 안에 모두 나가면 입금분별로 넣은 것과 결과가 같습니다. 일부가 남으면 '입금분별로 나누면 더 정확합니다'라고 안내합니다.</li>
+        <li>다음 해부터는 기초파일이 입금분을 한 건씩 그대로 넘깁니다. 건수가 많아도 묶지 않습니다.</li>
+      </ul>
+
+      <h3>3.3 환율</h3>
+      <ul>
+        <li>USD · JPY · EUR · CNH · GBP는 2025년 12월 31일부터 매매기준율이 자동으로 들어갑니다. RUB은 2026년 12월 31일까지 들어 있습니다.</li>
+        <li>그 밖의 통화나 기간은 서울외국환중개의 기간별 매매기준율을 파일로 받아 <span class="ui">서울외국환중개 파일 올리기</span>로 올립니다. 올린 통화는 계좌의 통화 목록에 생깁니다.</li>
+        <li>휴일은 바로 전 고시일의 환율을 씁니다. 환율표가 끝난 뒤의 평일은 옛 환율을 쓰지 않고 '환율 없음'으로 알립니다.</li>
+      </ul>
+
+      <h3>3.4 거래 내역: 은행 파일로 한 번에 넣기</h3>
+      <ol>
+        <li><span class="ui">업로드용 양식 받기</span>로 엑셀 양식을 받습니다. 1번에 계좌를 먼저 등록하면 양식의 계좌명 칸에서 고를 수 있습니다.</li>
+        <li>은행에서 받은 거래내역을 5행부터 <b>값만 붙여 넣습니다</b>. 거래구분과 실제 원화금액은 환전 · 채무상환 줄에만 넣습니다.</li>
+        <li><span class="ui">거래내역 올리기</span>로 올리면 날짜순으로 정렬한 미리보기가 나옵니다. 최신순 파일이면 거꾸로 놓습니다.</li>
+        <li>같은 날 입금과 출금이 섞였는데 시각이 없으면 표시됩니다. 통장 순서와 다르면 화살표로 옮깁니다. 이미 넣은 거래와 같은 줄은 체크가 풀려 있습니다.</li>
+        <li><span class="ui">반영하기</span>를 누르면 기존 거래와 합쳐 날짜순으로 들어갑니다.</li>
+      </ol>
+      <div class="tw"><table class="t stack">
+        <thead><tr><th scope="col">날짜</th><th scope="col">받는지</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">받는 형식</th><td><b>2026-01-15</b>, <b>2026-01-15 14:23:11</b>(시각은 14:23도 됨), 엑셀 날짜 칸</td></tr>
+          <tr><th scope="row">받지 않는 형식</th><td>2026.01.15 · 20260115 · 2026/01/15 · 26-01-15 같은 글자. 한 줄이라도 있으면 파일 전체를 반영하지 않고 줄 번호를 알려 줍니다. 엑셀의 [데이터 &gt; 텍스트 나누기]에서 날짜(년월일)를 골라 바꾸세요.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>3.5 거래구분</h3>
+      <div class="tw"><table class="t stack">
+        <thead><tr><th scope="col">거래구분</th><th scope="col">넣는 값</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">비움</th><td>일반 입출금입니다. 수출대금 입금, 이자, 수수료 등입니다. 은행이 정한 환율이 있는 입금은 파란 환율 칸을 고칩니다.</td></tr>
+          <tr><th scope="row">환전</th><td>실제 원화금액에 받은(외화를 샀으면 낸) 원화를 넣습니다.</td></tr>
+          <tr><th scope="row">채무상환</th><td>실제 원화금액에 갚은 외상매입금 · 차입금의 원화 장부금액을 넣습니다. 출금에만 씁니다.</td></tr>
+          <tr><th scope="row">내부거래</th><td>등록한 계좌끼리의 이체입니다. 같은 날짜 · 같은 금액의 출금과 입금 두 줄을 넣습니다.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>3.6 기말평가와 세무조정</h3>
+      <ul>
+        <li>평가일은 기간 끝으로, 평가환율은 그날의 매매기준율로 자동으로 채워집니다. 휴일이면 바로 전 고시일 환율입니다.</li>
+        <li>회계상 기말평가는 신고 여부와 관계없이 합니다. 평가방법을 신고한 법인만 평가손익이 익금 · 손금이 되고, 신고하지 않았으면 유보로 조정할 금액을 보여 줍니다.</li>
+        <li>세무조정은 기초 유보를 전액 추인한 뒤 기말 유보를 새로 잡는 순서입니다. 전기 외화가 기말까지 남았으면 그 몫의 유보도 기말 유보에 포함하고 금액을 따로 알려 줍니다.</li>
+        <li>한 해를 여러 번 나눠 쓰는 중간 파일이면 '평가 안 함'을 고릅니다.</li>
+      </ul>
+
+      <h3>3.7 다음 기간으로 넘기기</h3>
+      <p>7번의 <span class="ui">차년도 기초파일 받기</span>를 누르면 계좌별 잔액, 이월 명세, 입금 원화, 기초 유보가 든 엑셀을 받습니다. 지금 화면의 거래는 그대로 남습니다. 다음 기간에는 <span class="ui">파일 불러오기</span>로 이 파일을 올려 시작합니다.</p>
+      <p>기초파일을 받은 뒤 지난 기간의 거래를 고쳤으면 다시 받으세요. 이 파일은 올해 결과가 아니므로 결과 엑셀도 따로 받아 둡니다.</p>
+      <p class="info">예시: 2026년 거래 20건 → 외환차익 2,114,593원 · 외환차손 6,698,072원, 기말 44,195.99달러의 장부 59,075,374원을 1,334.80원으로 평가해 환산손실 82,567원</p>
+    </section>
+
+    <section id="m4" class="card" aria-labelledby="m4h">
+      <h2 id="m4h"><span class="no">4</span>입력 시 확인사항</h2>
+      <div class="tw"><table class="t stack">
+        <thead><tr><th scope="col">항목</th><th scope="col">확인사항</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">거래 순서</th><td>같은 날 입금과 출금의 순서에 따라 원가가 달라집니다. 통장의 거래 시각대로 놓으세요.</td></tr>
+          <tr><th scope="row">JPY 환율</th><td>100엔 기준입니다. 환율을 직접 넣을 때도 100엔 금액으로 넣습니다.</td></tr>
+          <tr><th scope="row">이자 입금</th><td>원천징수영수증 등에 적힌 환율이 있으면 파란 환율 칸에 넣습니다.</td></tr>
+          <tr><th scope="row">수수료가 빠진 환전</th><td>실제 원화금액은 통장에 들어온 원화입니다. 수수료를 따로 비용으로 처리했다면 수수료를 더한 금액을 넣으세요.</td></tr>
+          <tr><th scope="row">이동평균</th><td>계속 적용해 온 경우에 고릅니다. 해마다 바꾸면 안 됩니다(국세청 법인세과-792, 2010.8.25).</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="m5" class="card" aria-labelledby="m5h">
+      <h2 id="m5h"><span class="no">5</span>입력 후 검토 체크리스트</h2>
+      <ul class="chk">
+        <li>1번의 안내가 '정상'인가?</li>
+        <li>통화별 외화 잔액이 통장 잔액증명서와 같은가?</li>
+        <li>환전 줄마다 실제로 받은 원화를 넣었는가? '추정'이 남아 있지 않은가?</li>
+        <li>채무상환 줄에 갚은 채무의 장부금액을 넣었는가?</li>
+        <li>기말평가 환율이 결산일의 매매기준율인가?</li>
+        <li>평가방법신고서를 낸 적이 있는지 확인해 골랐는가?</li>
+        <li>전기 유보 잔액이 지난해 자본금과 적립금 조정명세서(을)와 같은가?</li>
+      </ul>
+    </section>
+
+    <section id="m6" class="card" aria-labelledby="m6h">
+      <h2 id="m6h"><span class="no">6</span>자주 발생하는 문제</h2>
+      <div class="tw"><table class="t stack">
+        <thead><tr><th scope="col">증상</th><th scope="col">확인 방법</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">환율 없음(환율표 확인)</th><td>그 통화의 환율이 없는 날짜입니다. 환율표를 새로 받거나 서울외국환중개 파일을 올리거나, 파란 환율 칸에 직접 넣으세요.</td></tr>
+          <tr><th scope="row">외화 부족(순서 · 이월 확인)</th><td>그때까지 들어온 외화보다 많이 나갔습니다. 거래 순서가 거꾸로이거나 전기이월이 빠졌는지 보세요.</td></tr>
+          <tr><th scope="row">날짜 순서 확인</th><td>앞 줄보다 날짜가 빠릅니다. <span class="ui">날짜순 정렬</span>을 누르세요.</td></tr>
+          <tr><th scope="row">내부거래 짝 없음</th><td>같은 통화 · 같은 날짜 · 같은 금액의 반대쪽 거래가 없습니다.</td></tr>
+          <tr><th scope="row">등록 안 된 계좌명</th><td>1번의 계좌명과 글자가 다릅니다. 1번의 이름을 고치면 거래의 이름도 함께 바뀝니다.</td></tr>
+          <tr><th scope="row">올린 파일이 반영되지 않음</th><td>안내에 적힌 줄의 날짜나 금액을 고쳐 다시 올리세요.</td></tr>
+          <tr><th scope="row">내려받은 엑셀을 고쳤는데 결과가 그대로임</th><td>값 전용 파일입니다. <span class="ui">파일 불러오기</span>로 올려 웹에서 고치거나 엑셀 배포본을 쓰세요.</td></tr>
+          <tr><th scope="row">'이 계산기에서 내려받은 엑셀이나 배포본을 올려 주세요'</th><td>엑셀 배포본은 ver.3.0.0만 읽습니다. 이전 버전은 거래를 업로드용 양식에 붙여 넣어 올리세요.</td></tr>
+        </tbody>
+      </table></div>
+      <p>해결되지 않으면 <a href="https://blog.naver.com/jeno7304">야근의 서식저장소 블로그</a>, 메일(<a href="mailto:jeno7304@naver.com">jeno7304@naver.com</a>) 또는 <a href="https://open.kakao.com/o/sSGli6jg" target="_blank" rel="noopener">오픈카톡</a>으로 문의해 주세요.</p>
+    </section>
+
+    <section id="m7" class="card" aria-labelledby="m7h">
+      <h2 id="m7h"><span class="no">7</span>버전별 달라진 점</h2>
+      <h3>7.1 웹 계산기 (27.1.2)</h3>
+      <ul>
+        <li><b>엑셀 배포본 ver.3.0.0과 같은 식</b>으로 계산합니다.</li>
+        <li><b>웹에만 있는 것:</b> 여러 통화를 한 번에 계산, 거래 5,000건, 은행 내역 업로드와 정렬 미리보기, 환율 자동 반영, 차년도 기초파일.</li>
+      </ul>
+
+      <h3>7.2 엑셀 배포본 ver.3.0.0 (27.1.2)</h3>
+      <ul>
+        <li>거래구분(환전 · 채무상환)과 실제 원화금액을 넣어 <b>외환차손익</b>을 계산합니다.</li>
+        <li><b>기말평가 · 세무조정</b>과 다음 기간 이월 명세가 생겼습니다.</li>
+        <li>계좌명 · 날짜 · 환율 오류를 '확인' 칸에서 알려 줍니다.</li>
+        <li>거래 입력은 100건입니다. 더 많으면 웹 계산기를 쓰세요.</li>
+      </ul>
+    </section>
+
+  </div>
+</div>
+
+<div class="noprint" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 32px">
+<div class="fb noprint" style="padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; background: #F4F5F7; border: 1px solid #CDD3DA; border-radius: 14px">
+  <div style="flex: 1 1 300px; min-width: 0"><p style="margin: 0; font-size: 16px; font-weight: 700; color: #1B2230">써 보니 어떠셨나요?</p><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.7; color: #4B5563">블로그 글의 댓글로 이어집니다. 누구나 볼 수 있으니 <b>개인정보와 거래처 자료는 적지 마세요.</b> 자료를 보여 줘야 하는 오류는 <a href="versions.html#ask-fx-fifo" target="_blank" rel="noopener">오류 제보</a>로 알려 주세요.</p></div>
+  <a href="https://blog.naver.com/jeno7304/223679665972" target="_blank" rel="noopener" style="flex: none; box-sizing: border-box; min-height: 44px; padding: 0 18px; display: inline-flex; align-items: center; gap: 8px; border-radius: 10px; border: 2px solid #03C75A; background: #FFFFFF; color: #1B2230; font-size: 15px; font-weight: 700; text-decoration: none"><svg class="nblog" width="31" height="22" viewBox="0 0 62 44" fill="none" style="flex: none" aria-hidden="true"><path fill="#03C75A" d="M9 1h44a8 8 0 0 1 8 8v19a8 8 0 0 1-8 8H37l-6 7-6-7H9a8 8 0 0 1-8-8V9a8 8 0 0 1 8-8z"></path><g stroke="#FFFFFF" stroke-width="4.4" stroke-linecap="round"><path d="M10 8v16"></path><circle cx="14.6" cy="20" r="4.6"></circle><path d="M25.5 8v16.6"></path><circle cx="35.2" cy="20" r="4.6"></circle><circle cx="48.4" cy="20" r="4.6"></circle><path d="M53 15.4v10.4c0 3-2 4.4-4.6 4.4-1.700 0-3-.5-3.900-1.400"></path></g></svg>댓글 달기</a>
+</div>
+</div>
+
+<div style="border-top: 1px solid #CDD3DA">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #4B5563">
+    <span>야근의 서식저장소</span>
+    <span style="display: flex; flex-wrap: wrap; gap: 6px 18px"><a href="https://blog.naver.com/jeno7304">blog.naver.com/jeno7304</a><a href="https://cafe.naver.com/jeno7304" target="_blank" rel="noopener">cafe.naver.com/jeno7304</a><a href="mailto:jeno7304@naver.com">메일 jeno7304@naver.com</a><a href="https://open.kakao.com/o/sSGli6jg" target="_blank" rel="noopener">오픈카톡 문의</a></span>
+  </div>
+</div>
+
+</div>
+</template>
+<noscript><p style="padding:24px">이 페이지는 자바스크립트가 필요합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</p></noscript>
+<script>
+/* 야근의 서식저장소 · 독립 실행기 (Claude 없이 일반 브라우저에서 계산기 화면을 그립니다)
+   - <template id="dc-tpl"> 안의 화면 정의를 읽어 {{값}}을 채우고, <sc-for>(반복) · <sc-if>(조건)을 처리합니다.
+   - 상태가 바뀌면 화면을 다시 만들되, 기존 요소를 최대한 재사용해 입력 중인 칸의 커서가 튀지 않게 합니다. */
+(function () {
+  'use strict';
+  var HOLE = /\{\{\s*([\w.$]+)\s*\}\}/g;
+  var PURE = /^\{\{\s*([\w.$]+)\s*\}\}$/;
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var comp = null, root = null, tpl = null, pending = false;
+
+  function lookup(path, scope) {
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    var ks = path.split('.'), v = scope[ks[0]];
+    for (var i = 1; i < ks.length; i++) { if (v == null) return undefined; v = v[ks[i]]; }
+    return v;
+  }
+  function fill(str, scope) {
+    return str.replace(HOLE, function (_, p) { var v = lookup(p, scope); return v == null || typeof v === 'function' ? '' : String(v); });
+  }
+  function child(scope, name, val) { var s = Object.create(scope); s[name] = val; return s; }
+
+  function buildList(nodes, scope, svg, out) {
+    for (var i = 0; i < nodes.length; i++) build(nodes[i], scope, svg, out);
+    return out;
+  }
+  function build(node, scope, svg, out) {
+    if (node.nodeType === 3) { out.push(document.createTextNode(fill(node.data, scope))); return; }
+    if (node.nodeType !== 1) return;
+    var tag = node.localName;
+    if (tag === 'sc-for') {
+      var m = PURE.exec(node.getAttribute('list') || ''); var list = m ? lookup(m[1], scope) : null; var as = node.getAttribute('as') || 'item';
+      (list || []).forEach(function (it, idx) { var s = child(scope, as, it); s.$index = idx; buildList(node.childNodes, s, svg, out); });
+      return;
+    }
+    if (tag === 'sc-if') {
+      var mv = PURE.exec(node.getAttribute('value') || '');
+      if (mv && lookup(mv[1], scope)) buildList(node.childNodes, scope, svg, out);
+      return;
+    }
+    var isSvg = svg || tag === 'svg';
+    var el = isSvg ? document.createElementNS(SVG_NS, node.nodeName.toLowerCase() === node.localName ? node.localName : node.nodeName) : document.createElement(tag);
+    var h = {}, val, hasVal = false;
+    for (var a = 0; a < node.attributes.length; a++) {
+      var at = node.attributes[a], name = at.name, raw = at.value;
+      if (name.indexOf('hint-') === 0) continue;
+      var pm = PURE.exec(raw);
+      if (/^on(click|change|input)$/.test(name)) {
+        var fn = pm ? lookup(pm[1], scope) : null; if (typeof fn !== 'function') continue;
+        var ev = name.slice(2);
+        if (ev === 'change' && (tag === 'textarea' || (tag === 'input' && !/^(checkbox|radio|file)$/i.test(node.getAttribute('type') || '')))) ev = 'input';
+        h[ev] = fn; continue;
+      }
+      if (name === 'value' && (tag === 'input' || tag === 'select' || tag === 'textarea')) { val = pm ? lookup(pm[1], scope) : fill(raw, scope); hasVal = true; continue; }
+      if (pm && (name === 'disabled' || name === 'checked' || name === 'selected' || name === 'readonly' || name === 'hidden')) {
+        if (lookup(pm[1], scope)) el.setAttribute(name, ''); continue;
+      }
+      el.setAttribute(name, pm ? (function (v) { return v == null ? '' : String(v); })(lookup(pm[1], scope)) : fill(raw, scope));
+    }
+    el.__h = h;
+    var kids = buildList((tag === 'template' ? node.content : node).childNodes, scope, isSvg && tag !== 'foreignObject', []);
+    for (var k = 0; k < kids.length; k++) el.appendChild(kids[k]);
+    if (hasVal) { el.__v = val; setVal(el, val); }
+    out.push(el);
+  }
+  function setVal(el, v) {
+    if (el.type === 'file') return;
+    var s = v == null ? '' : String(v);
+    if (el.value !== s) el.value = s;
+  }
+
+  function same(o, n) {
+    if (o.nodeType !== n.nodeType) return false;
+    if (o.nodeType !== 1) return true;
+    return o.nodeName === n.nodeName && (o.getAttribute('type') || '') === (n.getAttribute('type') || '');
+  }
+  function patch(o, n) {
+    if (o.nodeType === 3) { if (o.data !== n.data) o.data = n.data; return; }
+    var i, at;
+    for (i = o.attributes.length - 1; i >= 0; i--) { at = o.attributes[i]; if (!n.hasAttribute(at.name)) o.removeAttribute(at.name); }
+    for (i = 0; i < n.attributes.length; i++) { at = n.attributes[i]; if (o.getAttribute(at.name) !== at.value) o.setAttribute(at.name, at.value); }
+    o.__h = n.__h;
+    morph(o, Array.prototype.slice.call(n.childNodes));
+    if ('__v' in n) { o.__v = n.__v; setVal(o, n.__v); }
+  }
+  function morph(parent, kids) {
+    for (var i = 0; i < kids.length; i++) {
+      var o = parent.childNodes[i], n = kids[i];
+      if (!o) parent.appendChild(n);
+      else if (same(o, n)) patch(o, n);
+      else parent.replaceChild(n, o);
+    }
+    while (parent.childNodes.length > kids.length) parent.removeChild(parent.lastChild);
+  }
+
+  function render() {
+    pending = false;
+    var vals = comp.renderVals();
+    morph(root, buildList(tpl.content.childNodes, vals, false, []));
+  }
+  function schedule() { if (!pending) { pending = true; Promise.resolve().then(render); } }
+
+  window.DCLogic = function DCLogic(props) { this.props = props || {}; this.state = {}; };
+  window.DCLogic.prototype.setState = function (p) {
+    var next = typeof p === 'function' ? p(this.state) : p;
+    this.state = Object.assign({}, this.state, next);
+    if (comp === this) schedule();
+  };
+
+  function dispatch(type) {
+    return function (e) {
+      for (var el = e.target; el && el !== root.parentNode; el = el.parentNode) {
+        if (el.__h && el.__h[type]) { el.__h[type].call(null, e); return; }
+      }
+    };
+  }
+
+  window.DCStart = function (Component, props) {
+    tpl = document.getElementById('dc-tpl');
+    root = document.getElementById('dc-root');
+    comp = new Component(props || {}); window.__dc = comp;
+    ['click', 'change', 'input'].forEach(function (t) { root.addEventListener(t, dispatch(t)); });
+    render();
+  };
+})();
+
+</script>
+<script>
+
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+
+</script>
+<script>DCStart(Component, {});</script>
+</body>
+</html>
