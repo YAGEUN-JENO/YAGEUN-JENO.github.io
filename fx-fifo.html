@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="yageun-templates beta">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%231B2230%22/%3E%3Cpath d=%22M9 6h10l5 5v15H9z%22 fill=%22none%22 stroke=%22%23E3A04A%22 stroke-width=%222%22/%3E%3C/svg%3E">
+<title>통화별 통합 외화관리 선입선출 자동계산 · 야근의 서식저장소 (BETA)</title>
+<meta name="claude:search" content="통화별 통합 외화관리 선입선출 자동계산 안내 화면입니다. 왼쪽 메뉴의 계산하러 가기와, 무엇을 하나요(계산식 · 예시) · 거래별 계산 표 · 계산기로 할 수 있는 것 카드가 있습니다.">
+<meta name="description" content="통화별 통합 외화관리 선입선출 자동계산 안내: 외화통장의 출금 원가, 환전과 채무상환의 외환차손익, 기말평가와 세무조정을 어떻게 계산하는지 설명하고 계산기로 이어집니다. (베타)">
+<script>
+/* 방문자 수(TODAY · TOTAL) — 공개 주소(yageun-jeno.github.io)에서만 셉니다.
+   - GitHub Pages는 숫자를 저장할 곳이 없어 무료 카운터 Abacus(abacus.jasoncameron.dev)를 씁니다.
+   - 같은 브라우저는 한국 시간 하루 한 번만 셉니다(그 날 처음 연 페이지에서 +1, 그다음은 읽기만).
+   - TOTAL = 하루 방문자 수의 누적, TODAY = 오늘(한국 시간 0시부터) 방문자 수. 키는 total, d20261218 처럼 날짜별.
+   - 주소 뒤 ?nocount 로 한 번 열면 그 브라우저는 이후 세지 않습니다(관리자 본인용). ?count 로 되돌립니다.
+   - 계산 입력값은 보내지 않습니다. 실패하면 null(허브는 칸을 숨김).
+   결과: window.YG_VISITS = Promise<{ today, total } | null> */
+(function () {
+  var HOST = 'yageun-jeno.github.io';
+  var API = 'https://abacus.jasoncameron.dev';
+  var NS = 'yageunjenohub';
+  function done(v) { window.YG_VISITS = Promise.resolve(v); }
+  try {
+    if (location.hostname !== HOST || typeof fetch !== 'function' || typeof Promise !== 'function') return done(null);
+  } catch (e) { return done(null); }
+
+  var day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, '');
+  function getMark(k) {
+    try { return window.localStorage.getItem(k); } catch (e) {}
+    var m = document.cookie.match(new RegExp('(?:^|; )' + k + '=([^;]*)'));
+    return m ? m[1] : null;
+  }
+  function setMark(k, v) {
+    try { if (v === null) window.localStorage.removeItem(k); else window.localStorage.setItem(k, v); return; } catch (e) {}
+    try { document.cookie = k + '=' + (v === null ? '' : v) + '; path=/; max-age=' + (v === null ? 0 : 400 * 86400) + '; SameSite=Lax'; } catch (e) {}
+  }
+  try {
+    var q = location.search || '';
+    if (/[?&]nocount(?:[=&]|$)/.test(q)) setMark('yg-nocount', '1');
+    else if (/[?&]count(?:[=&]|$)/.test(q)) setMark('yg-nocount', null);
+  } catch (e) {}
+
+  var hit = getMark('yg-nocount') !== '1' && getMark('yg-visit-day') !== day;
+  if (hit) setMark('yg-visit-day', day);   // 보내기 전에 표시: 다시 열어도 두 번 세지 않음
+  function call(key) {
+    var ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, 6000) : 0;
+    return fetch(API + '/' + (hit ? 'hit' : 'get') + '/' + NS + '/' + key, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', signal: ctl ? ctl.signal : undefined })
+      .then(function (r) {
+        clearTimeout(timer);
+        if (r.status === 404) return 0;               // 아직 아무도 안 센 날
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json().then(function (j) { var n = Number(j && j.value); if (!isFinite(n) || n < 0) throw new Error('bad'); return n; });
+      });
+  }
+  window.YG_VISITS = Promise.all([call('d' + day), call('total')])
+    .then(function (v) { return { today: v[0], total: v[1] }; })
+    .catch(function () { return null; });
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF;word-break:keep-all}
+a{color:#1B2230}a:hover{color:#9A5512}
+button{font-family:inherit}
+.card{background:#F4F5F7;border:1px solid #CDD3DA;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.card h2{margin:0;font-family:'IBM Plex Sans KR',sans-serif;font-size:22px}
+.card h3{margin:0;font-family:'IBM Plex Sans KR',sans-serif;font-size:19px}
+.card p{margin:0;font-size:15px;line-height:1.8;color:#3F4654}
+.card ul,.card ol{margin:0;padding-left:20px;font-size:15px;line-height:1.8;color:#3F4654}
+.card li+li{margin-top:4px}
+.note{padding:12px 14px;border-radius:8px;background:#FBEBD3;font-size:14px !important;line-height:1.6 !important;color:#5B3A0C !important}
+.fx{padding:12px 14px;border-radius:8px;background:#E6E9EE;font-size:15px !important;color:#262F40 !important}
+.tw{overflow-x:auto}
+.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;color:#1B2230}
+.t th,.t td{padding:10px 12px;border-bottom:1px solid #E3DED3;text-align:left;vertical-align:top;line-height:1.6}
+.t thead th{font-size:13px;font-weight:500;color:#4B5563;background:#E6E9EE}
+.t tbody th{font-weight:700;white-space:nowrap}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
+</style>
+
+</head>
+<body>
+
+<div id="dc-root"></div>
+<template id="dc-tpl">
+
+<div style="min-height: 100vh; background: #FFFFFF; color: #1B2230; font-family: 'Noto Sans KR', system-ui, sans-serif">
+
+<div style="background: #4A4F57; color: #FFFFFF">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+    <a href="index.html#list" aria-label="야근의 서식저장소 · 서식 목록으로" style="display: flex; align-items: center; gap: 12px; color: #FFFFFF; text-decoration: none">
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="#F2BE73" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h11l5 5v19H8z"></path><path d="M19 4v5h5"></path><path d="M12 15h8M12 19h8M12 23h5"></path></svg>
+      <span style="font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 17px">야근의 서식저장소</span>
+      <span style="flex: none; padding: 2px 8px; border-radius: 999px; border: 1px solid #F2BE73; color: #F2BE73; font-size: 11px; font-weight: 700; letter-spacing: 0.06em">BETA</span>
+    </a>
+    <a href="index.html#list" style="color: #FFFFFF; font-size: 14px; text-decoration: none">서식 목록으로</a>
+  </div>
+  <div style="max-width: 1200px; margin: 0 auto; padding: 24px 32px 40px; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+      <span style="font-size: 13px; font-weight: 500; padding: 4px 10px; border-radius: 6px; background: #F1ECE2; color: #5B4A2E">회계</span>
+      <span style="font-size: 13px; color: #E3E6EA">외화통장 · 선입선출 / 이동평균 · 외환차손익 · 기말평가</span>
+    </div>
+    <h1 style="margin: 0; font-family: 'IBM Plex Sans KR', sans-serif; font-weight: 700; font-size: 36px; line-height: 1.3">통화별 통합 외화관리 선입선출 자동계산</h1>
+    <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #E3E6EA">안내를 보고, 왼쪽 메뉴의 '계산하러 가기'를 누르면 계산기가 열립니다.</p>
+  </div>
+</div>
+
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px 32px 56px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+  <nav aria-label="통화별 통합 외화관리 선입선출 자동계산 메뉴" style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 8px">
+    <button type="button" onClick="{{goTop}}" aria-pressed="true" style="min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: #1B2230; font-family: 'IBM Plex Sans KR', sans-serif; font-size: 15px; font-weight: 700; text-align: left; text-decoration: none; cursor: pointer">외화관리 안내</button>
+    <a href="fx-fifo-calc.html" style="min-height: 48px; padding: 0 14px; display: flex; align-items: center; gap: 10px; border-radius: 10px; box-sizing: border-box; border: 2px solid #1F5A9C; background: #DCEBFA; color: #1B2230; font-size: 15px; font-weight: 700; text-decoration: none"><span style="flex: none; width: 4px; height: 20px; border-radius: 2px; background: #1F5A9C"></span>계산하러 가기 →</a>
+    <a href="fx-fifo-manual.html" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; border-radius: 10px; border: 1px solid #8CC79A; background: #E3F4E6; color: #1B5E2E; font-size: 14px; font-weight: 500; text-decoration: none">계산기 사용방법</a>
+    <a class="fbnav" href="https://blog.naver.com/jeno7304/223679665972" target="_blank" rel="noopener" style="min-height: 44px; padding: 0 14px; display: flex; align-items: center; gap: 8px; border-radius: 10px; border: 2px solid #03C75A; background: #FFFFFF; color: #1B2230; font-size: 14px; font-weight: 700; text-decoration: none"><svg class="nblog" width="31" height="22" viewBox="0 0 62 44" fill="none" style="flex: none" aria-hidden="true"><path fill="#03C75A" d="M9 1h44a8 8 0 0 1 8 8v19a8 8 0 0 1-8 8H37l-6 7-6-7H9a8 8 0 0 1-8-8V9a8 8 0 0 1 8-8z"></path><g stroke="#FFFFFF" stroke-width="4.4" stroke-linecap="round"><path d="M10 8v16"></path><circle cx="14.6" cy="20" r="4.6"></circle><path d="M25.5 8v16.6"></path><circle cx="35.2" cy="20" r="4.6"></circle><circle cx="48.4" cy="20" r="4.6"></circle><path d="M53 15.4v10.4c0 3-2 4.4-4.6 4.4-1.700 0-3-.5-3.900-1.400"></path></g></svg>댓글 달기</a><span style="padding: 0 4px; font-size: 12px; line-height: 1.6; color: #5B6472">누구나 볼 수 있으니 개인정보와 거래처 자료는 적지 마세요.</span>
+  </nav>
+  <div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+
+    <section class="card" aria-labelledby="ci-1">
+      <h2 id="ci-1">무엇을 하나요</h2>
+      <p>외화통장의 입금과 출금을 넣으면 먼저 들어온 외화부터 나간 것으로 보아 <b>출금 원가</b>를 계산하고, 환전과 외화 채무 상환에서 생긴 <b>외환차손익</b>, 결산일의 <b>기말평가</b>, 법인의 <b>세무조정(유보)</b>까지 통화별로 냅니다. 남은 외화는 다음 기간으로 넘길 명세로 정리합니다.</p>
+      <p class="fx">입금 환산 = 외화 × 그날의 매매기준율(원 미만 버림)<br>외환차손익 = 실제로 받은 원화(또는 갚은 채무의 장부금액) − 출금 원가<br>기말평가 손익 = 기말 외화 × 기말 매매기준율 − 장부 원화</p>
+      <p style="font-size: 14px">예: 1,434.90원짜리 12,000달러와 1,473.60원짜리 3,000달러를 모아 15,000달러를 환전하고 21,855,000원을 받음 → 출금 원가 21,639,600원, 외환차익 215,400원.</p>
+    </section>
+
+    <section class="card" aria-labelledby="ci-2">
+      <h3 id="ci-2">거래별로 무엇을 계산하나요</h3>
+      <div class="tw"><table class="t" style="min-width: 620px">
+        <thead><tr><th scope="col">거래</th><th scope="col">계산</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">일반 입출금</th><td>입금은 매매기준율로 환산하고, 출금은 원가만 계산합니다. 외환차손익은 내지 않습니다.</td></tr>
+          <tr><th scope="row">환전</th><td>은행에서 실제로 받은 원화와 출금 원가의 차이가 외환차손익입니다. 은행 환율과 매매기준율이 달라서, 받은 원화를 넣어야 정확합니다.</td></tr>
+          <tr><th scope="row">채무상환</th><td>갚은 외상매입금 · 차입금의 원화 장부금액과 출금 원가의 차이가 외환차손익입니다.</td></tr>
+          <tr><th scope="row">내부거래</th><td>등록한 계좌끼리의 이체입니다. 원가를 그대로 옮기고 손익은 내지 않습니다.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">기말평가 손익은 평가방법을 신고한 법인만 익금 · 손금이 됩니다(법인세법 시행령 제76조 제2항). 신고하지 않았으면 유보로 조정할 금액을 보여 줍니다.</p>
+    </section>
+
+    <section class="card" aria-labelledby="ci-3">
+      <h3 id="ci-3">계산기로 할 수 있는 것</h3>
+      <ul>
+        <li>여러 계좌와 여러 통화를 한 번에 넣고 통화별로 나눠 봅니다. 거래는 5,000건까지 넣을 수 있습니다.</li>
+        <li>업로드용 엑셀 양식에 은행 거래내역을 붙여 넣어 올리면, 날짜순으로 정렬해 보여 준 뒤 반영합니다. 이미 넣은 거래는 빼 줍니다.</li>
+        <li>USD · JPY · EUR · CNH · GBP는 매매기준율이 자동으로 들어갑니다. 그 밖의 통화와 기간은 서울외국환중개 파일을 올립니다.</li>
+        <li>선입선출이 원칙이고, 이동평균을 계속 써 왔다면 이동평균으로 바꿀 수 있습니다.</li>
+        <li>결과를 PDF나 값으로만 담은 엑셀로 내려받고, 내려받은 엑셀이나 엑셀 배포본 ver.3.0.0을 올려 이어서 작업합니다.</li>
+      </ul>
+      <p style="font-size: 14px; color: #4B5563">결과는 참고용입니다. 신고 전에 통장 잔액증명서 · 환전영수증과 대조하고 세무대리인과 확인하세요.</p>
+    </section>
+
+  </div>
+</div>
+
+<div class="noprint" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 32px">
+<div class="fb noprint" style="padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; background: #F4F5F7; border: 1px solid #CDD3DA; border-radius: 14px">
+  <div style="flex: 1 1 300px; min-width: 0"><p style="margin: 0; font-size: 16px; font-weight: 700; color: #1B2230">써 보니 어떠셨나요?</p><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.7; color: #4B5563">블로그 글의 댓글로 이어집니다. 누구나 볼 수 있으니 <b>개인정보와 거래처 자료는 적지 마세요.</b> 자료를 보여 줘야 하는 오류는 <a href="versions.html#ask-fx-fifo" target="_blank" rel="noopener">오류 제보</a>로 알려 주세요.</p></div>
+  <a href="https://blog.naver.com/jeno7304/223679665972" target="_blank" rel="noopener" style="flex: none; box-sizing: border-box; min-height: 44px; padding: 0 18px; display: inline-flex; align-items: center; gap: 8px; border-radius: 10px; border: 2px solid #03C75A; background: #FFFFFF; color: #1B2230; font-size: 15px; font-weight: 700; text-decoration: none"><svg class="nblog" width="31" height="22" viewBox="0 0 62 44" fill="none" style="flex: none" aria-hidden="true"><path fill="#03C75A" d="M9 1h44a8 8 0 0 1 8 8v19a8 8 0 0 1-8 8H37l-6 7-6-7H9a8 8 0 0 1-8-8V9a8 8 0 0 1 8-8z"></path><g stroke="#FFFFFF" stroke-width="4.4" stroke-linecap="round"><path d="M10 8v16"></path><circle cx="14.6" cy="20" r="4.6"></circle><path d="M25.5 8v16.6"></path><circle cx="35.2" cy="20" r="4.6"></circle><circle cx="48.4" cy="20" r="4.6"></circle><path d="M53 15.4v10.4c0 3-2 4.4-4.6 4.4-1.700 0-3-.5-3.900-1.400"></path></g></svg>댓글 달기</a>
+</div>
+</div>
+
+<div style="border-top: 1px solid #CDD3DA">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #4B5563">
+    <span>야근의 서식저장소</span>
+    <span style="display: flex; flex-wrap: wrap; gap: 6px 18px"><a href="https://blog.naver.com/jeno7304">blog.naver.com/jeno7304</a><a href="https://cafe.naver.com/jeno7304" target="_blank" rel="noopener">cafe.naver.com/jeno7304</a><a href="mailto:jeno7304@naver.com">메일 jeno7304@naver.com</a><a href="https://open.kakao.com/o/sSGli6jg" target="_blank" rel="noopener">오픈카톡 문의</a></span>
+  </div>
+</div>
+
+</div>
+</template>
+<noscript><p style="padding:24px">이 페이지는 자바스크립트가 필요합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</p></noscript>
+<script>
+/* 야근의 서식저장소 · 독립 실행기 (Claude 없이 일반 브라우저에서 계산기 화면을 그립니다)
+   - <template id="dc-tpl"> 안의 화면 정의를 읽어 {{값}}을 채우고, <sc-for>(반복) · <sc-if>(조건)을 처리합니다.
+   - 상태가 바뀌면 화면을 다시 만들되, 기존 요소를 최대한 재사용해 입력 중인 칸의 커서가 튀지 않게 합니다. */
+(function () {
+  'use strict';
+  var HOLE = /\{\{\s*([\w.$]+)\s*\}\}/g;
+  var PURE = /^\{\{\s*([\w.$]+)\s*\}\}$/;
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var comp = null, root = null, tpl = null, pending = false;
+
+  function lookup(path, scope) {
+    if (path === 'true') return true;
+    if (path === 'false') return false;
+    var ks = path.split('.'), v = scope[ks[0]];
+    for (var i = 1; i < ks.length; i++) { if (v == null) return undefined; v = v[ks[i]]; }
+    return v;
+  }
+  function fill(str, scope) {
+    return str.replace(HOLE, function (_, p) { var v = lookup(p, scope); return v == null || typeof v === 'function' ? '' : String(v); });
+  }
+  function child(scope, name, val) { var s = Object.create(scope); s[name] = val; return s; }
+
+  function buildList(nodes, scope, svg, out) {
+    for (var i = 0; i < nodes.length; i++) build(nodes[i], scope, svg, out);
+    return out;
+  }
+  function build(node, scope, svg, out) {
+    if (node.nodeType === 3) { out.push(document.createTextNode(fill(node.data, scope))); return; }
+    if (node.nodeType !== 1) return;
+    var tag = node.localName;
+    if (tag === 'sc-for') {
+      var m = PURE.exec(node.getAttribute('list') || ''); var list = m ? lookup(m[1], scope) : null; var as = node.getAttribute('as') || 'item';
+      (list || []).forEach(function (it, idx) { var s = child(scope, as, it); s.$index = idx; buildList(node.childNodes, s, svg, out); });
+      return;
+    }
+    if (tag === 'sc-if') {
+      var mv = PURE.exec(node.getAttribute('value') || '');
+      if (mv && lookup(mv[1], scope)) buildList(node.childNodes, scope, svg, out);
+      return;
+    }
+    var isSvg = svg || tag === 'svg';
+    var el = isSvg ? document.createElementNS(SVG_NS, node.nodeName.toLowerCase() === node.localName ? node.localName : node.nodeName) : document.createElement(tag);
+    var h = {}, val, hasVal = false;
+    for (var a = 0; a < node.attributes.length; a++) {
+      var at = node.attributes[a], name = at.name, raw = at.value;
+      if (name.indexOf('hint-') === 0) continue;
+      var pm = PURE.exec(raw);
+      if (/^on(click|change|input)$/.test(name)) {
+        var fn = pm ? lookup(pm[1], scope) : null; if (typeof fn !== 'function') continue;
+        var ev = name.slice(2);
+        if (ev === 'change' && (tag === 'textarea' || (tag === 'input' && !/^(checkbox|radio|file)$/i.test(node.getAttribute('type') || '')))) ev = 'input';
+        h[ev] = fn; continue;
+      }
+      if (name === 'value' && (tag === 'input' || tag === 'select' || tag === 'textarea')) { val = pm ? lookup(pm[1], scope) : fill(raw, scope); hasVal = true; continue; }
+      if (pm && (name === 'disabled' || name === 'checked' || name === 'selected' || name === 'readonly' || name === 'hidden')) {
+        if (lookup(pm[1], scope)) el.setAttribute(name, ''); continue;
+      }
+      el.setAttribute(name, pm ? (function (v) { return v == null ? '' : String(v); })(lookup(pm[1], scope)) : fill(raw, scope));
+    }
+    el.__h = h;
+    var kids = buildList((tag === 'template' ? node.content : node).childNodes, scope, isSvg && tag !== 'foreignObject', []);
+    for (var k = 0; k < kids.length; k++) el.appendChild(kids[k]);
+    if (hasVal) { el.__v = val; setVal(el, val); }
+    out.push(el);
+  }
+  function setVal(el, v) {
+    if (el.type === 'file') return;
+    var s = v == null ? '' : String(v);
+    if (el.value !== s) el.value = s;
+  }
+
+  function same(o, n) {
+    if (o.nodeType !== n.nodeType) return false;
+    if (o.nodeType !== 1) return true;
+    return o.nodeName === n.nodeName && (o.getAttribute('type') || '') === (n.getAttribute('type') || '');
+  }
+  function patch(o, n) {
+    if (o.nodeType === 3) { if (o.data !== n.data) o.data = n.data; return; }
+    var i, at;
+    for (i = o.attributes.length - 1; i >= 0; i--) { at = o.attributes[i]; if (!n.hasAttribute(at.name)) o.removeAttribute(at.name); }
+    for (i = 0; i < n.attributes.length; i++) { at = n.attributes[i]; if (o.getAttribute(at.name) !== at.value) o.setAttribute(at.name, at.value); }
+    o.__h = n.__h;
+    morph(o, Array.prototype.slice.call(n.childNodes));
+    if ('__v' in n) { o.__v = n.__v; setVal(o, n.__v); }
+  }
+  function morph(parent, kids) {
+    for (var i = 0; i < kids.length; i++) {
+      var o = parent.childNodes[i], n = kids[i];
+      if (!o) parent.appendChild(n);
+      else if (same(o, n)) patch(o, n);
+      else parent.replaceChild(n, o);
+    }
+    while (parent.childNodes.length > kids.length) parent.removeChild(parent.lastChild);
+  }
+
+  function render() {
+    pending = false;
+    var vals = comp.renderVals();
+    morph(root, buildList(tpl.content.childNodes, vals, false, []));
+  }
+  function schedule() { if (!pending) { pending = true; Promise.resolve().then(render); } }
+
+  window.DCLogic = function DCLogic(props) { this.props = props || {}; this.state = {}; };
+  window.DCLogic.prototype.setState = function (p) {
+    var next = typeof p === 'function' ? p(this.state) : p;
+    this.state = Object.assign({}, this.state, next);
+    if (comp === this) schedule();
+  };
+
+  function dispatch(type) {
+    return function (e) {
+      for (var el = e.target; el && el !== root.parentNode; el = el.parentNode) {
+        if (el.__h && el.__h[type]) { el.__h[type].call(null, e); return; }
+      }
+    };
+  }
+
+  window.DCStart = function (Component, props) {
+    tpl = document.getElementById('dc-tpl');
+    root = document.getElementById('dc-root');
+    comp = new Component(props || {}); window.__dc = comp;
+    ['click', 'change', 'input'].forEach(function (t) { root.addEventListener(t, dispatch(t)); });
+    render();
+  };
+})();
+
+</script>
+<script>
+
+class Component extends DCLogic {
+  renderVals() {
+    return { goTop: () => { try { window.scrollTo(0, 0); } catch (e) {} } };
+  }
+}
+
+</script>
+<script>DCStart(Component, {});</script>
+</body>
+</html>

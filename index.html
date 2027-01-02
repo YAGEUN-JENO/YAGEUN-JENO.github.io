@@ -410,7 +410,7 @@ class Component extends DCLogic {
   renderVals() {
     const accent = this.props.accent ?? '#F2BE73';
     // 베타 공개 서식: 여기에 id를 추가하면 목록·상황별 찾기에 나타납니다.
-    const BETA = ['employment-credit', 'bookkeeping', 'tax-estimate', 'trip-fx', 'car-mileage', 'cost-rate', 'startup-exemption', 'construction-split', 'land-building', 'filing-list', 'interest-rate', 'income-tax-report', 'corp-tax-report', 'vat-report', 'incorporation', 'salary-dividend'];
+    const BETA = ['employment-credit', 'bookkeeping', 'tax-estimate', 'trip-fx', 'car-mileage', 'cost-rate', 'startup-exemption', 'construction-split', 'land-building', 'fx-fifo', 'filing-list', 'interest-rate', 'income-tax-report', 'corp-tax-report', 'vat-report', 'incorporation', 'salary-dividend'];
     const all = [
       { id: 'income-corp-tax', name: '소득세·법인세 간이계산기', cat: '세무', sits: ['신고기간', '가결산기간'], desc: '과세표준을 넣으면 예상 세액을 빠르게 확인합니다.' },
       { id: 'employment-credit', name: '통합고용 세액공제 계산기', cat: '세무', sits: ['신고기간', '가결산기간', '공제감면 검토'], desc: '상시근로자 수 변동을 기준으로 공제 가능 여부와 금액을 검토합니다.',
@@ -503,6 +503,16 @@ class Component extends DCLogic {
           ['주의사항 · 판단 제외 범위', '국세청이나 지방자치단체가 토지와 건물 값을 묶어 고시 · 공시한 오피스텔 · 상업용 건물, 개별 · 공동주택에는 건물 기준시가 계산식을 쓸 수 없습니다. 2018 ~ 2027년 지수만 있고, 그 밖의 해는 기준시가를 직접 넣습니다. 면세되는 주택이 섞인 건물의 부가세는 계산하지 않습니다.'],
           ['자주 하는 실수', '신축가격기준액을 건물 기준시가로 넣음, 감정평가액이 있는데 기준시가로 나눔, 부가세가 든 총액을 공급가액으로 넣음, 공용면적을 빠뜨림, 계약일이 아닌 잔금일의 연도를 씀.']
         ] },
+      { id: 'fx-fifo', name: '통화별 통합 외화관리 선입선출 자동계산', cat: '회계', sits: ['일상업무', '가결산기간', '신고기간'], desc: '외화통장 거래를 넣으면 먼저 들어온 외화부터 출금 원가를 계산하고, 환전 · 채무상환의 외환차손익과 기말평가, 세무조정, 다음 기간 이월 명세를 통화별로 냅니다.',
+        ver: '배포본 ver.3.0.0', asOf: '2027.01.01', manual: 'fx-fifo-manual.html',
+        guide: [
+          ['이런 경우에 사용', '외화통장으로 수출대금을 받고 환전하거나 외화로 외상매입금 · 차입금을 갚을 때, 출금 원가와 외환차손익을 계산하려고 씁니다. 결산 때 남은 외화를 기말평가하고 유보를 정리할 때도 씁니다.'],
+          ['준비자료', '외화통장 거래내역(엑셀), 환전영수증(실제로 받은 원화), 갚은 외상매입금 · 차입금의 원화 장부금액, 전기 말 입금분별 외화 잔액과 장부 환율, 전기 자본금과 적립금 조정명세서(을), 외화 평가방법신고서 제출 여부.'],
+          ['입력 순서', '1) 기간 · 계좌 · 통화 등록 → 2) 전기이월 명세 입력 → 3) 업로드용 양식에 은행 내역을 붙여 넣어 올리기 → 4) 환전 · 채무상환 줄에 실제 원화금액 입력 → 5) 기말평가와 평가방법 신고 여부 선택 → 6) PDF나 엑셀로 내려받기.'],
+          ['결과 확인', '통화별 외화 잔액이 통장 잔액증명서와 같은지 먼저 보고, 안내가 정상인지, 추정으로 표시된 환전이 남아 있지 않은지 확인하세요.'],
+          ['주의사항 · 판단 제외 범위', '외화예금만 다룹니다. 외화 매출채권 · 매입채무의 평가와 파생상품은 계산하지 않습니다. 평가방법을 신고했는지는 판단하지 않으므로 직접 확인해 고릅니다. 자동 환율은 2025년 12월 31일부터입니다.'],
+          ['자주 하는 실수', '환전에서 받은 원화를 넣지 않고 매매기준율로 둠, 은행의 최신순 내역을 그대로 넣음, 전기이월을 빠뜨림, JPY 환율을 1엔 기준으로 넣음, 평가방법을 신고하지 않았는데 평가손익을 손금에 넣음.']
+        ] },
       { id: 'filing-list', name: '신고리스트', cat: '세무', sits: ['신고기간'], desc: '원천세 · 부가세 · 면세현황 · 종합소득세 · 법인세 신고 때 거래처별 진행 단계를 표시하고, 법정기한과 내부마감일까지 남은 날을 함께 봅니다.',
         ver: '배포본 ver.2.0.0', asOf: '2026.12.24', manual: 'filing-list-manual.html',
         guide: [
@@ -587,9 +597,9 @@ class Component extends DCLogic {
       (!sit || d.sits.indexOf(sit) >= 0) &&
       (!qq || d.name.indexOf(qq) >= 0 || d.desc.indexOf(qq) >= 0)
     );
-    const PAGE_OF = { 'employment-credit': 'employment-credit.html', 'bookkeeping': 'bookkeeping.html', 'tax-estimate': 'tax-estimate.html', 'trip-fx': 'trip-fx.html', 'car-mileage': 'car-mileage.html', 'cost-rate': 'cost-rate.html', 'startup-exemption': 'startup-exemption.html', 'construction-split': 'construction-split.html', 'land-building': 'land-building.html', 'filing-list': 'filing-list.html', 'interest-rate': 'interest-rate.html', 'income-tax-report': 'income-tax-report.html', 'corp-tax-report': 'corp-tax-report.html', 'vat-report': 'vat-report.html', 'incorporation': 'incorporation.html', 'salary-dividend': 'salary-dividend.html' };
+    const PAGE_OF = { 'employment-credit': 'employment-credit.html', 'bookkeeping': 'bookkeeping.html', 'tax-estimate': 'tax-estimate.html', 'trip-fx': 'trip-fx.html', 'car-mileage': 'car-mileage.html', 'cost-rate': 'cost-rate.html', 'startup-exemption': 'startup-exemption.html', 'construction-split': 'construction-split.html', 'land-building': 'land-building.html', 'fx-fifo': 'fx-fifo.html', 'filing-list': 'filing-list.html', 'interest-rate': 'interest-rate.html', 'income-tax-report': 'income-tax-report.html', 'corp-tax-report': 'corp-tax-report.html', 'vat-report': 'vat-report.html', 'incorporation': 'incorporation.html', 'salary-dividend': 'salary-dividend.html' };
     // 블로그 글 번호는 서식마다 module.json의 "post"에 적고, build.py가 여기에 모아 넣습니다.
-    const POST_OF = {"bookkeeping": "224040594393", "car-mileage": "223787119248", "construction-split": "224530478771", "corp-tax-report": "224531473742", "cost-rate": "224523688440", "employment-credit": "224151137290", "filing-list": "223770546301", "income-tax-report": "223877269389", "incorporation": "223987900817", "interest-rate": "223796070434", "land-building": "223468766140", "salary-dividend": "224226377419", "startup-exemption": "223665197711", "tax-estimate": "223767391403", "trip-fx": "223661948555", "vat-report": "224044132253"};
+    const POST_OF = {"bookkeeping": "224040594393", "car-mileage": "223787119248", "construction-split": "224530478771", "corp-tax-report": "224531473742", "cost-rate": "224523688440", "employment-credit": "224151137290", "filing-list": "223770546301", "fx-fifo": "223679665972", "income-tax-report": "223877269389", "incorporation": "223987900817", "interest-rate": "223796070434", "land-building": "223468766140", "salary-dividend": "224226377419", "startup-exemption": "223665197711", "tax-estimate": "223767391403", "trip-fx": "223661948555", "vat-report": "224044132253"};
     const hrefOf = (id) => PAGE_OF[id] || './tools/' + id + '.html';
     const open = (id) => { this.setState({ view: id }); try { window.scrollTo(0, 0); } catch (e) {} };
     const verOf = (d) => (d.ver ? d.ver + (d.asOf ? ' · ' + d.asOf + ' 기준' : '') : '준비 중');

@@ -901,6 +901,7 @@ const pdfState = (u8) => unpackState(new TextDecoder('latin1').decode(u8));
 // ===== 내려받기용 엑셀(XSheet 한 장이나 여러 장)을 같은 모양의 PDF로 그리기. 장마다 새 쪽에서 시작 =====
 // 쓰는 부품: core/pdf-writer(pdfBuild). 칸 스타일은 book.js의 객체(font · fill · border · al · nf 글)를 읽습니다. 병합은 가로만 지원합니다.
 // 구역 제목(스타일 이름이 sec로 끝나는 칸)부터 다음 제목 앞까지는 되도록 한 쪽에 둡니다. 글이 길면 줄을 바꾸고 행을 높입니다.
+// 시트의 opt.pdfHead(행 번호)가 있으면 그 행(표 제목)을 다음 쪽 맨 위에 다시 그립니다.
 // o: { portrait, foot: 쪽 아래 글 }
 function shFmt(v, nf) {
   if (typeof v !== 'number') return String(v == null ? '' : v);
@@ -945,10 +946,10 @@ async function sheetPdf(list, o) {
   // 쪽 나누기
   const room = H - M - 30 * PX, pages = [[]]; let y = M;
   const groups = []; for (let r = 1; r <= sh.maxR; r++) { if (!groups.length || rows[r].sec) groups.push([]); groups[groups.length - 1].push(rows[r]); }
-  const next = () => { pages.push([]); y = M; };
+  const top = sh.opt.pdfHead ? rows[sh.opt.pdfHead] : null, next = (r) => { pages.push([]); y = M; if (top && r > top.r) { pages[pages.length - 1].push({ ...top, y }); y += top.h; } };
   groups.forEach((g) => {
-    const gh = g.reduce((a, r) => a + (r.cs.length ? r.h : 0), 0), fits = y + gh <= room; if (!fits && y > M && (gh <= room - M || y + g.slice(0, 3).reduce((a, r) => a + r.h, 0) > room)) next();
-    g.forEach((r) => { if (y + r.h > room && r.cs.length) next(); if (!r.cs.length && y === M) return; r.y = y; pages[pages.length - 1].push(r); y += r.h; });
+    const gh = g.reduce((a, r) => a + (r.cs.length ? r.h : 0), 0), fits = y + gh <= room; if (!fits && y > M && (gh <= room - M || y + g.slice(0, 3).reduce((a, r) => a + r.h, 0) > room)) next(g[0].r);
+    g.forEach((r) => { if (y + r.h > room && r.cs.length) next(r.r); if (!r.cs.length && y === M) return; r.y = y; pages[pages.length - 1].push(r); y += r.h; });
   });
   return pages.filter((p) => p.some((r) => r.cs.length));
   };
